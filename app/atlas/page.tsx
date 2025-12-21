@@ -3,14 +3,32 @@ import Link from 'next/link';
 import { fishDatabase } from './fishData'; // Importamos la data
 import { MapPin, Fish, ArrowRight, BookOpen } from 'lucide-react';
 
-export const metadata = {
+import { Metadata } from 'next';
+import Breadcrumbs from '@/components/Breadcrumbs';
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://www.pezcode.com'),
   title: 'Atlas de Peces Tropicales | Pezcode',
   description: 'Fichas técnicas detalladas para el acuarista moderno. Parámetros, compatibilidad y cuidados.',
+  openGraph: {
+    title: 'Atlas de Peces Tropicales | Pezcode',
+    description: 'Fichas técnicas detalladas para el acuarista moderno. Parámetros, compatibilidad y cuidados.',
+    url: 'https://www.pezcode.com/atlas',
+    siteName: 'Pezcode',
+    locale: 'es_ES',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Atlas de Peces Tropicales | Pezcode',
+    description: 'Fichas técnicas detalladas para el acuarista moderno. Parámetros, compatibilidad y cuidados.',
+  },
 };
 
 export default function AtlasPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
+      <Breadcrumbs />
       {/* Encabezado Principal */}
       <div className="text-center mb-12">
         <div className="inline-block p-4 bg-sky-100 rounded-full mb-4">

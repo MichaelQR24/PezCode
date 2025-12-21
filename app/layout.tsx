@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import GoogleAdSense from "@/components/GoogleAdSense";
+import GoogleAnalyticsScript from "@/components/GoogleAnalyticsScript";
 import Link from "next/link";
 import "./globals.css";
 
@@ -16,12 +17,34 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.pezcode.com'),
   title: "Pezcode - Acuariofilia Inteligente",
   description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
   icons: {
     icon: '/images/iconopezcodeicon.ico',
     shortcut: '/images/iconopezcodeicon.ico',
     apple: '/apple-touch-icon.png',
+  },
+  openGraph: {
+    title: "Pezcode - Acuariofilia Inteligente",
+    description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
+    url: 'https://www.pezcode.com',
+    siteName: 'Pezcode',
+    images: [
+      {
+        url: '/images/pezcode-preview.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Pezcode - Plataforma de Acuariofilia Inteligente',
+      },
+    ],
+    locale: 'es_ES',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Pezcode - Acuariofilia Inteligente",
+    description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
   },
 };
 
@@ -36,6 +59,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900`}
       >
         <GoogleAdSense />
+        <GoogleAnalyticsScript />
         <Navbar />
 
         {/* Contenedor principal */}

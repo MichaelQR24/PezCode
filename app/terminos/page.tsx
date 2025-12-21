@@ -1,8 +1,22 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.pezcode.com'),
   title: 'Términos de Servicio - Pezcode',
   description: 'Condiciones de uso del sitio web Pezcode y términos legales para los usuarios.',
+  openGraph: {
+    title: 'Términos de Servicio - Pezcode',
+    description: 'Condiciones de uso del sitio web Pezcode y términos legales para los usuarios.',
+    url: 'https://www.pezcode.com/terminos',
+    siteName: 'Pezcode',
+    locale: 'es_ES',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Términos de Servicio - Pezcode',
+    description: 'Condiciones de uso del sitio web Pezcode y términos legales para los usuarios.',
+  },
 };
 
 export default function TerminosServicio() {

@@ -2,8 +2,22 @@ import { Metadata } from 'next';
 import TrucosContent from './TrucosContent';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.pezcode.com'),
   title: 'Trucos y Ahorro - Pezcode',
   description: 'Guía práctica para construir tus filtros y evitar errores costosos.',
+  openGraph: {
+    title: 'Trucos y Ahorro - Pezcode',
+    description: 'Guía práctica para construir tus filtros y evitar errores costosos.',
+    url: 'https://www.pezcode.com/trucos-y-ahorro',
+    siteName: 'Pezcode',
+    locale: 'es_ES',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Trucos y Ahorro - Pezcode',
+    description: 'Guía práctica para construir tus filtros y evitar errores costosos.',
+  },
 };
 
 export default function TrucosYAhorroPage() {

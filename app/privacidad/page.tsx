@@ -1,8 +1,22 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.pezcode.com'),
   title: 'Política de Privacidad - Pezcode',
   description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode.',
+  openGraph: {
+    title: 'Política de Privacidad - Pezcode',
+    description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode.',
+    url: 'https://www.pezcode.com/privacidad',
+    siteName: 'Pezcode',
+    locale: 'es_ES',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Política de Privacidad - Pezcode',
+    description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode.',
+  },
 };
 
 export default function PoliticaPrivacidad() {

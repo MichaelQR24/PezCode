@@ -1,13 +1,29 @@
 import { Metadata } from 'next';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.pezcode.com'),
   title: 'Contacto - Pezcode',
   description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia o asuntos comerciales.',
+  openGraph: {
+    title: 'Contacto - Pezcode',
+    description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia o asuntos comerciales.',
+    url: 'https://www.pezcode.com/contacto',
+    siteName: 'Pezcode',
+    locale: 'es_ES',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contacto - Pezcode',
+    description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia o asuntos comerciales.',
+  },
 };
 
 export default function Contacto() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
+      <Breadcrumbs />
       <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">Contacto</h1>
 
       <div className="prose prose-slate max-w-none">

@@ -30,7 +30,7 @@ const Navbar = () => {
               {/* CORRECCIÓN: Usamos <Image /> de Next.js */}
               <Image
                 src="/images/iconopezcode.svg"
-                alt="Pezcode Logo"
+                alt="Pezcode - Plataforma de Acuariofilia Inteligente"
                 width={40}
                 height={40}
                 className="object-contain"

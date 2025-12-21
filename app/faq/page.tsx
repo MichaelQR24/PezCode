@@ -1,8 +1,25 @@
 import { Metadata } from 'next';
+import Script from 'next/script';
+import FAQComponent from '@/components/FAQComponent';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.pezcode.com'),
   title: 'Preguntas Frecuentes - Pezcode',
   description: 'Respuestas a las preguntas más comunes sobre acuariofilia, cuidado de peces y mantenimiento de acuarios.',
+  openGraph: {
+    title: 'Preguntas Frecuentes - Pezcode',
+    description: 'Respuestas a las preguntas más comunes sobre acuariofilia, cuidado de peces y mantenimiento de acuarios.',
+    url: 'https://www.pezcode.com/faq',
+    siteName: 'Pezcode',
+    locale: 'es_ES',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Preguntas Frecuentes - Pezcode',
+    description: 'Respuestas a las preguntas más comunes sobre acuariofilia, cuidado de peces y mantenimiento de acuarios.',
+  },
 };
 
 export default function FAQ() {
@@ -41,9 +58,32 @@ export default function FAQ() {
     }
   ];
 
+  // Generar schema para FAQ
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': faqs.map(faq => ({
+      '@type': 'Question',
+      'name': faq.question,
+      'acceptedAnswer': {
+        '@type': 'Answer',
+        'text': faq.answer
+      }
+    }))
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
-      <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">Preguntas Frecuentes</h1>
+      <Breadcrumbs />
+      {/* Schema Markup para FAQ */}
+      <Script
+        id="faq-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
+      <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Preguntas Frecuentes</h1>
+      <p className="text-slate-600 mb-8">Respuestas a las preguntas más comunes sobre acuariofilia</p>
 
       <div className="mb-8">
         <p className="text-slate-600 text-lg">
@@ -51,30 +91,23 @@ export default function FAQ() {
         </p>
       </div>
 
-      <div className="space-y-6">
-        {faqs.map((faq, index) => (
-          <div key={index} className="bg-white p-6 rounded-xl border border-slate-200">
-            <h3 className="text-lg font-bold text-slate-800 mb-3">{faq.question}</h3>
-            <p className="text-slate-600">{faq.answer}</p>
-          </div>
-        ))}
-      </div>
+      <FAQComponent faqs={faqs} />
 
       <div className="mt-12 p-6 bg-blue-50 rounded-xl border border-blue-200">
         <h2 className="text-xl font-bold text-blue-800 mb-4">¿No encontraste tu pregunta?</h2>
         <p className="text-blue-700 mb-4">
-          Si tienes una pregunta específica que no está cubierta aquí, puedes explorar más información 
+          Si tienes una pregunta específica que no está cubierta aquí, puedes explorar más información
           en nuestro Atlas de Peces o ponerte en contacto con nosotros.
         </p>
         <div className="flex flex-wrap gap-4">
-          <a 
-            href="/atlas" 
+          <a
+            href="/atlas"
             className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
             Explorar Atlas
           </a>
-          <a 
-            href="/contacto" 
+          <a
+            href="/contacto"
             className="px-4 py-2 bg-white text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors"
           >
             Contactar

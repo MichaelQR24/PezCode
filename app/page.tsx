@@ -1,15 +1,31 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import GoogleAd from '@/components/GoogleAd';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.pezcode.com'),
   title: 'Inicio - Pezcode',
   description: 'La comunidad #1 de Acuariofilia. Herramientas inteligentes para tu acuario.',
+  openGraph: {
+    title: 'Inicio - Pezcode',
+    description: 'La comunidad #1 de Acuariofilia. Herramientas inteligentes para tu acuario.',
+    url: 'https://www.pezcode.com',
+    siteName: 'Pezcode',
+    locale: 'es_ES',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Inicio - Pezcode',
+    description: 'La comunidad #1 de Acuariofilia. Herramientas inteligentes para tu acuario.',
+  },
 };
 
 export default function HomePage() {
   return (
     <div className="bg-slate-50 min-h-screen font-sans selection:bg-blue-200">
+      <Breadcrumbs />
 
       {/* =========================================
           SECCIÓN 1: HERO (FONDO AZUL)
@@ -98,7 +114,8 @@ export default function HomePage() {
              <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
              <div className="absolute bottom-0 left-0 w-40 h-40 bg-black opacity-10 rounded-full translate-y-1/2 -translate-x-1/2 blur-xl"></div>
 
-             <svg xmlns="http://www.w3.org/2000/svg" className="text-white w-48 h-48 md:w-56 md:h-56 drop-shadow-lg transform hover:scale-105 transition-transform duration-500 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+             <svg xmlns="http://www.w3.org/2000/svg" className="text-white w-48 h-48 md:w-56 md:h-56 drop-shadow-lg transform hover:scale-105 transition-transform duration-500 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-label="Ilustración del pez Betta">
+                <title>Ilustración del pez Betta</title>
                 <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" stroke="white" strokeWidth="2" />
                 <path d="M18 13v.5" fill="white" stroke="none" />
                 <path d="M18 12v.5" stroke="white" strokeWidth="3" strokeLinecap="round"/>
@@ -126,14 +143,14 @@ export default function HomePage() {
             <p className="text-slate-500 leading-relaxed text-sm">Calcula parámetros exactos y mantén el equilibrio perfecto.</p>
           </Link>
 
-          <Link href="/reproduccion" className="group bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <Link href="/aprende" className="group bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
             <div className="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center mb-6 text-red-500 group-hover:bg-red-500 group-hover:text-white transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
               </svg>
             </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Reproducción</h3>
-            <p className="text-slate-500 leading-relaxed text-sm">Guías paso a paso para criar alevines saludables.</p>
+            <h3 className="text-xl font-bold text-slate-900 mb-2">Aprende</h3>
+            <p className="text-slate-500 leading-relaxed text-sm">Consejos expertos y guías detalladas para acuaristas.</p>
           </Link>
 
           <Link href="/compatibilidad" className="group bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">

@@ -2,8 +2,22 @@ import { Metadata } from 'next';
 import CompatibilityTool from '@/components/CompatibilityTool'; // Asegúrate que la ruta sea correcta
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.pezcode.com'),
   title: 'Laboratorio de Compatibilidad - Pezcode',
   description: 'Herramienta interactiva para verificar la compatibilidad entre diferentes especies de peces de acuario.',
+  openGraph: {
+    title: 'Laboratorio de Compatibilidad - Pezcode',
+    description: 'Herramienta interactiva para verificar la compatibilidad entre diferentes especies de peces de acuario.',
+    url: 'https://www.pezcode.com/compatibilidad',
+    siteName: 'Pezcode',
+    locale: 'es_ES',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Laboratorio de Compatibilidad - Pezcode',
+    description: 'Herramienta interactiva para verificar la compatibilidad entre diferentes especies de peces de acuario.',
+  },
 };
 
 export default function CompatibilidadPage() {
