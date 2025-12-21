@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import GoogleAd from '@/components/GoogleAd';
 
 export const metadata: Metadata = {
   title: 'Inicio - Pezcode',
@@ -189,6 +190,16 @@ export default function HomePage() {
               <p className="text-slate-600 text-sm">Promovemos prácticas éticas y responsables</p>
             </div>
           </div>
+        </div>
+
+        {/* Anuncio de Google AdSense */}
+        <div className="max-w-4xl mx-auto px-4 mb-16">
+          <GoogleAd
+            slot="7828394562" // Este es un ID de ejemplo, debes reemplazarlo con un ID real de tu cuenta de AdSense
+            format="auto"
+            responsive={true}
+            className="rounded-xl overflow-hidden"
+          />
         </div>
       </div>
     </div>

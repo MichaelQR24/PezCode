@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
-import Link from "next/link"; 
+import GoogleAdSense from "@/components/GoogleAdSense";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -34,16 +35,17 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900`}
       >
+        <GoogleAdSense />
         <Navbar />
-        
+
         {/* Contenedor principal que empuja el footer hacia abajo */}
         <div className="min-h-screen flex flex-col">
-          
+
           {/* CORRECCIÓN: 'flex-grow' cambiado a 'grow' */}
           <main className="grow">
             {children}
           </main>
-          
+
           <footer className="bg-[#0f172a] text-slate-300 py-16 mt-auto border-t border-slate-800">
             <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
 
