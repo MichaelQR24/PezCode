@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   title: "Pezcode - Acuariofilia Inteligente",
   description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
   icons: {
-    icon: '/images/iconopezcode.svg',
-    shortcut: '/favicon.ico',
+    icon: '/images/iconopezcodeicon.ico',
+    shortcut: '/images/iconopezcodeicon.ico',
     apple: '/apple-touch-icon.png',
   },
 };
