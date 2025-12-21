@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
-import Link from "next/link"; // Importamos Link para navegación rápida
+import Link from "next/link"; 
 import "./globals.css";
 
 const geistSans = Geist({
@@ -38,7 +38,9 @@ export default function RootLayout({
         
         {/* Contenedor principal que empuja el footer hacia abajo */}
         <div className="min-h-screen flex flex-col">
-          <main className="flex-grow">
+          
+          {/* CORRECCIÓN: 'flex-grow' cambiado a 'grow' */}
+          <main className="grow">
             {children}
           </main>
           
@@ -70,7 +72,7 @@ export default function RootLayout({
                 </div>
               </div>
 
-              {/* Columna 2: Explorar (ENLACES CORREGIDOS) */}
+              {/* Columna 2: Explorar */}
               <div>
                 <h4 className="text-white font-bold text-lg mb-6">Explorar</h4>
                 <ul className="space-y-4 text-sm">

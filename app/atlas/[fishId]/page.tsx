@@ -3,16 +3,16 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Fish, MapPin, ChevronLeft, Thermometer, Info, Layers, Activity, Users, Hammer, GraduationCap } from 'lucide-react';
 
-// 1. Generación de rutas estáticas (Se mantiene igual)
+// 1. Generación de rutas estáticas
 export async function generateStaticParams() {
   return fishDatabase.map((fish) => ({
     fishId: fish.id,
   }));
 }
 
-// 2. CORRECCIÓN EN METADATA: params ahora es Promise
+// 2. METADATA
 export async function generateMetadata({ params }: { params: Promise<{ fishId: string }> }) {
-  const { fishId } = await params; // <--- AWAIT AQUÍ
+  const { fishId } = await params;
   
   const fish = fishDatabase.find((f) => f.id === fishId);
   if (!fish) return { title: 'Pez no encontrado' };
@@ -23,9 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<{ fishId: s
   };
 }
 
-// 3. CORRECCIÓN EN EL COMPONENTE: params ahora es Promise y la función es async
+// 3. COMPONENTE PRINCIPAL
 export default async function FishDetailPage({ params }: { params: Promise<{ fishId: string }> }) {
-  const { fishId } = await params; // <--- AWAIT AQUÍ
+  const { fishId } = await params;
   
   const fish = fishDatabase.find((f) => f.id === fishId);
 
@@ -47,8 +47,8 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
 
       <div className="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-100">
         
-        {/* HEADER */}
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-8 md:p-12 text-white relative overflow-hidden">
+        {/* HEADER: Corregido bg-gradient-to-r por bg-linear-to-r */}
+        <div className="bg-linear-to-r from-blue-600 to-indigo-600 p-8 md:p-12 text-white relative overflow-hidden">
            <div className="absolute -top-5 -right-5 opacity-10 p-4 rotate-12 pointer-events-none">
              <Fish size={250} />
            </div>

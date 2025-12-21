@@ -148,7 +148,8 @@ export default function HomePage() {
         </div>
 
         {/* --- SECCIÓN DE CONFIANZA --- */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-3xl p-8 md:p-12 mb-16 border border-blue-100">
+        {/* CORRECCIÓN: bg-linear-to-r en lugar de bg-gradient-to-r */}
+        <div className="bg-linear-to-r from-blue-50 to-indigo-50 rounded-3xl p-8 md:p-12 mb-16 border border-blue-100">
           <div className="text-center mb-10">
             <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4">Información Confiable y Segura</h2>
             <p className="text-slate-600 max-w-2xl mx-auto">

@@ -24,10 +24,11 @@ export default function AtlasPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {fishDatabase.map((fish) => (
           <div key={fish.id} className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col group">
-
+            
             {/* Header Azul con Pez */}
             <div className="bg-[#1e73e8] p-6 relative overflow-hidden h-32 flex flex-col justify-center">
-               <div className="absolute right-[-20px] bottom-[-20px] opacity-20 transform rotate-12 group-hover:scale-110 transition-transform duration-500">
+               {/* CORRECCIONES TAILWIND: -right-5 y -bottom-5 en lugar de valores arbitrarios */}
+               <div className="absolute -right-5 -bottom-5 opacity-20 transform rotate-12 group-hover:scale-110 transition-transform duration-500">
                   <Fish size={140} className="text-white" />
                </div>
                <h2 className="text-2xl font-bold text-white relative z-10">{fish.title}</h2>
@@ -35,7 +36,8 @@ export default function AtlasPage() {
             </div>
 
             {/* Contenido de la Tarjeta */}
-            <div className="p-6 flex-grow flex flex-col justify-between">
+            {/* CORRECCIÓN TAILWIND: grow en lugar de flex-grow */}
+            <div className="p-6 grow flex flex-col justify-between">
                <div className="space-y-4">
                  {/* Origen */}
                  <div>
@@ -44,7 +46,7 @@ export default function AtlasPage() {
                     </div>
                     <p className="text-slate-600 text-sm line-clamp-1">{fish.origin}</p>
                  </div>
-
+                 
                  {/* Tags de Parametros */}
                  <div className="flex gap-2">
                     <span className="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-lg border border-blue-100">
@@ -55,10 +57,10 @@ export default function AtlasPage() {
                     </span>
                  </div>
                </div>
-
+               
                {/* Botón Ver Ficha */}
-               <Link
-                 href={`/atlas/${fish.id}`}
+               <Link 
+                 href={`/atlas/${fish.id}`} 
                  className="flex items-center text-blue-600 font-bold text-sm mt-6 group-hover:translate-x-2 transition-transform"
                >
                   Ver Ficha Completa <ArrowRight size={16} className="ml-2" />
