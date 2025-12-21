@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import Link from "next/link"; // Importamos Link para navegación rápida
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,8 +15,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pezcode",
-  description: "Tu sitio para trucos, calculadoras y aprendizaje",
+  title: "Pezcode - Acuariofilia Inteligente",
+  description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
+  icons: {
+    icon: '/images/iconopezcode.svg',
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
 };
 
 export default function RootLayout({
@@ -26,18 +32,23 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900`}
       >
         <Navbar />
+        
+        {/* Contenedor principal que empuja el footer hacia abajo */}
         <div className="min-h-screen flex flex-col">
-          {children}
-          <footer className="bg-[#0f172a] text-slate-300 py-16 mt-auto">
+          <main className="flex-grow">
+            {children}
+          </main>
+          
+          <footer className="bg-[#0f172a] text-slate-300 py-16 mt-auto border-t border-slate-800">
             <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
 
               {/* Columna 1: Brand */}
               <div className="md:col-span-2 space-y-6">
                 <div className="flex items-center gap-2 text-white font-black text-2xl tracking-tight">
-                  <div className="bg-blue-600 p-1.5 rounded-lg">
+                  <div className="bg-blue-600 p-1.5 rounded-lg shadow-lg shadow-blue-900/50">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" /></svg>
                   </div>
                   Pezcode
@@ -46,22 +57,27 @@ export default function RootLayout({
                   La plataforma líder en educación acuariófila. Nuestra misión es fomentar la tenencia responsable de peces a través de la tecnología y la educación accesible.
                 </p>
                 <div className="flex gap-4 pt-2">
-                   {/* Social Icons Placeholder */}
                    {['FB', 'IG', 'TW'].map((social) => (
-                     <div key={social} className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold hover:bg-blue-600 hover:text-white transition-colors cursor-pointer">
+                     <div key={social} className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold hover:bg-blue-600 hover:text-white transition-all cursor-pointer hover:scale-110">
                        {social}
                      </div>
                    ))}
                 </div>
+                <div>
+                  <Link href="/seguridad" className="text-xs text-slate-500 hover:text-blue-400 transition-colors">
+                    Compromiso con la seguridad y calidad →
+                  </Link>
+                </div>
               </div>
 
-              {/* Columna 2: Explorar */}
+              {/* Columna 2: Explorar (ENLACES CORREGIDOS) */}
               <div>
                 <h4 className="text-white font-bold text-lg mb-6">Explorar</h4>
                 <ul className="space-y-4 text-sm">
-                  <li><a href="/calculadora" className="hover:text-blue-400 transition-colors">→ Calculadora</a></li>
-                  <li><a href="/compatibilidad" className="hover:text-blue-400 transition-colors">→ Compatibilidad</a></li>
-                  <li><a href="/guias" className="hover:text-blue-400 transition-colors">→ Guías para Principiantes</a></li>
+                  <li><Link href="/atlas" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Atlas de Peces</Link></li>
+                  <li><Link href="/calculadoras" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Calculadoras</Link></li>
+                  <li><Link href="/compatibilidad" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Compatibilidad</Link></li>
+                  <li><Link href="/trucos-y-ahorro" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Trucos & Ahorro</Link></li>
                 </ul>
               </div>
 
@@ -69,17 +85,19 @@ export default function RootLayout({
               <div>
                 <h4 className="text-white font-bold text-lg mb-6">Legal</h4>
                 <ul className="space-y-4 text-sm">
-                  <li><a href="/privacidad" className="hover:text-blue-400 transition-colors">Política de Privacidad</a></li>
-                  <li><a href="/terminos" className="hover:text-blue-400 transition-colors">Términos de Servicio</a></li>
-                  <li><a href="/contacto" className="hover:text-blue-400 transition-colors">Contacto</a></li>
+                  <li><Link href="/privacidad" className="hover:text-blue-400 transition-colors">Política de Privacidad</Link></li>
+                  <li><Link href="/terminos" className="hover:text-blue-400 transition-colors">Términos de Servicio</Link></li>
+                  <li><Link href="/cookies" className="hover:text-blue-400 transition-colors">Política de Cookies</Link></li>
+                  <li><Link href="/avisos" className="hover:text-blue-400 transition-colors">Avisos Legales</Link></li>
+                  <li><Link href="/contacto" className="hover:text-blue-400 transition-colors">Contacto</Link></li>
                 </ul>
               </div>
             </div>
 
             <div className="max-w-6xl mx-auto px-4 mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
-              <p>© 2024 Pezcode. Todos los derechos reservados.</p>
+              <p>© 2025 Pezcode. Todos los derechos reservados.</p>
               <p className="flex items-center gap-1 mt-2 md:mt-0">
-                 Creado con <span className="text-red-500">❤</span> por Michael
+                 Creado con <span className="text-red-500 animate-pulse">❤</span> por Michael
               </p>
             </div>
           </footer>

@@ -85,6 +85,11 @@ export default function HomePage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </Link>
+
+            <p className="text-xs text-slate-400 mt-4 italic">
+              La información proporcionada es para fines educativos. No ofrecemos diagnósticos médicos para animales.
+              Consulte con un veterinario especializado para problemas de salud.
+            </p>
           </div>
 
           {/* CORRECCIÓN: Usamos min-h-87.5 en lugar de [350px] */}
@@ -140,6 +145,49 @@ export default function HomePage() {
             <p className="text-slate-500 leading-relaxed text-sm">Evita peleas en tu tanque analizando especies.</p>
           </Link>
 
+        </div>
+
+        {/* --- SECCIÓN DE CONFIANZA --- */}
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-3xl p-8 md:p-12 mb-16 border border-blue-100">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4">Información Confiable y Segura</h2>
+            <p className="text-slate-600 max-w-2xl mx-auto">
+              Todo nuestro contenido está basado en fuentes científicas y verificado por expertos en acuariofilia.
+              Tu confianza y la seguridad de los animales son nuestra prioridad.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="text-center p-6 bg-white rounded-2xl shadow-sm">
+              <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <h3 className="font-bold text-slate-800 mb-2">Información Segura</h3>
+              <p className="text-slate-600 text-sm">Todo consejo es seguro y verificado por expertos</p>
+            </div>
+
+            <div className="text-center p-6 bg-white rounded-2xl shadow-sm">
+              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <h3 className="font-bold text-slate-800 mb-2">Fuentes Confiables</h3>
+              <p className="text-slate-600 text-sm">Basado en literatura científica y expertos</p>
+            </div>
+
+            <div className="text-center p-6 bg-white rounded-2xl shadow-sm">
+              <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <h3 className="font-bold text-slate-800 mb-2">Bienestar Animal</h3>
+              <p className="text-slate-600 text-sm">Promovemos prácticas éticas y responsables</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
