@@ -11,17 +11,24 @@ interface GoogleAdProps {
   style?: React.CSSProperties;
 }
 
-const GoogleAd = ({ 
-  slot, 
-  format = 'auto', 
-  layoutKey, 
-  responsive = true, 
-  className = '', 
-  style 
+declare global {
+  interface Window {
+    adsbygoogle: any[];
+  }
+}
+
+const GoogleAd = ({
+  slot,
+  format = 'auto',
+  layoutKey,
+  responsive = true,
+  className = '',
+  style
 }: GoogleAdProps) => {
   useEffect(() => {
     try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      (window as any).adsbygoogle = (window as any).adsbygoogle || [];
+      (window as any).adsbygoogle.push({});
     } catch (err) {
       console.error('AdSense error:', err);
     }

@@ -2,6 +2,12 @@
 
 import Script from 'next/script';
 
+declare global {
+  interface Window {
+    adsbygoogle: any[];
+  }
+}
+
 const GoogleAdSense = () => {
   return (
     <Script
