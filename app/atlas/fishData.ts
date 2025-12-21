@@ -84,5 +84,66 @@ export const fishDatabase = [
     behavior: 'Pacíficos, torpes al nadar y comen todo lo que les quepa en la boca. Escarban constantemente el sustrato.',
     compatibility: 'Otros Goldfish, Locha de Dojo. Incompatibles con peces tropicales por temperatura.',
     engineerTip: 'Carga Biológica Masiva: Son "máquinas de amoniaco". Los Goldfish generan mucha carga biológica; sobredimensionar el filtro un 20% es el mínimo obligatorio.'
+  },
+  {
+    id: 'ramirezi',
+    title: 'Ramirezi (Cíclido Enano)',
+    scientific: 'Mikrogeophagus ramirezi',
+    origin: 'Colombia y Venezuela (Llanos)',
+    popularity: 'Una joya del acuario. Sus colores eléctricos parecen pintados a mano. Son cíclidos pero pacíficos.',
+    params: { temp: '26-30°C', ph: '6.0 - 7.0', gh: 'Suave (< 10 dGH)' },
+    aquarium: 'Mínimo 60 Litros. Necesitan mucha calidad de agua (cambios frecuentes) y escondites.',
+    behavior: 'Territorial pero no agresivo. Forman parejas monógamas muy unidas.',
+    compatibility: 'Tetras Cardenal, Corydoras, Discos. Evitar peces muy movidos que los estresen.',
+    engineerTip: 'Indicador Biológico: Son muy sensibles a los nitratos. Si pierden color, haz un test de agua inmediatamente; es tu primera señal de alerta temprana.'
+  },
+  {
+    id: 'disco',
+    title: 'Pez Disco',
+    scientific: 'Symphysodon aequifasciatus',
+    origin: 'Amazonas',
+    popularity: 'El Rey del Acuario. Planos, redondos y de colores espectaculares. Solo para expertos.',
+    params: { temp: '28-31°C', ph: '5.5 - 6.5', gh: 'Muy blanda' },
+    aquarium: 'Mínimo 250-300 Litros. Requieren acuarios altos y filtración sobredimensionada.',
+    behavior: 'Gregarios (necesitan grupo de 5+). Muy tranquilos y majestuosos al nadar.',
+    compatibility: 'Tetras de agua caliente (Cardenales), Corydoras Sterbai. Nunca con peces nerviosos.',
+    engineerTip: 'Termodinámica: Al requerir temperaturas tan altas (30°C), el oxígeno disuelto en el agua baja drásticamente. Necesitas oxigenación extra obligatoria.'
+  },
+  {
+    id: 'ancistrus',
+    title: 'Ancistrus (Limpiafondos)',
+    scientific: 'Ancistrus sp.',
+    origin: 'Sudamérica',
+    popularity: 'El mejor comedor de algas. Tienen ventosas en la boca y los machos desarrollan "bigotes" en la cabeza.',
+    params: { temp: '23-27°C', ph: '6.5 - 7.5', gh: '5 - 15 dGH' },
+    aquarium: 'Mínimo 80 Litros. Necesitan troncos de madera natural para la digestión (celulosa).',
+    behavior: 'Nocturnos y pacíficos. Pasan el día pegados a cristales o troncos.',
+    compatibility: 'Compatible con el 99% de peces tropicales comunitarios.',
+    engineerTip: 'Mito del basurero: No comen "suciedad", comen algas. Si no hay algas, morirán de hambre. Debes darles pastillas de fondo vegetales (calabacín, espirulina).'
+  },
+  {
+    id: 'oscar',
+    title: 'Pez Óscar',
+    scientific: 'Astronotus ocellatus',
+    origin: 'Sudamérica',
+    popularity: 'Peces con "personalidad de perro". Reconocen a su dueño y comen de la mano. Crecen mucho.',
+    params: { temp: '22-26°C', ph: '6.5 - 7.5', gh: '10 - 20 dGH' },
+    aquarium: 'Mínimo 300 Litros PARA UN SOLO EJEMPLAR. Crecen hasta 30-35 cm.',
+    behavior: 'Depredador inteligente. Comerá cualquier pez que le quepa en la boca.',
+    compatibility: 'Otros cíclidos grandes (Severum, Terror Verde) o Plecostomus grandes.',
+    engineerTip: 'Fuerza Bruta: Son tan fuertes que pueden romper calentadores de vidrio o mover rocas pesadas. Usa protectores de plástico para el equipo técnico.'
+  },
+  {
+    id: 'kuhli',
+    title: 'Locha Kuhli',
+    scientific: 'Pangio kuhlii',
+    origin: 'Sudeste Asiático',
+    popularity: 'Parecen pequeñas serpientes o anguilas rayadas. Son fascinantes de ver reptando por el fondo.',
+    params: { temp: '24-30°C', ph: '5.5 - 7.0', gh: 'Suave' },
+    aquarium: 'Mínimo 60 Litros. SUSTRATO DE ARENA obligatoria para que puedan enterrarse.',
+    behavior: 'Nocturnos y tímidos. Deben vivir en grupos de 3 a 5 para sentirse seguros.',
+    compatibility: 'Gambas, Rasboras, Bettas. Totalmente pacíficos.',
+    engineerTip: 'Riesgo de Fuga: Son maestros del escape. Pueden meterse por las ranuras del filtro. Cubre la entrada del filtro con una malla fina o esponja.'
   }
+  
 ];
