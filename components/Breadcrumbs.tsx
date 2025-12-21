@@ -33,21 +33,26 @@ const BreadcrumbSchema = ({ breadcrumbs }: { breadcrumbs: Breadcrumb[] }) => {
 
 const Breadcrumbs = () => {
   const pathname = usePathname();
-  
+
+  // No mostrar breadcrumbs en la página de inicio
+  if (pathname === '/') {
+    return null;
+  }
+
   // Convertir la ruta en un array de segmentos
   const pathSegments = pathname.split('/').filter(segment => segment !== '');
-  
+
   // Mapear los segmentos a breadcrumbs
   const breadcrumbs: Breadcrumb[] = pathSegments.map((segment, index) => {
     // Decodificar el segmento en caso de que tenga caracteres especiales
     const decodedSegment = decodeURIComponent(segment);
-    
+
     // Crear la URL hasta este punto
     const url = '/' + pathSegments.slice(0, index + 1).join('/');
-    
+
     // Convertir el segmento en un nombre legible
     let name = decodedSegment;
-    
+
     // Si es un ID de pez, obtener el nombre del pez
     if (pathSegments[index - 1] === 'atlas' && index > 0) {
       // Aquí iría la lógica para obtener el nombre del pez si estuviéramos en una página específica
@@ -90,7 +95,7 @@ const Breadcrumbs = () => {
             .join(' ');
       }
     }
-    
+
     return {
       name,
       url,
@@ -106,20 +111,20 @@ const Breadcrumbs = () => {
         {breadcrumbs.map((breadcrumb, index) => (
           <Fragment key={breadcrumb.url}>
             {index > 0 && <li className="mx-2">/</li>}
-            {index === breadcrumbs.length - 1 ? (
-              <li className="text-slate-800 font-medium" aria-current="page">
-                {breadcrumb.name}
-              </li>
-            ) : (
-              <li>
-                <Link 
-                  href={breadcrumb.url} 
+            <li>
+              {index === breadcrumbs.length - 1 ? (
+                <span className="text-slate-800 font-medium" aria-current="page">
+                  {breadcrumb.name}
+                </span>
+              ) : (
+                <Link
+                  href={breadcrumb.url}
                   className="hover:text-blue-600 transition-colors"
                 >
                   {breadcrumb.name}
                 </Link>
-              </li>
-            )}
+              )}
+            </li>
           </Fragment>
         ))}
       </ol>
