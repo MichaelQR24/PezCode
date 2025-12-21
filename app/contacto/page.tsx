@@ -20,21 +20,24 @@ export default function Contacto() {
           <div className="bg-white p-6 rounded-xl border border-slate-200">
             <h2 className="text-xl font-bold text-slate-800 mb-4">Información General</h2>
             <p className="text-slate-600 mb-2">
-              <strong>Email:</strong> info@pezcode.com
+              <strong>Email:</strong> castillamerma@gmail.com
             </p>
             <p className="text-slate-600">
-              Para preguntas generales sobre nuestro contenido y recursos educativos.
+              Para preguntas generales sobre nuestro contenido, sugerencias sobre qué te gustaría que agreguemos y solicitudes de más contenido y recursos educativos.
             </p>
           </div>
 
           <div className="bg-white p-6 rounded-xl border border-slate-200">
             <h2 className="text-xl font-bold text-slate-800 mb-4">Asuntos Comerciales</h2>
             <p className="text-slate-600 mb-2">
-              <strong>Email:</strong> business@pezcode.com
+              <strong>Email:</strong> mindrawish@gmail.com
             </p>
-            <p className="text-slate-600">
-              Para oportunidades de colaboración, patrocinios o publicidad.
+              <p className="text-slate-600">
+              ¿Quieres que tu negocio aparezca en nuestra página para publicitarlo, mostrando tus productos y tu ubicación?
+              <br />
+              <strong>Contáctame para más información.</strong>
             </p>
+
           </div>
         </div>
 
