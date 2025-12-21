@@ -101,7 +101,7 @@ export default function RootLayout({
             <div className="max-w-6xl mx-auto px-4 mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
               <p>© 2025 Pezcode. Todos los derechos reservados.</p>
               <p className="flex items-center gap-1 mt-2 md:mt-0">
-                 Creado con <span className="text-red-500 animate-pulse">❤</span> por Michael
+                 Creado con <span className="text-red-500 animate-pulse">❤</span> por M.M
               </p>
             </div>
           </footer>

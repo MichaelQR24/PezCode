@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+// CORRECCIÓN: Quitamos 'Info' que no se usaba
+import { GraduationCap, FlaskConical, AlertTriangle } from 'lucide-react';
 
 export default function CalculadorasContent() {
   const [activeTab, setActiveTab] = useState('volumen'); // 'volumen' | 'co2'
@@ -47,9 +49,9 @@ export default function CalculadorasContent() {
     if (value < 15) {
       return {
         status: "Bajo (Poco crecimiento)",
-        bgCard: "bg-yellow-400", // Fondo Tarjeta
-        bgPill: "bg-yellow-500/20", // Fondo Pill interno
-        textColor: "text-yellow-900", // Texto oscuro para contraste en amarillo
+        bgCard: "bg-yellow-400",
+        bgPill: "bg-yellow-500/20",
+        textColor: "text-yellow-900",
         borderColor: "border-yellow-300",
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-yellow-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -73,7 +75,7 @@ export default function CalculadorasContent() {
     } else {
       return {
         status: "Óptimo (Ideal)",
-        bgCard: "bg-[#16a34a]", // Verde Esmeralda
+        bgCard: "bg-[#16a34a]",
         bgPill: "bg-green-800/20",
         textColor: "text-white",
         borderColor: "border-green-400",
@@ -169,7 +171,7 @@ export default function CalculadorasContent() {
             </button>
             
             {resultadoVolumen !== null && (
-               <div className="bg-blue-600 rounded-4xl p-8 text-white relative overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
+               <div className="bg-blue-600 rounded-4xl p-8 text-white relative overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300 mb-12">
                  <svg xmlns="http://www.w3.org/2000/svg" className="absolute -bottom-10 -right-10 w-48 h-48 text-white opacity-10 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
                    <path d="M12 22c4.97 0 9-4.03 9-9 0-4.97-9-13-9-13S3 8.03 3 13c0 4.97 4.03 9 9 9z"/>
                  </svg>
@@ -193,15 +195,70 @@ export default function CalculadorasContent() {
                  </div>
                </div>
             )}
+
+            {/* --- SECCIÓN EDUCATIVA VOLUMEN --- */}
+            <div className="mt-12 pt-8 border-t border-slate-100">
+               <div className="flex items-center gap-3 mb-6">
+                 <div className="bg-blue-100 p-3 rounded-full">
+                     <GraduationCap className="text-blue-600" size={28} />
+                 </div>
+                 <h2 className="text-2xl font-extrabold text-slate-900">La ciencia detrás del cálculo de volumen</h2>
+               </div>
+               
+               <div className="prose prose-blue max-w-none text-slate-600">
+                 <h3 className="text-lg font-bold text-slate-800 flex items-center mb-3">
+                    <FlaskConical className="mr-2 text-purple-500" size={20} />
+                    Volumen Bruto vs. Neto: La realidad biológica
+                 </h3>
+                 <p className="mb-4 leading-relaxed">
+                   Un error común en la acuariofilia es asumir que un tanque de 60x30x30 cm contiene exactamente 54 litros de agua.
+                   Este es el <strong>volumen bruto</strong>. 
+                   Sin embargo, según el <strong>Principio de Arquímedes</strong>, cada objeto sumergido (rocas, sustrato, filtros, decoración) desplaza un volumen de agua equivalente.
+                 </p>
+                 <p className="mb-6 leading-relaxed">
+                   En la práctica, el <strong>volumen neto</strong> real disponible para tus peces suele ser un <strong>15-20% menor</strong> que el cálculo matemático puro.
+                 </p>
+
+                 <h3 className="text-lg font-bold text-slate-800 mt-6 mb-3">La Matemática del Ecosistema</h3>
+                 <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 font-mono text-center text-slate-700 font-bold my-4 shadow-inner">
+                   (Largo × Ancho × Alto) ÷ 1000 = Litros
+                 </div>
+                 <p className="mb-6 leading-relaxed">
+                   Esta fórmula convierte centímetros cúbicos (cm³) a litros. La precisión es vital: medicar un acuario basándose en el volumen bruto en lugar del neto puede llevar a una <strong>sobredosis</strong> fatal para especies sensibles.
+                 </p>
+
+                 <div className="bg-blue-50 p-6 rounded-xl border border-blue-100 mt-6">
+                   <h4 className="font-bold text-blue-900 mb-3 text-lg">¿Por qué usar la calculadora de PezCode?</h4>
+                   <ul className="space-y-2 text-sm text-blue-800">
+                     <li className="flex items-start">
+                       <span className="mr-2 text-blue-500">•</span>
+                       <span><strong>Medicación exacta:</strong> Evita intoxicaciones por fármacos.</span>
+                     </li>
+                     <li className="flex items-start">
+                       <span className="mr-2 text-blue-500">•</span>
+                       <span><strong>Carga biológica:</strong> Calcula la cantidad real de peces que tu filtro puede soportar.</span>
+                     </li>
+                     <li className="flex items-start">
+                       <span className="mr-2 text-blue-500">•</span>
+                       <span><strong>Abonado preciso:</strong> Vital para acuarios plantados de alto rendimiento (High Tech).</span>
+                     </li>
+                   </ul>
+                 </div>
+               </div>
+            </div>
+            {/* ------------------------------------------- */}
+
           </div>
           
           <div className="lg:col-span-1">
-             <div className="bg-[#fefce8] border border-yellow-100 rounded-4xl p-6 h-fit">
+             <div className="bg-[#fefce8] border border-yellow-100 rounded-4xl p-6 h-fit sticky top-24">
                <h3 className="flex items-center gap-2 font-bold text-[#854d0e] mb-2 text-lg">
                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                  ¿Sabías qué?
                </h3>
-               <p className="text-[#a16207] text-sm">El volumen real de agua suele ser un 10-15% menor al calculado debido al grosor del vidrio, la decoración, el sustrato y que no llenamos la pecera hasta el borde.</p>
+               <p className="text-[#a16207] text-sm leading-relaxed">
+                 El volumen real de agua suele ser un <strong>10-15% menor</strong> al calculado debido al grosor del vidrio, la decoración, el sustrato y que no llenamos la pecera hasta el borde.
+               </p>
              </div>
           </div>
         </div>
@@ -239,7 +296,7 @@ export default function CalculadorasContent() {
              
             {/* --- TARJETA DE RESULTADO DINÁMICA --- */}
             {resultadoCO2 !== null && (
-               <div className={`${getCO2Config(resultadoCO2).bgCard} ${getCO2Config(resultadoCO2).textColor} rounded-4xl p-8 relative overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300 transition-colors`}>
+               <div className={`${getCO2Config(resultadoCO2).bgCard} ${getCO2Config(resultadoCO2).textColor} rounded-4xl p-8 relative overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300 transition-colors mb-12`}>
                  
                  {/* Icono de fondo decorativo */}
                  <div className="absolute -bottom-6 -right-6 opacity-20 transform scale-150 rotate-12">
@@ -266,10 +323,53 @@ export default function CalculadorasContent() {
                  </div>
                </div>
             )}
+
+            {/* --- SECCIÓN EDUCATIVA CO2 --- */}
+            <div className="mt-12 pt-8 border-t border-slate-100">
+               <div className="flex items-center gap-3 mb-6">
+                 <div className="bg-green-100 p-3 rounded-full">
+                    <GraduationCap className="text-green-600" size={28} />
+                 </div>
+                 <h2 className="text-2xl font-extrabold text-slate-900">Entendiendo la Química del CO2</h2>
+               </div>
+               
+               <div className="prose prose-green max-w-none text-slate-600">
+                 <h3 className="text-lg font-bold text-slate-800 flex items-center mb-3">
+                    <FlaskConical className="mr-2 text-blue-500" size={20} />
+                    La relación pH / KH
+                 </h3>
+                 <p className="mb-4 leading-relaxed">
+                   El CO2 (Dióxido de Carbono) es un ácido débil. Cuando se disuelve en el agua, acidifica el medio, reduciendo el pH.
+                   Sin embargo, el KH (Dureza de Carbonatos) actúa como un &quot;tampón&quot; o buffer que resiste estos cambios.
+                 </p>
+                 <p className="mb-6 leading-relaxed">
+                   Esta calculadora utiliza la relación matemática fija entre estos tres valores. Si conoces dos (pH y KH), puedes calcular matemáticamente el tercero (CO2).
+                 </p>
+
+                 <h3 className="text-lg font-bold text-slate-800 mt-6 mb-3">¿Por qué es vital para las plantas?</h3>
+                 <p className="mb-4 leading-relaxed">
+                   El carbono es el &quot;ladrillo&quot; principal con el que las plantas construyen sus tejidos. Sin suficiente CO2, las plantas no pueden realizar la fotosíntesis correctamente, dejando de consumir nutrientes y dando paso a las temidas <strong>algas</strong>.
+                 </p>
+
+                 <div className="bg-yellow-50 p-6 rounded-xl border border-yellow-100 mt-6">
+                   <h4 className="font-bold text-yellow-900 mb-2 flex items-center gap-2">
+                     <AlertTriangle size={20} className="text-yellow-600"/> 
+                     ¡Cuidado con los falsos positivos!
+                   </h4>
+                   <p className="text-sm text-yellow-800 leading-relaxed">
+                     Esta tabla asume que la <strong>única</strong> fuente de acidez en tu acuario es el CO2.
+                     Si usas sustratos nutritivos (tipo Amazonia), turba o troncos que bajan el pH, el cálculo mostrará más CO2 del que realmente hay.
+                     En esos casos, usa un <strong>Drop Checker</strong> (test permanente de color) para confirmar.
+                   </p>
+                 </div>
+               </div>
+            </div>
+            {/* ----------------------------------------- */}
+
           </div>
 
           <div className="lg:col-span-1">
-             <div className="bg-[#f0fdf4] border border-green-100 rounded-4xl p-8 h-full">
+             <div className="bg-[#f0fdf4] border border-green-100 rounded-4xl p-8 h-full sticky top-24">
                <h3 className="flex items-center gap-2 font-bold text-[#14532d] mb-6 text-lg">
                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" /></svg>
                  Tabla de Referencia
