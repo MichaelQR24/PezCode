@@ -4,6 +4,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import GoogleAdSense from "@/components/GoogleAdSense";
 import GoogleAnalyticsScript from "@/components/GoogleAnalyticsScript";
+import OrganizationSchema from "@/components/OrganizationSchema";
+import CookieBanner from "@/components/CookieBanner";
 import Link from "next/link";
 import "./globals.css";
 
@@ -61,6 +63,8 @@ export default function RootLayout({
       >
         <GoogleAdSense />
         <GoogleAnalyticsScript />
+        <OrganizationSchema />
+        <CookieBanner />
         <Navbar />
 
         {/* Contenedor principal */}

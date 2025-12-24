@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Script from 'next/script';
 import { ScientificCitation } from './ScientificCitation';
 
 // Definición de tipos para los artículos
@@ -138,6 +139,33 @@ export default function LearnSystem() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
         {/* COLUMNA PRINCIPAL (CONTENIDO) */}
         <div className="lg:col-span-2 space-y-8">
+
+          {/* Schema dinámico para el artículo */}
+          <Script id={`article-schema-${activeArticle}`} type="application/ld+json">
+            {JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Article",
+              "headline": currentData.title,
+              "description": currentData.excerpt,
+              "author": {
+                "@type": "Person",
+                "name": "Michael Querevalu Ramos",
+                "url": "https://www.pezcode.me/sobre-nosotros"
+              },
+              "publisher": {
+                "@type": "Organization",
+                "name": "PezCode",
+                "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.pezcode.me/images/iconopezcodeicon.ico"
+                }
+              },
+              "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": `https://www.pezcode.me/aprende#${activeArticle}`
+              }
+            })}
+          </Script>
 
           {/* Encabezado del Artículo */}
           <div className="border-b border-slate-100 pb-6">
