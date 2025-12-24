@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Fish, MapPin, ChevronLeft, Thermometer, Info, Layers, Activity, Users, Hammer, GraduationCap } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { ScientificCitation } from '@/components/ScientificCitation';
 
 // 1. Generación de rutas estáticas
 export async function generateStaticParams() {
@@ -93,6 +94,13 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
       '@type': 'WebPage',
       '@id': `https://www.pezcode.me/atlas/${fishId}`,
     },
+    ...(f.citation && {
+      reviewedBy: {
+        '@type': 'Person',
+        name: f.citation.author,
+        sameAs: f.citation.link,
+      }
+    })
   };
 
   return (
@@ -164,14 +172,47 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
             </div>
           </section>
 
+          {/* CITA CIENTÍFICA E-E-A-T */}
+          {f.citation && (
+            <ScientificCitation
+              author={f.citation.author}
+              work={f.citation.work}
+              link={f.citation.link}
+              label={f.citation.label}
+            />
+          )}
+
           {/* CARACTERÍSTICAS Y CUIDADOS */}
           <section>
             <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center">
-              <Layers className="mr-2 text-indigo-600" /> Características y Cuidados
+              <Layers className="mr-2 text-indigo-600" /> Descripción y Cuidados
             </h3>
-            <p className="text-slate-600 leading-relaxed text-lg border-l-4 border-indigo-100 pl-4">
-              {f.popularity}
+            <div className="space-y-4 text-slate-600 leading-relaxed text-lg border-l-4 border-indigo-100 pl-4">
+              <p className="font-bold">{f.popularity}</p>
+              <p>{f.longDescription}</p>
+            </div>
+          </section>
+
+          {/* HÁBITAT NATURAL */}
+          <section className="bg-slate-50 p-8 rounded-3xl border border-slate-100">
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center">
+              <MapPin className="mr-2 text-red-500" /> Hábitat Natural
+            </h3>
+            <p className="text-slate-600 leading-relaxed italic">
+              {f.habitat}
             </p>
+          </section>
+
+          {/* GUÍA DE ALIMENTACIÓN */}
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center">
+              <Info className="mr-2 text-green-600" /> Guía de Alimentación
+            </h3>
+            <div className="bg-green-50/50 p-6 rounded-2xl border border-green-100">
+              <p className="text-slate-700 leading-relaxed">
+                {f.feeding}
+              </p>
+            </div>
           </section>
 
           {/* PARÁMETROS DEL AGUA */}

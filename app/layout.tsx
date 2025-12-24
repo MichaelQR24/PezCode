@@ -72,31 +72,6 @@ export default function RootLayout({
 
           <footer className="bg-[#0f172a] text-slate-300 pt-16 pb-8 mt-auto border-t border-slate-800">
 
-            {/* --- BANNER DE CONTACTO (CORREGIDO bg-linear-to-r) --- */}
-            <div className="max-w-6xl mx-auto px-4 mb-12">
-              <div className="bg-linear-to-r from-blue-900 to-slate-800 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-blue-800/30 shadow-2xl relative overflow-hidden">
-                {/* Efecto de luz de fondo */}
-                <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-
-                <div className="relative z-10">
-                  <h3 className="text-white font-bold text-xl mb-2 flex items-center gap-2">
-                    <span className="text-yellow-400">✨</span> ¿Tienes una marca de acuariofilia?
-                  </h3>
-                  <p className="text-slate-400 text-sm max-w-md">
-                    Llega a miles de acuaristas apasionados. Anúnciate en Pezcode y haz crecer tu negocio.
-                  </p>
-                </div>
-
-                <Link
-                  href="/contacto"
-                  className="relative z-10 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl transition-all transform hover:scale-105 shadow-lg shadow-blue-900/50 flex items-center gap-2 whitespace-nowrap"
-                >
-                  Contactar ahora
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-                </Link>
-              </div>
-            </div>
-            {/* ------------------------------------------------------------- */}
 
             <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
 

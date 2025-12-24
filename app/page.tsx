@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import GoogleAd from '@/components/GoogleAd';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
@@ -57,12 +56,12 @@ export default function HomePage() {
 
           <div className="flex flex-col sm:flex-row gap-4 w-full justify-center items-center">
             <Link href="/compatibilidad" className="flex items-center gap-2 bg-white text-[#1e3a8a] hover:bg-gray-50 font-bold py-4 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105 active:scale-95">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eab308" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L12 3Z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eab308" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L12 3Z" /></svg>
               Descubre tu Pez Ideal
             </Link>
 
             <Link href="/calculadoras" className="flex items-center gap-2 bg-[#1e40af]/30 text-white hover:bg-[#1e40af]/40 border border-blue-300/30 font-semibold py-4 px-8 rounded-full backdrop-blur-sm transition-all">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>
               Calculadoras
             </Link>
           </div>
@@ -87,13 +86,13 @@ export default function HomePage() {
             </div>
 
             <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 leading-[1.1]">
-              El Pez Betta <br/>
+              El Pez Betta <br />
               <span className="text-2xl md:text-3xl font-bold text-slate-500 block mt-2">(Luchador de Siam)</span>
             </h2>
 
             <p className="text-slate-500 mb-8 leading-relaxed text-lg font-medium">
               Conocido por sus colores vibrantes y aletas fluidas. Es uno de los peces más populares pero también el más incomprendido.
-              <br/><span className="text-sm mt-2 block text-slate-400 font-normal">¿Sabías que no deben vivir en &quot;betteras&quot; diminutas?</span>
+              <br /><span className="text-sm mt-2 block text-slate-400 font-normal">¿Sabías que no deben vivir en &quot;betteras&quot; diminutas?</span>
             </p>
 
             <Link href="/aprende/pez-betta" className="inline-flex items-center text-blue-600 font-bold text-lg hover:text-blue-700 transition-colors group">
@@ -111,22 +110,22 @@ export default function HomePage() {
 
           {/* CORRECCIÓN: Usamos min-h-87.5 en lugar de [350px] */}
           <div className="w-full md:w-1/2 bg-[#ef4444] p-12 flex items-center justify-center relative min-h-87.5 md:min-h-auto overflow-hidden">
-             <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
-             <div className="absolute bottom-0 left-0 w-40 h-40 bg-black opacity-10 rounded-full translate-y-1/2 -translate-x-1/2 blur-xl"></div>
+            <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
+            <div className="absolute bottom-0 left-0 w-40 h-40 bg-black opacity-10 rounded-full translate-y-1/2 -translate-x-1/2 blur-xl"></div>
 
-             <svg xmlns="http://www.w3.org/2000/svg" className="text-white w-48 h-48 md:w-56 md:h-56 drop-shadow-lg transform hover:scale-105 transition-transform duration-500 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-label="Ilustración del pez Betta">
-                <title>Ilustración del pez Betta</title>
-                <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" stroke="white" strokeWidth="2" />
-                <path d="M18 13v.5" fill="white" stroke="none" />
-                <path d="M18 12v.5" stroke="white" strokeWidth="3" strokeLinecap="round"/>
-                <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" stroke="white" strokeWidth="2"/>
-                <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" stroke="white" strokeWidth="2" fill="white" fillOpacity="0.2"/>
-             </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" className="text-white w-48 h-48 md:w-56 md:h-56 drop-shadow-lg transform hover:scale-105 transition-transform duration-500 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-label="Ilustración del pez Betta">
+              <title>Ilustración del pez Betta</title>
+              <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" stroke="white" strokeWidth="2" />
+              <path d="M18 13v.5" fill="white" stroke="none" />
+              <path d="M18 12v.5" stroke="white" strokeWidth="3" strokeLinecap="round" />
+              <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" stroke="white" strokeWidth="2" />
+              <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" stroke="white" strokeWidth="2" fill="white" fillOpacity="0.2" />
+            </svg>
 
-             <div className="absolute bottom-6 right-6 bg-white/20 backdrop-blur-md border border-white/30 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg flex items-center gap-2 z-10">
-               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-               Temp: 24-30°C
-             </div>
+            <div className="absolute bottom-6 right-6 bg-white/20 backdrop-blur-md border border-white/30 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg flex items-center gap-2 z-10">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+              Temp: 24-30°C
+            </div>
           </div>
         </div>
 
@@ -209,15 +208,6 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Anuncio de Google AdSense */}
-        <div className="max-w-4xl mx-auto px-4 mb-16">
-          <GoogleAd
-            slot="7828394562" // Este es un ID de ejemplo, debes reemplazarlo con un ID real de tu cuenta de AdSense
-            format="auto"
-            responsive={true}
-            className="rounded-xl overflow-hidden"
-          />
-        </div>
       </div>
     </div>
   );

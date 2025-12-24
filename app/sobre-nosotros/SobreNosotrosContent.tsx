@@ -1,7 +1,7 @@
 'use client';
 
 import Breadcrumbs from '@/components/Breadcrumbs';
-import { ShieldCheck, Target, Heart, Users } from 'lucide-react';
+import { ShieldCheck, Target, Heart, Users, BookOpen, Quote } from 'lucide-react';
 
 export default function SobreNosotrosContent() {
     return (
@@ -72,6 +72,39 @@ export default function SobreNosotrosContent() {
                         <p className="text-slate-500 text-sm leading-relaxed">
                             La transparencia es nuestro pilar. No vendemos animales, educamos sobre cómo cuidarlos de la mejor manera posible.
                         </p>
+                    </div>
+                </div>
+
+                {/* Nuestras Fuentes de Autoridad */}
+                <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12 mb-12 border border-slate-100 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-500">
+                    <h2 className="text-3xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+                        <BookOpen className="text-blue-600" size={32} />
+                        Fuentes de Autoridad Científica
+                    </h2>
+                    <p className="text-slate-600 leading-relaxed mb-10 text-lg">
+                        En Pezcode, la veracidad técnica es nuestra prioridad. Nuestro software y atlas se fundamentan en la obra y hallazgos de investigadores, ictiólogos y pioneros reconocidos mundialmente.
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {[
+                            { name: "Dr. Herbert R. Axelrod", desc: "Ictiólogo y pionero. Autor del 'Atlas of Freshwater Aquarium Fishes'.", expert: "Identificó el Neón Cardenal." },
+                            { name: "Heiko Bleher", desc: "Explorador y etólogo. La mayor autoridad en biotopos originales y discos.", expert: "Investigación en hábitats salvajes." },
+                            { name: "Takashi Amano", desc: "Creador del 'Nature Aquarium'. Revolucionó el paisajismo y uso de CO2.", expert: "Estándares de aquascaping." },
+                            { name: "Diana Walstad", desc: "Microbióloga. Autora de 'Ecology of the Planted Aquarium'.", expert: "Procesos biológicos naturales." },
+                            { name: "Dr. Gerald R. Allen", desc: "Ictiólogo especializado en arrecifes y clasificación taxonómica moderna.", expert: "Referencia en peces marinos." },
+                            { name: "Hans A. Baensch", desc: "Autor del 'Aquarium Atlas'. Estandarizó los parámetros de mantenimiento.", expert: "Referencia técnica global." }
+                        ].map((source, i) => (
+                            <div key={i} className="flex gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-blue-50/50 transition-colors group">
+                                <div className="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-blue-600 shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all">
+                                    <Quote size={20} />
+                                </div>
+                                <div>
+                                    <h4 className="font-bold text-slate-900">{source.name}</h4>
+                                    <p className="text-slate-500 text-sm mb-1">{source.desc}</p>
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">{source.expert}</span>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
 
