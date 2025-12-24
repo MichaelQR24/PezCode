@@ -1,13 +1,13 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.com'),
+  metadataBase: new URL('https://www.pezcode.me'),
   title: 'Seguridad y Calidad - Pezcode',
   description: 'Nuestro compromiso con la seguridad, calidad y bienestar animal en la acuariofilia.',
   openGraph: {
     title: 'Seguridad y Calidad - Pezcode',
     description: 'Nuestro compromiso con la seguridad, calidad y bienestar animal en la acuariofilia.',
-    url: 'https://www.pezcode.com/seguridad',
+    url: 'https://www.pezcode.me/seguridad',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',

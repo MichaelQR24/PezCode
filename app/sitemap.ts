@@ -4,8 +4,8 @@ import { fishDatabase } from './atlas/fishData';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.pezcode.com';
-  
+  const baseUrl = 'https://www.pezcode.me';
+
   // Rutas estáticas
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -92,8 +92,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.5,
     },
+    {
+      url: `${baseUrl}/sobre-nosotros`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
   ];
-  
+
   // Rutas dinámicas de peces
   const fishRoutes: MetadataRoute.Sitemap = fishDatabase.map(fish => ({
     url: `${baseUrl}/atlas/${fish.id}`,
@@ -101,7 +107,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'weekly',
     priority: 0.8,
   }));
-  
+
   // Combinar rutas estáticas y dinámicas
   return [...staticRoutes, ...fishRoutes];
 }

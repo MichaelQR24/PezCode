@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import LearnSystem from '@/components/LearnSystem'; // Asegúrate de que la ruta sea correcta
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.com'),
+  metadataBase: new URL('https://www.pezcode.me'),
   title: 'Aprende Acuariofilia - Pezcode',
   description: 'Biblioteca de recursos educativos sobre cuidado de peces, enfermedades y mantenimiento.',
   openGraph: {
     title: 'Aprende Acuariofilia - Pezcode',
     description: 'Biblioteca de recursos educativos sobre cuidado de peces, enfermedades y mantenimiento.',
-    url: 'https://www.pezcode.com/aprende',
+    url: 'https://www.pezcode.me/aprende',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',

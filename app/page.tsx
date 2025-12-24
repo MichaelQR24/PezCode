@@ -4,13 +4,13 @@ import GoogleAd from '@/components/GoogleAd';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.com'),
+  metadataBase: new URL('https://www.pezcode.me'),
   title: 'Inicio - Pezcode',
   description: 'La comunidad #1 de Acuariofilia. Herramientas inteligentes para tu acuario.',
   openGraph: {
     title: 'Inicio - Pezcode',
     description: 'La comunidad #1 de Acuariofilia. Herramientas inteligentes para tu acuario.',
-    url: 'https://www.pezcode.com',
+    url: 'https://www.pezcode.me',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',

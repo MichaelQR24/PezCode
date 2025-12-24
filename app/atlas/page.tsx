@@ -7,13 +7,13 @@ import { Metadata } from 'next';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.com'),
+  metadataBase: new URL('https://www.pezcode.me'),
   title: 'Atlas de Peces Tropicales | Pezcode',
   description: 'Fichas técnicas detalladas para el acuarista moderno. Parámetros, compatibilidad y cuidados.',
   openGraph: {
     title: 'Atlas de Peces Tropicales | Pezcode',
     description: 'Fichas técnicas detalladas para el acuarista moderno. Parámetros, compatibilidad y cuidados.',
-    url: 'https://www.pezcode.com/atlas',
+    url: 'https://www.pezcode.me/atlas',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',

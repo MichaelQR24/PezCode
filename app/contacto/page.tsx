@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.com'),
+  metadataBase: new URL('https://www.pezcode.me'),
   title: 'Contacto - Pezcode',
   description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia o asuntos comerciales.',
   openGraph: {
     title: 'Contacto - Pezcode',
     description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia o asuntos comerciales.',
-    url: 'https://www.pezcode.com/contacto',
+    url: 'https://www.pezcode.me/contacto',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',

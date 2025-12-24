@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import CompatibilityTool from '@/components/CompatibilityTool'; // Asegúrate que la ruta sea correcta
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.com'),
+  metadataBase: new URL('https://www.pezcode.me'),
   title: 'Laboratorio de Compatibilidad - Pezcode',
   description: 'Herramienta interactiva para verificar la compatibilidad entre diferentes especies de peces de acuario.',
   openGraph: {
     title: 'Laboratorio de Compatibilidad - Pezcode',
     description: 'Herramienta interactiva para verificar la compatibilidad entre diferentes especies de peces de acuario.',
-    url: 'https://www.pezcode.com/compatibilidad',
+    url: 'https://www.pezcode.me/compatibilidad',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',

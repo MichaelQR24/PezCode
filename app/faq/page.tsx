@@ -4,13 +4,13 @@ import FAQComponent from '@/components/FAQComponent';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.com'),
+  metadataBase: new URL('https://www.pezcode.me'),
   title: 'Preguntas Frecuentes - Pezcode',
   description: 'Respuestas a las preguntas más comunes sobre acuariofilia, cuidado de peces y mantenimiento de acuarios.',
   openGraph: {
     title: 'Preguntas Frecuentes - Pezcode',
     description: 'Respuestas a las preguntas más comunes sobre acuariofilia, cuidado de peces y mantenimiento de acuarios.',
-    url: 'https://www.pezcode.com/faq',
+    url: 'https://www.pezcode.me/faq',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',

@@ -1,13 +1,13 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.com'),
+  metadataBase: new URL('https://www.pezcode.me'),
   title: 'Política de Cookies - Pezcode',
   description: 'Información sobre cómo utilizamos las cookies y tecnologías similares en nuestro sitio web.',
   openGraph: {
     title: 'Política de Cookies - Pezcode',
     description: 'Información sobre cómo utilizamos las cookies y tecnologías similares en nuestro sitio web.',
-    url: 'https://www.pezcode.com/cookies',
+    url: 'https://www.pezcode.me/cookies',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',
@@ -151,8 +151,8 @@ export default function PoliticaCookies() {
         </p>
 
         <p className="mt-2">
-          <strong>Email:</strong> cookies@pezcode.com<br />
-          <strong>Web:</strong> pezcode.com
+          <strong>Email:</strong> cookies@pezcode.me<br />
+          <strong>Web:</strong> pezcode.me
         </p>
       </div>
     </div>

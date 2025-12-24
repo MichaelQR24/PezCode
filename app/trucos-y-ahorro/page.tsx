@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import TrucosContent from './TrucosContent';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.com'),
+  metadataBase: new URL('https://www.pezcode.me'),
   title: 'Trucos y Ahorro - Pezcode',
   description: 'Guía práctica para construir tus filtros y evitar errores costosos.',
   openGraph: {
     title: 'Trucos y Ahorro - Pezcode',
     description: 'Guía práctica para construir tus filtros y evitar errores costosos.',
-    url: 'https://www.pezcode.com/trucos-y-ahorro',
+    url: 'https://www.pezcode.me/trucos-y-ahorro',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',

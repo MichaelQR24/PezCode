@@ -1,13 +1,13 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.com'),
+  metadataBase: new URL('https://www.pezcode.me'),
   title: 'Términos de Servicio - Pezcode',
   description: 'Condiciones de uso del sitio web Pezcode y términos legales para los usuarios.',
   openGraph: {
     title: 'Términos de Servicio - Pezcode',
     description: 'Condiciones de uso del sitio web Pezcode y términos legales para los usuarios.',
-    url: 'https://www.pezcode.com/terminos',
+    url: 'https://www.pezcode.me/terminos',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',
@@ -137,8 +137,8 @@ export default function TerminosServicio() {
         </p>
 
         <p>
-          <strong>Email:</strong> legal@pezcode.com<br />
-          <strong>Web:</strong> pezcode.com
+          <strong>Email:</strong> legal@pezcode.me<br />
+          <strong>Web:</strong> pezcode.me
         </p>
       </div>
     </div>

@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/admin/', '/private/', '/dashboard/'],
     },
-    sitemap: 'https://www.pezcode.com/sitemap.xml',
+    sitemap: 'https://www.pezcode.me/sitemap.xml',
   };
 }

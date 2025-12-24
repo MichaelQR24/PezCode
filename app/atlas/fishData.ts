@@ -1,6 +1,23 @@
 // app/atlas/fishData.ts
 
-export const fishDatabase = [
+export interface Fish {
+  id: string;
+  title: string;
+  scientific: string;
+  origin: string;
+  popularity: string;
+  params: {
+    temp: string;
+    ph: string;
+    gh: string;
+  };
+  aquarium: string;
+  behavior: string;
+  compatibility: string;
+  engineerTip: string;
+}
+
+export const fishDatabase: Fish[] = [
   {
     id: 'guppy',
     title: 'Guppy',
@@ -145,5 +162,5 @@ export const fishDatabase = [
     compatibility: 'Gambas, Rasboras, Bettas. Totalmente pacíficos.',
     engineerTip: 'Riesgo de Fuga: Son maestros del escape. Pueden meterse por las ranuras del filtro. Cubre la entrada del filtro con una malla fina o esponja.'
   }
-  
+
 ];

@@ -1,13 +1,13 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.com'),
+  metadataBase: new URL('https://www.pezcode.me'),
   title: 'Política de Privacidad - Pezcode',
   description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode.',
   openGraph: {
     title: 'Política de Privacidad - Pezcode',
     description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode.',
-    url: 'https://www.pezcode.com/privacidad',
+    url: 'https://www.pezcode.me/privacidad',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',
@@ -132,8 +132,8 @@ export default function PoliticaPrivacidad() {
         </p>
 
         <p className="mb-6">
-          <strong>Email:</strong> privacy@pezcode.com<br />
-          <strong>Web:</strong> pezcode.com
+          <strong>Email:</strong> privacy@pezcode.me<br />
+          <strong>Web:</strong> pezcode.me
         </p>
       </div>
     </div>

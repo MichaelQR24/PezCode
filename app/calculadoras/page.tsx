@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import CalculadorasContent from './CalculadorasContent';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.com'),
+  metadataBase: new URL('https://www.pezcode.me'),
   title: 'Calculadoras de Acuario - Pezcode',
   description: 'Herramientas precisas para calcular el volumen de tu tanque y niveles de CO2.',
   openGraph: {
     title: 'Calculadoras de Acuario - Pezcode',
     description: 'Herramientas precisas para calcular el volumen de tu tanque y niveles de CO2.',
-    url: 'https://www.pezcode.com/calculadoras',
+    url: 'https://www.pezcode.me/calculadoras',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',
