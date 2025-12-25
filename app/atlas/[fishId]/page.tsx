@@ -2,6 +2,7 @@ import { fishDatabase, type Fish as FishType } from '../fishData';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Fish, MapPin, ChevronLeft, Thermometer, Info, Layers, Activity, Users, Hammer, GraduationCap } from 'lucide-react';
+import Image from 'next/image';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { ScientificCitation } from '@/components/ScientificCitation';
 
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ fishId: s
       siteName: 'Pezcode',
       images: [
         {
-          url: `/images/fish/${fishId}.jpg`,
+          url: fish.image || `https://www.pezcode.me/images/fish/${fishId}.jpg`,
           width: 800,
           height: 600,
           alt: `Imagen del ${fish.title}`,
@@ -89,7 +90,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
     },
     datePublished: '2024-01-01',
     dateModified: new Date().toISOString(),
-    image: `https://www.pezcode.me/images/fish/${fishId}.jpg`,
+    image: fish.image || `https://www.pezcode.me/images/fish/${fishId}.jpg`,
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `https://www.pezcode.me/atlas/${fishId}`,
@@ -125,11 +126,24 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
 
       <div className="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-100">
 
-        {/* HEADER: Corregido bg-gradient-to-r por bg-linear-to-r */}
-        <div className="bg-linear-to-r from-blue-600 to-indigo-600 p-8 md:p-12 text-white relative overflow-hidden">
-          <div className="absolute -top-5 -right-5 opacity-10 p-4 rotate-12 pointer-events-none">
-            <Fish size={250} />
-          </div>
+        {/* HEADER: Dinámico sin fondo azul cuando hay imagen */}
+        <div className={`p-8 md:p-12 text-white relative overflow-hidden ${f.image ? 'bg-slate-900' : 'bg-linear-to-r from-blue-600 to-indigo-600'}`}>
+          {f.image ? (
+            <div className="absolute inset-0">
+              <Image
+                src={f.image}
+                alt={f.title}
+                fill
+                className="object-cover opacity-70"
+                priority
+              />
+              <div className="absolute inset-0 bg-linear-to-r from-black/80 to-transparent"></div>
+            </div>
+          ) : (
+            <div className="absolute -top-5 -right-5 opacity-10 p-4 rotate-12 pointer-events-none">
+              <Fish size={250} />
+            </div>
+          )}
 
           <div className="relative z-10">
             <h1 className="text-4xl md:text-5xl font-extrabold mb-2">{f.title}</h1>

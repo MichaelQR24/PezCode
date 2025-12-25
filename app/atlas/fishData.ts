@@ -24,6 +24,7 @@ export interface Fish {
   longDescription: string;
   habitat: string;
   feeding: string;
+  image?: string;
 }
 
 export const fishDatabase: Fish[] = [
@@ -46,7 +47,8 @@ export const fishDatabase: Fish[] = [
     },
     longDescription: 'El Guppy es el pez más emblemático de la acuariofilia. Su capacidad de adaptación y su belleza lo han convertido en el favorito de millones. Sin embargo, su verdadera fascinación reside en su genética maleable, que ha permitido a los criadores desarrollar cientos de variedades de colores, formas de aletas y patrones. Es un pez vivíparo, lo que significa que las hembras dan a luz alevines completamente formados, listos para nadar y alimentarse, lo que lo convierte en la especie ideal para observar el ciclo de la vida en casa.',
     habitat: 'Originario de las aguas dulces y ligeramente salobres de Venezuela, Guyana y el Caribe. Prefieren aguas de movimiento lento con abundante vegetación donde puedan refugiarse de los depredadores.',
-    feeding: 'Omnívoro y oportunista. En cautiverio aceptan escamas de alta calidad, pero su color y salud mejoran drásticamente si se complementa con comida congelada como Artemia o larva roja y vegetales como espinaca hervida.'
+    feeding: 'Omnívoro y oportunista. En cautiverio aceptan escamas de alta calidad, pero su color y salud mejoran drásticamente si se complementa con comida congelada como Artemia o larva roja y vegetales como espinaca hervida.',
+    image: 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766627618/pezguppy_kbotgb.png'
   },
   {
     id: 'molly',
@@ -67,7 +69,8 @@ export const fishDatabase: Fish[] = [
     },
     longDescription: 'Los Mollys son conocidos por su robustez y su comportamiento activo. El "Black Molly" es la variedad más famosa, pero existen en colores naranja, dálmata y blanco. Son peces extremadamente adaptables que pueden vivir incluso en agua salobre. Su boca está diseñada para pastar algas de los cristales y rocas, lo que los convierte en excelentes aliados para el mantenimiento del acuario.',
     habitat: 'Se encuentran en ríos y estuarios desde el sur de Estados Unidos hasta México. Son comunes en zonas donde el agua dulce se mezcla con el mar, lo que explica su alta tolerancia a la salinidad.',
-    feeding: 'Su dieta debe ser rica en materia vegetal. Aunque comen escamas estándar, es vital proporcionarles espirulina o alimentos a base de algas. También disfrutan de pequeños crustáceos.'
+    feeding: 'Su dieta debe ser rica en materia vegetal. Aunque comen escamas estándar, es vital proporcionarles espirulina o alimentos a base de algas. También disfrutan de pequeños crustáceos.',
+    image: 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766631475/pezmolly_vj4u02.png'
   },
   {
     id: 'platy',
@@ -88,7 +91,8 @@ export const fishDatabase: Fish[] = [
     },
     longDescription: 'El Platy es, sin duda, el pez perfecto para quien se inicia en el hobby. Su naturaleza pacífica y su resistencia ante variaciones menores en la calidad del agua lo hacen ideal. A diferencia de otros peces, el Platy no muestra una timidez excesiva y pasará gran parte del día explorando activamente todos los niveles del acuario, interactuando con sus compañeros de tanque de manera inofensiva.',
     habitat: 'Nativo de la costa vertiente del Atlántico de México, Guatemala y Honduras. Habitan en canales, zanjas y ríos de corriente lenta con vegetación abundante.',
-    feeding: 'Comen prácticamente cualquier alimento seco, pero se benefician enormemente de un aporte vegetal constante. Disfrutan picoteando las algas que crecen de forma natural en las rocas y plantas.'
+    feeding: 'Comen prácticamente cualquier alimento seco, pero se benefician enormemente de un aporte vegetal constante. Disfrutan picoteando las algas que crecen de forma natural en las rocas y plantas.',
+    image: 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766631467/pezplaty_sohkt7.png'
   },
   {
     id: 'zebra',
@@ -109,7 +113,8 @@ export const fishDatabase: Fish[] = [
     },
     longDescription: 'El Pez Cebra es el "velocista" del acuario. Su energía es inagotable y su nado en grupo es un espectáculo de coordinación. Más allá de su valor estético, el Danio rerio es un organismo modelo fundamental en la investigación científica mundial, ayudando a entender el desarrollo embrionario y la regeneración de órganos gracias a su transparencia en etapas tempranas.',
     habitat: 'Se distribuyen por la cuenca del Ganges y el Brahmaputra en la India. Viven en una gran variedad de entornos, desde campos de arroz inundados hasta ríos de corriente rápida.',
-    feeding: 'Son insectívoros en la naturaleza, atrapando pequeñas presas en la superficie. En el acuario prefieren escamas pequeñas o microgránulos que floten, ya que rara vez bajan al fondo a comer.'
+    feeding: 'Son insectívoros en la naturaleza, atrapando pequeñas presas en la superficie. En el acuario prefieren escamas pequeñas o microgránulos que floten, ya que rara vez bajan al fondo a comer.',
+    image: 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766631549/pezcebra_nqosmf.png'
   },
   {
     id: 'swordtail',
@@ -130,7 +135,8 @@ export const fishDatabase: Fish[] = [
     },
     longDescription: 'La majestuosidad del Cola de Espada es innegable. Los machos, con su distintiva extensión caudal, son protectores de su harén y muestran comportamientos sociales complejos. Son más grandes y robustos que sus primos los Platys, lo que los hace adecuados para acuarios comunitarios de mayor tamaño donde puedan lucir sus dotes de nado.',
     habitat: 'Originarios de América Central, desde México hasta Panamá. Prefieren aguas claras y con buena oxigenación, a menudo encontrándose en las zonas más rápidas de los ríos de montaña.',
-    feeding: 'Requiere una dieta equilibrada. Las escamas de alta calidad deben alternarse con comida viva o congelada como Daphnia para potenciar el crecimiento de la "espada" en los machos.'
+    feeding: 'Requiere una dieta equilibrada. Las escamas de alta calidad deben alternarse con comida viva o congelada como Daphnia para potenciar el crecimiento de la "espada" en los machos.',
+    image: 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766631867/pez_cola_de_espada_hlbzkv.png'
   },
   {
     id: 'cory',
@@ -151,7 +157,8 @@ export const fishDatabase: Fish[] = [
     },
     longDescription: 'Las Corydoras son el corazón trabajador del acuario. Estos pequeños siluriformes son sociables y pacíficos, dedicando su vida a limpiar el sustrato de restos de comida. Su nado en grupo es sincronizado y encantador. Poseen la capacidad única de respirar aire atmosférico a través de su intestino, por lo que las verás subir rápidamente a la superficie de vez en cuando.',
     habitat: 'Habitan en una vasta zona de Sudamérica, principalmente en la cuenca del Amazonas y ríos de Paraguay. Viven en el fondo de arroyos con corrientes suaves y lechos arenosos.',
-    feeding: 'Aunque son "limpiadores", no viven de desechos. Necesitan pastillas de fondo específicas que lleguen al sustrato antes de que otros peces las devoren. La variedad es clave: alterna vegetales con proteínas.'
+    feeding: 'Aunque son "limpiadores", no viven de desechos. Necesitan pastillas de fondo específicas que lleguen al sustrato antes de que otros peces las devoren. La variedad es clave: alterna vegetales con proteínas.',
+    image: 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766631875/pez_coridora_q9muy7.png'
   },
   {
     id: 'goldfish',

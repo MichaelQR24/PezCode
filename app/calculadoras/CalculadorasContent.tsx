@@ -3,6 +3,7 @@
 import { useState } from 'react';
 // CORRECCIÓN: Quitamos 'Info' que no se usaba
 import { GraduationCap, FlaskConical, AlertTriangle } from 'lucide-react';
+import { calculateVolume, calculateGravel, calculateHeaterPower, calculateCO2 } from '@/lib/calculatorUtils';
 
 export default function CalculadorasContent() {
   const [activeTab, setActiveTab] = useState('volumen'); // 'volumen' | 'co2'
@@ -27,20 +28,19 @@ export default function CalculadorasContent() {
     const h = Number(alto);
 
     if (l > 0 && a > 0 && h > 0) {
-      const vol = (l * a * h) / 1000;
+      const vol = calculateVolume(l, a, h);
       setResultadoVolumen(vol);
-      setResultadoGrava((l * a) / 500);
-      const watts = Math.ceil(vol);
-      setResultadoCalentador(watts < 5 ? 5 : watts);
+      setResultadoGrava(calculateGravel(l, a));
+      setResultadoCalentador(calculateHeaterPower(vol));
     }
   };
 
   // CÁLCULO CO2
   const calcularCO2 = () => {
-    if (ph && kh) {
-      // Fórmula: CO2 = 3 * KH * 10^(7-pH)
-      const val = 3 * Number(kh) * Math.pow(10, 7 - Number(ph));
-      setResultadoCO2(val);
+    const phVal = Number(ph);
+    const khVal = Number(kh);
+    if (phVal > 0 && khVal > 0) {
+      setResultadoCO2(calculateCO2(phVal, khVal));
     }
   };
 

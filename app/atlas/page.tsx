@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { fishDatabase } from './fishData'; // Importamos la data
 import { MapPin, Fish, ArrowRight, BookOpen } from 'lucide-react';
+import Image from 'next/image';
 
 import { Metadata } from 'next';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -43,15 +44,30 @@ export default function AtlasPage() {
         {fishDatabase.map((fish) => (
           <div key={fish.id} className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col group">
 
-            {/* Header Azul con Pez */}
-            <div className="bg-[#1e73e8] p-6 relative overflow-hidden h-32 flex flex-col justify-center">
-              {/* CORRECCIONES TAILWIND: -right-5 y -bottom-5 en lugar de valores arbitrarios */}
-              <div className="absolute -right-5 -bottom-5 opacity-20 transform rotate-12 group-hover:scale-110 transition-transform duration-500">
-                <Fish size={140} className="text-white" />
+            {/* Header con Imagen o Color */}
+            {fish.image ? (
+              <div className="relative h-40 overflow-hidden">
+                <Image
+                  src={fish.image}
+                  alt={fish.title}
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-slate-900/80 to-transparent"></div>
+                <div className="absolute bottom-4 left-6">
+                  <h2 className="text-xl font-bold text-white">{fish.title}</h2>
+                  <p className="text-blue-100 italic text-xs font-serif">{fish.scientific}</p>
+                </div>
               </div>
-              <h2 className="text-2xl font-bold text-white relative z-10">{fish.title}</h2>
-              <p className="text-blue-100 italic text-sm relative z-10 font-serif">{fish.scientific}</p>
-            </div>
+            ) : (
+              <div className="bg-[#1e73e8] p-6 relative overflow-hidden h-32 flex flex-col justify-center">
+                <div className="absolute -right-5 -bottom-5 opacity-20 transform rotate-12 group-hover:scale-110 transition-transform duration-500">
+                  <Fish size={140} className="text-white" />
+                </div>
+                <h2 className="text-2xl font-bold text-white relative z-10">{fish.title}</h2>
+                <p className="text-blue-100 italic text-sm relative z-10 font-serif">{fish.scientific}</p>
+              </div>
+            )}
 
             {/* Contenido de la Tarjeta */}
             {/* CORRECCIÓN TAILWIND: grow en lugar de flex-grow */}
