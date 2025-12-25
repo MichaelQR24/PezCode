@@ -15,15 +15,15 @@ const Navbar = () => {
       {/* CORRECCIÓN: Usamos 'bg-linear-to-r' en lugar de 'bg-gradient-to-r' */}
       <div className="bg-linear-to-r from-orange-500 via-red-500 to-pink-500 text-white text-xs md:text-sm font-bold py-2 text-center relative z-50">
         <Link href="/calculadoras" className="hover:underline flex items-center justify-center gap-1 w-full h-full cursor-pointer px-2">
-           <span>🤔 ¿No sabes cuántos litros tiene tu pecera?, aca puedes averiguarlo.</span>
-           <span className="animate-bounce">💧</span>
+          <span>🤔 ¿No sabes cuántos litros tiene tu pecera?, aca puedes averiguarlo.</span>
+          <span className="animate-bounce">💧</span>
         </Link>
       </div>
 
       {/* --- BARRA DE NAVEGACIÓN PRINCIPAL --- */}
       <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm h-20">
         <div className="max-w-7xl mx-auto px-4 h-full flex items-center justify-between">
-          
+
           {/* LOGO */}
           <Link className="flex items-center gap-2.5 hover:opacity-90 transition-opacity" href="/">
             <div className="h-10 w-10 rounded-xl flex items-center justify-center shadow-blue-500/20 shadow-lg">
@@ -35,6 +35,7 @@ const Navbar = () => {
                 height={40}
                 className="object-contain"
                 priority // Carga prioritaria para el logo (LCP)
+                unoptimized
               />
             </div>
             <span className="text-2xl font-black text-[#1e3a8a] tracking-tight">Pezcode</span>
@@ -44,11 +45,10 @@ const Navbar = () => {
           <div className="hidden lg:flex items-center gap-1">
 
             {/* 1. INICIO */}
-            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 border transition-all ${
-              pathname === '/'
+            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 border transition-all ${pathname === '/'
                 ? 'bg-blue-50 text-blue-600 border-blue-100 hover:bg-blue-100'
                 : 'text-slate-600 hover:text-[#1e3a8a]'
-            }`} href="/">
+              }`} href="/">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"></path>
                 <path d="M18 13v.5"></path>
@@ -59,11 +59,10 @@ const Navbar = () => {
             </Link>
 
             {/* 2. ATLAS DE PECES */}
-            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 border transition-all ${
-              pathname === '/atlas'
+            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 border transition-all ${pathname === '/atlas'
                 ? 'bg-sky-50 text-sky-600 border-sky-100 hover:bg-sky-100'
                 : 'text-slate-600 hover:text-[#1e3a8a]'
-            }`} href="/atlas">
+              }`} href="/atlas">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
@@ -73,11 +72,10 @@ const Navbar = () => {
             </Link>
 
             {/* 3. TRUCOS & AHORRO */}
-            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 border transition-all ${
-              pathname === '/trucos-y-ahorro'
+            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 border transition-all ${pathname === '/trucos-y-ahorro'
                 ? 'bg-purple-50 text-purple-600 border-purple-100 hover:bg-purple-100'
                 : 'text-slate-600 hover:text-[#1e3a8a]'
-            }`} href="/trucos-y-ahorro">
+              }`} href="/trucos-y-ahorro">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m14.5 12.5-8 8a2.119 2.119 0 0 1-3-3l8-8"></path>
                 <path d="m16 16 6-6"></path>
@@ -90,11 +88,10 @@ const Navbar = () => {
             </Link>
 
             {/* 4. CALCULADORAS */}
-            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 transition-colors ${
-              pathname === '/calculadoras'
+            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 transition-colors ${pathname === '/calculadoras'
                 ? 'text-[#1e3a8a] bg-blue-50 px-3 sm:px-4 rounded-full border border-blue-100'
                 : 'text-slate-600 hover:text-[#1e3a8a]'
-            }`} href="/calculadoras">
+              }`} href="/calculadoras">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect width="16" height="20" x="4" y="2" rx="2"></rect>
                 <line x1="8" x2="16" y1="6" y2="6"></line>
@@ -112,11 +109,10 @@ const Navbar = () => {
             </Link>
 
             {/* 5. COMPATIBILIDAD */}
-            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 transition-colors ${
-              pathname === '/compatibilidad'
+            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 transition-colors ${pathname === '/compatibilidad'
                 ? 'text-[#1e3a8a] bg-blue-50 px-3 sm:px-4 rounded-full border border-blue-100'
                 : 'text-slate-600 hover:text-[#1e3a8a]'
-            }`} href="/compatibilidad">
+              }`} href="/compatibilidad">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M19 14c1.49-1.28 3.6-1.28 5.09 0 1.49 1.28 1.49 3.36 0 4.64-1.49 1.28-3.6 1.28-5.09 0-1.49-1.28-1.49-3.36 0-4.64z"></path>
                 <path d="M22 4c-1.88 0-3.68.96-4.75 2.6C16.18 4.96 14.38 4 12.5 4c-3.59 0-6.5 2.91-6.5 6.5 0 3.75 3.33 6.94 9.17 12.33l1.83 1.67 1.83-1.67C24.67 17.44 28 14.25 28 10.5 28 6.91 25.09 4 21.5 4z"></path>
@@ -126,11 +122,10 @@ const Navbar = () => {
             </Link>
 
             {/* 6. FAQ */}
-            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 transition-colors ${
-              pathname === '/faq'
+            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 transition-colors ${pathname === '/faq'
                 ? 'text-[#1e3a8a] bg-blue-50 px-3 sm:px-4 rounded-full border border-blue-100'
                 : 'text-slate-600 hover:text-[#1e3a8a]'
-            }`} href="/faq">
+              }`} href="/faq">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
@@ -141,11 +136,10 @@ const Navbar = () => {
             </Link>
 
             {/* 7. BUSCADOR */}
-            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 transition-colors ${
-              pathname === '/buscador'
+            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 transition-colors ${pathname === '/buscador'
                 ? 'text-[#1e3a8a] bg-blue-50 px-3 sm:px-4 rounded-full border border-blue-100'
                 : 'text-slate-600 hover:text-[#1e3a8a]'
-            }`} href="/buscador">
+              }`} href="/buscador">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <path d="m21 21-4.3-4.3"></path>
@@ -155,11 +149,10 @@ const Navbar = () => {
             </Link>
 
             {/* 8. APRENDE */}
-            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 transition-colors ${
-              pathname === '/aprende'
+            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 transition-colors ${pathname === '/aprende'
                 ? 'text-[#1e3a8a] bg-blue-50 px-3 sm:px-4 rounded-full border border-blue-100'
                 : 'text-slate-600 hover:text-[#1e3a8a]'
-            }`} href="/aprende">
+              }`} href="/aprende">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
@@ -186,11 +179,10 @@ const Navbar = () => {
             <div className="lg:hidden absolute top-20 left-0 right-0 bg-white border-b border-slate-200 py-4 px-4 shadow-lg z-50 max-h-[80vh] overflow-y-auto">
               <div className="flex flex-col space-y-2">
                 <Link
-                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${
-                    pathname === '/'
+                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${pathname === '/'
                       ? 'bg-blue-500 text-white'
                       : 'text-slate-700 hover:bg-blue-50'
-                  }`}
+                    }`}
                   href="/"
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -205,11 +197,10 @@ const Navbar = () => {
                 </Link>
 
                 <Link
-                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${
-                    pathname === '/atlas'
+                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${pathname === '/atlas'
                       ? 'bg-sky-500 text-white'
                       : 'text-slate-700 hover:bg-sky-50'
-                  }`}
+                    }`}
                   href="/atlas"
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -223,11 +214,10 @@ const Navbar = () => {
                 </Link>
 
                 <Link
-                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${
-                    pathname === '/trucos-y-ahorro'
+                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${pathname === '/trucos-y-ahorro'
                       ? 'bg-purple-500 text-white'
                       : 'text-slate-700 hover:bg-purple-50'
-                  }`}
+                    }`}
                   href="/trucos-y-ahorro"
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -243,11 +233,10 @@ const Navbar = () => {
                   </div>
                 </Link>
                 <Link
-                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${
-                    pathname === '/calculadoras'
+                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${pathname === '/calculadoras'
                       ? 'bg-blue-500 text-white'
                       : 'text-slate-700 hover:bg-blue-50'
-                  }`}
+                    }`}
                   href="/calculadoras"
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -268,11 +257,10 @@ const Navbar = () => {
                   </div>
                 </Link>
                 <Link
-                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${
-                    pathname === '/compatibilidad'
+                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${pathname === '/compatibilidad'
                       ? 'bg-blue-500 text-white'
                       : 'text-slate-700 hover:bg-blue-50'
-                  }`}
+                    }`}
                   href="/compatibilidad"
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -285,11 +273,10 @@ const Navbar = () => {
                   </div>
                 </Link>
                 <Link
-                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${
-                    pathname === '/faq'
+                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${pathname === '/faq'
                       ? 'bg-blue-500 text-white'
                       : 'text-slate-700 hover:bg-blue-50'
-                  }`}
+                    }`}
                   href="/faq"
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -303,11 +290,10 @@ const Navbar = () => {
                   </div>
                 </Link>
                 <Link
-                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${
-                    pathname === '/buscador'
+                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${pathname === '/buscador'
                       ? 'bg-blue-500 text-white'
                       : 'text-slate-700 hover:bg-blue-50'
-                  }`}
+                    }`}
                   href="/buscador"
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -320,11 +306,10 @@ const Navbar = () => {
                   </div>
                 </Link>
                 <Link
-                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${
-                    pathname === '/aprende'
+                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${pathname === '/aprende'
                       ? 'bg-blue-500 text-white'
                       : 'text-slate-700 hover:bg-blue-50'
-                  }`}
+                    }`}
                   href="/aprende"
                   onClick={() => setMobileMenuOpen(false)}
                 >

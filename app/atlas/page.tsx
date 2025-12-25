@@ -32,7 +32,7 @@ export default function AtlasPage() {
       {/* Encabezado Principal */}
       <div className="text-center mb-12">
         <div className="inline-block p-4 bg-sky-100 rounded-full mb-4">
-           <BookOpen size={40} className="text-sky-600" />
+          <BookOpen size={40} className="text-sky-600" />
         </div>
         <h1 className="text-4xl font-extrabold text-slate-900">Atlas de Peces</h1>
         <p className="text-slate-600 mt-2 text-lg">Fichas técnicas detalladas para el acuarista moderno.</p>
@@ -42,47 +42,47 @@ export default function AtlasPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {fishDatabase.map((fish) => (
           <div key={fish.id} className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col group">
-            
+
             {/* Header Azul con Pez */}
             <div className="bg-[#1e73e8] p-6 relative overflow-hidden h-32 flex flex-col justify-center">
-               {/* CORRECCIONES TAILWIND: -right-5 y -bottom-5 en lugar de valores arbitrarios */}
-               <div className="absolute -right-5 -bottom-5 opacity-20 transform rotate-12 group-hover:scale-110 transition-transform duration-500">
-                  <Fish size={140} className="text-white" />
-               </div>
-               <h2 className="text-2xl font-bold text-white relative z-10">{fish.title}</h2>
-               <p className="text-blue-100 italic text-sm relative z-10 font-serif">{fish.scientific}</p>
+              {/* CORRECCIONES TAILWIND: -right-5 y -bottom-5 en lugar de valores arbitrarios */}
+              <div className="absolute -right-5 -bottom-5 opacity-20 transform rotate-12 group-hover:scale-110 transition-transform duration-500">
+                <Fish size={140} className="text-white" />
+              </div>
+              <h2 className="text-2xl font-bold text-white relative z-10">{fish.title}</h2>
+              <p className="text-blue-100 italic text-sm relative z-10 font-serif">{fish.scientific}</p>
             </div>
 
             {/* Contenido de la Tarjeta */}
             {/* CORRECCIÓN TAILWIND: grow en lugar de flex-grow */}
             <div className="p-6 grow flex flex-col justify-between">
-               <div className="space-y-4">
-                 {/* Origen */}
-                 <div>
-                    <div className="flex items-center text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
-                        <MapPin size={12} className="mr-1" /> Origen
-                    </div>
-                    <p className="text-slate-600 text-sm line-clamp-1">{fish.origin}</p>
-                 </div>
-                 
-                 {/* Tags de Parametros */}
-                 <div className="flex gap-2">
-                    <span className="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-lg border border-blue-100">
-                      {fish.params.temp}
-                    </span>
-                    <span className="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg border border-slate-200">
-                      pH {fish.params.ph}
-                    </span>
-                 </div>
-               </div>
-               
-               {/* Botón Ver Ficha */}
-               <Link 
-                 href={`/atlas/${fish.id}`} 
-                 className="flex items-center text-blue-600 font-bold text-sm mt-6 group-hover:translate-x-2 transition-transform"
-               >
-                  Ver Ficha Completa <ArrowRight size={16} className="ml-2" />
-               </Link>
+              <div className="space-y-4">
+                {/* Origen */}
+                <div>
+                  <div className="flex items-center text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+                    <MapPin size={12} className="mr-1" /> Origen
+                  </div>
+                  <p className="text-slate-600 text-sm line-clamp-1">{fish.origin}</p>
+                </div>
+
+                {/* Tags de Parametros */}
+                <div className="flex gap-2">
+                  <span className="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-lg border border-blue-100">
+                    {fish.params.temp}
+                  </span>
+                  <span className="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg border border-slate-200">
+                    pH {fish.params.ph}
+                  </span>
+                </div>
+              </div>
+
+              {/* Botón Ver Ficha */}
+              <Link
+                href={`/atlas/${fish.id}`}
+                className="flex items-center text-blue-600 font-bold text-sm mt-6 group-hover:translate-x-2 transition-transform"
+              >
+                Ver Ficha Completa <ArrowRight size={16} className="ml-2" />
+              </Link>
             </div>
           </div>
         ))}
