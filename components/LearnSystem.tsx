@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
+import { BookOpen, ArrowLeft, ArrowRight, Star, Clock } from 'lucide-react';
 import { ScientificCitation } from './ScientificCitation';
 
 // Definición de tipos para los artículos
@@ -76,7 +77,10 @@ export default function LearnSystem() {
     return (
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-black text-[#1e3a8a] mb-4">
+          <div className="inline-block p-4 bg-pink-100 rounded-full mb-4">
+            <BookOpen size={40} className="text-pink-600" />
+          </div>
+          <h1 className="text-4xl font-black text-pink-900 mb-4">
             Biblioteca de Acuariofilia
           </h1>
           <p className="text-slate-500 text-lg">
@@ -91,9 +95,8 @@ export default function LearnSystem() {
               className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow cursor-pointer flex flex-col h-full"
             >
               <div className="flex justify-between items-start mb-4">
-                <div className="p-3 bg-blue-50 rounded-xl text-blue-600">
-                  {/* Icono de libro */}
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+                <div className="p-3 bg-pink-50 rounded-xl text-pink-600">
+                  <BookOpen size={24} />
                 </div>
                 <span className={`px-3 py-1 rounded-full text-xs font-bold ${article.tagColor}`}>
                   {article.tag}
@@ -110,10 +113,10 @@ export default function LearnSystem() {
 
               <button
                 onClick={() => setActiveArticle(article.id)}
-                className="text-blue-600 font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all mt-auto"
+                className="text-pink-600 font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all mt-auto"
               >
                 Leer artículo completo
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                <ArrowRight size={16} />
               </button>
             </div>
           ))}
@@ -130,9 +133,9 @@ export default function LearnSystem() {
       {/* Botón Volver */}
       <button
         onClick={() => setActiveArticle(null)}
-        className="text-slate-500 hover:text-blue-600 font-medium mb-8 flex items-center gap-2 transition-colors"
+        className="text-slate-500 hover:text-pink-600 font-medium mb-8 flex items-center gap-2 transition-colors"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+        <ArrowLeft size={20} />
         Volver a Guías
       </button>
 
@@ -174,7 +177,7 @@ export default function LearnSystem() {
                 {currentData.tag}
               </span>
               <span className="text-slate-400 text-sm flex items-center gap-1">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                <Clock size={14} />
                 {currentData.readTime}
               </span>
             </div>
@@ -184,7 +187,7 @@ export default function LearnSystem() {
           </div>
 
           {/* Renderizado Condicional del Contenido HTML */}
-          <div className="prose prose-blue max-w-none text-slate-600">
+          <div className="prose prose-pink max-w-none text-slate-600">
             {activeArticle === 'ciclado' && <ContentCiclado />}
             {activeArticle === 'guppys' && <ContentGuppys />}
             {activeArticle === 'ich' && <ContentIch />}
@@ -208,7 +211,7 @@ export default function LearnSystem() {
         <div className="space-y-6">
           <div className="sticky top-24 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
             <h4 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
-              <span className="text-yellow-400">★</span> Artículos Destacados
+              <Star size={16} className="text-yellow-400 fill-yellow-400" /> Artículos Destacados
             </h4>
             <div className="space-y-4">
               {articlesList.filter(a => a.id !== activeArticle).map(article => (
@@ -217,7 +220,7 @@ export default function LearnSystem() {
                   onClick={() => setActiveArticle(article.id)}
                   className="group cursor-pointer p-3 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100"
                 >
-                  <h5 className="font-bold text-slate-700 text-sm group-hover:text-blue-600 transition-colors mb-1">
+                  <h5 className="font-bold text-slate-700 text-sm group-hover:text-pink-600 transition-colors mb-1">
                     {article.title}
                   </h5>
                   <p className="text-xs text-slate-400">{article.readTime}</p>

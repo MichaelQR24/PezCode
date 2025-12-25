@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Script from 'next/script';
 import FAQComponent from '@/components/FAQComponent';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { CircleHelp } from 'lucide-react';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.pezcode.me'),
@@ -82,8 +83,13 @@ export default function FAQ() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Preguntas Frecuentes</h1>
-      <p className="text-slate-600 mb-8">Respuestas a las preguntas más comunes sobre acuariofilia</p>
+      <div className="text-center mb-12">
+        <div className="inline-block p-4 bg-yellow-100 rounded-full mb-4">
+          <CircleHelp size={40} className="text-yellow-600" />
+        </div>
+        <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Preguntas Frecuentes</h1>
+        <p className="text-slate-600">Respuestas a las preguntas más comunes sobre acuariofilia</p>
+      </div>
 
       <div className="mb-8">
         <p className="text-slate-600 text-lg">

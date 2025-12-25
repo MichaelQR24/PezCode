@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import CalculadorasContent from './CalculadorasContent';
+import { Calculator } from 'lucide-react';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.pezcode.me'),
@@ -23,9 +24,12 @@ export const metadata: Metadata = {
 export default function CalculadorasPage() {
   return (
     <div className="bg-slate-50 min-h-screen pb-20 font-sans">
-      
+
       {/* HEADER DE LA SECCIÓN */}
       <div className="pt-16 pb-12 px-4 text-center">
+        <div className="inline-block p-4 bg-green-100 rounded-full mb-4">
+          <Calculator size={40} className="text-green-600" />
+        </div>
         <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-4 tracking-tight">
           Calculadoras de Acuario
         </h1>

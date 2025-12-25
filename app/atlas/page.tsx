@@ -1,7 +1,7 @@
 // app/atlas/page.tsx
 import Link from 'next/link';
 import { fishDatabase } from './fishData'; // Importamos la data
-import { MapPin, Fish, ArrowRight, BookOpen } from 'lucide-react';
+import { MapPin, Fish, ArrowRight, Compass } from 'lucide-react';
 import Image from 'next/image';
 
 import { Metadata } from 'next';
@@ -32,8 +32,8 @@ export default function AtlasPage() {
       <Breadcrumbs />
       {/* Encabezado Principal */}
       <div className="text-center mb-12">
-        <div className="inline-block p-4 bg-sky-100 rounded-full mb-4">
-          <BookOpen size={40} className="text-sky-600" />
+        <div className="inline-block p-4 bg-orange-100 rounded-full mb-4">
+          <Compass size={40} className="text-orange-600" />
         </div>
         <h1 className="text-4xl font-extrabold text-slate-900">Atlas de Peces</h1>
         <p className="text-slate-600 mt-2 text-lg">Fichas técnicas detalladas para el acuarista moderno.</p>

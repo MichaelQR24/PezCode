@@ -18,6 +18,9 @@ export default function BuscadorContent() {
     return (
         <div className="max-w-4xl mx-auto px-4 py-12 min-h-[60vh]">
             <div className="text-center mb-12">
+                <div className="inline-block p-4 bg-cyan-100 rounded-full mb-4">
+                    <Search size={40} className="text-cyan-600" />
+                </div>
                 <h1 className="text-4xl font-black text-slate-900 mb-4 tracking-tight">Buscar en el Atlas</h1>
                 <p className="text-slate-500 text-lg">Encuentra información detallada sobre cualquier especie.</p>
             </div>

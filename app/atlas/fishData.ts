@@ -179,7 +179,8 @@ export const fishDatabase: Fish[] = [
     },
     longDescription: 'El Goldfish es mucho más que un pez de feria; es una especie con siglos de historia y selección en China y Japón. Existen variedades fascinantes como el Oranda, el Ranchu o el Telescopio, cada una con requisitos específicos. Son peces inteligentes que pueden llegar a reconocer a sus dueños y vivir más de 20 años con los cuidados adecuados.',
     habitat: 'Proviene de la carpa común de Asia Central. No existe como tal en libertad en su forma decorativa, pero sus antecesores viven en lagos y ríos de corriente lenta con vegetación densa.',
-    feeding: 'Herbívoro predominante. Su sistema digestivo es largo y delicado, por lo que necesitan alimentos ricos en fibra que se hundan para evitar problemas de vejiga natatoria causados por tragar aire.'
+    feeding: 'Herbívoro predominante. Su sistema digestivo es largo y delicado, por lo que necesitan alimentos ricos en fibra que se hundan para evitar problemas de vejiga natatoria causados por tragar aire.',
+    image: 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766699063/pezgoldfish_lem4yf.png'
   },
   {
     id: 'ramirezi',
@@ -200,7 +201,8 @@ export const fishDatabase: Fish[] = [
     },
     longDescription: 'El Ramirezi es la elegancia personificada en un cíclido enano. Sus destellos azules y amarillos lo hacen destacar en cualquier acuario plantado. Son conocidos por su comportamiento parental ejemplar, cuidando sus puestas de huevos y alevines con una dedicación asombrosa. Sin embargo, su belleza viene acompañada de una delicadeza extrema ante los cambios químicos del agua.',
     habitat: 'Viven en los Llanos de Venezuela y Colombia, en aguas muy cálidas, ácidas y de color "té" debido a la gran cantidad de taninos de las hojas en descomposición.',
-    feeding: 'Micro-depredadores. Prefieren alimentos pequeños y nutritivos. El alimento vivo como el Cyclops o la Artemia recién eclosionada es ideal para potenciar su coloración natural.'
+    feeding: 'Micro-depredadores. Prefieren alimentos pequeños y nutritivos. El alimento vivo como el Cyclops o la Artemia recién eclosionada es ideal para potenciar su coloración natural.',
+    image: 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766699114/pezciclidoramierez_zurpto.png'
   },
   {
     id: 'disco',
@@ -221,7 +223,8 @@ export const fishDatabase: Fish[] = [
     },
     longDescription: 'Mantener un banco de Peces Disco es el sueño de todo acuarista avanzado. Son los "Reyes del Amazonas" no solo por su forma circular perfecta, sino por su porte majestuoso. Requieren rutinas de limpieza estrictas y una alimentación de alta calidad. Observar cómo se desplazan pausadamente entre las raíces de un acuario de biotopo es una experiencia zen inigualable.',
     habitat: 'Habitan en las zonas de inundación del río Amazonas, refugiándose entre las ramas caídas de los árboles. El agua en su hábitat es extremadamente clara pero oscura, muy pobre en sales minerales.',
-    feeding: 'Carnívoros exigentes. Se alimentan de una mezcla de papillas caseras (corazón de ternera o pavo), pequeños crustáceos y granulados específicos que aporten todas las vitaminas necesarias.'
+    feeding: 'Carnívoros exigentes. Se alimentan de una mezcla de papillas caseras (corazón de ternera o pavo), pequeños crustáceos y granulados específicos que aporten todas las vitaminas necesarias.',
+    image: 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766699116/pezdisco_nlgttf.png'
   },
   {
     id: 'ancistrus',
@@ -242,7 +245,8 @@ export const fishDatabase: Fish[] = [
     },
     longDescription: 'El Ancistrus es el trabajador infatigable. A diferencia del Plecostomus común que crece demasiado, el Ancistrus se mantiene en un tamaño manejable. Son maestros del camuflaje y expertos en erradicar las algas punto verde de los cristales. Sus tentáculos faciales, más prominentes en machos, les dan una apariencia prehistórica fascinante.',
     habitat: 'Ríos y arroyos de aguas rápidas en Sudamérica. Se encuentran pegados a rocas y troncos donde la corriente es fuerte y el oxígeno es abundante.',
-    feeding: 'Principalmente herbívoros. Necesitan celulosa de la madera para digerir, por lo que el tronco en el acuario no es opcional. Complementa con rodajas de pepino, calabacín o pastillas de fondo vegetales.'
+    feeding: 'Principalmente herbívoros. Necesitan celulosa de la madera para digerir, por lo que el tronco en el acuario no es opcional. Complementa con rodajas de pepino, calabacín o pastillas de fondo vegetales.',
+    image: 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766699106/pezancistrus_h9u5pu.png'
   },
   {
     id: 'oscar',
@@ -263,7 +267,8 @@ export const fishDatabase: Fish[] = [
     },
     longDescription: 'El Pez Óscar es, probablemente, el pez con más "personalidad" que existe. Son capaces de interactuar con sus dueños, jugar con objetos en el acuario e incluso mostrar estados de ánimo. Su inteligencia es comparable a la de algunos mamíferos pequeños. Sin embargo, su gran tamaño y su fuerza requieren un compromiso de mantenimiento y un acuario muy bien estructurado.',
     habitat: 'Cuencas del Amazonas y el Orinoco. Habitan en los márgenes de los ríos, donde el agua es más tranquila y hay abundantes raíces y troncos donde esconderse para acechar a sus presas.',
-    feeding: 'Depredadores voraces. En el acuario aceptan pellets grandes, pero disfrutan de pescados blancos troceados, gambas y ocasionalmente insectos como grillos para mantener su instinto cazador.'
+    feeding: 'Depredadores voraces. En el acuario aceptan pellets grandes, pero disfrutan de pescados blancos troceados, gambas y ocasionalmente insectos como grillos para mantener su instinto cazador.',
+    image: 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766699111/pezoscar_gic9ye.png'
   },
   {
     id: 'kuhli',
@@ -284,7 +289,8 @@ export const fishDatabase: Fish[] = [
     },
     longDescription: 'La Locha Kuhli es una de las criaturas más peculiares que puedes mantener. Con su cuerpo alargado y anguiliforme, pasa la mayor parte del tiempo explorando los recovecos del sustrato. Son peces tímidos y crepusculares que alcanzan su máximo esplendor cuando se mantienen en grupos, perdiendo el miedo y mostrando comportamientos sociales fascinantes.',
     habitat: 'Nativo del Sudeste Asiático (Java, Sumatra, Malasia). Habitan en lechos de ríos arenosos y zonas de bosque inundado con mucha hojarasca que acidifica ligeramente el agua.',
-    feeding: 'Comedor de fondo por excelencia. Buscan restos de comida que otros peces pasan por alto, pero necesitan su propia ración de pastillas de fondo ricas en proteínas y ocasionalmente Artemia viva o congelada.'
+    feeding: 'Comedor de fondo por excelencia. Buscan restos de comida que otros peces pasan por alto, pero necesitan su propia ración de pastillas de fondo ricas en proteínas y ocasionalmente Artemia viva o congelada.',
+    image: 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766699151/pezLocha_Kuhli_s8kytx.png'
   }
 
 ];
