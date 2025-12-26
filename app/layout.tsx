@@ -9,6 +9,7 @@ import WebSiteSchema from "@/components/WebSiteSchema";
 import CookieBanner from "@/components/CookieBanner";
 import Link from "next/link";
 import "./globals.css";
+import AquariumAdsBanner from "@/components/AquariumAdsBanner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -93,6 +94,8 @@ export default function RootLayout({
           <main className="grow min-h-[85vh]">
             {children}
           </main>
+
+          <AquariumAdsBanner />
 
           <footer className="bg-[#0f172a] text-slate-300 pt-16 pb-8 mt-auto border-t border-slate-800">
             <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
