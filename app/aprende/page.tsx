@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import LearnSystem from '@/components/LearnSystem'; // Asegúrate de que la ruta sea correcta
+import LearnSystem from '@/components/LearnSystem';
+import WaterBackground from '@/components/WaterBackground';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.pezcode.me'),
@@ -22,9 +23,9 @@ export const metadata: Metadata = {
 
 export default function AprendePage() {
   return (
-    <div className="min-h-screen bg-[#fafbfc]">
-      <div className="container mx-auto px-4 py-12">
-        {/* Aquí cargamos todo el sistema interactivo */}
+    <div className="relative min-h-screen py-12 px-4 selection:bg-blue-200 overflow-x-hidden">
+      <WaterBackground />
+      <div className="container mx-auto relative z-10">
         <LearnSystem />
       </div>
     </div>

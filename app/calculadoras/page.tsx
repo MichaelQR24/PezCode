@@ -2,6 +2,8 @@ import { Metadata } from 'next';
 import CalculadorasContent from './CalculadorasContent';
 import { Calculator } from 'lucide-react';
 
+import WaterBackground from '@/components/WaterBackground';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.pezcode.me'),
   title: 'Calculadoras de Acuario - Pezcode',
@@ -23,23 +25,24 @@ export const metadata: Metadata = {
 
 export default function CalculadorasPage() {
   return (
-    <div className="bg-slate-50 min-h-screen pb-20 font-sans">
+    <div className="relative min-h-screen pb-20 font-sans selection:bg-blue-200 overflow-x-hidden">
+      <WaterBackground />
 
       {/* HEADER DE LA SECCIÓN */}
-      <div className="pt-16 pb-12 px-4 text-center">
-        <div className="inline-block p-4 bg-green-100 rounded-full mb-4">
-          <Calculator size={40} className="text-green-600" />
+      <div className="pt-24 pb-16 px-4 text-center">
+        <div className="inline-block p-5 glass rounded-[2rem] mb-6 shadow-xl animate-float">
+          <Calculator size={48} className="text-blue-600" />
         </div>
-        <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-4 tracking-tight">
-          Calculadoras de Acuario
+        <h1 className="text-5xl md:text-7xl font-black text-slate-900 mb-6 tracking-tight">
+          Calculadoras
         </h1>
-        <p className="text-lg text-slate-500 max-w-xl mx-auto">
-          Herramientas precisas para el cuidado de tu ecosistema.
+        <p className="text-xl text-slate-600 max-w-xl mx-auto font-light leading-relaxed">
+          Herramientas de precisión para un control <span className="font-bold text-blue-600">profesional</span> de tu ecosistema acuático.
         </p>
       </div>
 
       {/* CONTENIDO INTERACTIVO */}
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 relative z-10">
         <CalculadorasContent />
       </div>
 
