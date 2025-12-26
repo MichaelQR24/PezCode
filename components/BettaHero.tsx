@@ -6,7 +6,7 @@ export default function BettaHero() {
     // Usamos URLs directas de Cloudinary para evitar conflictos con el cargador global de Next.js
     // pero manteniendo la optimización de peso.
     const bettaBaseUrl = "https://res.cloudinary.com/duzblxx5e/image/upload";
-    const bettaImgId = "v1735161352/pezbetta_lbekg6.png";
+    const bettaImgId = "v1766623907/pezbetta_lbekg6.png";
     const optimizedSrc = `${bettaBaseUrl}/f_auto,q_auto,w_800/${bettaImgId}`;
     const backgroundSrc = `${bettaBaseUrl}/f_auto,q_auto,w_400,e_blur:1000/${bettaImgId}`;
 
