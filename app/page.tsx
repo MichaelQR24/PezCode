@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import WaterBackground from '@/components/WaterBackground';
 import WaveSeparator from '@/components/WaveSeparator';
+import cloudinaryLoader from '@/lib/cloudinaryLoader';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.pezcode.me'),
@@ -119,6 +120,7 @@ export default function HomePage() {
               <Image
                 src="v1766623907/pezbetta_lbekg6.png"
                 alt="Fondo Betta"
+                loader={cloudinaryLoader}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover scale-125 opacity-20 brightness-110"
@@ -131,6 +133,7 @@ export default function HomePage() {
                 <Image
                   src="v1766623907/pezbetta_lbekg6.png"
                   alt="Pez Betta Profesional"
+                  loader={cloudinaryLoader}
                   fill
                   sizes="(max-width: 768px) 300px, 500px"
                   className="object-contain drop-shadow-[0_20px_80px_rgba(34,211,238,0.4)] transition-transform duration-700"

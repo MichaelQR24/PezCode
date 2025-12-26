@@ -39,7 +39,7 @@ const WaterBackground = () => {
             ))}
 
             {/* Caustics effect overlay */}
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/water.png')] opacity-10 mix-blend-overlay"></div>
+            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/aqua.png')] opacity-10 mix-blend-overlay"></div>
         </div>
     );
 };

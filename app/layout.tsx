@@ -74,6 +74,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://www.transparenttextures.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://fundingchoicesmessages.google.com" crossOrigin="anonymous" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900`}
@@ -93,8 +94,6 @@ export default function RootLayout({
           </main>
 
           <footer className="bg-[#0f172a] text-slate-300 pt-16 pb-8 mt-auto border-t border-slate-800">
-
-
             <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
 
               {/* Columna 1: Brand */}
@@ -108,14 +107,14 @@ export default function RootLayout({
                 <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
                   La plataforma líder en educación acuariófila. Nuestra misión es fomentar la tenencia responsable de peces a través de la tecnología y la educación accesible.
                 </p>
-                <div className="flex gap-4 pt-2">
+                <div className="flex gap-4 pt-2 h-[40px]">
                   {['FB', 'IG', 'TW'].map((social) => (
                     <div key={social} className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold hover:bg-blue-600 hover:text-white transition-all cursor-pointer hover:scale-110">
                       {social}
                     </div>
                   ))}
                 </div>
-                <div>
+                <div className="min-h-[20px]">
                   <Link href="/seguridad" className="text-xs text-slate-500 hover:text-blue-400 transition-colors">
                     Compromiso con la seguridad y calidad →
                   </Link>
