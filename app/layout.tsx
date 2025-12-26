@@ -73,7 +73,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-        <link rel="preconnect" href="https://www.transparenttextures.com" />
+        <link rel="preconnect" href="https://www.transparenttextures.com" crossOrigin="anonymous" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900`}
@@ -88,7 +88,7 @@ export default function RootLayout({
         {/* Contenedor principal */}
         <div className="min-h-screen flex flex-col">
 
-          <main className="grow">
+          <main className="grow min-h-[70vh]">
             {children}
           </main>
 

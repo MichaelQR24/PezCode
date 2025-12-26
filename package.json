@@ -31,5 +31,11 @@
     "tailwindcss": "^4",
     "typescript": "^5.9.3",
     "vitest": "^4.0.16"
-  }
+  },
+  "browserslist": [
+    "last 2 versions",
+    "> 0.5%",
+    "not dead",
+    "not ie 11"
+  ]
 }
