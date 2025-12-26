@@ -1,84 +1,121 @@
 'use client';
 
-import { useState } from 'react';
-import { Heart, Search, ChevronRight, AlertCircle, CheckCircle2, XCircle, RotateCcw, Fish as FishIcon } from 'lucide-react';
+import { useState, useMemo } from 'react';
+import { Heart, Search, ChevronRight, AlertCircle, CheckCircle2, XCircle, RotateCcw, Fish as FishIcon, Thermometer, Droplets, Info, Swords, Maximize2 } from 'lucide-react';
 import { fishDatabase, Fish } from '@/app/atlas/fishData';
 import Image from 'next/image';
 import WaterBackground from '@/components/WaterBackground';
 
+type AnalysisResult = {
+  score: 'success' | 'warning' | 'error';
+  title: string;
+  summary: string;
+  details: {
+    temp: { status: 'success' | 'warning' | 'error'; text: string };
+    ph: { status: 'success' | 'warning' | 'error'; text: string };
+    behavior: { status: 'success' | 'warning' | 'error'; text: string };
+    size: { status: 'success' | 'warning' | 'error'; text: string };
+  };
+};
+
 export default function CompatibilityTool() {
   const [fish1Id, setFish1Id] = useState('');
   const [fish2Id, setFish2Id] = useState('');
-  const [result, setResult] = useState<'idle' | 'success' | 'warning' | 'error'>('idle');
-  const [analysisText, setAnalysisText] = useState('');
+  const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
 
-  const handleAnalyze = () => {
+  const getRange = (rangeStr: string) => {
+    const parts = rangeStr.split('-').map(p => parseFloat(p.replace(',', '.')));
+    return { min: parts[0], max: parts[1] };
+  };
+
+  const getOverlap = (r1: { min: number, max: number }, r2: { min: number, max: number }) => {
+    const min = Math.max(r1.min, r2.min);
+    const max = Math.min(r1.max, r2.max);
+    return max >= min ? { min, max } : null;
+  };
+
+  const calculateCompatibility = () => {
     if (!fish1Id || !fish2Id) return;
-
     const f1 = fishDatabase.find(f => f.id === fish1Id);
     const f2 = fishDatabase.find(f => f.id === fish2Id);
-
     if (!f1 || !f2) return;
 
-    // --- LÓGICA DE COMPATIBILIDAD MEJORADA ---
+    const temp1 = getRange(f1.params.temp);
+    const temp2 = getRange(f2.params.temp);
+    const ph1 = getRange(f1.params.ph);
+    const ph2 = getRange(f2.params.ph);
 
-    // 1. Caso de la misma especie (siempre compatible, excepto Bettas machos)
-    if (f1.id === f2.id) {
-      if (f1.id === 'betta') {
-        setResult('error');
-        setAnalysisText('DOS BETTAS MACHOS NO PUEDEN ESTAR JUNTOS. Se atacarán hasta la muerte casi de inmediato.');
-        return;
-      }
-      setResult('success');
-      setAnalysisText(`Compañeros perfectos: Un grupo de ${f1.title} vivirá feliz compartiendo los mismos parámetros.`);
-      return;
-    }
+    const tempOverlap = getOverlap(temp1, temp2);
+    const phOverlap = getOverlap(ph1, ph2);
 
-    // 2. Incompatibilidad por temperatura
-    const temp1 = f1.params.temp.split('-').map(t => parseInt(t));
-    const temp2 = f2.params.temp.split('-').map(t => parseInt(t));
+    // --- Detalles Técnicos ---
+    const details: AnalysisResult['details'] = {
+      temp: { status: 'success', text: '' },
+      ph: { status: 'success', text: '' },
+      behavior: { status: 'success', text: '' },
+      size: { status: 'success', text: '' },
+    };
 
-    // Si f1 es goldfish y f2 no (o viceversa), siempre es error por ser tropical contra agua fría
-    const isGoldfish = (f: Fish) => f.title.toLowerCase().includes('goldfish');
-    if ((isGoldfish(f1) && !isGoldfish(f2)) || (!isGoldfish(f1) && isGoldfish(f2))) {
-      setResult('error');
-      setAnalysisText('INCOMPATIBILIDAD TÉRMICA: Los Goldfish son de agua fría y generan muchos desechos. No pueden convivir con peces tropicales.');
-      return;
-    }
-
-    // 3. Riesgos por comportamiento (Betta vs Otros)
-    if (f1.id === 'betta' || f2.id === 'betta') {
-      const otherFish = f1.id === 'betta' ? f2 : f1;
-      const riskyForBetta = ['guppy', 'angel', 'tetra-neon']; // Peces con colas largas o muy rápidos que estresan
-      if (riskyForBetta.includes(otherFish.id)) {
-        setResult('warning');
-        setAnalysisText('RIESGO DE AGRESIÓN: El Betta es territorial y puede atacar a peces con aletas coloridas o ser estresado por peces muy activos.');
-        return;
-      }
-    }
-
-    // 4. Comprobación de pH
-    const ph1 = f1.params.ph.split('-').map(p => parseFloat(p));
-    const ph2 = f2.params.ph.split('-').map(p => parseFloat(p));
-
-    // Simplificación: si los rangos de pH no se solapan, hay riesgo
-    // En una versión real, esto sería un cálculo matemático de intersección de rangos
-
-    // 5. Por defecto, basándonos en la descripción de compatibilidad del atlas
-    if (f1.compatibility.toLowerCase().includes(f2.title.toLowerCase()) ||
-      f1.compatibility.toLowerCase().includes('comunitario') && f2.behavior.toLowerCase().includes('pacífico')) {
-      setResult('success');
-      setAnalysisText(`¡Alta compatibilidad! El ${f1.title} y el ${f2.title} son conocidos por convivir bien en acuarios comunitarios.`);
+    // 1. Análisis de Temperatura
+    if (!tempOverlap) {
+      details.temp = { status: 'error', text: `Incompatible: ${f1.title} (${f1.params.temp}°C) vs ${f2.title} (${f2.params.temp}°C). No hay solapamiento térmico.` };
+    } else if ((tempOverlap.max - tempOverlap.min) < 2) {
+      details.temp = { status: 'warning', text: 'Riesgo: El margen de temperatura común es muy estrecho. Difícil de estabilizar.' };
     } else {
-      setResult('warning');
-      setAnalysisText('COMPATIBILIDAD MODERADA: Aunque pueden convivir, asegúrate de tener suficiente espacio y escondites para evitar tensiones.');
+      details.temp = { status: 'success', text: `Óptimo: Rango compartido de ${tempOverlap.min}-${tempOverlap.max}°C.` };
     }
+
+    // 2. Análisis de pH
+    if (!phOverlap) {
+      details.ph = { status: 'error', text: `Incompatible: ${f1.title} prefiere pH ${f1.params.ph}, mientras que ${f2.title} requiere ${f2.params.ph}.` };
+    } else if ((phOverlap.max - phOverlap.min) < 0.5) {
+      details.ph = { status: 'warning', text: 'Riesgo: Los requisitos de acidez son muy distintos. Requiere control profesional.' };
+    } else {
+      details.ph = { status: 'success', text: `Óptimo: Ambos toleran un pH en torno a ${((phOverlap.min + phOverlap.max) / 2).toFixed(1)}.` };
+    }
+
+    // 3. Análisis de Comportamiento e Historia
+    if (f1.id === f2.id && f1.id === 'betta') {
+      details.behavior = { status: 'error', text: 'CRÍTICO: Los Bettas machos pelearán hasta la muerte. Prohibido tener más de uno.' };
+    } else if (f1.behavior.toLowerCase().includes('agresivo') || f2.behavior.toLowerCase().includes('agresivo') || f1.behavior.toLowerCase().includes('territorial') || f2.behavior.toLowerCase().includes('territorial')) {
+      details.behavior = { status: 'warning', text: 'Alerta: Al menos una especie es territorial. Necesitarás muchos escondites y plantas.' };
+    } else {
+      details.behavior = { status: 'success', text: 'Pacíficos: Ambas especies tienen un temperamento compatible para comunitarios.' };
+    }
+
+    // 4. Análisis de Tamaño (Basado en datos de atlas si estuvieran, aquí extrapolamos riesgo general)
+    const isBig = (f: Fish) => f.behavior.toLowerCase().includes('grande') || f.title.toLowerCase().includes('escalar') || f.title.toLowerCase().includes('disco');
+    const isSmall = (f: Fish) => f.title.toLowerCase().includes('neon') || f.title.toLowerCase().includes('guppy') || f.title.toLowerCase().includes('cebra');
+
+    if (isBig(f1) && isSmall(f2) || isBig(f2) && isSmall(f1)) {
+      details.size = { status: 'warning', text: 'Riesgo de Depredación: El pez más grande podría ver al más pequeño como comida si cabe en su boca.' };
+    } else {
+      details.size = { status: 'success', text: 'Equilibrados: Los tamaños adultos de ambos no representan un peligro mutuo activo.' };
+    }
+
+    // Calcular Score Final
+    let finalScore: AnalysisResult['score'] = 'success';
+    if (Object.values(details).some(d => d.status === 'error')) finalScore = 'error';
+    else if (Object.values(details).some(d => d.status === 'warning')) finalScore = 'warning';
+
+    const scores = {
+      success: { title: '¡Compatibilidad Total!', summary: 'Estas especies pueden prosperar juntas siempre que el acuario tenga el tamaño adecuado.' },
+      warning: { title: 'Convivencia con Riesgos', summary: 'Se requiere experiencia y un acuario bien estructurado para mantener el equilibrio.' },
+      error: { title: 'Incompatibilidad Letal', summary: 'No se recomienda bajo ninguna circunstancia mantener estas especies en el mismo tanque.' }
+    };
+
+    setAnalysis({
+      score: finalScore,
+      title: scores[finalScore].title,
+      summary: scores[finalScore].summary,
+      details
+    });
   };
 
   const resetTool = () => {
     setFish1Id('');
     setFish2Id('');
-    setResult('idle');
+    setAnalysis(null);
   };
 
   return (
@@ -86,7 +123,6 @@ export default function CompatibilityTool() {
       <WaterBackground />
 
       <div className="relative z-10 w-full max-w-5xl mx-auto">
-        {/* Encabezado */}
         <div className="text-center mb-16">
           <div className="inline-block p-5 glass rounded-[2rem] mb-6 shadow-xl animate-float">
             <Heart size={48} className="text-pink-500" fill="currentColor" fillOpacity={0.2} />
@@ -95,16 +131,13 @@ export default function CompatibilityTool() {
             Laboratorio de Compatibilidad
           </h1>
           <p className="text-slate-600 text-xl font-light max-w-2xl mx-auto leading-relaxed">
-            Nuestra IA analiza parámetros biológicos, temperamento y hábitat para que tus peces vivan en armonía.
+            Análisis técnico multivariable para garantizar el bienestar de tu ecosistema acuático.
           </p>
         </div>
 
-        {/* Herramienta Principal */}
         <div className="glass rounded-[3.5rem] border-white/50 shadow-2xl p-1 md:p-1 overflow-hidden transition-all duration-700">
           <div className="bg-white/10 rounded-[3rem] p-6 md:p-12">
             <div className="flex flex-col lg:flex-row gap-8 items-stretch justify-between mb-12 relative">
-
-              {/* Círculo VS central */}
               <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
                 <div className="bg-blue-600 text-white font-black text-2xl w-20 h-20 rounded-full flex items-center justify-center shadow-2xl border-6 border-white/50 transform group-hover:scale-110 transition-transform">
                   VS
@@ -132,7 +165,7 @@ export default function CompatibilityTool() {
 
             <div className="flex flex-col sm:flex-row gap-5 max-w-2xl mx-auto">
               <button
-                onClick={handleAnalyze}
+                onClick={calculateCompatibility}
                 disabled={!fish1Id || !fish2Id}
                 className="flex-[2] bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:opacity-50 text-white font-black text-xl py-6 rounded-3xl transition-all shadow-xl shadow-blue-500/20 active:scale-95 flex items-center justify-center gap-3 group"
               >
@@ -140,7 +173,7 @@ export default function CompatibilityTool() {
                 Iniciar Análisis Técnico
               </button>
 
-              {result !== 'idle' && (
+              {analysis && (
                 <button
                   onClick={resetTool}
                   className="flex-1 bg-white/50 hover:bg-white/80 glass text-slate-700 font-bold py-6 rounded-3xl transition-all flex items-center justify-center gap-2 group border-white/50"
@@ -153,47 +186,15 @@ export default function CompatibilityTool() {
           </div>
         </div>
 
-        {/* --- RESULTADOS --- */}
-        <div className="mt-12">
-          {result === 'warning' && fish1Id && fish2Id && (
-            <ResultCard
-              type="warning"
-              title="Convivencia con Riesgos"
-              text={analysisText}
-              fish1={fishDatabase.find(f => f.id === fish1Id)!}
-              fish2={fishDatabase.find(f => f.id === fish2Id)!}
-              icon={<AlertCircle size={40} />}
-            />
-          )}
-
-          {result === 'error' && fish1Id && fish2Id && (
-            <ResultCard
-              type="error"
-              title="Incompatibilidad Detectada"
-              text={analysisText}
-              fish1={fishDatabase.find(f => f.id === fish1Id)!}
-              fish2={fishDatabase.find(f => f.id === fish2Id)!}
-              icon={<XCircle size={40} />}
-            />
-          )}
-
-          {result === 'success' && fish1Id && fish2Id && (
-            <ResultCard
-              type="success"
-              title="Luz Verde: Compatibles"
-              text={analysisText}
-              fish1={fishDatabase.find(f => f.id === fish1Id)!}
-              fish2={fishDatabase.find(f => f.id === fish2Id)!}
-              icon={<CheckCircle2 size={40} />}
-            />
-          )}
-        </div>
+        {analysis && (
+          <div className="mt-12 animate-in slide-in-from-bottom-8 duration-700">
+            <DetailedResultCard analysis={analysis} fish1Id={fish1Id} fish2Id={fish2Id} />
+          </div>
+        )}
       </div>
     </div>
   );
 }
-
-// --- Componentes Auxiliares ---
 
 const FishSelector = ({ label, selectedId, onChange }: { label: string, selectedId: string, onChange: (v: string) => void }) => {
   const selectedFish = selectedId ? fishDatabase.find(f => f.id === selectedId) : null;
@@ -207,21 +208,16 @@ const FishSelector = ({ label, selectedId, onChange }: { label: string, selected
         {selectedFish ? (
           <div className="relative w-full h-full group">
             {selectedFish.image ? (
-              <Image
-                src={selectedFish.image}
-                alt={selectedFish.title}
-                fill
-                className="object-cover animate-in fade-in zoom-in duration-700"
-              />
+              <Image src={selectedFish.image} alt={selectedFish.title} fill className="object-cover animate-in fade-in zoom-in duration-700" />
             ) : (
               <div className="w-full h-full bg-linear-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white">
                 <FishIcon size={80} className="opacity-20 translate-y-4" />
               </div>
             )}
             <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent"></div>
-            <div className="absolute bottom-6 left-6 right-6">
-              <h3 className="text-2xl font-black text-white mb-1">{selectedFish.title}</h3>
-              <p className="text-blue-200 text-sm italic font-serif opacity-90">{selectedFish.scientific}</p>
+            <div className="absolute bottom-6 left-6 right-6 text-white">
+              <h3 className="text-2xl font-black mb-1 leading-tight">{selectedFish.title}</h3>
+              <p className="text-blue-200 text-sm italic opacity-90">{selectedFish.scientific}</p>
             </div>
           </div>
         ) : (
@@ -229,26 +225,22 @@ const FishSelector = ({ label, selectedId, onChange }: { label: string, selected
             <div className="bg-white/50 p-6 rounded-full shadow-lg mb-4">
               <Search size={40} strokeWidth={1.5} />
             </div>
-            <span className="font-black text-sm uppercase tracking-widest">Sin Selección</span>
+            <span className="font-black text-sm uppercase tracking-widest">Escoger Pez</span>
           </div>
         )}
       </div>
 
       <div className="flex flex-col gap-3">
-        <label className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] pl-2">
-          {label}
-        </label>
+        <label className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] pl-2">{label}</label>
         <div className="relative">
           <select
             value={selectedId}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full appearance-none glass border-white/50 text-slate-800 py-5 px-6 rounded-[2rem] font-bold text-lg focus:outline-none focus:ring-8 focus:ring-blue-500/10 transition-all cursor-pointer shadow-xl hover:-translate-y-1 active:translate-y-0"
+            className="w-full appearance-none glass border-white/50 text-slate-800 py-5 px-6 rounded-[2rem] font-bold text-lg focus:outline-none cursor-pointer shadow-xl hover:-translate-y-1 active:translate-y-0 transition-all"
           >
             <option value="">-- Elige un pez --</option>
             {fishDatabase.map((fish) => (
-              <option key={fish.id} value={fish.id} className="bg-white text-slate-900">
-                {fish.title}
-              </option>
+              <option key={fish.id} value={fish.id}>{fish.title}</option>
             ))}
           </select>
           <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-6 text-blue-600">
@@ -260,62 +252,102 @@ const FishSelector = ({ label, selectedId, onChange }: { label: string, selected
   );
 };
 
-const ResultCard = ({ type, title, text, fish1, fish2, icon }: { type: 'success' | 'warning' | 'error', title: string, text: string, fish1: Fish, fish2: Fish, icon: React.ReactNode }) => {
-  const styles = {
-    success: 'bg-emerald-50/90 border-emerald-400 text-emerald-900 shadow-emerald-200/50',
-    warning: 'bg-amber-50/90 border-amber-400 text-amber-900 shadow-amber-200/50',
-    error: 'bg-rose-50/90 border-rose-400 text-rose-900 shadow-rose-200/50'
+const DetailedResultCard = ({ analysis, fish1Id, fish2Id }: { analysis: AnalysisResult, fish1Id: string, fish2Id: string }) => {
+  const fish1 = fishDatabase.find(f => f.id === fish1Id)!;
+  const fish2 = fishDatabase.find(f => f.id === fish2Id)!;
+
+  const scoreIcons = {
+    success: <CheckCircle2 size={48} className="text-emerald-600" />,
+    warning: <AlertCircle size={48} className="text-amber-600" />,
+    error: <XCircle size={48} className="text-rose-600" />
   };
 
-  const accentColors = {
-    success: 'text-emerald-500 bg-emerald-100',
-    warning: 'text-amber-500 bg-amber-100',
-    error: 'text-rose-500 bg-rose-100'
+  const statusColors = {
+    success: 'bg-emerald-50 text-emerald-900 border-emerald-200/60',
+    warning: 'bg-amber-50 text-amber-900 border-amber-200/60',
+    error: 'bg-rose-50 text-rose-900 border-rose-200/60'
+  };
+
+  const statusIcons = {
+    success: <CheckCircle2 size={18} className="text-emerald-600" />,
+    warning: <AlertCircle size={18} className="text-amber-600" />,
+    error: <XCircle size={18} className="text-rose-600" />
+  };
+
+  const scoreBackgrounds = {
+    success: 'bg-emerald-50/80 backdrop-blur-xl border-emerald-200 shadow-emerald-200/40',
+    warning: 'bg-amber-50/80 backdrop-blur-xl border-amber-200 shadow-amber-200/40',
+    error: 'bg-rose-50/80 backdrop-blur-xl border-rose-200 shadow-rose-200/40'
   };
 
   return (
-    <div className={`animate-in slide-in-from-bottom-8 fade-in duration-700 border-l-12 rounded-[3.5rem] shadow-2xl p-8 md:p-12 ${styles[type]} glass-dark/5 backdrop-blur-xl mb-12`}>
-      <div className="flex flex-col md:flex-row items-center gap-8 mb-10">
-        <div className={`p-6 rounded-[2rem] shadow-lg ${accentColors[type]} animate-pulse`}>
-          {icon}
+    <div className={`rounded-[3.5rem] border-4 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] p-8 md:p-12 transition-all duration-700 animate-in fade-in zoom-in-95 ${scoreBackgrounds[analysis.score]}`}>
+      <div className="flex flex-col md:flex-row items-center gap-8 mb-12">
+        <div className={`p-8 rounded-[2.5rem] bg-white shadow-xl shadow-slate-200/50 animate-pulse`}>
+          {scoreIcons[analysis.score]}
         </div>
         <div className="text-center md:text-left">
-          <h3 className="text-3xl font-black mb-3">{title}</h3>
-          <p className="text-xl font-medium opacity-80 leading-relaxed">{text}</p>
+          <h2 className={`text-4xl font-black mb-3 ${analysis.score === 'success' ? 'text-emerald-600' : analysis.score === 'warning' ? 'text-amber-600' : 'text-rose-600'}`}>
+            {analysis.title}
+          </h2>
+          <p className="text-xl text-slate-600 font-semibold leading-relaxed max-w-2xl">{analysis.summary}</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <MiniFishCard fish={fish1} />
-        <MiniFishCard fish={fish2} />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div className="space-y-4">
+          <AnalysisRow icon={<Thermometer className="text-blue-500" />} label="Temperatura" data={analysis.details.temp} colors={statusColors} statusIcon={statusIcons} />
+          <AnalysisRow icon={<Droplets className="text-cyan-500" />} label="Acidez (pH)" data={analysis.details.ph} colors={statusColors} statusIcon={statusIcons} />
+          <AnalysisRow icon={<Swords className="text-indigo-500" />} label="Temperamento" data={analysis.details.behavior} colors={statusColors} statusIcon={statusIcons} />
+          <AnalysisRow icon={<Maximize2 className="text-emerald-500" />} label="Dimensiones" data={analysis.details.size} colors={statusColors} statusIcon={statusIcons} />
+        </div>
+
+        <div className="flex flex-col gap-4">
+          <div className="p-7 rounded-[2.5rem] bg-blue-50/30 border border-blue-100/50 space-y-4 shadow-inner">
+            <h4 className="text-xs font-black text-blue-600 uppercase tracking-widest flex items-center gap-2">
+              <Info size={14} /> Recomendación del Laboratorio
+            </h4>
+            <p className="text-slate-700 text-sm font-medium leading-relaxed italic">
+              {analysis.score === 'success' ?
+                `Puedes introducir al ${fish2.title} con total tranquilidad. El ${fish1.title} no se sentirá amenazado ni estresado por su presencia.` :
+                analysis.score === 'warning' ?
+                  `Vigila especialmente al ${fish1.behavior.toLowerCase().includes('agresivo') ? fish1.title : fish2.title}. Asegúrate de que ambos tengan sus propios territorios y escondites.` :
+                  `Atención: Esta combinación causará niveles de estrés extremos o peleas directas. Es fundamental optar por otra variedad compatible.`}
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <MiniComparisonCard fish={fish1} />
+            <MiniComparisonCard fish={fish2} />
+          </div>
+        </div>
       </div>
-    </div>
+    </div >
   );
 };
 
-const MiniFishCard = ({ fish }: { fish: Fish }) => (
-  <div className="glass border-white/50 rounded-[2.5rem] p-5 flex items-center gap-6 shadow-xl group hover:scale-[1.03] transition-transform duration-500">
-    <div className="relative w-24 h-24 rounded-[2rem] overflow-hidden border-2 border-white/30 shrink-0">
-      {fish.image ? (
-        <Image src={fish.image} alt={fish.title} fill className="object-cover" />
-      ) : (
-        <div className="w-full h-full bg-slate-200 flex items-center justify-center text-slate-400">
-          <FishIcon size={32} />
+const AnalysisRow = ({ icon, label, data, colors, statusIcon }: any) => (
+  <div className={`p-6 rounded-3xl border -translate-y-0.5 hover:translate-y-0 transition-all shadow-sm hover:shadow-md ${colors[data.status]}`}>
+    <div className="flex items-center gap-5">
+      <div className="bg-white/80 p-3 rounded-2xl shadow-sm">{icon}</div>
+      <div className="flex-1">
+        <div className="flex items-center gap-2 mb-1">
+          <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest">{label}</span>
+          {statusIcon[data.status]}
         </div>
-      )}
-    </div>
-    <div className="grow">
-      <p className="font-black text-slate-900 text-xl mb-1">{fish.title}</p>
-      <div className="flex gap-4">
-        <div className="bg-blue-50/50 px-3 py-1 rounded-lg">
-          <p className="text-[10px] font-black uppercase text-blue-500">Temperatura</p>
-          <p className="text-sm font-bold text-slate-700">{fish.params.temp}</p>
-        </div>
-        <div className="bg-purple-50/50 px-3 py-1 rounded-lg">
-          <p className="text-[10px] font-black uppercase text-purple-500">Acidez (pH)</p>
-          <p className="text-sm font-bold text-slate-700">{fish.params.ph}</p>
-        </div>
+        <p className="text-sm font-bold leading-snug">{data.text}</p>
       </div>
+    </div>
+  </div>
+);
+
+const MiniComparisonCard = ({ fish }: { fish: Fish }) => (
+  <div className="p-4 rounded-3xl bg-white border border-slate-100 flex items-center gap-3 shadow-sm hover:shadow-md transition-all group">
+    <div className="relative w-14 h-14 rounded-2xl overflow-hidden shrink-0 border border-slate-100 shadow-inner">
+      {fish.image && <Image src={fish.image} alt={fish.title} fill className="object-cover group-hover:scale-110 transition-transform duration-500" />}
+    </div>
+    <div className="min-w-0">
+      <p className="text-xs font-black text-slate-900 truncate">{fish.title}</p>
+      <p className="text-[10px] text-slate-400 italic font-medium truncate">{fish.scientific}</p>
     </div>
   </div>
 );
