@@ -43,15 +43,13 @@ const Navbar = () => {
           {/* LOGO */}
           <Link className="flex items-center gap-2.5 hover:opacity-90 transition-opacity" href="/">
             <div className="h-10 w-10 rounded-xl flex items-center justify-center shadow-blue-500/20 shadow-lg">
-              {/* CORRECCIÓN: Usamos <Image /> de Next.js */}
-              <Image
+              <img
                 src="/images/iconopezcode.svg"
                 alt="Pezcode - Plataforma de Acuariofilia Inteligente"
                 width={40}
                 height={40}
                 className="object-contain"
-                priority // Carga prioritaria para el logo (LCP)
-                unoptimized
+                loading="eager"
               />
             </div>
             <span className="text-2xl font-black text-[#1e3a8a] tracking-tight">Pezcode</span>
