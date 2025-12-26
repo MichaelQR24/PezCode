@@ -50,6 +50,7 @@ const Navbar = () => {
                 height={40}
                 className="object-contain"
                 loading="eager"
+                fetchPriority="high"
               />
             </div>
             <span className="text-2xl font-black text-[#1e3a8a] tracking-tight">Pezcode</span>

@@ -38,8 +38,15 @@ const WaterBackground = () => {
                 </div>
             ))}
 
-            {/* Caustics effect overlay */}
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/aqua.png')] opacity-10 mix-blend-overlay"></div>
+            {/* Caustics effect overlay - Usando gradientes CSS en lugar de imagen externa para evitar 404 y mejorar carga */}
+            <div className="absolute inset-0 opacity-20 mix-blend-overlay"
+                style={{
+                    backgroundImage: `radial-gradient(circle at 20% 30%, white 0%, transparent 5%), 
+                                      radial-gradient(circle at 70% 60%, white 0%, transparent 8%),
+                                      radial-gradient(circle at 40% 80%, white 0%, transparent 6%)`,
+                    filter: 'blur(40px)'
+                }}>
+            </div>
         </div>
     );
 };
