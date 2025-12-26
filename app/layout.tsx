@@ -23,6 +23,11 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.pezcode.me'),
   title: "Pezcode - Acuariofilia Inteligente",
   description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
+  keywords: ["acuariofilia", "peces de agua dulce", "atlas de peces", "calculadoras de acuario", "cuidados de peces", "pezcode", "acuarios"],
+  authors: [{ name: "M.M" }],
+  alternates: {
+    canonical: 'https://www.pezcode.me',
+  },
   icons: {
     icon: '/images/iconopezcodeicon.ico',
     shortcut: '/images/iconopezcodeicon.ico',
