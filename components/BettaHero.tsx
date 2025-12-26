@@ -1,9 +1,9 @@
 'use client';
 
 export default function BettaHero() {
-    // Usamos etiquetas <img> estándar para máxima compatibilidad en exportación estática
-    const bettaImgUrl = "https://res.cloudinary.com/duzblxx5e/image/upload/v1735161352/pezbetta_lbekg6.png";
-    const blurredBgUrl = "https://res.cloudinary.com/duzblxx5e/image/upload/e_blur:1000,q_1,w_10/v1735161352/pezbetta_lbekg6.png";
+    // Usamos el ID de imagen oficial de la base de datos (fishData.ts)
+    const bettaImgUrl = "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706766/pezbetta_blvsvx.png";
+    const blurredBgUrl = "https://res.cloudinary.com/duzblxx5e/image/upload/e_blur:1000,q_1,w_10/v1766706766/pezbetta_blvsvx.png";
 
     return (
         <div className="relative w-full h-[300px] sm:h-[400px] md:h-full flex items-center justify-center p-4">

@@ -113,7 +113,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="w-full md:w-1/2 bg-slate-900/5 flex items-center justify-center relative min-h-[400px] md:min-h-auto overflow-hidden rounded-3xl md:rounded-r-3xl">
+          <div className="w-full md:w-1/2 bg-slate-900/5 flex items-center justify-center relative min-h-[450px] md:min-h-[600px] overflow-hidden rounded-3xl md:rounded-r-3xl">
             <BettaHero />
 
             <div className="absolute top-6 right-6 glass px-5 py-2.5 rounded-2xl text-slate-800 text-sm font-bold shadow-xl flex items-center gap-2 z-20">
