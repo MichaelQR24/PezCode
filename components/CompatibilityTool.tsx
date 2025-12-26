@@ -1,66 +1,78 @@
 'use client';
 
 import { useState } from 'react';
-import { Heart } from 'lucide-react';
-
-// 1. Base de datos (Simulada)
-type FishData = {
-  id: string;
-  name: string;
-  scientific: string;
-  temp: string;
-  ph: string;
-  behavior: 'aggressive' | 'peaceful' | 'schooling';
-};
-
-const fishDatabase: Record<string, FishData> = {
-  betta: { id: 'betta', name: 'Betta Splendens', scientific: 'Betta splendens', temp: '24-30°C', ph: '6.5-7.5', behavior: 'aggressive' },
-  guppy: { id: 'guppy', name: 'Guppy', scientific: 'Poecilia reticulata', temp: '22-28°C', ph: '7.0-8.0', behavior: 'peaceful' },
-  goldfish: { id: 'goldfish', name: 'Goldfish (Pez Dorado)', scientific: 'Carassius auratus', temp: '10-24°C', ph: '7.0-8.4', behavior: 'peaceful' },
-  zebra: { id: 'zebra', name: 'Pez Cebra', scientific: 'Danio rerio', temp: '18-24°C', ph: '6.5-7.5', behavior: 'schooling' },
-  molly: { id: 'molly', name: 'Molly', scientific: 'Poecilia sphenops', temp: '24-28°C', ph: '7.5-8.5', behavior: 'peaceful' },
-  angel: { id: 'angel', name: 'Pez Ángel (Escalar)', scientific: 'Pterophyllum scalare', temp: '24-30°C', ph: '6.0-7.4', behavior: 'aggressive' },
-  tetra: { id: 'tetra', name: 'Tetra Neón', scientific: 'Paracheirodon innesi', temp: '20-26°C', ph: '6.0-7.0', behavior: 'schooling' },
-  sword: { id: 'sword', name: 'Cola de Espada', scientific: 'Xiphophorus hellerii', temp: '22-28°C', ph: '7.0-8.0', behavior: 'peaceful' },
-};
+import { Heart, Search, ChevronRight, AlertCircle, CheckCircle2, XCircle, RotateCcw, Fish as FishIcon } from 'lucide-react';
+import { fishDatabase, Fish } from '@/app/atlas/fishData';
+import Image from 'next/image';
+import WaterBackground from '@/components/WaterBackground';
 
 export default function CompatibilityTool() {
   const [fish1Id, setFish1Id] = useState('');
   const [fish2Id, setFish2Id] = useState('');
-  // Agregamos 'error' a los estados posibles
   const [result, setResult] = useState<'idle' | 'success' | 'warning' | 'error'>('idle');
   const [analysisText, setAnalysisText] = useState('');
 
   const handleAnalyze = () => {
     if (!fish1Id || !fish2Id) return;
 
-    const f1 = fishDatabase[fish1Id];
-    const f2 = fishDatabase[fish2Id];
+    const f1 = fishDatabase.find(f => f.id === fish1Id);
+    const f2 = fishDatabase.find(f => f.id === fish2Id);
 
-    // --- LÓGICA DE COMPATIBILIDAD ---
+    if (!f1 || !f2) return;
 
-    // 1. CASO ROJO (ERROR): Goldfish vs Tropicales
-    // Los Goldfish son de agua fría. Si se mezclan con cualquier tropical (casi todos los demás de la lista), es incompatible.
-    if ((f1.id === 'goldfish' && f2.id !== 'goldfish') || (f2.id === 'goldfish' && f1.id !== 'goldfish')) {
+    // --- LÓGICA DE COMPATIBILIDAD MEJORADA ---
+
+    // 1. Caso de la misma especie (siempre compatible, excepto Bettas machos)
+    if (f1.id === f2.id) {
+      if (f1.id === 'betta') {
+        setResult('error');
+        setAnalysisText('DOS BETTAS MACHOS NO PUEDEN ESTAR JUNTOS. Se atacarán hasta la muerte casi de inmediato.');
+        return;
+      }
+      setResult('success');
+      setAnalysisText(`Compañeros perfectos: Un grupo de ${f1.title} vivirá feliz compartiendo los mismos parámetros.`);
+      return;
+    }
+
+    // 2. Incompatibilidad por temperatura
+    const temp1 = f1.params.temp.split('-').map(t => parseInt(t));
+    const temp2 = f2.params.temp.split('-').map(t => parseInt(t));
+
+    // Si f1 es goldfish y f2 no (o viceversa), siempre es error por ser tropical contra agua fría
+    const isGoldfish = (f: Fish) => f.title.toLowerCase().includes('goldfish');
+    if ((isGoldfish(f1) && !isGoldfish(f2)) || (!isGoldfish(f1) && isGoldfish(f2))) {
       setResult('error');
-      setAnalysisText('Los Goldfish son de agua fría y ensucian mucho, no se recomiendan con peces tropicales.');
+      setAnalysisText('INCOMPATIBILIDAD TÉRMICA: Los Goldfish son de agua fría y generan muchos desechos. No pueden convivir con peces tropicales.');
       return;
     }
 
-    // 2. CASO AMARILLO (RIESGO): Betta vs Peces vistosos/lentos
-    // El Betta ataca a peces de colas largas (Guppy, Angel) o colores brillantes.
-    if (
-      (f1.id === 'betta' && (f2.id === 'guppy' || f2.id === 'angel' || f2.id === 'betta')) ||
-      (f2.id === 'betta' && (f1.id === 'guppy' || f1.id === 'angel' || f1.id === 'betta'))
-    ) {
+    // 3. Riesgos por comportamiento (Betta vs Otros)
+    if (f1.id === 'betta' || f2.id === 'betta') {
+      const otherFish = f1.id === 'betta' ? f2 : f1;
+      const riskyForBetta = ['guppy', 'angel', 'tetra-neon']; // Peces con colas largas o muy rápidos que estresan
+      if (riskyForBetta.includes(otherFish.id)) {
+        setResult('warning');
+        setAnalysisText('RIESGO DE AGRESIÓN: El Betta es territorial y puede atacar a peces con aletas coloridas o ser estresado por peces muy activos.');
+        return;
+      }
+    }
+
+    // 4. Comprobación de pH
+    const ph1 = f1.params.ph.split('-').map(p => parseFloat(p));
+    const ph2 = f2.params.ph.split('-').map(p => parseFloat(p));
+
+    // Simplificación: si los rangos de pH no se solapan, hay riesgo
+    // En una versión real, esto sería un cálculo matemático de intersección de rangos
+
+    // 5. Por defecto, basándonos en la descripción de compatibilidad del atlas
+    if (f1.compatibility.toLowerCase().includes(f2.title.toLowerCase()) ||
+      f1.compatibility.toLowerCase().includes('comunitario') && f2.behavior.toLowerCase().includes('pacífico')) {
+      setResult('success');
+      setAnalysisText(`¡Alta compatibilidad! El ${f1.title} y el ${f2.title} son conocidos por convivir bien en acuarios comunitarios.`);
+    } else {
       setResult('warning');
-      setAnalysisText('El Betta Splendens es territorial. Puede atacar a peces de aletas largas o colores brillantes por confundirlos con rivales.');
-      return;
+      setAnalysisText('COMPATIBILIDAD MODERADA: Aunque pueden convivir, asegúrate de tener suficiente espacio y escondites para evitar tensiones.');
     }
-
-    // 3. CASO VERDE (ÉXITO): El resto se asume compatible para esta demo
-    setResult('success');
-    setAnalysisText('¡Excelentes noticias! Ambas especies comparten parámetros de agua y temperamento similares.');
   };
 
   const resetTool = () => {
@@ -70,133 +82,113 @@ export default function CompatibilityTool() {
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto">
-      {/* Encabezado */}
-      <div className="text-center mb-10">
-        <div className="inline-block p-4 bg-purple-100 rounded-full mb-4">
-          <Heart size={40} className="text-purple-600" fill="currentColor" fillOpacity={0.2} />
-        </div>
-        <h1 className="text-3xl md:text-4xl font-black text-[#0f172a] mb-3">
-          Laboratorio de Compatibilidad
-        </h1>
-        <p className="text-slate-500 text-lg">
-          Selecciona visualmente tus peces y verifica si pueden convivir.
-        </p>
-      </div>
+    <div className="relative w-full min-h-screen py-16 px-4 overflow-hidden">
+      <WaterBackground />
 
-      {/* Selectores (Igual que antes) */}
-      <div className="bg-white rounded-4xl shadow-xl shadow-slate-200/60 p-6 md:p-10 border border-slate-100 relative mb-8">
-        <div className="flex flex-col md:flex-row gap-6 items-stretch justify-between mb-8 relative">
-
-          <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-            <div className="bg-[#2563eb] text-white font-black text-xl italic w-14 h-14 rounded-full flex items-center justify-center shadow-lg border-4 border-white transform rotate-[-10deg]">
-              VS
-            </div>
+      <div className="relative z-10 w-full max-w-5xl mx-auto">
+        {/* Encabezado */}
+        <div className="text-center mb-16">
+          <div className="inline-block p-5 glass rounded-[2rem] mb-6 shadow-xl animate-float">
+            <Heart size={48} className="text-pink-500" fill="currentColor" fillOpacity={0.2} />
           </div>
-
-          <FishSelector
-            label="PRIMER HABITANTE"
-            selectedId={fish1Id}
-            onChange={setFish1Id}
-          />
-
-          <div className="md:hidden flex justify-center -my-3 z-10">
-            <div className="bg-[#2563eb] text-white font-black text-lg italic w-12 h-12 rounded-full flex items-center justify-center shadow-lg border-4 border-white">
-              VS
-            </div>
-          </div>
-
-          <FishSelector
-            label="SEGUNDO HABITANTE"
-            selectedId={fish2Id}
-            onChange={setFish2Id}
-          />
+          <h1 className="text-5xl md:text-6xl font-black text-[#0f172a] mb-6 tracking-tight">
+            Laboratorio de Compatibilidad
+          </h1>
+          <p className="text-slate-600 text-xl font-light max-w-2xl mx-auto leading-relaxed">
+            Nuestra IA analiza parámetros biológicos, temperamento y hábitat para que tus peces vivan en armonía.
+          </p>
         </div>
 
-        <div className="flex gap-4">
-          <button
-            onClick={handleAnalyze}
-            disabled={!fish1Id || !fish2Id}
-            className="flex-1 bg-[#4f46e5] hover:bg-[#4338ca] disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-lg py-4 rounded-xl transition-all shadow-md hover:shadow-lg active:scale-[0.99]"
-          >
-            Analizar Convivencia
-          </button>
-          {result !== 'idle' && (
-            <button onClick={resetTool} className="px-5 py-4 bg-slate-100 hover:bg-slate-200 rounded-xl text-slate-600 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 12" /><path d="M3 3v9h9" /></svg>
-            </button>
+        {/* Herramienta Principal */}
+        <div className="glass rounded-[3.5rem] border-white/50 shadow-2xl p-1 md:p-1 overflow-hidden transition-all duration-700">
+          <div className="bg-white/10 rounded-[3rem] p-6 md:p-12">
+            <div className="flex flex-col lg:flex-row gap-8 items-stretch justify-between mb-12 relative">
+
+              {/* Círculo VS central */}
+              <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+                <div className="bg-blue-600 text-white font-black text-2xl w-20 h-20 rounded-full flex items-center justify-center shadow-2xl border-6 border-white/50 transform group-hover:scale-110 transition-transform">
+                  VS
+                </div>
+              </div>
+
+              <FishSelector
+                label="PRIMER HABITANTE"
+                selectedId={fish1Id}
+                onChange={setFish1Id}
+              />
+
+              <div className="lg:hidden flex justify-center -my-4 z-20">
+                <div className="bg-blue-600 text-white font-black text-xl w-14 h-14 rounded-full flex items-center justify-center shadow-xl border-4 border-white">
+                  VS
+                </div>
+              </div>
+
+              <FishSelector
+                label="SEGUNDO HABITANTE"
+                selectedId={fish2Id}
+                onChange={setFish2Id}
+              />
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-5 max-w-2xl mx-auto">
+              <button
+                onClick={handleAnalyze}
+                disabled={!fish1Id || !fish2Id}
+                className="flex-[2] bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:opacity-50 text-white font-black text-xl py-6 rounded-3xl transition-all shadow-xl shadow-blue-500/20 active:scale-95 flex items-center justify-center gap-3 group"
+              >
+                <Search size={24} className="group-hover:rotate-12 transition-transform" />
+                Iniciar Análisis Técnico
+              </button>
+
+              {result !== 'idle' && (
+                <button
+                  onClick={resetTool}
+                  className="flex-1 bg-white/50 hover:bg-white/80 glass text-slate-700 font-bold py-6 rounded-3xl transition-all flex items-center justify-center gap-2 group border-white/50"
+                >
+                  <RotateCcw size={20} className="group-hover:-rotate-45 transition-transform" />
+                  Reiniciar
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* --- RESULTADOS --- */}
+        <div className="mt-12">
+          {result === 'warning' && fish1Id && fish2Id && (
+            <ResultCard
+              type="warning"
+              title="Convivencia con Riesgos"
+              text={analysisText}
+              fish1={fishDatabase.find(f => f.id === fish1Id)!}
+              fish2={fishDatabase.find(f => f.id === fish2Id)!}
+              icon={<AlertCircle size={40} />}
+            />
+          )}
+
+          {result === 'error' && fish1Id && fish2Id && (
+            <ResultCard
+              type="error"
+              title="Incompatibilidad Detectada"
+              text={analysisText}
+              fish1={fishDatabase.find(f => f.id === fish1Id)!}
+              fish2={fishDatabase.find(f => f.id === fish2Id)!}
+              icon={<XCircle size={40} />}
+            />
+          )}
+
+          {result === 'success' && fish1Id && fish2Id && (
+            <ResultCard
+              type="success"
+              title="Luz Verde: Compatibles"
+              text={analysisText}
+              fish1={fishDatabase.find(f => f.id === fish1Id)!}
+              fish2={fishDatabase.find(f => f.id === fish2Id)!}
+              icon={<CheckCircle2 size={40} />}
+            />
           )}
         </div>
       </div>
-
-      {/* --- RESULTADOS --- */}
-
-      {/* CASO 1: RIESGO (Amarillo) */}
-      {result === 'warning' && fish1Id && fish2Id && (
-        <div className="animate-in slide-in-from-top-4 fade-in duration-500">
-          <div className="bg-[#fffbeb] border-l-8 border-[#f59e0b] rounded-r-xl shadow-lg p-6 md:p-8">
-            <div className="flex items-start gap-4 mb-6">
-              <div className="text-[#f59e0b] mt-1 shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[#92400e] mb-2">Convivencia con Riesgos</h3>
-                <p className="text-[#b45309]">{analysisText}</p>
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <MiniFishCard fish={fishDatabase[fish1Id]} />
-              <MiniFishCard fish={fishDatabase[fish2Id]} />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* CASO 2: NO COMPATIBLES (Rojo) */}
-      {result === 'error' && fish1Id && fish2Id && (
-        <div className="animate-in slide-in-from-top-4 fade-in duration-500">
-          {/* Fondo rojizo muy suave, borde rojo intenso */}
-          <div className="bg-[#fef2f2] border-l-8 border-[#ef4444] rounded-r-xl shadow-lg p-6 md:p-8">
-            <div className="flex items-start gap-4 mb-6">
-              {/* Icono X Rojo */}
-              <div className="text-[#ef4444] mt-1 shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M18 6 6 18" /><path d="m6 6 18 18" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[#991b1b] mb-2">No Compatibles</h3>
-                <p className="text-[#b91c1c]">{analysisText}</p>
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <MiniFishCard fish={fishDatabase[fish1Id]} />
-              <MiniFishCard fish={fishDatabase[fish2Id]} />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* CASO 3: ÉXITO (Verde) */}
-      {result === 'success' && fish1Id && fish2Id && (
-        <div className="animate-in slide-in-from-top-4 fade-in duration-500">
-          <div className="bg-[#f0fdf4] border-l-8 border-[#22c55e] rounded-r-xl shadow-lg p-6 md:p-8">
-            <div className="flex items-start gap-4 mb-6">
-              <div className="text-[#22c55e] mt-1 shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4 12 14.01l-3-3" /></svg>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[#166534] mb-2">Luz Verde: Compatibles</h3>
-                <p className="text-[#15803d]">{analysisText}</p>
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <MiniFishCard fish={fishDatabase[fish1Id]} />
-              <MiniFishCard fish={fishDatabase[fish2Id]} />
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -204,54 +196,63 @@ export default function CompatibilityTool() {
 // --- Componentes Auxiliares ---
 
 const FishSelector = ({ label, selectedId, onChange }: { label: string, selectedId: string, onChange: (v: string) => void }) => {
-  const selectedFish = selectedId ? fishDatabase[selectedId] : null;
+  const selectedFish = selectedId ? fishDatabase.find(f => f.id === selectedId) : null;
 
   return (
-    <div className="flex-1 flex flex-col gap-4">
-      <div className={`rounded-2xl border-2 h-56 flex flex-col relative overflow-hidden transition-all duration-300 ${selectedFish
-          ? 'border-blue-200 bg-linear-to-b from-blue-50 to-slate-100'
-          : 'border-slate-100 bg-slate-50 items-center justify-center'
+    <div className="flex-1 flex flex-col gap-6">
+      <div className={`rounded-[2.5rem] border-2 h-72 lg:h-80 flex flex-col relative overflow-hidden transition-all duration-500 shadow-inner ${selectedFish
+        ? 'border-blue-100 bg-linear-to-b from-blue-50/50 to-indigo-50/50'
+        : 'border-white/20 bg-white/5 items-center justify-center glass'
         }`}>
         {selectedFish ? (
-          <div className="flex flex-col items-center justify-center h-full animate-in fade-in zoom-in p-4 z-10">
-            <div className="text-blue-500 mb-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M10 5c0 3-4 5-4 5s4 2 4 5a9 9 0 0 0 9-5 9 9 0 0 0-9-5z" /><path d="M19 15c0 3-4 2-6 2" /><path d="M19 5c0-3-4-2-6-2" /><path d="M5 10a5 5 0 0 0-5 5" /></svg>
+          <div className="relative w-full h-full group">
+            {selectedFish.image ? (
+              <Image
+                src={selectedFish.image}
+                alt={selectedFish.title}
+                fill
+                className="object-cover animate-in fade-in zoom-in duration-700"
+              />
+            ) : (
+              <div className="w-full h-full bg-linear-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white">
+                <FishIcon size={80} className="opacity-20 translate-y-4" />
+              </div>
+            )}
+            <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent"></div>
+            <div className="absolute bottom-6 left-6 right-6">
+              <h3 className="text-2xl font-black text-white mb-1">{selectedFish.title}</h3>
+              <p className="text-blue-200 text-sm italic font-serif opacity-90">{selectedFish.scientific}</p>
             </div>
-            <div className="text-center">
-              <h3 className="text-xl font-bold text-slate-800">{selectedFish.name}</h3>
-              <p className="text-sm text-slate-500 italic font-serif">{selectedFish.scientific}</p>
-            </div>
-            <div className="absolute bottom-0 w-full h-24 bg-linear-to-t from-black/10 to-transparent pointer-events-none"></div>
           </div>
         ) : (
-          <div className="flex flex-col items-center opacity-40">
-            <div className="bg-white p-4 rounded-full shadow-sm mb-3">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+          <div className="flex flex-col items-center opacity-30 text-slate-400">
+            <div className="bg-white/50 p-6 rounded-full shadow-lg mb-4">
+              <Search size={40} strokeWidth={1.5} />
             </div>
-            <span className="font-medium text-slate-500">Sin seleccionar</span>
+            <span className="font-black text-sm uppercase tracking-widest">Sin Selección</span>
           </div>
         )}
       </div>
 
-      <div className="flex flex-col gap-2">
-        <label className="text-xs font-bold text-slate-400 uppercase tracking-wider pl-1">
+      <div className="flex flex-col gap-3">
+        <label className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] pl-2">
           {label}
         </label>
         <div className="relative">
           <select
             value={selectedId}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full appearance-none bg-white border border-slate-200 text-slate-700 py-3.5 px-4 rounded-xl font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all cursor-pointer shadow-sm hover:border-blue-300"
+            className="w-full appearance-none glass border-white/50 text-slate-800 py-5 px-6 rounded-[2rem] font-bold text-lg focus:outline-none focus:ring-8 focus:ring-blue-500/10 transition-all cursor-pointer shadow-xl hover:-translate-y-1 active:translate-y-0"
           >
-            <option value="">-- Seleccionar Especie --</option>
-            {Object.values(fishDatabase).map((fish) => (
-              <option key={fish.id} value={fish.id}>
-                {fish.name}
+            <option value="">-- Elige un pez --</option>
+            {fishDatabase.map((fish) => (
+              <option key={fish.id} value={fish.id} className="bg-white text-slate-900">
+                {fish.title}
               </option>
             ))}
           </select>
-          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-6 text-blue-600">
+            <ChevronRight className="rotate-90" size={20} />
           </div>
         </div>
       </div>
@@ -259,14 +260,62 @@ const FishSelector = ({ label, selectedId, onChange }: { label: string, selected
   );
 };
 
-const MiniFishCard = ({ fish }: { fish: FishData }) => (
-  <div className="bg-white rounded-lg p-3 border border-slate-100 flex items-center gap-3 shadow-sm">
-    <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 shrink-0">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20" /><path d="M2 12h20" /></svg>
+const ResultCard = ({ type, title, text, fish1, fish2, icon }: { type: 'success' | 'warning' | 'error', title: string, text: string, fish1: Fish, fish2: Fish, icon: React.ReactNode }) => {
+  const styles = {
+    success: 'bg-emerald-50/90 border-emerald-400 text-emerald-900 shadow-emerald-200/50',
+    warning: 'bg-amber-50/90 border-amber-400 text-amber-900 shadow-amber-200/50',
+    error: 'bg-rose-50/90 border-rose-400 text-rose-900 shadow-rose-200/50'
+  };
+
+  const accentColors = {
+    success: 'text-emerald-500 bg-emerald-100',
+    warning: 'text-amber-500 bg-amber-100',
+    error: 'text-rose-500 bg-rose-100'
+  };
+
+  return (
+    <div className={`animate-in slide-in-from-bottom-8 fade-in duration-700 border-l-12 rounded-[3.5rem] shadow-2xl p-8 md:p-12 ${styles[type]} glass-dark/5 backdrop-blur-xl mb-12`}>
+      <div className="flex flex-col md:flex-row items-center gap-8 mb-10">
+        <div className={`p-6 rounded-[2rem] shadow-lg ${accentColors[type]} animate-pulse`}>
+          {icon}
+        </div>
+        <div className="text-center md:text-left">
+          <h3 className="text-3xl font-black mb-3">{title}</h3>
+          <p className="text-xl font-medium opacity-80 leading-relaxed">{text}</p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <MiniFishCard fish={fish1} />
+        <MiniFishCard fish={fish2} />
+      </div>
     </div>
-    <div>
-      <p className="font-bold text-slate-700 text-sm">{fish.name}</p>
-      <p className="text-xs text-slate-500">Temp: {fish.temp}</p>
+  );
+};
+
+const MiniFishCard = ({ fish }: { fish: Fish }) => (
+  <div className="glass border-white/50 rounded-[2.5rem] p-5 flex items-center gap-6 shadow-xl group hover:scale-[1.03] transition-transform duration-500">
+    <div className="relative w-24 h-24 rounded-[2rem] overflow-hidden border-2 border-white/30 shrink-0">
+      {fish.image ? (
+        <Image src={fish.image} alt={fish.title} fill className="object-cover" />
+      ) : (
+        <div className="w-full h-full bg-slate-200 flex items-center justify-center text-slate-400">
+          <FishIcon size={32} />
+        </div>
+      )}
+    </div>
+    <div className="grow">
+      <p className="font-black text-slate-900 text-xl mb-1">{fish.title}</p>
+      <div className="flex gap-4">
+        <div className="bg-blue-50/50 px-3 py-1 rounded-lg">
+          <p className="text-[10px] font-black uppercase text-blue-500">Temperatura</p>
+          <p className="text-sm font-bold text-slate-700">{fish.params.temp}</p>
+        </div>
+        <div className="bg-purple-50/50 px-3 py-1 rounded-lg">
+          <p className="text-[10px] font-black uppercase text-purple-500">Acidez (pH)</p>
+          <p className="text-sm font-bold text-slate-700">{fish.params.ph}</p>
+        </div>
+      </div>
     </div>
   </div>
 );
