@@ -49,6 +49,9 @@ export const metadata: Metadata = {
     title: "Pezcode - Acuariofilia Inteligente",
     description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
   },
+  other: {
+    "google-adsense-account": "ca-pub-3749149522926362",
+  },
 };
 
 export default function RootLayout({
