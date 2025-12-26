@@ -117,10 +117,10 @@ export default function HomePage() {
             {/* Imagen de fondo desenfocada */}
             <div className="absolute inset-0 opacity-20">
               <Image
-                src="https://res.cloudinary.com/duzblxx5e/image/upload/v1766623907/pezbetta_lbekg6.png"
+                src="https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_800,e_blur:2000/v1766623907/pezbetta_lbekg6.png"
                 alt="Fondo Betta"
                 fill
-                className="object-cover blur-2xl scale-125"
+                className="object-cover scale-125"
               />
             </div>
 
@@ -128,7 +128,7 @@ export default function HomePage() {
             <div className="relative z-10 w-full h-full p-12 flex items-center justify-center">
               <div className="relative w-full aspect-square max-w-[500px] animate-float">
                 <Image
-                  src="https://res.cloudinary.com/duzblxx5e/image/upload/v1766623907/pezbetta_lbekg6.png"
+                  src="https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_1000/v1766623907/pezbetta_lbekg6.png"
                   alt="Pez Betta Profesional"
                   fill
                   className="object-contain drop-shadow-[0_20px_80px_rgba(34,211,238,0.4)] transition-transform duration-700"
