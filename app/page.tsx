@@ -101,7 +101,7 @@ export default function HomePage() {
               Descubre la majestuosidad de uno de los peces más <span className="text-blue-600 font-bold italic">icónicos</span> del mundo. Aprende por qué su cuidado va más allá de un simple recipiente.
             </p>
 
-            <Link href="/aprende/pez-betta" className="inline-flex items-center bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-slate-800 transition-all group shadow-xl">
+            <Link href="/atlas/betta" className="inline-flex items-center bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-slate-800 transition-all group shadow-xl">
               Ver Ficha Técnica
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
