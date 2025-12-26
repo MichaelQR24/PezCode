@@ -1,40 +1,29 @@
 'use client';
 
-import Image from 'next/image';
-
 export default function BettaHero() {
-    // Usamos URLs directas de Cloudinary para evitar conflictos con el cargador global de Next.js
-    // pero manteniendo la optimización de peso.
-    const bettaBaseUrl = "https://res.cloudinary.com/duzblxx5e/image/upload";
-    const bettaImgId = "v1735161352/pezbetta_lbekg6.png";
-    const optimizedSrc = `${bettaBaseUrl}/f_auto,q_auto,w_800/${bettaImgId}`;
-    const backgroundSrc = `${bettaBaseUrl}/f_auto,q_auto,w_400,e_blur:1000/${bettaImgId}`;
+    // Usamos etiquetas <img> estándar para máxima compatibilidad en exportación estática
+    const bettaImgUrl = "https://res.cloudinary.com/duzblxx5e/image/upload/v1735161352/pezbetta_lbekg6.png";
+    const blurredBgUrl = "https://res.cloudinary.com/duzblxx5e/image/upload/e_blur:1000,q_1,w_10/v1735161352/pezbetta_lbekg6.png";
 
     return (
-        <div className="relative w-full min-h-[400px] md:min-h-[500px] lg:min-h-[600px] flex items-center justify-center p-4">
-            {/* Imagen de fondo desenfocada */}
-            <div className="absolute inset-0 opacity-20">
-                <Image
-                    src={backgroundSrc}
-                    alt="Fondo Betta"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover scale-125 opacity-20 brightness-110"
-                    unoptimized
+        <div className="relative w-full h-[300px] sm:h-[400px] md:h-full flex items-center justify-center p-4">
+            {/* Imagen de fondo desenfocada (Placeholder/Efecto) */}
+            <div className="absolute inset-0 overflow-hidden">
+                <img
+                    src={blurredBgUrl}
+                    alt=""
+                    className="w-full h-full object-cover scale-150 opacity-20 brightness-110 blur-xl"
                 />
             </div>
 
             {/* Imagen principal flotante */}
-            <div className="relative z-10 w-full h-full p-6 md:p-12 flex items-center justify-center">
-                <div className="relative w-full aspect-square max-w-[500px] animate-float">
-                    <Image
-                        src={optimizedSrc}
+            <div className="relative z-10 w-full h-full p-4 flex items-center justify-center">
+                <div className="relative w-full max-w-[450px] aspect-square flex items-center justify-center animate-float">
+                    <img
+                        src={bettaImgUrl}
                         alt="Pez Betta Profesional"
-                        fill
-                        sizes="(max-width: 768px) 300px, 500px"
-                        className="object-contain drop-shadow-[0_20px_80px_rgba(34,211,238,0.4)] transition-transform duration-700"
-                        priority
-                        unoptimized
+                        className="w-full h-full object-contain drop-shadow-[0_20px_80px_rgba(34,211,238,0.4)] transition-transform duration-700"
+                        loading="eager"
                     />
                 </div>
             </div>
