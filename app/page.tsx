@@ -1,10 +1,9 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import WaterBackground from '@/components/WaterBackground';
 import WaveSeparator from '@/components/WaveSeparator';
-import cloudinaryLoader from '@/lib/cloudinaryLoader';
+import BettaHero from '@/components/BettaHero';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.pezcode.me'),
@@ -114,33 +113,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="w-full md:w-1/2 bg-slate-900/5 flex items-center justify-center relative min-h-87.5 md:min-h-auto overflow-hidden">
-            {/* Imagen de fondo desenfocada */}
-            <div className="absolute inset-0 opacity-20">
-              <Image
-                src="v1766623907/pezbetta_lbekg6.png"
-                alt="Fondo Betta"
-                loader={cloudinaryLoader}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover scale-125 opacity-20 brightness-110"
-              />
-            </div>
-
-            {/* Imagen principal flotante */}
-            <div className="relative z-10 w-full h-full p-12 flex items-center justify-center">
-              <div className="relative w-full aspect-square max-w-[500px] animate-float">
-                <Image
-                  src="v1766623907/pezbetta_lbekg6.png"
-                  alt="Pez Betta Profesional"
-                  loader={cloudinaryLoader}
-                  fill
-                  sizes="(max-width: 768px) 300px, 500px"
-                  className="object-contain drop-shadow-[0_20px_80px_rgba(34,211,238,0.4)] transition-transform duration-700"
-                  priority
-                />
-              </div>
-            </div>
+          <div className="w-full md:w-1/2 bg-slate-900/5 flex items-center justify-center relative min-h-[400px] md:min-h-auto overflow-hidden rounded-3xl md:rounded-r-3xl">
+            <BettaHero />
 
             <div className="absolute top-6 right-6 glass px-5 py-2.5 rounded-2xl text-slate-800 text-sm font-bold shadow-xl flex items-center gap-2 z-20">
               <div className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></div>

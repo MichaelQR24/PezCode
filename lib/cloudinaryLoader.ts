@@ -8,7 +8,7 @@ export default function cloudinaryLoader({
     quality?: number;
 }) {
     // Si la imagen es local (empieza con /) o es una URL completa, no usar Cloudinary
-    if (src.startsWith('/') || src.startsWith('http')) {
+    if (src.startsWith('/') || src.startsWith('http') || src.startsWith('data:')) {
         return src;
     }
 
