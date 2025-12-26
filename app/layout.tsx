@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import GoogleAdSense from "@/components/GoogleAdSense";
 import GoogleAnalyticsScript from "@/components/GoogleAnalyticsScript";
 import OrganizationSchema from "@/components/OrganizationSchema";
+import WebSiteSchema from "@/components/WebSiteSchema";
 import CookieBanner from "@/components/CookieBanner";
 import Link from "next/link";
 import "./globals.css";
@@ -72,6 +73,7 @@ export default function RootLayout({
         <GoogleAdSense />
         <GoogleAnalyticsScript />
         <OrganizationSchema />
+        <WebSiteSchema />
         <CookieBanner />
         <Navbar />
 
