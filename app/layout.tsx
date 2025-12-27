@@ -77,12 +77,12 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fundingchoicesmessages.google.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
+        <GoogleAnalyticsScript />
+        <GoogleAdSense />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900`}
       >
-        <GoogleAdSense />
-        <GoogleAnalyticsScript />
         <OrganizationSchema />
         <WebSiteSchema />
         <CookieBanner />
