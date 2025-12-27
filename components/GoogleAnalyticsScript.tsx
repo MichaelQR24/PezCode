@@ -8,9 +8,11 @@ const GoogleAnalyticsScript = () => {
     <>
       <script
         async
+        data-cfasync="false"
         src="https://www.googletagmanager.com/gtag/js?id=G-F3C6E8XRP0"
       ></script>
       <script
+        data-cfasync="false"
         dangerouslySetInnerHTML={{
           __html: `
             window.dataLayer = window.dataLayer || [];
