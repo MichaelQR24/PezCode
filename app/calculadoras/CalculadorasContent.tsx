@@ -200,47 +200,61 @@ export default function CalculadorasContent() {
                 <div className="bg-blue-100 p-3 rounded-full">
                   <GraduationCap className="text-blue-600" size={28} />
                 </div>
-                <h2 className="text-2xl font-extrabold text-slate-900">La ciencia detrás del cálculo de volumen</h2>
+                <h2 className="text-2xl font-extrabold text-slate-900">Guía: Cómo calcular los litros de una pecera</h2>
               </div>
 
-              <div className="prose prose-blue max-w-none text-slate-600">
-                <h3 className="text-lg font-bold text-slate-800 flex items-center mb-3">
-                  <FlaskConical className="mr-2 text-purple-500" size={20} />
-                  Volumen Bruto vs. Neto: La realidad biológica
-                </h3>
-                <p className="mb-4 leading-relaxed">
-                  Un error común en la acuariofilia es asumir que un tanque de 60x30x30 cm contiene exactamente 54 litros de agua.
-                  Este es el <strong>volumen bruto</strong>.
-                  Sin embargo, según el <strong>Principio de Arquímedes</strong>, cada objeto sumergido (rocas, sustrato, filtros, decoración) desplaza un volumen de agua equivalente.
-                </p>
-                <p className="mb-6 leading-relaxed">
-                  En la práctica, el <strong>volumen neto</strong> real disponible para tus peces suele ser un <strong>15-20% menor</strong> que el cálculo matemático puro.
-                </p>
-
-                <h3 className="text-lg font-bold text-slate-800 mt-6 mb-3">La Matemática del Ecosistema</h3>
-                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 font-mono text-center text-slate-700 font-bold my-4 shadow-inner">
-                  (Largo × Ancho × Alto) ÷ 1000 = Litros
+              <div className="prose prose-blue max-w-none text-slate-600 space-y-6">
+                <div>
+                  <h3 className="text-lg font-bold text-slate-800 flex items-center mb-3">
+                    <FlaskConical className="mr-2 text-purple-500" size={20} />
+                    1. La fórmula del volumen bruto
+                  </h3>
+                  <p className="leading-relaxed">
+                    Para saber cuántos litros tiene tu acuario de forma rápida, debes medir el largo, ancho y alto en centímetros. La fórmula matemática es sencilla:
+                    <span className="block bg-slate-100 p-3 rounded-lg font-mono text-center my-2 border border-slate-200">
+                      (Largo × Ancho × Alto) ÷ 1000 = Litros Brutos
+                    </span>
+                  </p>
                 </div>
-                <p className="mb-6 leading-relaxed">
-                  Esta fórmula convierte centímetros cúbicos (cm³) a litros. La precisión es vital: medicar un acuario basándose en el volumen bruto en lugar del neto puede llevar a una <strong>sobredosis</strong> fatal para especies sensibles.
-                </p>
 
-                <div className="bg-blue-50 p-6 rounded-xl border border-blue-100 mt-6">
-                  <h4 className="font-bold text-blue-900 mb-3 text-lg">¿Por qué usar la calculadora de PezCode?</h4>
-                  <ul className="space-y-2 text-sm text-blue-800">
-                    <li className="flex items-start">
-                      <span className="mr-2 text-blue-500">•</span>
-                      <span><strong>Medicación exacta:</strong> Evita intoxicaciones por fármacos.</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="mr-2 text-blue-500">•</span>
-                      <span><strong>Carga biológica:</strong> Calcula la cantidad real de peces que tu filtro puede soportar.</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="mr-2 text-blue-500">•</span>
-                      <span><strong>Abonado preciso:</strong> Vital para acuarios plantados de alto rendimiento (High Tech).</span>
-                    </li>
+                <div>
+                  <h3 className="text-lg font-bold text-slate-800 mb-3">2. ¿Por qué el litraje neto es más importante?</h3>
+                  <p className="leading-relaxed">
+                    El <strong>volumen bruto</strong> es el espacio total del cristal, pero tus peces no nadan en cristal. El <strong>volumen neto</strong> es el agua real tras descontar:
+                  </p>
+                  <ul className="list-disc pl-5 space-y-1">
+                    <li>Grosor del vidrio (generalmente resta 1-2 litros).</li>
+                    <li>Sustrato y grava (pueden ocupar hasta el 15% del volumen).</li>
+                    <li>Rocas, troncos y filtros.</li>
                   </ul>
+                  <p className="mt-2 italic">Nuestra calculadora te ayuda a estimar estas variables automáticamente.</p>
+                </div>
+
+                <div className="bg-blue-50 p-6 rounded-xl border border-blue-100 mt-6 shadow-sm">
+                  <h3 className="font-bold text-blue-900 mb-4 text-xl">Preguntas Frecuentes (FAQ)</h3>
+                  <div className="space-y-4">
+                    <details className="group border-b border-blue-200 pb-3">
+                      <summary className="font-bold cursor-pointer list-none flex justify-between items-center text-blue-800">
+                        ¿Cómo calculo el peso total del acuario lleno?
+                        <span className="group-open:rotate-180 transition-transform">▼</span>
+                      </summary>
+                      <p className="text-sm mt-2 text-blue-700">Multiplica los litros totales por 1.1 o 1.2 (considerando el peso del vidrio y la grava). Por ejemplo, un acuario de 100L pesará aproximadamente entre 110kg y 125kg.</p>
+                    </details>
+                    <details className="group border-b border-blue-200 pb-3">
+                      <summary className="font-bold cursor-pointer list-none flex justify-between items-center text-blue-800">
+                        ¿Cuánta grava necesito por litro?
+                        <span className="group-open:rotate-180 transition-transform">▼</span>
+                      </summary>
+                      <p className="text-sm mt-2 text-blue-700">Normalmente se recomienda una capa de 3 a 5 cm. Nuestra calculadora estima el peso en kg basándose en el área de la base para que no compres de más.</p>
+                    </details>
+                    <details className="group">
+                      <summary className="font-bold cursor-pointer list-none flex justify-between items-center text-blue-800">
+                        ¿Qué potencia de calentador es ideal?
+                        <span className="group-open:rotate-180 transition-transform">▼</span>
+                      </summary>
+                      <p className="text-sm mt-2 text-blue-700">La regla estándar es 1 vatio (W) por cada litro de agua. Si vives en un lugar muy frío, podrías necesitar 1.5W por litro.</p>
+                    </details>
+                  </div>
                 </div>
               </div>
             </div>

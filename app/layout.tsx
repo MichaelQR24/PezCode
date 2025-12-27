@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     siteName: 'Pezcode',
     images: [
       {
-        url: '/images/pezcode-preview.jpg',
+        url: '/pezcode_banner.png',
         width: 1200,
         height: 630,
         alt: 'Pezcode - Plataforma de Acuariofilia Inteligente',
