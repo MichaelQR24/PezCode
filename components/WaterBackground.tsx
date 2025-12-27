@@ -38,15 +38,20 @@ const WaterBackground = () => {
                 </div>
             ))}
 
-            {/* Caustics effect overlay - Usando gradientes CSS en lugar de imagen externa para evitar 404 y mejorar carga */}
-            <div className="absolute inset-0 opacity-20 mix-blend-overlay"
+            {/* Caustics effect overlay - Liquid UI 2.0 */}
+            <div className="absolute inset-[-50%] opacity-25 mix-blend-screen pointer-events-none"
                 style={{
-                    backgroundImage: `radial-gradient(circle at 20% 30%, white 0%, transparent 5%), 
-                                      radial-gradient(circle at 70% 60%, white 0%, transparent 8%),
-                                      radial-gradient(circle at 40% 80%, white 0%, transparent 6%)`,
-                    filter: 'blur(40px)'
+                    backgroundImage: `radial-gradient(circle at 30% 20%, white 0%, transparent 4%),
+                                      radial-gradient(circle at 60% 50%, white 0%, transparent 6%),
+                                      radial-gradient(circle at 20% 80%, white 0%, transparent 5%),
+                                      radial-gradient(circle at 80% 90%, white 0%, transparent 4%)`,
+                    filter: 'blur(30px)',
+                    animation: 'caustics 25s ease-in-out infinite'
                 }}>
             </div>
+
+            {/* Subtle blue depth gradient */}
+            <div className="absolute inset-0 bg-linear-to-b from-transparent via-blue-500/5 to-transparent"></div>
         </div>
     );
 };

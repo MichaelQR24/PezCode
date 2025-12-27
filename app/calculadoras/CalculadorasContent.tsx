@@ -92,27 +92,27 @@ export default function CalculadorasContent() {
     <div className="max-w-5xl mx-auto">
 
       {/* --- TABS --- */}
-      <div className="flex flex-wrap justify-center gap-4 mb-12">
+      <div className="flex flex-wrap justify-center gap-6 mb-16">
         <button
           onClick={() => setActiveTab('volumen')}
-          className={`flex items-center gap-2 px-6 py-3 rounded-full font-bold transition-all ${activeTab === 'volumen'
-            ? 'bg-[#2563eb] text-white shadow-lg shadow-blue-200 scale-105'
-            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+          className={`flex items-center gap-4 px-10 py-5 rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] transition-all duration-500 shadow-2xl ${activeTab === 'volumen'
+            ? 'bg-blue-600 text-white shadow-blue-500/40 scale-105 border-b-4 border-blue-800'
+            : 'glass text-slate-500 border-white/40 hover:bg-white/60 hover:-translate-y-1'
             }`}
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
-          Volumen del Tanque
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+          Capacidad Técnica
         </button>
 
         <button
           onClick={() => setActiveTab('co2')}
-          className={`flex items-center gap-2 px-6 py-3 rounded-full font-bold transition-all ${activeTab === 'co2'
-            ? 'bg-[#16a34a] text-white shadow-lg shadow-green-200 scale-105'
-            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+          className={`flex items-center gap-4 px-10 py-5 rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] transition-all duration-500 shadow-2xl ${activeTab === 'co2'
+            ? 'bg-emerald-600 text-white shadow-emerald-500/40 scale-105 border-b-4 border-emerald-800'
+            : 'glass text-slate-500 border-white/40 hover:bg-white/60 hover:-translate-y-1'
             }`}
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-          Nivel de CO2
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          Ecosistema CO2
         </button>
       </div>
 
@@ -129,22 +129,31 @@ export default function CalculadorasContent() {
             </h2>
 
             {/* Diagrama SVG */}
-            <div className="bg-slate-50 rounded-2xl p-8 mb-8 flex justify-center items-center h-64 border border-slate-100">
-              <svg width="300" height="200" viewBox="0 0 300 200" className="drop-shadow-sm">
+            <div className="glass rounded-[2.5rem] p-10 mb-10 flex justify-center items-center h-72 border-white/60 relative overflow-hidden shadow-inner">
+              {/* Depth light effect */}
+              <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-blue-400/50 to-transparent"></div>
+
+              <svg width="300" height="200" viewBox="0 0 300 200" className="drop-shadow-2xl relative z-10 transition-transform duration-700 hover:scale-110">
                 <path d="M100 60 L200 60 L200 140 L100 140 Z" fill="none" stroke="#cbd5e1" strokeWidth="1" strokeDasharray="4" />
                 <path d="M100 60 L140 30" fill="none" stroke="#cbd5e1" strokeWidth="1" strokeDasharray="4" />
                 <path d="M200 60 L240 30" fill="none" stroke="#cbd5e1" strokeWidth="1" strokeDasharray="4" />
-                <rect x="80" y="70" width="140" height="90" fill="#dbeafe" stroke="#3b82f6" strokeWidth="2" fillOpacity="0.5" />
-                <path d="M80 70 L130 40 L270 40 L220 70 Z" fill="#eff6ff" stroke="#3b82f6" strokeWidth="2" />
-                <path d="M220 70 L220 160" stroke="#3b82f6" strokeWidth="2" />
-                <path d="M220 160 L270 130 L270 40" stroke="#3b82f6" strokeWidth="2" fill="none" />
-                <line x1="60" y1="70" x2="60" y2="160" stroke="#1e3a8a" strokeWidth="2" markerEnd="url(#arrowhead)" />
-                <text x="35" y="120" fill="#1e3a8a" fontSize="12" fontWeight="bold">Alto</text>
-                <line x1="80" y1="180" x2="220" y2="180" stroke="#ef4444" strokeWidth="2" markerEnd="url(#arrowhead)" />
-                <text x="135" y="195" fill="#ef4444" fontSize="12" fontWeight="bold">Largo</text>
-                <line x1="230" y1="160" x2="280" y2="130" stroke="#16a34a" strokeWidth="2" markerEnd="url(#arrowhead)" />
-                <text x="250" y="175" fill="#16a34a" fontSize="12" fontWeight="bold">Ancho</text>
-                <defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b" /></marker></defs>
+                <rect x="80" y="70" width="140" height="90" fill="url(#liquidGradient)" stroke="#3b82f6" strokeWidth="2.5" />
+                <path d="M80 70 L130 40 L270 40 L220 70 Z" fill="#eff6ff" stroke="#3b82f6" strokeWidth="2.5" />
+                <path d="M220 70 L220 160" stroke="#3b82f6" strokeWidth="2.5" />
+                <path d="M220 160 L270 130 L270 40" stroke="#3b82f6" strokeWidth="2.5" fill="none" />
+                <line x1="60" y1="70" x2="60" y2="160" stroke="#1e3a8a" strokeWidth="2.5" markerEnd="url(#arrowhead)" />
+                <text x="35" y="120" fill="#1e3a8a" fontSize="11" fontWeight="900" className="uppercase tracking-widest">Alto</text>
+                <line x1="80" y1="180" x2="220" y2="180" stroke="#ef4444" strokeWidth="2.5" markerEnd="url(#arrowhead)" />
+                <text x="135" y="195" fill="#ef4444" fontSize="11" fontWeight="900" className="uppercase tracking-widest">Largo</text>
+                <line x1="230" y1="160" x2="280" y2="130" stroke="#16a34a" strokeWidth="2.5" markerEnd="url(#arrowhead)" />
+                <text x="250" y="175" fill="#16a34a" fontSize="11" fontWeight="900" className="uppercase tracking-widest">Ancho</text>
+                <defs>
+                  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b" /></marker>
+                  <linearGradient id="liquidGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#dbeafe" />
+                    <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.4" />
+                  </linearGradient>
+                </defs>
               </svg>
             </div>
 

@@ -38,6 +38,34 @@
       transform: translateX(-50%);
     }
   }
+
+  @keyframes caustics {
+    0% {
+      transform: translate(-10%, -10%) rotate(0deg) scale(1);
+    }
+
+    33% {
+      transform: translate(5%, 5%) rotate(2deg) scale(1.1);
+    }
+
+    66% {
+      transform: translate(-5%, 10%) rotate(-1deg) scale(1.05);
+    }
+
+    100% {
+      transform: translate(-10%, -10%) rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% center;
+    }
+
+    100% {
+      background-position: 200% center;
+    }
+  }
 }
 
 /* Glassmorphism Utility */
