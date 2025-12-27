@@ -4,19 +4,19 @@ export default function OrganizationSchema() {
     const schema = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        '@id': 'https://www.pezcode.me/#organization',
+        '@id': 'https://pezcode.me/#organization',
         'name': 'PezCode',
-        'url': 'https://www.pezcode.me',
+        'url': 'https://pezcode.me',
         'logo': {
             '@type': 'ImageObject',
-            'url': 'https://www.pezcode.me/images/iconopezcodeicon.ico'
+            'url': 'https://pezcode.me/images/iconopezcodeicon.ico'
         },
         'description': 'Plataforma líder en educación acuariófila y cuidado responsable de especies acuáticas.',
         'founder': {
             '@type': 'Person',
             'name': 'Michael Querevalu Ramos',
             'jobTitle': 'Founder & Chief Editor',
-            'url': 'https://www.pezcode.me/sobre-nosotros'
+            'url': 'https://pezcode.me/sobre-nosotros'
         },
         'contactPoint': {
             '@type': 'ContactPoint',

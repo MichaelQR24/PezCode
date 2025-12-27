@@ -1,7 +1,7 @@
 import Script from 'next/script';
 
 export default function WebSiteSchema() {
-    const baseUrl = 'https://www.pezcode.me';
+    const baseUrl = 'https://pezcode.me';
 
     const websiteSchema = {
         '@context': 'https://schema.org',

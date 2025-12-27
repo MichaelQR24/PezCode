@@ -153,19 +153,19 @@ export default function LearnSystem() {
               "author": {
                 "@type": "Person",
                 "name": "Michael Querevalu Ramos",
-                "url": "https://www.pezcode.me/sobre-nosotros"
+                "url": "https://pezcode.me/sobre-nosotros"
               },
               "publisher": {
                 "@type": "Organization",
                 "name": "PezCode",
                 "logo": {
                   "@type": "ImageObject",
-                  "url": "https://www.pezcode.me/images/iconopezcodeicon.ico"
+                  "url": "https://pezcode.me/images/iconopezcodeicon.ico"
                 }
               },
               "mainEntityOfPage": {
                 "@type": "WebPage",
-                "@id": `https://www.pezcode.me/aprende#${activeArticle}`
+                "@id": `https://pezcode.me/aprende#${activeArticle}`
               }
             })}
           </Script>
