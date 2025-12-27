@@ -8,7 +8,7 @@ const GoogleAnalyticsScript = () => {
     <>
       <Script
         strategy="lazyOnload"
-        src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID || 'G-XXXXXXXXXX'}`}
+        src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID || 'G-F3C6E8XRP0'}`}
       />
       <Script
         id="gtag-init"
@@ -18,7 +18,7 @@ const GoogleAnalyticsScript = () => {
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', '${process.env.NEXT_PUBLIC_GA_ID || 'G-XXXXXXXXXX'}', {
+            gtag('config', '${process.env.NEXT_PUBLIC_GA_ID || 'G-F3C6E8XRP0'}', {
               page_path: window.location.pathname,
             });
           `,
