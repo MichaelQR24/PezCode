@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.me'),
+  metadataBase: new URL('https://pezcode.me'),
   verification: {
     google: 'your-verification-code', // Opcional si lo tienes
   },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   keywords: ["acuariofilia", "peces de agua dulce", "atlas de peces", "calculadoras de acuario", "cuidados de peces", "pezcode", "acuarios"],
   authors: [{ name: "M.M" }],
   alternates: {
-    canonical: 'https://www.pezcode.me',
+    canonical: 'https://pezcode.me',
   },
   icons: {
     icon: '/images/iconopezcodeicon.ico',
