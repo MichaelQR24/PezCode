@@ -1,13 +1,13 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.me'),
+  metadataBase: new URL('https://pezcode.me'),
   title: 'Seguridad y Calidad - Pezcode',
   description: 'Nuestro compromiso con la seguridad, calidad y bienestar animal en la acuariofilia.',
   openGraph: {
     title: 'Seguridad y Calidad - Pezcode',
     description: 'Nuestro compromiso con la seguridad, calidad y bienestar animal en la acuariofilia.',
-    url: 'https://www.pezcode.me/seguridad',
+    url: 'https://pezcode.me/seguridad',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',
@@ -26,7 +26,7 @@ export default function SeguridadCalidad() {
 
       <div className="prose prose-slate max-w-none">
         <p className="text-slate-600 mb-8">
-          En Pezcode, nos comprometemos con la seguridad, calidad y bienestar animal en la acuariofilia. 
+          En Pezcode, nos comprometemos con la seguridad, calidad y bienestar animal en la acuariofilia.
           Nuestro contenido está basado en información científica precisa y prácticas responsables.
         </p>
 
@@ -81,22 +81,22 @@ export default function SeguridadCalidad() {
           <ul className="text-amber-700 space-y-3">
             <li className="flex items-start">
               <span className="text-amber-500 mr-2 font-bold">•</span>
-              <strong>Consulta veterinaria:</strong> Siempre consulte con un veterinario especializado 
+              <strong>Consulta veterinaria:</strong> Siempre consulte con un veterinario especializado
               antes de tomar decisiones sobre la salud de sus peces
             </li>
             <li className="flex items-start">
               <span className="text-amber-500 mr-2 font-bold">•</span>
-              <strong>Observación constante:</strong> Monitoree regularmente el comportamiento 
+              <strong>Observación constante:</strong> Monitoree regularmente el comportamiento
               y apariencia de sus peces
             </li>
             <li className="flex items-start">
               <span className="text-amber-500 mr-2 font-bold">•</span>
-              <strong>Condiciones ambientales:</strong> Mantenga parámetros de agua adecuados 
+              <strong>Condiciones ambientales:</strong> Mantenga parámetros de agua adecuados
               y estables en todo momento
             </li>
             <li className="flex items-start">
               <span className="text-amber-500 mr-2 font-bold">•</span>
-              <strong>Compatibilidad:</strong> Investigue la compatibilidad antes de introducir 
+              <strong>Compatibilidad:</strong> Investigue la compatibilidad antes de introducir
               nuevas especies al acuario
             </li>
           </ul>
@@ -123,7 +123,7 @@ export default function SeguridadCalidad() {
         <div className="bg-slate-50 p-6 rounded-xl border border-slate-200">
           <h2 className="text-xl font-bold text-slate-800 mb-4">Política de Calidad</h2>
           <p className="text-slate-600 mb-4">
-            En Pezcode, nos aseguramos de que toda la información que proporcionamos cumpla 
+            En Pezcode, nos aseguramos de que toda la información que proporcionamos cumpla
             con altos estándares de calidad y precisión. Nuestro proceso incluye:
           </p>
           <ul className="text-slate-600 space-y-2">

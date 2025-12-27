@@ -46,7 +46,7 @@ const jsonLd = {
   },
   "description": "Calculadora precisa para determinar el volumen de agua en acuarios, cantidad de sustrato y potencia de calefacción necesaria.",
   "featureList": "Cálculo de volumen bruto, cálculo de volumen neto, cálculo de sustrato, cálculo de potencia de calentador.",
-  "url": "https://www.pezcode.me/calculadoras"
+  "url": "https://pezcode.me/calculadoras"
 };
 
 export default function CalculadorasPage() {

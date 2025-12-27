@@ -1,13 +1,13 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.me'),
+  metadataBase: new URL('https://pezcode.me'),
   title: 'Política de Privacidad - Pezcode',
   description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode.',
   openGraph: {
     title: 'Política de Privacidad - Pezcode',
     description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode.',
-    url: 'https://www.pezcode.me/privacidad',
+    url: 'https://pezcode.me/privacidad',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',
@@ -30,15 +30,15 @@ export default function PoliticaPrivacidad() {
         </p>
 
         <p className="mb-6">
-          En Pezcode, nos comprometemos a proteger tu privacidad y a manejar responsablemente 
-          cualquier información personal que recopilemos a través de nuestro sitio web. 
+          En Pezcode, nos comprometemos a proteger tu privacidad y a manejar responsablemente
+          cualquier información personal que recopilemos a través de nuestro sitio web.
           Esta Política de Privacidad explica cómo recopilamos, usamos y protegemos tu información.
         </p>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Información que Recopilamos</h2>
-        
+
         <p className="mb-4">
-          No recopilamos información personal directamente a través de nuestro sitio web. 
+          No recopilamos información personal directamente a través de nuestro sitio web.
           Sin embargo, es posible que recopilemos información indirectamente a través de:
         </p>
 
@@ -49,9 +49,9 @@ export default function PoliticaPrivacidad() {
         </ul>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Cookies y Tecnologías Similares</h2>
-        
+
         <p className="mb-4">
-          Utilizamos cookies y tecnologías similares para mejorar la experiencia del usuario 
+          Utilizamos cookies y tecnologías similares para mejorar la experiencia del usuario
           y personalizar el contenido. Las cookies que utilizamos incluyen:
         </p>
 
@@ -62,7 +62,7 @@ export default function PoliticaPrivacidad() {
         </ul>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Uso de la Información</h2>
-        
+
         <p className="mb-4">
           La información que recopilamos se utiliza para:
         </p>
@@ -75,9 +75,9 @@ export default function PoliticaPrivacidad() {
         </ul>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Terceros y Servicios</h2>
-        
+
         <p className="mb-4">
-          Podemos utilizar servicios de terceros que recopilan información para analizar 
+          Podemos utilizar servicios de terceros que recopilan información para analizar
           el tráfico del sitio. Estos servicios incluyen:
         </p>
 
@@ -88,23 +88,23 @@ export default function PoliticaPrivacidad() {
         </ul>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Compartir Información</h2>
-        
+
         <p className="mb-6">
-          No vendemos, comercializamos ni alquilamos información personal de usuarios 
-          a terceros. La información que compartimos se limita a proveedores de servicios 
-          que nos ayudan a operar nuestro sitio, llevar a cabo nuestros servicios, o 
+          No vendemos, comercializamos ni alquilamos información personal de usuarios
+          a terceros. La información que compartimos se limita a proveedores de servicios
+          que nos ayudan a operar nuestro sitio, llevar a cabo nuestros servicios, o
           servir a nuestros usuarios, siempre bajo acuerdos de confidencialidad.
         </p>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Seguridad de la Información</h2>
-        
+
         <p className="mb-6">
-          Implementamos medidas de seguridad adecuadas para proteger contra el acceso 
+          Implementamos medidas de seguridad adecuadas para proteger contra el acceso
           no autorizado, alteración, divulgación o destrucción de la información personal.
         </p>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Derechos del Usuario</h2>
-        
+
         <p className="mb-4">
           Tienes derecho a:
         </p>
@@ -118,15 +118,15 @@ export default function PoliticaPrivacidad() {
         </ul>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Cambios a Esta Política</h2>
-        
+
         <p className="mb-6">
-          Podemos actualizar esta Política de Privacidad periódicamente. Los cambios 
-          entrarán en vigencia inmediatamente después de su publicación en el sitio. 
+          Podemos actualizar esta Política de Privacidad periódicamente. Los cambios
+          entrarán en vigencia inmediatamente después de su publicación en el sitio.
           Te recomendamos revisar esta política regularmente para mantenerse informado.
         </p>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Contacto</h2>
-        
+
         <p className="mb-6">
           Si tienes preguntas sobre esta Política de Privacidad, puedes contactarnos en:
         </p>

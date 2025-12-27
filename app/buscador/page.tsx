@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import BuscadorContent from './BuscadorContent';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.me'),
+  metadataBase: new URL('https://pezcode.me'),
   title: 'Buscador del Atlas - Pezcode',
   description: 'Busca especies de peces, parámetros y fichas técnicas en segundos.',
   openGraph: {
     title: 'Buscador del Atlas - Pezcode',
     description: 'Busca especies de peces, parámetros y fichas técnicas en segundos.',
-    url: 'https://www.pezcode.me/buscador',
+    url: 'https://pezcode.me/buscador',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',

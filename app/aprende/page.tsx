@@ -3,13 +3,13 @@ import LearnSystem from '@/components/LearnSystem';
 import WaterBackground from '@/components/WaterBackground';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.me'),
+  metadataBase: new URL('https://pezcode.me'),
   title: 'Aprende Acuariofilia - Pezcode',
   description: 'Biblioteca de recursos educativos sobre cuidado de peces, enfermedades y mantenimiento.',
   openGraph: {
     title: 'Aprende Acuariofilia - Pezcode',
     description: 'Biblioteca de recursos educativos sobre cuidado de peces, enfermedades y mantenimiento.',
-    url: 'https://www.pezcode.me/aprende',
+    url: 'https://pezcode.me/aprende',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',

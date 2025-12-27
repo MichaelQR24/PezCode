@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.me'),
+  metadataBase: new URL('https://pezcode.me'),
   title: 'Contacto - Pezcode',
   description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia o asuntos comerciales.',
   openGraph: {
     title: 'Contacto - Pezcode',
     description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia o asuntos comerciales.',
-    url: 'https://www.pezcode.me/contacto',
+    url: 'https://pezcode.me/contacto',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',
@@ -28,7 +28,7 @@ export default function Contacto() {
 
       <div className="prose prose-slate max-w-none">
         <p className="text-slate-600 mb-8">
-          ¿Tienes alguna pregunta sobre nuestro contenido, necesitas información adicional 
+          ¿Tienes alguna pregunta sobre nuestro contenido, necesitas información adicional
           o deseas colaborar con nosotros? Estamos aquí para ayudarte.
         </p>
 
@@ -48,7 +48,7 @@ export default function Contacto() {
             <p className="text-slate-600 mb-2">
               <strong>Email:</strong> mindrawish@gmail.com
             </p>
-              <p className="text-slate-600">
+            <p className="text-slate-600">
               ¿Quieres que tu negocio aparezca en nuestra página para publicitarlo, mostrando tus productos y tu ubicación?
               <br />
               <strong>Contáctame para más información.</strong>
@@ -63,15 +63,15 @@ export default function Contacto() {
             <div>
               <h3 className="font-bold text-slate-800">¿La información es precisa y actualizada?</h3>
               <p className="text-slate-600 mt-1">
-                Sí, toda nuestra información está basada en fuentes científicas confiables 
+                Sí, toda nuestra información está basada en fuentes científicas confiables
                 y es revisada regularmente por expertos en acuariofilia.
               </p>
             </div>
             <div>
               <h3 className="font-bold text-slate-800">¿Ofrecen asesoría personalizada?</h3>
               <p className="text-slate-600 mt-1">
-                Nuestro sitio proporciona información educativa general. 
-                Para asuntos específicos de salud animal, recomendamos 
+                Nuestro sitio proporciona información educativa general.
+                Para asuntos específicos de salud animal, recomendamos
                 consultar con un veterinario especializado.
               </p>
             </div>
@@ -81,9 +81,9 @@ export default function Contacto() {
         <div className="bg-amber-50 p-6 rounded-xl border border-amber-200">
           <h2 className="text-xl font-bold text-amber-800 mb-4">Advertencia Importante</h2>
           <p className="text-amber-700">
-            La información proporcionada en este sitio es para fines educativos únicamente. 
-            No ofrecemos diagnósticos médicos ni recomendaciones profesionales. 
-            Siempre consulte con un veterinario especializado antes de tomar decisiones 
+            La información proporcionada en este sitio es para fines educativos únicamente.
+            No ofrecemos diagnósticos médicos ni recomendaciones profesionales.
+            Siempre consulte con un veterinario especializado antes de tomar decisiones
             importantes sobre el cuidado de sus peces.
           </p>
         </div>

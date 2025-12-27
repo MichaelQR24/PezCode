@@ -23,10 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ fishId: s
 
   const title = `${fish.title} - Ficha Técnica | Pezcode`;
   const description = `Guía completa de cuidados para el ${fish.title} (${fish.scientific}). Temperatura, pH, compatibilidad, tamaño del acuario y más información.`;
-  const url = `https://www.pezcode.me/atlas/${fishId}`;
+  const url = `https://pezcode.me/atlas/${fishId}`;
 
   return {
-    metadataBase: new URL('https://www.pezcode.me'),
+    metadataBase: new URL('https://pezcode.me'),
     title: title,
     description: description,
     openGraph: {
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ fishId: s
       siteName: 'Pezcode',
       images: [
         {
-          url: fish.image || `https://www.pezcode.me/images/fish/${fishId}.jpg`,
+          url: fish.image || `https://pezcode.me/images/fish/${fishId}.jpg`,
           width: 800,
           height: 600,
           alt: `Imagen del ${fish.title}`,
@@ -86,15 +86,15 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
       name: 'Pezcode',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://www.pezcode.me/images/iconopezcodeicon.ico',
+        url: 'https://pezcode.me/images/iconopezcodeicon.ico',
       },
     },
     datePublished: '2024-01-01',
     dateModified: new Date().toISOString(),
-    image: fish.image || `https://www.pezcode.me/images/fish/${fishId}.jpg`,
+    image: fish.image || `https://pezcode.me/images/fish/${fishId}.jpg`,
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://www.pezcode.me/atlas/${fishId}`,
+      '@id': `https://pezcode.me/atlas/${fishId}`,
     },
     ...(f.citation && {
       reviewedBy: {

@@ -6,13 +6,13 @@ import WaveSeparator from '@/components/WaveSeparator';
 import BettaHero from '@/components/BettaHero';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.me'),
+  metadataBase: new URL('https://pezcode.me'),
   title: 'Inicio - Pezcode',
   description: 'La comunidad #1 de Acuariofilia. Herramientas inteligentes para tu acuario.',
   openGraph: {
     title: 'Inicio - Pezcode',
     description: 'La comunidad #1 de Acuariofilia. Herramientas inteligentes para tu acuario.',
-    url: 'https://www.pezcode.me',
+    url: 'https://pezcode.me',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',

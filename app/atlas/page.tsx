@@ -9,13 +9,13 @@ import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.pezcode.me'),
+  metadataBase: new URL('https://pezcode.me'),
   title: 'Atlas de Peces Tropicales | Pezcode',
   description: 'Fichas técnicas detalladas para el acuarista moderno. Parámetros, compatibilidad y cuidados.',
   openGraph: {
     title: 'Atlas de Peces Tropicales | Pezcode',
     description: 'Fichas técnicas detalladas para el acuarista moderno. Parámetros, compatibilidad y cuidados.',
-    url: 'https://www.pezcode.me/atlas',
+    url: 'https://pezcode.me/atlas',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',
