@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pezcode - Acuariofilia Inteligente",
     description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
-    url: 'https://www.pezcode.me',
+    url: 'https://pezcode.me',
     siteName: 'Pezcode',
     images: [
       {
