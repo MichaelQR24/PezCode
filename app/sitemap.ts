@@ -4,7 +4,7 @@ import { fishDatabase } from './atlas/fishData';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.pezcode.me';
+  const baseUrl = 'https://pezcode.me';
 
   // Rutas estáticas
   const staticRoutes: MetadataRoute.Sitemap = [
