@@ -6,6 +6,8 @@ import Image from 'next/image';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { ScientificCitation } from '@/components/ScientificCitation';
 import WaterBackground from '@/components/WaterBackground';
+import { articlesDatabase } from '@/app/aprende/articlesData';
+import { applyInterlinking } from '@/lib/interlinking';
 
 // 1. Generación de rutas estáticas
 export async function generateStaticParams() {
@@ -134,7 +136,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
               <div className="absolute inset-0">
                 <Image
                   src={f.image}
-                  alt={f.title}
+                  alt={`${f.title} (${f.scientific}) - Ficha técnica completa`}
                   fill
                   className="object-cover opacity-70"
                   priority
@@ -204,8 +206,10 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                 <Layers className="mr-2 text-indigo-600" /> Descripción y Cuidados
               </h3>
               <div className="space-y-4 text-slate-600 leading-relaxed text-lg border-l-4 border-indigo-100 pl-4">
-                <p className="font-bold">{f.popularity}</p>
-                <p>{f.longDescription}</p>
+                <p className="font-bold">{applyInterlinking(f.popularity)}</p>
+                <div className="prose prose-slate max-w-none">
+                  {applyInterlinking(f.longDescription)}
+                </div>
               </div>
             </section>
 
@@ -214,9 +218,9 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
               <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center">
                 <MapPin className="mr-2 text-red-500" /> Hábitat Natural
               </h3>
-              <p className="text-slate-600 leading-relaxed italic">
-                {f.habitat}
-              </p>
+              <div className="text-slate-600 leading-relaxed italic">
+                {applyInterlinking(f.habitat)}
+              </div>
             </section>
 
             {/* GUÍA DE ALIMENTACIÓN */}
@@ -225,9 +229,9 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                 <Info className="mr-2 text-green-600" /> Guía de Alimentación
               </h3>
               <div className="bg-green-50/50 p-6 rounded-2xl border border-green-100">
-                <p className="text-slate-700 leading-relaxed">
-                  {f.feeding}
-                </p>
+                <div className="text-slate-700 leading-relaxed">
+                  {applyInterlinking(f.feeding)}
+                </div>
               </div>
             </section>
 
@@ -268,13 +272,60 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
             </div>
 
 
+            {/* SECCIÓN DE ARTÍCULOS RELACIONADOS (Fase 2) */}
+            <section className="pt-10 border-t border-slate-100">
+              <div className="flex items-center justify-between mb-8">
+                <h3 className="text-2xl font-black text-slate-900 flex items-center gap-3">
+                  <GraduationCap className="text-blue-600" size={28} />
+                  Aprende más sobre su entorno
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {articlesDatabase
+                  .filter(art => {
+                    // Lógica de recomendación simple basada en categorías y parámetros
+                    const isViviparo = f.category === 'Vivíparos' && art.id === 'guppys';
+                    const isEnfermedad = art.id === 'ich'; // Siempre útil
+                    const isQuimica = (f.params.ph.includes('<') || f.params.ph.includes('6')) && art.id === 'quimica';
+                    const isCiclado = art.id === 'ciclado'; // Fundamental para todos
+                    const isFiltracion = art.id === 'filtracion';
+
+                    // Retornar una selección relevante (máximo 2 por ahora para no saturar)
+                    return isViviparo || isQuimica || isCiclado;
+                  })
+                  .slice(0, 2)
+                  .map(article => (
+                    <Link
+                      key={article.id}
+                      href={`/aprende/${article.id}`}
+                      className="group bg-white border border-slate-100 rounded-[2rem] p-6 shadow-lg hover:shadow-blue-200/20 transition-all hover:-translate-y-1"
+                    >
+                      <div className="flex items-center gap-3 mb-4">
+                        <span className={`text-[9px] font-black uppercase tracking-[0.2em] px-3 py-1 rounded-full ${article.tagColor}`}>
+                          {article.tag}
+                        </span>
+                        <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest italic">{article.readTime} lectura</span>
+                      </div>
+                      <h4 className="text-lg font-black text-slate-800 group-hover:text-blue-600 transition-colors mb-2">
+                        {article.title}
+                      </h4>
+                      <p className="text-slate-500 text-sm leading-relaxed line-clamp-2">
+                        {article.excerpt}
+                      </p>
+                    </Link>
+                  ))}
+              </div>
+            </section>
+
             {/* Disclaimer */}
-            <div className="mt-8 p-4 bg-amber-50 border border-amber-200 rounded-lg">
-              <p className="text-sm text-amber-800">
-                <strong>Advertencia:</strong> La información proporcionada es para fines educativos.
-                No ofrecemos diagnósticos médicos para animales. Consulte con un veterinario especializado
-                para problemas de salud. La información está basada en fuentes científicas confiables y
-                experiencia de acuaristas profesionales.
+            <div className="mt-12 p-6 bg-amber-50/50 border border-amber-100 rounded-3xl">
+              <p className="text-xs text-amber-800 leading-relaxed">
+                <strong>Nota de Autoridad:</strong> Esta ficha técnica ha sido redactada bajo estándares de
+                acuarismo profesional. La información sobre {f.scientific} proviene de bases de datos
+                biológicas y manuales de mantenimiento técnico. <br className="hidden md:block" />
+                <strong>Advertencia:</strong> No ofrecemos diagnósticos veterinarios. Consulte a un experto
+                ante cualquier síntoma persistente.
               </p>
             </div>
 
