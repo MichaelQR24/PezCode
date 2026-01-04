@@ -1,6 +1,6 @@
 // app/aprende/articlesData.ts
 
-export type ArticleId = 'ciclado' | 'guppys' | 'ich' | 'plantado' | 'filtracion' | 'nutricion' | 'quimica';
+export type ArticleId = 'ciclado' | 'guppys' | 'ich' | 'plantado' | 'filtracion' | 'nutricion' | 'quimica' | 'enfermedades';
 
 export interface Article {
   id: ArticleId;
@@ -13,6 +13,7 @@ export interface Article {
 }
 
 export const articlesDatabase: Article[] = [
+  // ... (existing articles)
   {
     id: 'ciclado',
     title: 'El Ciclado del Acuario: Guía Definitiva',
@@ -138,7 +139,7 @@ export const articlesDatabase: Article[] = [
         </div>
         <div>
           <h4 class="font-bold text-indigo-900 mb-2 underline">3. Carbono (CO2)</h4>
-          <p class="text-sm">El carbono es el bloque de construcción de las plantas. En acuarios High Tech, el CO2 presurizado es esencial para el crecimiento rápido.</p>
+          <p class="text-sm">El carbono es el bloque de construcción de las plantas. En acuarios High Tech, el CO2 presurizado es esencial for el crecimiento rápido.</p>
         </div>
       </div>
 
@@ -237,6 +238,32 @@ export const articlesDatabase: Article[] = [
 
       <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Cómo ajustar los parámetros</h3>
       <p>Para bajar el pH/gH, lo más efectivo es usar agua de Ósmosis Inversa o añadir taninos (hojas de almendro, turba). Para subirlos, puedes usar sales específicas para acuarios o rocas calcáreas en la decoración.</p>
+    `
+  },
+  {
+    id: 'enfermedades',
+    title: 'Guía de Enfermedades y Salud Acuática',
+    tag: 'Urgente',
+    tagColor: 'bg-rose-100 text-rose-700',
+    readTime: '10 min',
+    excerpt: 'Identifica y trata podredumbre de aletas, hongos y otras infecciones comunes antes de que sea tarde.',
+    content: `
+      <p>Mantener un acuario es, en gran medida, gestionar la salud de un ecosistema cerrado. Cuando el equilibrio se rompe, los patógenos oportunistas atacan. Aquí te explicamos cómo combatir los más comunes.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">1. Podredumbre de Aletas (Bacteriana)</h3>
+      <p>Las aletas parecen deshilachadas, rotas o con bordes sanguinolentos. Suele ser causada por bacterias del género <i>Aeromonas</i> o <i>Pseudomonas</i>, detonadas por mala calidad del agua.</p>
+      <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 my-4">
+        <p><strong>Tratamiento:</strong> Mejora inmediata de la calidad del agua (cambios del 30% diarios). Si persiste, usa antibacterianos comerciales o sal de acuario (1-3g por litro) si los peces lo toleran.</p>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">2. Hongos (Saprolegnia / Achlya)</h3>
+      <p>Se manifiesta como mechones blancos con textura de algodón en el cuerpo, boca o aletas. Generalmente aparecen en zonas donde el pez ya tenía una herida previa.</p>
+      <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 my-4">
+        <p><strong>Tratamiento:</strong> Baños de sal o fungicidas basados en Fenoxietanol. Es vital eliminar la causa del estrés original para evitar recurrencias.</p>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Prevención: La Regla de Oro</h3>
+      <p>La mejor medicina es un agua perfecta. El 90% de las enfermedades en peces domésticos desaparecen o se previenen simplemente manteniendo el Amoníaco y los Nitritos en 0, y realizando cambios de agua semanales del 25-30%.</p>
     `
   }
 ];
