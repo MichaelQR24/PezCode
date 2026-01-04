@@ -8,6 +8,7 @@ import { ScientificCitation } from '@/components/ScientificCitation';
 import WaterBackground from '@/components/WaterBackground';
 import { articlesDatabase } from '@/app/aprende/articlesData';
 import { applyInterlinking } from '@/lib/interlinking';
+import AdContainer from '@/components/AdContainer';
 
 // 1. Generación de rutas estáticas
 export async function generateStaticParams() {
@@ -255,6 +256,9 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                 </div>
               </div>
             </div>
+
+            {/* Ad Space between content */}
+            <AdContainer slot="fish-detail-mid" format="horizontal" />
 
             {/* CONSEJOS DEL EXPERTO */}
             <div className="bg-gradient-to-r from-slate-800 to-slate-900 text-white p-6 md:p-8 rounded-2xl shadow-lg border border-slate-700 relative overflow-hidden">

@@ -10,6 +10,7 @@ import CookieBanner from "@/components/CookieBanner";
 import Link from "next/link";
 import "./globals.css";
 import AquariumAdsBanner from "@/components/AquariumAdsBanner";
+import AdContainer from "@/components/AdContainer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin/', '/private/', '/dashboard/'],
+      disallow: ['/admin/', '/private/', '/dashboard/', '/api/'],
     },
     sitemap: 'https://pezcode.me/sitemap.xml',
   };
