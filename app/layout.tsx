@@ -131,6 +131,7 @@ export default function RootLayout({
                 <ul className="space-y-4 text-sm">
                   <li><Link href="/atlas" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Atlas de Peces</Link></li>
                   <li><Link href="/calculadoras" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Calculadoras</Link></li>
+                  <li><Link href="/diagnostico" className="hover:text-rose-400 transition-colors flex items-center gap-2 font-bold">→ Diagnóstico Pro</Link></li>
                   <li><Link href="/compatibilidad" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Compatibilidad</Link></li>
                   <li><Link href="/trucos-y-ahorro" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Trucos & Ahorro</Link></li>
                 </ul>

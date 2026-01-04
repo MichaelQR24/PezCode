@@ -1,9 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-// CORRECCIÓN: Quitamos 'Info' que no se usaba
-import { GraduationCap, FlaskConical, AlertTriangle } from 'lucide-react';
-import { calculateVolume, calculateGravel, calculateHeaterPower, calculateCO2 } from '@/lib/calculatorUtils';
+import { calculateVolume, calculateGravel, calculateHeaterPower, calculateCO2, calculateBioLoad } from '@/lib/calculatorUtils';
+import { GraduationCap, FlaskConical, AlertTriangle, Users, Droplets, Activity, CheckCircle2 } from 'lucide-react';
 
 export default function CalculadorasContent() {
   const [activeTab, setActiveTab] = useState('volumen'); // 'volumen' | 'co2'
@@ -16,10 +15,16 @@ export default function CalculadorasContent() {
   const [resultadoGrava, setResultadoGrava] = useState<number | null>(null);
   const [resultadoCalentador, setResultadoCalentador] = useState<number | null>(null);
 
-  // --- ESTADOS: CO2 ---
   const [ph, setPh] = useState('');
   const [kh, setKh] = useState('');
   const [resultadoCO2, setResultadoCO2] = useState<number | null>(null);
+
+  // --- ESTADOS: CARGA BIOLÓGICA ---
+  const [pecesPequenos, setPecesPequenos] = useState('0');
+  const [pecesMedianos, setPecesMedianos] = useState('0');
+  const [pecesGrandes, setPecesGrandes] = useState('0');
+  const [volumenCarga, setVolumenCarga] = useState('');
+  const [resultadoCarga, setResultadoCarga] = useState<number | null>(null);
 
   // CÁLCULO VOLUMEN
   const calcularVolumen = () => {
@@ -35,12 +40,23 @@ export default function CalculadorasContent() {
     }
   };
 
-  // CÁLCULO CO2
   const calcularCO2 = () => {
     const phVal = Number(ph);
     const khVal = Number(kh);
     if (phVal > 0 && khVal > 0) {
       setResultadoCO2(calculateCO2(phVal, khVal));
+    }
+  };
+
+  // CÁLCULO CARGA BIOLÓGICA
+  const calcularCarga = () => {
+    const vol = Number(volumenCarga) || resultadoVolumen || 0;
+    const s = Number(pecesPequenos);
+    const m = Number(pecesMedianos);
+    const l = Number(pecesGrandes);
+
+    if (vol > 0) {
+      setResultadoCarga(calculateBioLoad(s, m, l, vol));
     }
   };
 
@@ -111,8 +127,21 @@ export default function CalculadorasContent() {
             : 'glass text-slate-500 border-white/40 hover:bg-white/60 hover:-translate-y-1'
             }`}
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
           Ecosistema CO2
+        </button>
+
+        <button
+          onClick={() => {
+            setActiveTab('poblacion');
+            if (resultadoVolumen) setVolumenCarga(resultadoVolumen.toString());
+          }}
+          className={`flex items-center gap-4 px-10 py-5 rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] transition-all duration-500 shadow-2xl ${activeTab === 'poblacion'
+            ? 'bg-blue-900 text-white shadow-blue-500/40 scale-105 border-b-4 border-slate-950'
+            : 'glass text-slate-500 border-white/40 hover:bg-white/60 hover:-translate-y-1'
+            }`}
+        >
+          <Users size={20} />
+          Carga Biológica
         </button>
       </div>
 
@@ -120,7 +149,7 @@ export default function CalculadorasContent() {
           CALCULADORA 1: VOLUMEN (AZUL)
           ========================================= */}
       {activeTab === 'volumen' && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
           <div className="lg:col-span-2 bg-white rounded-4xl shadow-xl p-8 border border-slate-100">
             <h2 className="flex items-center gap-2 text-xl font-bold text-[#1e3a8a] mb-8">
@@ -289,7 +318,7 @@ export default function CalculadorasContent() {
           CALCULADORA 2: NIVEL DE CO2 (DINÁMICA)
           ========================================= */}
       {activeTab === 'co2' && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
           <div className="lg:col-span-2 bg-white rounded-4xl shadow-xl p-8 border border-slate-100">
             <h2 className="flex items-center gap-2 text-xl font-bold text-[#15803d] mb-2">
@@ -417,6 +446,173 @@ export default function CalculadorasContent() {
                     <span className="block font-bold text-[#14532d] text-sm">&gt; 35 ppm:</span>
                     <p className="text-[#166534] text-xs leading-relaxed">Peligroso para los peces (asfixia).</p>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =========================================
+          CALCULADORA 3: CARGA BIOLÓGICA (POP)
+          ========================================= */}
+      {activeTab === 'poblacion' && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 bg-white rounded-4xl shadow-xl p-8 border border-slate-100">
+            <h2 className="flex items-center gap-2 text-xl font-bold text-blue-950 mb-2">
+              <Users className="text-blue-900" size={24} />
+              Calculadora de Población
+            </h2>
+            <div className="h-px w-full bg-slate-100 my-4"></div>
+            <p className="text-slate-500 mb-8 text-sm">Asegura que tus peces tengan el espacio y la calidad de agua necesarios para prosperar.</p>
+
+            <div className="space-y-8">
+              {/* Volumen del Tanque */}
+              <div>
+                <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                  <Droplets size={14} className="text-blue-500" /> Volumen de Agua Real (Litros)
+                </label>
+                <input
+                  type="number"
+                  value={volumenCarga}
+                  onChange={(e) => setVolumenCarga(e.target.value)}
+                  className="w-full bg-blue-50/50 border-none rounded-xl py-3 px-4 text-slate-700 font-bold focus:ring-2 focus:ring-blue-100 outline-none"
+                  placeholder={resultadoVolumen ? `${resultadoVolumen.toFixed(1)} (Calculado)` : "Ej: 100"}
+                />
+              </div>
+
+              {/* Selección de Peces */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                  <label className="block text-xs font-bold text-emerald-600 uppercase tracking-widest mb-3">Peces Pequeños (1-3cm)</label>
+                  <input type="number" value={pecesPequenos} onChange={(e) => setPecesPequenos(e.target.value)} className="w-full bg-emerald-50/50 border-none rounded-xl py-3 px-4 text-emerald-900 font-bold focus:ring-2 focus:ring-emerald-100 outline-none" />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-blue-600 uppercase tracking-widest mb-3">Peces Medianos (4-8cm)</label>
+                  <input type="number" value={pecesMedianos} onChange={(e) => setPecesMedianos(e.target.value)} className="w-full bg-blue-50/50 border-none rounded-xl py-3 px-4 text-blue-900 font-bold focus:ring-2 focus:ring-blue-100 outline-none" />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-indigo-600 uppercase tracking-widest mb-3">Peces Grandes (10cm+)</label>
+                  <input type="number" value={pecesGrandes} onChange={(e) => setPecesGrandes(e.target.value)} className="w-full bg-indigo-50/50 border-none rounded-xl py-3 px-4 text-indigo-900 font-bold focus:ring-2 focus:ring-indigo-100 outline-none" />
+                </div>
+              </div>
+
+              <button onClick={calcularCarga} className="w-full bg-blue-950 hover:bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg transition-all active:scale-[0.98]">
+                Calcular Carga Biológica
+              </button>
+            </div>
+
+            {/* --- MEDIDOR DE ESTRÉS DINÁMICO --- */}
+            {resultadoCarga !== null && (
+              <div className="mt-12 bg-slate-50 rounded-[2.5rem] p-8 border border-slate-100 shadow-inner">
+                <div className="flex items-center justify-between mb-8">
+                  <div>
+                    <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Carga Biológica del Sistema</h3>
+                    <p className={`text-3xl font-black tracking-tighter ${resultadoCarga > 100 ? 'text-rose-600' : resultadoCarga > 80 ? 'text-amber-500' : 'text-emerald-600'}`}>
+                      {resultadoCarga.toFixed(1)}% <span className="text-sm font-bold opacity-60">Capacidad</span>
+                    </p>
+                  </div>
+                  <div className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest ${resultadoCarga > 100 ? 'bg-rose-100 text-rose-600' : resultadoCarga > 80 ? 'bg-amber-100 text-amber-600' : 'bg-emerald-100 text-emerald-600'}`}>
+                    {resultadoCarga > 100 ? '¡Sobrepoblado!' : resultadoCarga > 80 ? 'Aviso de Carga' : 'Sistema Estable'}
+                  </div>
+                </div>
+
+                {/* Barra de Progreso Stacked */}
+                <div className="h-6 w-full bg-white rounded-full overflow-hidden border border-slate-200 p-1 mb-10 shadow-inner">
+                  <div
+                    className={`h-full rounded-full transition-all duration-1000 ease-out shadow-lg ${resultadoCarga > 100 ? 'bg-rose-500 shadow-rose-200' : resultadoCarga > 80 ? 'bg-amber-400 shadow-amber-100' : 'bg-emerald-500 shadow-emerald-100'}`}
+                    style={{ width: `${Math.min(resultadoCarga, 100)}%` }}
+                  ></div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                  <div className="bg-white p-6 rounded-3xl border border-slate-100">
+                    <h4 className="font-bold text-slate-800 text-sm mb-2">Recomendación Directa</h4>
+                    <p className="text-slate-500 text-xs leading-relaxed">
+                      {resultadoCarga > 100
+                        ? "Tu ecosistema está saturado. Necesitas un filtro sobredimensionado, cambios de agua del 50% semanal y, idealmente, mover algunos peces a otro acuario."
+                        : resultadoCarga > 80
+                          ? "Te acercas al límite de seguridad. No introduzcas más peces y asegúrate de tener una oxigenación excelente."
+                          : "Tu acuario tiene una carga saludable. Los peces tienen espacio para nadar y la biología del filtro debería ser estable."}
+                    </p>
+                  </div>
+                  <div className="bg-white p-6 rounded-3xl border border-slate-100">
+                    <h4 className="font-bold text-slate-800 text-sm mb-2">Exigencia de Filtrado</h4>
+                    <div className="flex gap-2 mt-3">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <div key={star} className={`h-2 grow rounded-full ${star <= (resultadoCarga / 20) ? (resultadoCarga > 100 ? 'bg-rose-500' : 'bg-blue-600') : 'bg-slate-100'}`}></div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* --- NUEVA SECCIÓN: DETALLES DEL POR QUÉ --- */}
+                <div className="bg-white p-8 rounded-4xl border border-slate-100 shadow-sm">
+                  <h4 className="font-black text-slate-900 text-lg mb-6 flex items-center gap-2">
+                    <Activity size={20} className="text-blue-500" />
+                    Análisis del Ecosistema
+                  </h4>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {/* ¿Por qué NO más peces? */}
+                    <div className="space-y-4">
+                      <p className="text-xs font-black uppercase tracking-widest text-rose-500">¿Por qué NO añadir más?</p>
+                      <ul className="space-y-3">
+                        <li className="flex gap-3 text-xs text-slate-600 leading-relaxed">
+                          <CheckCircle2 size={14} className="text-rose-400 shrink-0 mt-0.5" />
+                          <span><strong>Estrés de Oxígeno:</strong> A mayor población, menor disponibilidad de O2 disuelto, obligando a los peces a respirar más rápido.</span>
+                        </li>
+                        <li className="flex gap-3 text-xs text-slate-600 leading-relaxed">
+                          <CheckCircle2 size={14} className="text-rose-400 shrink-0 mt-0.5" />
+                          <span><strong>Territorialidad:</strong> Cada pez necesita un &quot;espacio vital&quot;. Sin él, los niveles de cortisol suben, afectando su sistema inmune.</span>
+                        </li>
+                        <li className="flex gap-3 text-xs text-slate-600 leading-relaxed">
+                          <CheckCircle2 size={14} className="text-rose-400 shrink-0 mt-0.5" />
+                          <span><strong>Picos Tóxicos:</strong> Un acuario al límite no tiene margen de error si el filtro falla o te excedes con la comida.</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    {/* ¿Por qué SÍ más peces? (o por qué mantener salud) */}
+                    <div className="space-y-4">
+                      <p className="text-xs font-black uppercase tracking-widest text-emerald-600">
+                        {resultadoCarga < 80 ? "¿Por qué SÍ podrías añadir?" : "¿Cómo mantener este balance?"}
+                      </p>
+                      <ul className="space-y-3">
+                        <li className="flex gap-3 text-xs text-slate-600 leading-relaxed">
+                          <CheckCircle2 size={14} className="text-emerald-400 shrink-0 mt-0.5" />
+                          <span><strong>Capacidad Biológica:</strong> {resultadoCarga < 80 ? "Tu colonia bacteriana actual puede digerir más amoníaco gradualmente." : "Tu colonia está en equilibrio perfecto con los desechos actuales."}</span>
+                        </li>
+                        <li className="flex gap-3 text-xs text-slate-600 leading-relaxed">
+                          <CheckCircle2 size={14} className="text-emerald-400 shrink-0 mt-0.5" />
+                          <span><strong>Nado Libre:</strong> {resultadoCarga < 80 ? "Hay zonas del tanque sin colonizar que permitirían el flujo de una nueva especie compatible." : "El espacio actual permite comportamientos sociales naturales sin agresión."}</span>
+                        </li>
+                        <li className="flex gap-3 text-xs text-slate-600 leading-relaxed">
+                          <CheckCircle2 size={14} className="text-emerald-400 shrink-0 mt-0.5" />
+                          <span><strong>Estabilidad Térmica:</strong> Menos carga acumulada significa que el agua tardará más en verse afectada por cambios químicos bruscos.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-1 space-y-8">
+            <div className="bg-[#eff6ff] border border-blue-100 rounded-4xl p-8 h-fit sticky top-24">
+              <h3 className="flex items-center gap-2 font-bold text-blue-900 mb-6 text-lg">
+                <AlertTriangle className="text-blue-800" size={20} />
+                Reglas de Oro
+              </h3>
+              <div className="space-y-6 text-sm">
+                <div className="p-4 bg-white rounded-2xl shadow-sm border border-blue-200/50">
+                  <p className="text-blue-900 font-bold mb-1">Crecimiento Final</p>
+                  <p className="text-blue-700 text-xs">Calcula siempre basado en el tamaño ADULTO del pez. Un Óscar bebé mide 4cm, pero llegará a los 30cm.</p>
+                </div>
+                <div className="p-4 bg-white rounded-2xl shadow-sm border border-blue-200/50">
+                  <p className="text-blue-900 font-bold mb-1">Carga Biológica</p>
+                  <p className="text-blue-700 text-xs">Más peces = más amoníaco. Si pasas del 100%, tu filtro debe mover al menos 8-10 veces el volumen total por hora.</p>
                 </div>
               </div>
             </div>

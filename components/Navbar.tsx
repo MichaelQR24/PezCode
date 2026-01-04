@@ -14,7 +14,8 @@ import {
   Search,
   BookOpen,
   Menu,
-  X
+  X,
+  Stethoscope
 } from 'lucide-react';
 
 const Navbar = () => {
@@ -128,7 +129,6 @@ const Navbar = () => {
               <span className="hidden sm:inline">Buscar</span>
               <span className="sm:hidden">B</span>
             </Link>
-
             {/* 8. APRENDE */}
             <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 border transition-all ${pathname === '/aprende'
               ? 'bg-pink-50 text-pink-600 border-pink-100 hover:bg-pink-100'
@@ -137,6 +137,16 @@ const Navbar = () => {
               <BookOpen size={16} aria-hidden="true" />
               <span className="hidden sm:inline">Aprende</span>
               <span className="sm:hidden">A</span>
+            </Link>
+
+            {/* 9. DIAGNÓSTICO */}
+            <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 border transition-all ${pathname === '/diagnostico'
+              ? 'bg-rose-50 text-rose-600 border-rose-100 hover:bg-rose-100'
+              : 'text-slate-600 hover:text-rose-600 font-extrabold'
+              }`} href="/diagnostico">
+              <Stethoscope size={16} aria-hidden="true" />
+              <span className="hidden sm:inline">Diagnóstico</span>
+              <span className="sm:hidden">D</span>
             </Link>
           </div>
 
@@ -271,11 +281,25 @@ const Navbar = () => {
                     Aprende
                   </div>
                 </Link>
+
+                <Link
+                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${pathname === '/diagnostico'
+                    ? 'bg-rose-600 text-white'
+                    : 'text-slate-700 hover:bg-rose-50'
+                    }`}
+                  href="/diagnostico"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <div className="flex items-center gap-2">
+                    <Stethoscope size={18} aria-hidden="true" />
+                    Diagnóstico Pro
+                  </div>
+                </Link>
               </div>
             </div>
           )}
         </div>
-      </nav>
+      </nav >
     </>
   );
 };
