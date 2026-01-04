@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import WaterBackground from '@/components/WaterBackground';
 import WaveSeparator from '@/components/WaveSeparator';
-import BettaHero from '@/components/BettaHero';
+import FishOfTheDayCard from '@/components/FishOfTheDayCard';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
@@ -106,47 +106,7 @@ export default function HomePage() {
           ========================================= */}
       <main className="max-w-6xl mx-auto px-4 relative z-30 mt-8 md:mt-12">
 
-        {/* --- TARJETA PEZ DEL DÍA --- */}
-        <div className="glass rounded-[3rem] shadow-2xl overflow-hidden flex flex-col md:flex-row items-stretch min-h-120 mb-20 transition-all hover:shadow-cyan-200/20">
-
-          <div className="w-full md:w-1/2 p-10 md:p-16 flex flex-col justify-center items-start text-left">
-            <div className="flex items-center gap-2 text-cyan-600 font-bold mb-5 tracking-wider text-xs md:text-sm uppercase">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 fill-current" viewBox="0 0 20 20">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </svg>
-              Especie Destacada
-            </div>
-
-            <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6 leading-tight">
-              Pez Betta <br />
-              <span className="text-2xl md:text-3xl font-extrabold text-cyan-600/70 block mt-2 tracking-tight">Luchador de Siam</span>
-            </h2>
-
-            <p className="text-slate-600 mb-8 leading-relaxed text-xl">
-              Descubre la majestuosidad de uno de los peces más <span className="text-blue-600 font-bold italic">icónicos</span> del mundo. Aprende por qué su cuidado va más allá de un simple recipiente.
-            </p>
-
-            <Link href="/atlas/betta" className="inline-flex items-center bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-slate-800 transition-all group shadow-xl">
-              Ver Ficha Técnica
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </Link>
-
-            <p className="text-xs text-slate-400 mt-6 italic max-w-xs">
-              * La información se basa en estándares de bienestar animal internacionales.
-            </p>
-          </div>
-
-          <div className="w-full md:w-1/2 bg-slate-900/5 flex items-center justify-center relative min-h-[450px] md:min-h-[600px] overflow-hidden rounded-3xl md:rounded-r-3xl">
-            <BettaHero />
-
-            <div className="absolute top-6 right-6 glass px-5 py-2.5 rounded-2xl text-slate-800 text-sm font-bold shadow-xl flex items-center gap-2 z-20">
-              <div className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></div>
-              Temp: 24-30°C
-            </div>
-          </div>
-        </div>
+        <FishOfTheDayCard />
 
         {/* --- GRID DE FUNCIONALIDADES (GLASS CARDS) --- */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-24">

@@ -1,40 +1,34 @@
-// app/atlas/page.tsx
-import Link from 'next/link';
-import { fishDatabase } from './fishData'; // Importamos la data
-import { MapPin, Fish, ArrowRight, Compass } from 'lucide-react';
-import Image from 'next/image';
+'use client';
 
-import { Metadata } from 'next';
+import { useState } from 'react';
+import Link from 'next/link';
+import { fishDatabase } from './fishData';
+import { MapPin, Fish, ArrowRight, Compass, Filter, Sparkles, X, ChevronDown, ChevronUp } from 'lucide-react';
+import Image from 'next/image';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://pezcode.me'),
-  title: 'Atlas de Peces Tropicales | Pezcode',
-  description: 'Fichas técnicas detalladas para el acuarista moderno. Parámetros, compatibilidad y cuidados.',
-  openGraph: {
-    title: 'Atlas de Peces Tropicales | Pezcode',
-    description: 'Fichas técnicas detalladas para el acuarista moderno. Parámetros, compatibilidad y cuidados.',
-    url: 'https://pezcode.me/atlas',
-    siteName: 'Pezcode',
-    locale: 'es_ES',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Atlas de Peces Tropicales | Pezcode',
-    description: 'Fichas técnicas detalladas para el acuarista moderno. Parámetros, compatibilidad y cuidados.',
-  },
-};
-
 export default function AtlasPage() {
+  const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [isExpanded, setIsExpanded] = useState<boolean>(false);
+
+  const difficulties = ['Fácil', 'Intermedio', 'Experto'];
+  const categories = Array.from(new Set(fishDatabase.map(f => f.category))).sort();
+
+  const filteredFish = fishDatabase.filter(fish => {
+    const diffMatch = selectedDifficulty === 'all' || fish.difficulty === selectedDifficulty;
+    const catMatch = selectedCategory === 'all' || fish.category === selectedCategory;
+    return diffMatch && catMatch;
+  });
+
   return (
     <div className="relative min-h-screen py-12 px-4 selection:bg-blue-200 overflow-x-hidden">
       <WaterBackground />
       <div className="max-w-7xl mx-auto">
         <Breadcrumbs />
         {/* Encabezado Principal */}
-        <div className="text-center mb-24 pt-16 relative">
+        <div className="text-center mb-16 pt-16 relative">
           {/* Decorative ambient light behind header */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-blue-500/10 rounded-full blur-[100px] -z-10"></div>
 
@@ -46,15 +40,132 @@ export default function AtlasPage() {
               Atlas de Peces
             </span>
           </h1>
-          <p className="text-slate-500 text-xl md:text-2xl font-normal max-w-2xl mx-auto leading-relaxed tracking-tight">
+          <p className="text-slate-500 text-xl md:text-2xl font-normal max-w-2xl mx-auto leading-relaxed tracking-tight mb-12">
             Explora la enciclopedia técnica más <span className="text-blue-600 font-semibold italic">completa</span> para el acuarista moderno.
           </p>
+
+          <div className={`glass rounded-[2rem] border-white/60 shadow-2xl max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-6 duration-1000 overflow-hidden transition-all duration-500`}>
+            {/* Header Compacto / Toggle */}
+            <div
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="flex items-center justify-between p-6 cursor-pointer hover:bg-white/10 transition-colors group"
+            >
+              <div className="flex items-center gap-6">
+                <div className="flex items-center gap-3 text-slate-400 font-black text-[10px] uppercase tracking-[0.2em]">
+                  <Filter size={16} className={`transition-transform duration-500 ${isExpanded ? 'text-cyan-500 scale-110' : 'text-slate-400 group-hover:text-cyan-400'}`} />
+                  Filtrar Catálogo
+                </div>
+
+                {!isExpanded && (selectedDifficulty !== 'all' || selectedCategory !== 'all') && (
+                  <div className="flex items-center gap-2 animate-in fade-in zoom-in duration-300">
+                    {selectedDifficulty !== 'all' && (
+                      <span className="px-3 py-1 bg-slate-900 text-white rounded-full text-[9px] font-bold">
+                        {selectedDifficulty}
+                      </span>
+                    )}
+                    {selectedCategory !== 'all' && (
+                      <span className="px-3 py-1 bg-cyan-600 text-white rounded-full text-[9px] font-bold">
+                        {selectedCategory}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {(selectedDifficulty !== 'all' || selectedCategory !== 'all') && (
+                  <button
+                    onClick={(e) => { e.stopPropagation(); setSelectedDifficulty('all'); setSelectedCategory('all'); }}
+                    className="flex items-center gap-2 text-rose-500 font-bold text-[10px] uppercase tracking-widest hover:bg-rose-50 px-3 py-1.5 rounded-full transition-all border border-rose-100"
+                  >
+                    <X size={12} /> Limpiar
+                  </button>
+                )}
+                <div className={`transition-transform duration-500 ${isExpanded ? 'rotate-180' : ''}`}>
+                  <ChevronDown size={20} className="text-slate-400" />
+                </div>
+              </div>
+            </div>
+
+            {/* Contenido Expandible (Apertura) */}
+            <div className={`transition-all duration-500 ease-in-out ${isExpanded ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'}`}>
+              <div className="p-6 md:p-8 pt-0 space-y-6 border-t border-slate-100/30">
+                <div className="flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-12 pt-6">
+                  {/* Filtro Dificultad */}
+                  <div className="flex items-center gap-4">
+                    <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 min-w-[80px]">
+                      Dificultad
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        onClick={() => setSelectedDifficulty('all')}
+                        className={`px-3 py-1.5 rounded-lg font-bold text-[11px] transition-all ${selectedDifficulty === 'all' ? 'bg-slate-900 text-white shadow-lg' : 'bg-slate-900/5 text-slate-500 hover:bg-white'}`}
+                      >
+                        Todos
+                      </button>
+                      {difficulties.map(diff => (
+                        <button
+                          key={diff}
+                          onClick={() => setSelectedDifficulty(diff)}
+                          className={`px-3 py-1.5 rounded-lg font-bold text-[11px] transition-all ${selectedDifficulty === diff
+                            ? (diff === 'Fácil' ? 'bg-emerald-500 text-white shadow-emerald-200' : diff === 'Intermedio' ? 'bg-blue-500 text-white shadow-blue-200' : 'bg-rose-500 text-white shadow-rose-200') + ' shadow-lg'
+                            : 'bg-slate-900/5 text-slate-500 hover:bg-white'}`}
+                        >
+                          {diff}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-12 pt-6 border-t border-slate-100/50">
+                  {/* Filtro Categoría */}
+                  <div className="flex items-center gap-4 w-full">
+                    <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 min-w-[80px]">
+                      Categoría
+                    </div>
+                    <div className="flex flex-wrap gap-2 grow">
+                      <button
+                        onClick={() => setSelectedCategory('all')}
+                        className={`px-3 py-1.5 rounded-lg font-bold text-[11px] transition-all ${selectedCategory === 'all' ? 'bg-slate-900 text-white shadow-lg' : 'bg-slate-900/5 text-slate-500 hover:bg-white'}`}
+                      >
+                        Todas
+                      </button>
+                      {categories.map(cat => (
+                        <button
+                          key={cat}
+                          onClick={() => setSelectedCategory(cat)}
+                          className={`px-3 py-1.5 rounded-lg font-bold text-[11px] transition-all ${selectedCategory === cat ? 'bg-cyan-600 text-white shadow-cyan-200 shadow-lg' : 'bg-slate-900/5 text-slate-500 hover:bg-white'}`}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Contador de Resultados (Preservado) */}
+            <div className="p-4 bg-slate-50/50 border-t border-slate-100 flex items-center justify-center gap-3 text-slate-400 text-xs font-medium">
+              <Sparkles size={14} className="text-amber-400" />
+              Mostrando <span className="text-slate-900 font-black">{filteredFish.length}</span> resultados de la base de datos
+            </div>
+          </div>
         </div>
 
         {/* Grid de Tarjetas */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {fishDatabase.map((fish) => (
-            <div key={fish.id} className="group glass rounded-[2.5rem] shadow-xl overflow-hidden hover:shadow-cyan-400/20 hover:-translate-y-2 transition-all duration-700 flex flex-col border border-white/60 relative">
+          {filteredFish.map((fish) => (
+            <div key={fish.id} className="group glass rounded-[2.5rem] shadow-xl overflow-hidden hover:shadow-cyan-400/20 hover:-translate-y-2 transition-all duration-700 flex flex-col border border-white/60 relative animate-in zoom-in-95 duration-500">
+
+              {/* Badge de Dificultad en la esquina */}
+              <div className={`absolute top-6 right-6 z-30 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg backdrop-blur-md border ${fish.difficulty === 'Fácil' ? 'bg-emerald-500/80 text-white border-emerald-400/50' :
+                fish.difficulty === 'Intermedio' ? 'bg-blue-500/80 text-white border-blue-400/50' :
+                  'bg-rose-500/80 text-white border-rose-400/50'
+                }`}>
+                {fish.difficulty}
+              </div>
 
               {/* Animated Border Glow on Hover */}
               <div className="absolute inset-0 border-2 border-cyan-400/0 group-hover:border-cyan-400/20 rounded-[2.5rem] transition-colors duration-700 pointer-events-none z-20"></div>
