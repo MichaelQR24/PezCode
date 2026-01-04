@@ -145,7 +145,18 @@ export default function RootLayout({
                   <li><Link href="/cookies" className="hover:text-blue-400 transition-colors">Política de Cookies</Link></li>
                   <li><Link href="/avisos" className="hover:text-blue-400 transition-colors">Avisos Legales</Link></li>
                   <li><Link href="/contacto" className="hover:text-blue-400 transition-colors">Contacto</Link></li>
-                  <li><Link href="/sobre-nosotros" className="hover:text-blue-400 transition-colors">Sobre Nosotros</Link></li>
+                  <li><Link href="/sobre-nosotros" className="hover:text-blue-400 transition-colors font-bold text-white">Sobre Nosotros</Link></li>
+                </ul>
+              </div>
+
+              {/* Columna 4: Recursos */}
+              <div>
+                <h4 className="text-white font-bold text-lg mb-6">Recursos</h4>
+                <ul className="space-y-4 text-sm">
+                  <li><Link href="/aprende" className="hover:text-pink-400 transition-colors font-bold">Biblioteca de Guías</Link></li>
+                  <li><Link href="/glosario" className="hover:text-cyan-400 transition-colors font-bold">Glosario Técnico</Link></li>
+                  <li><Link href="/faq" className="hover:text-yellow-400 transition-colors">Preguntas Frecuentes</Link></li>
+                  <li><Link href="/atlas/betta" className="hover:text-blue-400 transition-colors text-slate-500">Pez Betta (Guía)</Link></li>
                 </ul>
               </div>
             </div>
@@ -153,7 +164,7 @@ export default function RootLayout({
             <div className="max-w-6xl mx-auto px-4 mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
               <p>© 2025 Pezcode. Todos los derechos reservados.</p>
               <p className="flex items-center gap-1 mt-2 md:mt-0">
-                Creado con <span className="text-red-500 animate-pulse">❤</span> por M.M
+                Creado con <span className="text-red-500 animate-pulse">❤</span> por Michael Q.
               </p>
             </div>
           </footer>

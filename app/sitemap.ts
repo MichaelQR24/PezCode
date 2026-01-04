@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { fishDatabase } from './atlas/fishData';
+import { articlesDatabase } from './aprende/articlesData';
 
 export const dynamic = 'force-static';
 
@@ -98,6 +99,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.6,
     },
+    {
+      url: `${baseUrl}/glosario`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
   ];
 
   // Rutas dinámicas de peces
@@ -108,6 +115,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // Rutas dinámicas de artículos educativos
+  const articleRoutes: MetadataRoute.Sitemap = articlesDatabase.map(article => ({
+    url: `${baseUrl}/aprende/${article.id}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }));
+
   // Combinar rutas estáticas y dinámicas
-  return [...staticRoutes, ...fishRoutes];
+  return [...staticRoutes, ...fishRoutes, ...articleRoutes];
 }

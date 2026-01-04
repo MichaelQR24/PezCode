@@ -233,6 +233,19 @@ export default function HomePage() {
           </div>
         </div>
 
+        {/* --- SECCIÓN DE ENLACES TÉCNICOS --- */}
+        <div className="flex flex-wrap justify-center gap-6 mb-32 items-center">
+          <Link href="/glosario" className="px-8 py-3 bg-white border border-slate-100 rounded-2xl text-slate-600 font-black text-xs uppercase tracking-widest hover:border-blue-200 hover:text-blue-600 transition-all shadow-sm">
+            Glosario Técnico
+          </Link>
+          <Link href="/sobre-nosotros" className="px-8 py-3 bg-white border border-slate-100 rounded-2xl text-slate-600 font-black text-xs uppercase tracking-widest hover:border-pink-200 hover:text-pink-600 transition-all shadow-sm">
+            Sobre Nosotros
+          </Link>
+          <Link href="/trucos-y-ahorro" className="px-8 py-3 bg-white border border-slate-100 rounded-2xl text-slate-600 font-black text-xs uppercase tracking-widest hover:border-emerald-200 hover:text-emerald-600 transition-all shadow-sm">
+            Guía de Ahorro
+          </Link>
+        </div>
+
       </main>
     </div>
   );

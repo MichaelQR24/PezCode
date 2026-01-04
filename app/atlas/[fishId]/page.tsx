@@ -78,8 +78,9 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
     headline: `${f.title} - Ficha Técnica`,
     description: `Guía completa de cuidados para el ${f.title} (${f.scientific}). Temperatura, pH, compatibilidad, tamaño del acuario y más información.`,
     author: {
-      '@type': 'Organization',
-      name: 'Pezcode',
+      '@type': 'Person',
+      name: 'Michael Q.',
+      url: 'https://pezcode.me/sobre-nosotros'
     },
     publisher: {
       '@type': 'Organization',
@@ -265,6 +266,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                 </p>
               </div>
             </div>
+
 
             {/* Disclaimer */}
             <div className="mt-8 p-4 bg-amber-50 border border-amber-200 rounded-lg">

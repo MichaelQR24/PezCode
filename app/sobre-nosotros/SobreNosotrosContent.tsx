@@ -58,7 +58,7 @@ export default function SobreNosotrosContent() {
                     <div className="bg-white p-8 rounded-2xl shadow-md border border-slate-100 hover:border-blue-200 transition-colors">
                         <h3 className="font-bold text-xl text-slate-900 mb-4 tracking-tight">Experiencia</h3>
                         <p className="text-slate-500 text-sm leading-relaxed">
-                            Nuestro contenido es redactado por entusiastas y profesionales con años de experiencia en ingeniería acuícola y biología marina.
+                            Nuestro contenido es curado por entusiastas experimentados que actúan como portavoces de información técnica y científica contrastada.
                         </p>
                     </div>
                     <div className="bg-white p-8 rounded-2xl shadow-md border border-slate-100 hover:border-blue-200 transition-colors">
@@ -105,6 +105,30 @@ export default function SobreNosotrosContent() {
                                 </div>
                             </div>
                         ))}
+                    </div>
+                </div>
+
+                {/* Fundador - Personalización para E-E-A-T */}
+                <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12 mb-12 border border-slate-100 flex flex-col md:flex-row gap-12 items-center">
+                    <div className="w-48 h-48 rounded-[3rem] bg-linear-to-br from-blue-600 to-indigo-700 shrink-0 shadow-2xl flex items-center justify-center text-white text-6xl font-black">
+                        M
+                    </div>
+                    <div>
+                        <h2 className="text-3xl font-bold text-slate-900 mb-4">Michael Q.</h2>
+                        <h3 className="text-blue-600 font-bold mb-6 tracking-wide uppercase text-sm">Fundador & Desarrollador Principal</h3>
+                        <p className="text-slate-600 leading-relaxed mb-6 text-lg">
+                            Estudiante ingeniero de profesión y entusiasta de la acuariofilia con más de una década de experiencia práctica. Michael no es un profesional del sector, sino un portavoz que comparte y centraliza información técnica para que sea accesible para todos los amantes del hobby. Pezcode nació de su deseo de integrar la precisión del código con la complejidad de la vida acuática.
+                        </p>
+                        <div className="flex flex-wrap gap-4">
+                            <div className="flex items-center gap-2 text-slate-500 text-sm font-medium bg-slate-50 px-4 py-2 rounded-xl">
+                                <Users size={18} className="text-blue-600" />
+                                Portavoz de Información
+                            </div>
+                            <div className="flex items-center gap-2 text-slate-500 text-sm font-medium bg-slate-50 px-4 py-2 rounded-xl">
+                                <BookOpen size={18} className="text-blue-600" />
+                                Curador de Contenido Técnico
+                            </div>
+                        </div>
                     </div>
                 </div>
 
