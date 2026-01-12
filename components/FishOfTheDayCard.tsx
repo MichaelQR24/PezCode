@@ -11,7 +11,7 @@ export default function FishOfTheDayCard() {
     const [fish, setFish] = useState<Fish | null>(null);
 
     useEffect(() => {
-        setFish(getFishOfTheDay());
+        getFishOfTheDay().then(setFish);
     }, []);
 
     if (!fish) return <div className="glass rounded-[3rem] h-[600px] animate-pulse bg-white/10 mb-20"></div>;
@@ -51,7 +51,7 @@ export default function FishOfTheDayCard() {
             </div>
 
             <div className="w-full md:w-1/2 bg-linear-to-br from-slate-900/5 to-cyan-900/5 flex items-center justify-center relative min-h-[450px] md:min-h-[600px] overflow-hidden rounded-3xl md:rounded-r-3xl border-l border-white/20">
-                <DynamicFishHero />
+                <DynamicFishHero fish={fish} />
 
                 <div className="absolute top-6 right-6 glass px-6 py-3 rounded-2xl text-slate-800 text-sm font-black shadow-2xl flex items-center gap-3 z-20 backdrop-blur-3xl border-white/40">
                     <div className="w-3 h-3 rounded-full bg-cyan-500 animate-pulse shadow-[0_0_10px_rgba(34,211,238,0.8)]"></div>

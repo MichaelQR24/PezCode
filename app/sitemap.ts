@@ -1,11 +1,15 @@
 import { MetadataRoute } from 'next';
-import { fishDatabase } from './atlas/fishData';
+import { getAllFish } from '@/lib/fishService';
 import { articlesDatabase } from './aprende/articlesData';
 
 export const dynamic = 'force-static';
+export const revalidate = false;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://pezcode.me';
+
+  // Obtener peces de Supabase
+  const fishDatabase = await getAllFish();
 
   // Rutas estáticas
   const staticRoutes: MetadataRoute.Sitemap = [

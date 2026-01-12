@@ -9,8 +9,6 @@ import WebSiteSchema from "@/components/WebSiteSchema";
 import CookieBanner from "@/components/CookieBanner";
 import Link from "next/link";
 import "./globals.css";
-import AquariumAdsBanner from "@/components/AquariumAdsBanner";
-import AdContainer from "@/components/AdContainer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -78,8 +76,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fundingchoicesmessages.google.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
-        <GoogleAnalyticsScript />
         <GoogleAdSense />
+        <GoogleAnalyticsScript />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900`}
@@ -96,7 +94,7 @@ export default function RootLayout({
             {children}
           </main>
 
-          <AquariumAdsBanner />
+
 
           <footer className="bg-[#0f172a] text-slate-300 pt-16 pb-8 mt-auto border-t border-slate-800">
             <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">

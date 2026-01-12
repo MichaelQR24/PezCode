@@ -4,13 +4,22 @@
 import { getFishOfTheDay } from '@/app/atlas/fishUtils';
 import { useEffect, useState } from 'react';
 import { Fish } from '@/app/atlas/fishData';
+import Image from 'next/image';
 
-export default function DynamicFishHero() {
-    const [fish, setFish] = useState<Fish | null>(null);
+interface DynamicFishHeroProps {
+    fish?: Fish | null;
+}
+
+export default function DynamicFishHero({ fish: propFish }: DynamicFishHeroProps) {
+    const [fish, setFish] = useState<Fish | null>(propFish || null);
 
     useEffect(() => {
-        setFish(getFishOfTheDay());
-    }, []);
+        if (!propFish) {
+            getFishOfTheDay().then(setFish);
+        } else {
+            setFish(propFish);
+        }
+    }, [propFish]);
 
     if (!fish) return <div className="w-full h-full animate-pulse bg-slate-200 rounded-[3rem]"></div>;
 
@@ -32,25 +41,26 @@ export default function DynamicFishHero() {
         <div className="relative w-full h-[300px] sm:h-[400px] md:h-full flex items-center justify-center p-4">
             {/* Imagen de fondo desenfocada */}
             <div className="absolute inset-0 overflow-hidden">
-                <img
+                <Image
                     src={blurredBgUrl}
                     alt=""
-                    className="w-full h-full object-cover scale-150 opacity-20 brightness-110 blur-xl"
+                    fill
+                    className="object-cover scale-150 opacity-20 brightness-110 blur-xl"
                     aria-hidden="true"
+                    unoptimized={true}
                 />
             </div>
 
             {/* Imagen principal flotante */}
             <div className="relative z-10 w-full h-full p-4 flex items-center justify-center">
                 <div className="relative w-full max-w-[450px] aspect-square flex items-center justify-center animate-float">
-                    <img
+                    <Image
                         src={desktopUrl}
-                        srcSet={`${mobileUrl} 450w, ${desktopUrl} 800w`}
-                        sizes="(max-width: 768px) 450px, 800px"
                         alt={fish.title}
-                        className="w-full h-full object-contain drop-shadow-[0_20px_80px_rgba(34,211,238,0.4)] transition-transform duration-700"
-                        loading="eager"
-                        fetchPriority="high"
+                        fill
+                        className="object-contain drop-shadow-[0_20px_80px_rgba(34,211,238,0.4)] transition-transform duration-700"
+                        priority
+                        unoptimized={true}
                     />
                 </div>
             </div>

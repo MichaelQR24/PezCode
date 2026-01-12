@@ -1,16 +1,22 @@
 'use client';
 
-import { useState } from 'react';
-import { fishDatabase } from '../atlas/fishData';
+import { useState, useEffect } from 'react';
+import { Fish } from '../atlas/fishData';
+import { getAllFish } from '@/lib/fishService';
 import Link from 'next/link';
-import { Search, Fish, ChevronRight } from 'lucide-react';
+import { Search, Fish as FishIcon, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import WaterBackground from '@/components/WaterBackground';
 
 export default function BuscadorContent() {
+    const [fishList, setFishList] = useState<Fish[]>([]);
     const [query, setQuery] = useState('');
 
-    const filteredFish = fishDatabase.filter(fish =>
+    useEffect(() => {
+        getAllFish().then(setFishList);
+    }, []);
+
+    const filteredFish = fishList.filter(fish =>
         fish.title.toLowerCase().includes(query.toLowerCase()) ||
         fish.scientific.toLowerCase().includes(query.toLowerCase()) ||
         fish.origin.toLowerCase().includes(query.toLowerCase()) ||
@@ -63,7 +69,6 @@ export default function BuscadorContent() {
                             href={`/atlas/${fish.id}`}
                             className="group flex items-center p-4 glass rounded-[2.5rem] border-white/50 hover:shadow-cyan-200/20 hover:scale-[1.01] transition-all duration-500 shadow-xl overflow-hidden"
                         >
-                            {/* Imagen o Icono */}
                             <div className="relative h-28 w-28 md:h-32 md:w-32 rounded-3xl overflow-hidden border border-white/50 shadow-inner shrink-0 scale-95 group-hover:scale-100 transition-transform duration-500">
                                 {fish.image ? (
                                     <Image
@@ -74,7 +79,7 @@ export default function BuscadorContent() {
                                     />
                                 ) : (
                                     <div className="w-full h-full bg-linear-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white">
-                                        <Fish size={48} className="opacity-40" />
+                                        <FishIcon size={48} className="opacity-40" />
                                     </div>
                                 )}
                             </div>

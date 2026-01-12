@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Heart, Search, ChevronRight, AlertCircle, CheckCircle2, XCircle, RotateCcw, Fish as FishIcon, Thermometer, Droplets, Info, Swords, Maximize2 } from 'lucide-react';
-import { fishDatabase, Fish } from '@/app/atlas/fishData';
+import { Fish } from '@/app/atlas/fishData';
+import { getAllFish } from '@/lib/fishService';
 import Image from 'next/image';
 import WaterBackground from '@/components/WaterBackground';
 
@@ -19,9 +20,14 @@ type AnalysisResult = {
 };
 
 export default function CompatibilityTool() {
+  const [fishList, setFishList] = useState<Fish[]>([]);
   const [fish1Id, setFish1Id] = useState('');
   const [fish2Id, setFish2Id] = useState('');
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
+
+  useEffect(() => {
+    getAllFish().then(setFishList);
+  }, []);
 
   const getRange = (rangeStr: string) => {
     const parts = rangeStr.split('-').map(p => parseFloat(p.replace(',', '.')));
@@ -36,8 +42,8 @@ export default function CompatibilityTool() {
 
   const calculateCompatibility = () => {
     if (!fish1Id || !fish2Id) return;
-    const f1 = fishDatabase.find(f => f.id === fish1Id);
-    const f2 = fishDatabase.find(f => f.id === fish2Id);
+    const f1 = fishList.find(f => f.id === fish1Id);
+    const f2 = fishList.find(f => f.id === fish2Id);
     if (!f1 || !f2) return;
 
     const temp1 = getRange(f1.params.temp);
@@ -48,7 +54,6 @@ export default function CompatibilityTool() {
     const tempOverlap = getOverlap(temp1, temp2);
     const phOverlap = getOverlap(ph1, ph2);
 
-    // --- Detalles Técnicos ---
     const details: AnalysisResult['details'] = {
       temp: { status: 'success', text: '' },
       ph: { status: 'success', text: '' },
@@ -56,7 +61,6 @@ export default function CompatibilityTool() {
       size: { status: 'success', text: '' },
     };
 
-    // 1. Análisis de Temperatura
     if (!tempOverlap) {
       details.temp = { status: 'error', text: `Incompatible: ${f1.title} (${f1.params.temp}°C) vs ${f2.title} (${f2.params.temp}°C). No hay solapamiento térmico.` };
     } else if ((tempOverlap.max - tempOverlap.min) < 2) {
@@ -65,7 +69,6 @@ export default function CompatibilityTool() {
       details.temp = { status: 'success', text: `Óptimo: Rango compartido de ${tempOverlap.min}-${tempOverlap.max}°C.` };
     }
 
-    // 2. Análisis de pH
     if (!phOverlap) {
       details.ph = { status: 'error', text: `Incompatible: ${f1.title} prefiere pH ${f1.params.ph}, mientras que ${f2.title} requiere ${f2.params.ph}.` };
     } else if ((phOverlap.max - phOverlap.min) < 0.5) {
@@ -74,7 +77,6 @@ export default function CompatibilityTool() {
       details.ph = { status: 'success', text: `Óptimo: Ambos toleran un pH en torno a ${((phOverlap.min + phOverlap.max) / 2).toFixed(1)}.` };
     }
 
-    // 3. Análisis de Comportamiento e Historia
     if (f1.id === f2.id && f1.id === 'betta') {
       details.behavior = { status: 'error', text: 'CRÍTICO: Los Bettas machos pelearán hasta la muerte. Prohibido tener más de uno.' };
     } else if (f1.behavior.toLowerCase().includes('agresivo') || f2.behavior.toLowerCase().includes('agresivo') || f1.behavior.toLowerCase().includes('territorial') || f2.behavior.toLowerCase().includes('territorial')) {
@@ -83,7 +85,6 @@ export default function CompatibilityTool() {
       details.behavior = { status: 'success', text: 'Pacíficos: Ambas especies tienen un temperamento compatible para comunitarios.' };
     }
 
-    // 4. Análisis de Tamaño (Basado en datos de atlas si estuvieran, aquí extrapolamos riesgo general)
     const isBig = (f: Fish) => f.behavior.toLowerCase().includes('grande') || f.title.toLowerCase().includes('escalar') || f.title.toLowerCase().includes('disco');
     const isSmall = (f: Fish) => f.title.toLowerCase().includes('neon') || f.title.toLowerCase().includes('guppy') || f.title.toLowerCase().includes('cebra');
 
@@ -93,7 +94,6 @@ export default function CompatibilityTool() {
       details.size = { status: 'success', text: 'Equilibrados: Los tamaños adultos de ambos no representan un peligro mutuo activo.' };
     }
 
-    // Calcular Score Final
     let finalScore: AnalysisResult['score'] = 'success';
     if (Object.values(details).some(d => d.status === 'error')) finalScore = 'error';
     else if (Object.values(details).some(d => d.status === 'warning')) finalScore = 'warning';
@@ -148,6 +148,7 @@ export default function CompatibilityTool() {
                 label="PRIMER HABITANTE"
                 selectedId={fish1Id}
                 onChange={setFish1Id}
+                fishList={fishList}
               />
 
               <div className="lg:hidden flex justify-center -my-4 z-20">
@@ -160,6 +161,7 @@ export default function CompatibilityTool() {
                 label="SEGUNDO HABITANTE"
                 selectedId={fish2Id}
                 onChange={setFish2Id}
+                fishList={fishList}
               />
             </div>
 
@@ -188,7 +190,7 @@ export default function CompatibilityTool() {
 
         {analysis && (
           <div className="mt-12 animate-in slide-in-from-bottom-8 duration-700">
-            <DetailedResultCard analysis={analysis} fish1Id={fish1Id} fish2Id={fish2Id} />
+            <DetailedResultCard analysis={analysis} fish1Id={fish1Id} fish2Id={fish2Id} fishList={fishList} />
           </div>
         )}
       </div>
@@ -196,8 +198,8 @@ export default function CompatibilityTool() {
   );
 }
 
-const FishSelector = ({ label, selectedId, onChange }: { label: string, selectedId: string, onChange: (v: string) => void }) => {
-  const selectedFish = selectedId ? fishDatabase.find(f => f.id === selectedId) : null;
+const FishSelector = ({ label, selectedId, onChange, fishList }: { label: string, selectedId: string, onChange: (v: string) => void, fishList: Fish[] }) => {
+  const selectedFish = selectedId ? fishList.find(f => f.id === selectedId) : null;
 
   return (
     <div className="flex-1 flex flex-col gap-6">
@@ -239,7 +241,7 @@ const FishSelector = ({ label, selectedId, onChange }: { label: string, selected
             className="w-full appearance-none glass border-white/50 text-slate-800 py-5 px-6 rounded-[2rem] font-bold text-lg focus:outline-none cursor-pointer shadow-xl hover:-translate-y-1 active:translate-y-0 transition-all"
           >
             <option value="">-- Elige un pez --</option>
-            {fishDatabase.map((fish) => (
+            {fishList.map((fish) => (
               <option key={fish.id} value={fish.id}>{fish.title}</option>
             ))}
           </select>
@@ -252,9 +254,9 @@ const FishSelector = ({ label, selectedId, onChange }: { label: string, selected
   );
 };
 
-const DetailedResultCard = ({ analysis, fish1Id, fish2Id }: { analysis: AnalysisResult, fish1Id: string, fish2Id: string }) => {
-  const fish1 = fishDatabase.find(f => f.id === fish1Id)!;
-  const fish2 = fishDatabase.find(f => f.id === fish2Id)!;
+const DetailedResultCard = ({ analysis, fish1Id, fish2Id, fishList }: { analysis: AnalysisResult, fish1Id: string, fish2Id: string, fishList: Fish[] }) => {
+  const fish1 = fishList.find(f => f.id === fish1Id)!;
+  const fish2 = fishList.find(f => f.id === fish2Id)!;
 
   const scoreIcons = {
     success: <CheckCircle2 size={48} className="text-emerald-600" />,
