@@ -269,7 +269,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
             </div>
 
             {fish.citation && (
-              <div className="p-8 bg-blue-50 rounded-[2.5rem] border border-blue-100">
+              <div className="p-8 bg-blue-50 rounded-[2.5rem] border border-blue-100 mb-8">
                 <h4 className="text-sm font-black text-blue-900 uppercase tracking-widest mb-4 flex items-center gap-2">
                   <BookOpen size={16} /> Referencia Técnica
                 </h4>
@@ -285,6 +285,24 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                 </Link>
               </div>
             )}
+
+            <div className="bg-rose-50 p-8 rounded-[2.5rem] border border-rose-100 relative overflow-hidden group">
+              <div className="relative z-10">
+                <h3 className="text-xl font-black text-rose-900 mb-4 flex items-center gap-3">
+                  <Activity size={24} className="text-rose-600 animate-pulse" />
+                  ¿Tu pez está enfermo?
+                </h3>
+                <p className="text-rose-800 text-sm font-medium mb-6 leading-relaxed">
+                  Si notas comportamientos extraños, manchas o falta de apetito en tu <strong>{fish.title}</strong>, usa nuestro sistema de diagnóstico avanzado.
+                </p>
+                <Link
+                  href="/diagnostico"
+                  className="w-full py-4 bg-rose-600 text-white rounded-2xl font-black text-xs uppercase tracking-widest text-center block hover:bg-rose-700 transition-colors shadow-lg shadow-rose-200"
+                >
+                  Iniciar Diagnóstico Pro
+                </Link>
+              </div>
+            </div>
           </aside>
         </div>
 

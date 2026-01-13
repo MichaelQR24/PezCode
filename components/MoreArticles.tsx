@@ -16,7 +16,7 @@ export default function MoreArticles({ currentFishCategory }: RelatedArticlesPro
             art.tag === 'Principiante' ||
             art.tag === 'Técnico'
         )
-        .slice(0, 2);
+        .slice(0, 3);
 
     if (related.length === 0) return null;
 

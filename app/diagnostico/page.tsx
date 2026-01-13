@@ -67,12 +67,93 @@ const CONDITIONS: Condition[] = [
         treatmentLink: '/aprende/nutricion',
         explanation: 'El pez no controla su flotabilidad. Común por mala alimentación (aire al comer).',
         severity: 'Aviso'
+    },
+    {
+        id: 'hidropesia',
+        name: 'Hidropesía (Dropsy)',
+        symptoms: ['vientre_hinchado', 'escamas_erizadas'],
+        treatmentLink: '/aprende/enfermedades',
+        explanation: 'Fallo renal o metabólico. El pez se hincha y las escamas se levantan como un piña. Es muy grave.',
+        severity: 'Crítico'
+    },
+    {
+        id: 'hexamita',
+        name: 'Hexamita (Agujero en la cabeza)',
+        symptoms: ['agujeros_cabeza', 'heces_blancas_hilos'],
+        treatmentLink: '/aprende/enfermedades',
+        explanation: 'Parásitos internos comunes en cíclidos. Aparecen erosiones sensoriales en la cabeza.',
+        severity: 'Urgente'
+    },
+    {
+        id: 'tuberculosis',
+        name: 'Tuberculosis de Peces',
+        symptoms: ['delgadez_extrema', 'encorvamiento_columna'],
+        treatmentLink: '/aprende/enfermedades',
+        explanation: 'Enfermedad bacteriana crónica. El pez pierde masa muscular y se deforma. Requiere cuarentena estricta.',
+        severity: 'Crítico'
+    },
+    {
+        id: 'terciopelo',
+        name: 'Terciopelo (Odinium)',
+        symptoms: ['polvo_dorado_cuerpo', 'frotarse_objetos'],
+        treatmentLink: '/aprende/enfermedades',
+        explanation: 'Parásito similar al Ich pero más fino, parece un polvo dorado o amarillento sobre la piel.',
+        severity: 'Urgente'
+    },
+    {
+        id: 'columnaris',
+        name: 'Columnaris (Boca de Algodón)',
+        symptoms: ['pelusa_boca', 'manchas_blancas_silla_montar'],
+        treatmentLink: '/aprende/enfermedades',
+        explanation: 'Bacteria agresiva que ataca la boca o el lomo (mancha en silla de montar). Actúa rápido.',
+        severity: 'Crítico'
+    },
+    {
+        id: 'parasitos_branquiales',
+        name: 'Parásitos Branquiales',
+        symptoms: ['respiracion_unilateral', 'branquias_separadas'],
+        treatmentLink: '/aprende/enfermedades',
+        explanation: 'Dactylogyrus o Gyrodactylus atacando las agallas. El pez respira con dificultad por un solo lado.',
+        severity: 'Urgente'
+    },
+    {
+        id: 'linfocitosis',
+        name: 'Linfocitosis (Virus)',
+        symptoms: ['verrugas_coliflor'],
+        treatmentLink: '/aprende/enfermedades',
+        explanation: 'Virus que causa crecimientos tipo verruga. No suele ser mortal pero es muy contagioso entre especies.',
+        severity: 'Aviso'
+    },
+    {
+        id: 'costia',
+        name: 'Costia (Enturbiamiento)',
+        symptoms: ['capa_grisacea_piel'],
+        treatmentLink: '/aprende/enfermedades',
+        explanation: 'Parásito que causa una capa de mucosidad grisácea o azulada sobre el pez.',
+        severity: 'Urgente'
+    },
+    {
+        id: 'lernaea',
+        name: 'Gusano Ancla (Lernaea)',
+        symptoms: ['hilos_blancos_clavados'],
+        treatmentLink: '/aprende/enfermedades',
+        explanation: 'Crustáceos parásitos visibles a simple vista como pequeños hilos clavados en el cuerpo.',
+        severity: 'Urgente'
+    },
+    {
+        id: 'argulus',
+        name: 'Piojo del Pez (Argulus)',
+        symptoms: ['discos_planos_piel'],
+        treatmentLink: '/aprende/enfermedades',
+        explanation: 'Parásito plano y circular visible moviéndose sobre la piel del pez.',
+        severity: 'Urgente'
     }
 ];
 
 const AREAS = [
     { id: 'cuerpo', label: 'Cuerpo y Escamas', icon: ShieldAlert, color: 'text-blue-600' },
     { id: 'aletas', label: 'Aletas y Cola', icon: Activity, color: 'text-emerald-600' },
+    { id: 'cabeza_boca', label: 'Cabeza y Boca', icon: Eye, color: 'text-amber-600' },
     { id: 'comportamiento', label: 'Comportamiento / Nado', icon: RefreshCcw, color: 'text-indigo-600' },
     { id: 'branquias', label: 'Respiración / Branquias', icon: Activity, color: 'text-rose-600' },
 ];
@@ -81,22 +162,39 @@ const SYMPTOMS_BY_AREA: Record<string, { id: string, label: string }[]> = {
     cuerpo: [
         { id: 'puntos_blancos', label: 'Pequeños puntos blancos (como sal)' },
         { id: 'algodón_blanco', label: 'Manchas blancas tipo algodón' },
+        { id: 'polvo_dorado_cuerpo', label: 'Capa de polvo fino dorado/amarillo' },
         { id: 'heridas_abiertas', label: 'Llagas o heridas abiertas' },
+        { id: 'escamas_erizadas', label: 'Escamas levantadas (como piña)' },
+        { id: 'vientre_hinchado', label: 'Vientre muy hinchado/distendido' },
+        { id: 'delgadez_extrema', label: 'Pez extremadamente delgado' },
+        { id: 'verrugas_coliflor', label: 'Bultos o verrugas tipo coliflor' },
+        { id: 'capa_grisacea_piel', label: 'Capa opaca o grisácea sobre la piel' },
+        { id: 'hilos_blancos_clavados', label: 'Hilos blancos clavados en el pez' },
+        { id: 'discos_planos_piel', label: 'Discos planos visibles en la piel' },
+        { id: 'manchas_blancas_silla_montar', label: 'Mancha blanca en el lomo' },
         { id: 'frotarse_objetos', label: 'Se frota contra rocas o plantas' },
     ],
     aletas: [
         { id: 'aletas_deshilachadas', label: 'Aletas rotas o deshilachadas' },
         { id: 'bordes_rojos_blancos', label: 'Bordes rojos o blancos en aletas' },
     ],
+    cabeza_boca: [
+        { id: 'pelusa_boca', label: 'Pelusa o algodón en la boca' },
+        { id: 'agujeros_cabeza', label: 'Pequeños hoyos o agujeros en la cabeza' },
+    ],
     comportamiento: [
         { id: 'nado_errático', label: 'Nada de lado o dando vueltas' },
         { id: 'flotar_panza_arriba', label: 'Se queda flotando boca arriba' },
         { id: 'letargo', label: 'No se mueve, está en el fondo' },
         { id: 'dificultad_sumergirse', label: 'Quiere bajar pero vuelve a flotar' },
+        { id: 'heces_blancas_hilos', label: 'Heces blancas, largas e hilosas' },
+        { id: 'encorvamiento_columna', label: 'Columna vertebral doblada/torcida' },
     ],
     branquias: [
         { id: 'boqueo_superficie', label: 'Boquea mucho en la superficie' },
         { id: 'branquias_rojas', label: 'Branquias muy rojas o inflamadas' },
+        { id: 'respiracion_unilateral', label: 'Respira solo por una branquia' },
+        { id: 'branquias_separadas', label: 'Branquias muy abiertas/separadas' },
     ],
 };
 

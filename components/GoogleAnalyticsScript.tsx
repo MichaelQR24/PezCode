@@ -6,13 +6,13 @@ import Script from 'next/script';
 const GoogleAnalyticsScript = () => {
   return (
     <>
-      <script
-        async
-        data-cfasync="false"
+      <Script
+        strategy="afterInteractive"
         src="https://www.googletagmanager.com/gtag/js?id=G-F3C6E8XRP0"
-      ></script>
-      <script
-        data-cfasync="false"
+      />
+      <Script
+        id="google-analytics"
+        strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `
             window.dataLayer = window.dataLayer || [];
@@ -23,7 +23,7 @@ const GoogleAnalyticsScript = () => {
             });
           `,
         }}
-      ></script>
+      />
     </>
   );
 };

@@ -22,9 +22,6 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
-  verification: {
-    google: 'your-verification-code', // Opcional si lo tienes
-  },
   title: "Pezcode - Acuariofilia Inteligente",
   description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
   keywords: ["acuariofilia", "peces de agua dulce", "atlas de peces", "calculadoras de acuario", "cuidados de peces", "pezcode", "acuarios"],
@@ -76,12 +73,12 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fundingchoicesmessages.google.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
-        <GoogleAdSense />
-        <GoogleAnalyticsScript />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900`}
       >
+        <GoogleAdSense />
+        <GoogleAnalyticsScript />
         <OrganizationSchema />
         <WebSiteSchema />
         <CookieBanner />

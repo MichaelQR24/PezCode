@@ -15,17 +15,45 @@ interface AtlasClientViewProps {
     categories: string[];
 }
 
+const getBaseSpecies = (title: string) => {
+    let name = title.replace(/^(Pez|Tetra|Gamba|Cíclido)\s+/i, '');
+    const lowerName = name.toLowerCase();
+
+    if (lowerName.includes('barbo tigre')) return 'Barbo Tigre';
+    if (lowerName.includes('zorro volador')) return 'Zorro Volador';
+    if (lowerName.includes('espada')) return 'Espada';
+    if (lowerName.includes('hacha')) return 'Hacha';
+    if (lowerName.includes('escalar')) return 'Escalar';
+    if (lowerName.includes('disco')) return 'Disco';
+    if (lowerName.includes('ramirezi')) return 'Ramirezi';
+    if (lowerName.includes('guppy')) return 'Guppy';
+    if (lowerName.includes('oscar')) return 'Óscar';
+    if (lowerName.includes('molly')) return 'Molly';
+    if (lowerName.includes('platy')) return 'Platy';
+    if (lowerName.includes('corydoras')) return 'Corydoras';
+    if (lowerName.includes('arlequín')) return 'Arlequín';
+    if (lowerName.includes('neón')) return 'Neón';
+    if (lowerName.includes('cebra')) return 'Cebra';
+    if (lowerName.includes('goldfish')) return 'Goldfish';
+    if (lowerName.includes('otocinclus')) return 'Otocinclus';
+
+    return name.split(' ')[0].split('(')[0].trim();
+};
+
 export default function AtlasGrid({ initialFish, categories }: AtlasClientViewProps) {
     const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all');
     const [selectedCategory, setSelectedCategory] = useState<string>('all');
+    const [selectedSpecies, setSelectedSpecies] = useState<string>('all');
     const [isExpanded, setIsExpanded] = useState<boolean>(false);
 
     const difficulties = ['Fácil', 'Intermedio', 'Experto'];
+    const speciesList = Array.from(new Set(initialFish.map(f => getBaseSpecies(f.title)))).sort();
 
     const filteredFish = initialFish.filter(fish => {
         const diffMatch = selectedDifficulty === 'all' || fish.difficulty === selectedDifficulty;
         const catMatch = selectedCategory === 'all' || fish.category === selectedCategory;
-        return diffMatch && catMatch;
+        const speciesMatch = selectedSpecies === 'all' || getBaseSpecies(fish.title) === selectedSpecies;
+        return diffMatch && catMatch && speciesMatch;
     });
 
     return (
@@ -62,7 +90,7 @@ export default function AtlasGrid({ initialFish, categories }: AtlasClientViewPr
                                     Filtrar Catálogo
                                 </div>
 
-                                {!isExpanded && (selectedDifficulty !== 'all' || selectedCategory !== 'all') && (
+                                {!isExpanded && (selectedDifficulty !== 'all' || selectedCategory !== 'all' || selectedSpecies !== 'all') && (
                                     <div className="flex items-center gap-2 animate-in fade-in zoom-in duration-300">
                                         {selectedDifficulty !== 'all' && (
                                             <span className="px-3 py-1 bg-slate-900 text-white rounded-full text-[9px] font-bold">
@@ -74,14 +102,19 @@ export default function AtlasGrid({ initialFish, categories }: AtlasClientViewPr
                                                 {selectedCategory}
                                             </span>
                                         )}
+                                        {selectedSpecies !== 'all' && (
+                                            <span className="px-3 py-1 bg-amber-500 text-white rounded-full text-[9px] font-bold">
+                                                {selectedSpecies}
+                                            </span>
+                                        )}
                                     </div>
                                 )}
                             </div>
 
                             <div className="flex items-center gap-4">
-                                {(selectedDifficulty !== 'all' || selectedCategory !== 'all') && (
+                                {(selectedDifficulty !== 'all' || selectedCategory !== 'all' || selectedSpecies !== 'all') && (
                                     <button
-                                        onClick={(e) => { e.stopPropagation(); setSelectedDifficulty('all'); setSelectedCategory('all'); }}
+                                        onClick={(e) => { e.stopPropagation(); setSelectedDifficulty('all'); setSelectedCategory('all'); setSelectedSpecies('all'); }}
                                         className="flex items-center gap-2 text-rose-500 font-bold text-[10px] uppercase tracking-widest hover:bg-rose-50 px-3 py-1.5 rounded-full transition-all border border-rose-100"
                                     >
                                         <X size={12} /> Limpiar
@@ -117,6 +150,31 @@ export default function AtlasGrid({ initialFish, categories }: AtlasClientViewPr
                                                         : 'bg-slate-900/5 text-slate-500 hover:bg-white'}`}
                                                 >
                                                     {diff}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-12 pt-6 border-t border-slate-100/50">
+                                    <div className="flex items-center gap-4 w-full">
+                                        <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 min-w-[80px]">
+                                            Especie
+                                        </div>
+                                        <div className="flex flex-wrap gap-2 grow">
+                                            <button
+                                                onClick={() => setSelectedSpecies('all')}
+                                                className={`px-3 py-1.5 rounded-lg font-bold text-[11px] transition-all ${selectedSpecies === 'all' ? 'bg-slate-900 text-white shadow-lg' : 'bg-slate-900/5 text-slate-500 hover:bg-white'}`}
+                                            >
+                                                Todas
+                                            </button>
+                                            {speciesList.map(specie => (
+                                                <button
+                                                    key={specie}
+                                                    onClick={() => setSelectedSpecies(specie)}
+                                                    className={`px-3 py-1.5 rounded-lg font-bold text-[11px] transition-all ${selectedSpecies === specie ? 'bg-amber-500 text-white shadow-amber-200 shadow-lg' : 'bg-slate-900/5 text-slate-500 hover:bg-white'}`}
+                                                >
+                                                    {specie}
                                                 </button>
                                             ))}
                                         </div>

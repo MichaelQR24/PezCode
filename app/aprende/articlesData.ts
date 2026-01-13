@@ -1,6 +1,8 @@
 // app/aprende/articlesData.ts
 
-export type ArticleId = 'ciclado' | 'guppys' | 'ich' | 'plantado' | 'filtracion' | 'nutricion' | 'quimica' | 'enfermedades';
+export type ArticleId =
+  'ciclado' | 'guppys' | 'ich' | 'plantado' | 'filtracion' | 'nutricion' | 'quimica' | 'enfermedades' |
+  'nano-acuarios' | 'control-algas' | 'aclimatacion-goteo' | 'gambas-neocaridinas' | 'reproduccion-ciclidos' | 'iluminacion-led' | 'acuario-latino';
 
 export interface Article {
   id: ArticleId;
@@ -55,6 +57,14 @@ export const articlesDatabase: Article[] = [
       
       <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Curva Pro: Monitoreo Científico</h3>
       <p>Un acuarista avanzado no solo espera 30 días, sino que monitorea la curva de nitrificación. Durante la segunda semana, es normal ver un pico masivo de Nitritos (NO2). Este es el momento más crítico y donde muchos fallan al introducir peces por ver el agua "clara". El agua cristalina no significa agua sana; solo los tests químicos de gotas pueden confirmar que el ciclo ha terminado.</p>
+      
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://fishbase.se" target="_blank">FishBase.org - Nitrogen Cycle in Aquatic Environments</a></li>
+          <li><a href="https://www.practicalfishkeeping.co.uk" target="_blank">Practical Fishkeeping - The Filter Cycle</a></li>
+        </ul>
+      </div>
     `
   },
   {
@@ -84,6 +94,13 @@ export const articlesDatabase: Article[] = [
 
       <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Alimentación de los Alevines</h3>
       <p>Los alevines de guppy nacen con un hambre voraz. Puedes alimentarlos con comida comercial para alevines pulverizada, artemia recién eclosionada (el mejor alimento para crecimiento rápido) o incluso yema de huevo cocida diluida en agua en cantidades mínimas.</p>
+      
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://seriouslyfish.com" target="_blank">SeriouslyFish.com - Poecilia reticulata profile</a></li>
+        </ul>
+      </div>
     `
   },
   {
@@ -113,6 +130,13 @@ export const articlesDatabase: Article[] = [
 
       <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Uso de Medicamentos</h3>
       <p>Si la termoterapia no es viable, usa medicamentos basados en Verde de Malaquita o Formaldehído. Recuerda retirar el carbón activo del filtro durante el tratamiento, de lo contrario, absorberá el medicamento y no hará efecto.</p>
+      
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://fishbase.se" target="_blank">FishBase.se - Parasitic diseases in freshwater</a></li>
+        </ul>
+      </div>
     `
   },
   {
@@ -149,6 +173,13 @@ export const articlesDatabase: Article[] = [
         <li><strong>Medium Tech:</strong> Ambulias, Higrophilas, Vallisnerias. Necesitan una iluminación media y agradecen el abonado líquido.</li>
         <li><strong>High Tech:</strong> Plantas tapizantes (Cuba, Montecarlo), Rotalas rojas. Exigen luz intensa, sustrato nutritivo y CO2 obligatorio.</li>
       </ul>
+      
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://www.tropica.com" target="_blank">Tropica.com - Plant Care Guides</a></li>
+        </ul>
+      </div>
     `
   },
   {
@@ -183,6 +214,13 @@ export const articlesDatabase: Article[] = [
         <li><strong>Filtro Externo (Canister):</strong> El mejor para acuarios grandes. Gran capacidad de carga y muy silencioso.</li>
         <li><strong>Filtro de Esponja:</strong> El favorito para cría y acuarios de gambas. Funciona con aire y es muy seguro.</li>
       </ul>
+      
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://www.eheim.com" target="_blank">EHEIM Service - Filtration Principles</a></li>
+        </ul>
+      </div>
     `
   },
   {
@@ -210,6 +248,13 @@ export const articlesDatabase: Article[] = [
 
       <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">El Poder del Alimento Vivo</h3>
       <p>Nada potencia más el instinto y la salud de un pez que el alimento vivo. La Artemia salina, la Daphnia y el Gorgojo del Maní son excelentes fuentes de alimento que inducen el comportamiento de caza y son fundamentales si quieres que tus peces se reproduzcan.</p>
+      
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://fishbase.se" target="_blank">FishBase - Trophic ecology of freshwater fishes</a></li>
+        </ul>
+      </div>
     `
   },
   {
@@ -238,6 +283,13 @@ export const articlesDatabase: Article[] = [
 
       <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Cómo ajustar los parámetros</h3>
       <p>Para bajar el pH/gH, lo más efectivo es usar agua de Ósmosis Inversa o añadir taninos (hojas de almendro, turba). Para subirlos, puedes usar sales específicas para acuarios o rocas calcáreas en la decoración.</p>
+      
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://www.fluvalaquatics.com" target="_blank">Fluval Care - Water Chemistry Basics</a></li>
+        </ul>
+      </div>
     `
   },
   {
@@ -264,6 +316,222 @@ export const articlesDatabase: Article[] = [
 
       <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Prevención: La Regla de Oro</h3>
       <p>La mejor medicina es un agua perfecta. El 90% de las enfermedades en peces domésticos desaparecen o se previenen simplemente manteniendo el Amoníaco y los Nitritos en 0, y realizando cambios de agua semanales del 25-30%.</p>
+      
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://www.sera.de" target="_blank">Sera Handbook - Health in Aquarium</a></li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 'nano-acuarios',
+    title: 'Nano-Acuarios: El Reto de los Pequeños Volúmenes',
+    tag: 'Técnico',
+    tagColor: 'bg-slate-100 text-slate-700',
+    readTime: '12 min',
+    excerpt: 'Mantener un acuario de menos de 30 litros requiere una precisión extrema. Aprende a gestionar la química en espacios reducidos.',
+    content: `
+      <p>Los nano-acuarios han revolucionado el hobby gracias a su estética minimalista y su capacidad de encajar en cualquier rincón. Sin embargo, biológicamente, son mucho más inestables que un tanque grande. En 20 litros, cualquier error se magnifica diez veces.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">El Problema de la Inercia Química</h3>
+      <p>En un acuario de 200 litros, una pequeña cantidad de amoníaco se diluye. En 10 litros, esa misma cantidad es letal en minutos. Por ello, la regla de oro del nano-acuariofilia es la <strong>estabilidad absoluta</strong>.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Especies Ideales para Nano-Sistemas</h3>
+      <p>No todos los peces pueden vivir en un nano. Olvídate de los Goldfish o Escalares. Las mejores opciones son:</p>
+      <ul class="list-disc pl-5 space-y-2 my-4">
+        <li><strong>Gambas Neocaridinas:</strong> Consumen muy poco oxígeno y generan desechos mínimos.</li>
+        <li><strong>Betta Splendens:</strong> Un solo macho vive perfectamente en 20-30 litros si tiene plantas naturales.</li>
+        <li><strong>Micro-peces:</strong> Como el <i>Boraras brigittae</i> (Rasbora Mosquito), que apenas mide 2cm.</li>
+      </ul>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Mantenimiento Crítico</h3>
+      <p>Los cambios de agua deben ser pequeños pero frecuentes (10-15% semanal). Usar agua de ósmosis es altamente recomendado para evitar la acumulación de minerales por evaporación, un fenómeno que puede disparar el gH en pocos días.</p>
+
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://www.seriouslyfish.com" target="_blank">SeriouslyFish.com - Species Database</a></li>
+          <li><a href="https://fishbase.se" target="_blank">FishBase.org - Biological parameters</a></li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 'control-algas',
+    title: 'Control de Algas: Estrategias Biológicas vs Químicas',
+    tag: 'Avanzado',
+    tagColor: 'bg-indigo-100 text-indigo-700',
+    readTime: '15 min',
+    excerpt: 'Las algas no son el problema, son el síntoma. Aprende a identificar la causa de su aparición y cómo erradicarlas.',
+    content: `
+      <p>Todo acuarista se enfrenta tarde o temprano a las algas. Aunque son una parte natural de los ecosistemas acuáticos, una explosión de algas indica un desequilibrio entre luz, CO2 y nutrientes.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Identificación por Color y Forma</h3>
+      <ul class="list-disc pl-5 space-y-4 my-6">
+        <li><strong class="text-green-700">Alga Punto Verde:</strong> Pequeños puntos en el cristal. Indica exceso de luz o falta de fosfatos.</li>
+        <li><strong class="text-slate-800">Alga Pincel (BBA):</strong> Pelos negros/grises en bordes de hojas. Indica fluctuaciones de CO2 o mala circulación.</li>
+        <li><strong class="text-cyan-700">Cianobacteria:</strong> Una capa azul/verde babosa. Es una bacteria, no un alga. Indica falta de nitratos o zonas de agua estancada.</li>
+      </ul>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">El "Equipo de Limpieza" Biológico</h3>
+      <p>Antes de usar químicos, introduce aliados naturales:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Zorro Volador (Crossocheilus siamensis):</strong> El mejor para alga pincel.</li>
+        <li><strong>Caracoles Neritina:</strong> Máquinas de limpiar cristales y rocas.</li>
+        <li><strong>Gambas Amano:</strong> Especialistas en algas filamentosas.</li>
+      </ul>
+
+      <div class="bg-indigo-900 text-white p-8 rounded-[2rem] my-8 shadow-xl">
+        <h4 class="text-xl font-bold mb-4">Consejo Pro: El Blackout</h4>
+        <p class="text-blue-100 leading-relaxed italic">"Si el alga es incontrolable, un apagado total de luces de 3 días (tapando el acuario) puede resetear el sistema sin dañar a los peces."</p>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://www.aquasabi.com" target="_blank">Aquasabi - Algae Guide</a></li>
+          <li><a href="https://2hraquarist.com" target="_blank">The 2 Hour Aquarist - Dennis Wong</a></li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 'aclimatacion-goteo',
+    title: 'Aclimatación por Goteo: El Método Profesional',
+    tag: 'Técnico',
+    tagColor: 'bg-slate-100 text-slate-700',
+    readTime: '6 min',
+    excerpt: 'Evita el shock osmótico. Aprende la técnica correcta para introducir peces sensibles como Discos o Gambas.',
+    content: `
+      <p>La mayoría de las bajas ocurren en las primeras 48 horas tras la compra. El estrés del transporte sumado al cambio brusco de parámetros químicos (pH y dureza) destruye el sistema inmunológico del pez.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">¿Por qué no basta con flotar la bolsa?</h3>
+      <p>Flotar la bolsa iguala la temperatura, pero no el químico. Si el pH de tu tienda es 7.5 y el tuyo es 6.5, pasar al pez directamente es como quemar sus branquias con ácido. La aclimatación por goteo permite que el pez ajuste su osmorregulación lentamente.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Paso a Paso del Goteo</h3>
+      <ol class="list-decimal pl-5 space-y-4 my-6">
+        <li>Vierte el agua de la bolsa (con el pez) en un cubo limpio.</li>
+        <li>Usa un tubo de aire de silicona y una llave de paso (o haz un nudo).</li>
+        <li>Succiona para crear un sifón desde el acuario principal hacia el cubo.</li>
+        <li>Ajusta para que caigan <strong>2 o 3 gotas por segundo</strong>.</li>
+        <li>Cuando el volumen del cubo se triplique, retira al pez con una red y pásalo al acuario.</li>
+      </ol>
+
+      <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-r-lg flex gap-3 mt-8">
+        <p class="text-red-800 text-sm font-medium">NUNCA viertas el agua del cubo dentro de tu acuario. Esa agua contiene amoníaco concentrado y posibles patógenos de la tienda.</p>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://www.practicalfishkeeping.co.uk" target="_blank">Practical Fishkeeping Magazine - Guides</a></li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 'gambas-neocaridinas',
+    title: 'Cuidado de Gambas: El Mundo de las Neocaridinas',
+    tag: 'Especialista',
+    tagColor: 'bg-orange-100 text-orange-700',
+    readTime: '9 min',
+    excerpt: 'Descubre cómo mantener y reproducir gambas Cherry, Sakura y otras variedades de Neocaridina davidi.',
+    content: `
+      <p>Las gambas Neocaridinas son los invertebrados más populares del hobby. Su pequeño tamaño, colores vibrantes y facilidad de reproducción las hacen ideales para nano-acuarios.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Los Parámetros de Muda</h3>
+      <p>A diferencia de los peces, las gambas crecen cambiando su exoesqueleto. Si los minerales (gH y kH) no son los correctos, la gamba puede morir durante el proceso de muda (el anillo blanco de la muerte). Las Neocaridinas prefieren gH entre 6 y 10, y kH entre 3 y 5.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Alimentación y Biofilm</h3>
+      <p>Las gambas son pastadoras constantes. Se alimentan principalmente de biofilm (bacterias y algas microscópicas). Introducir hojas secas de Almendro Indio (Catappa) aporta taninos y promueve el crecimiento de este alimento natural.</p>
+
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://www.shrimpkeeping.com" target="_blank">ShrimpKeeping.com - Parameters and Care</a></li>
+          <li><a href="https://fishbase.se" target="_blank">FishBase.se - Neocaridina davidi bio-data</a></li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 'reproduccion-ciclidos',
+    title: 'Reproducción de Cíclidos: Escalares y Discos',
+    tag: 'Experto',
+    tagColor: 'bg-purple-100 text-purple-700',
+    readTime: '14 min',
+    excerpt: 'Guía técnica sobre la formación de parejas, el desove y el cuidado parental en cíclidos sudamericanos.',
+    content: `
+      <p>Reproducir Escalares (Pterophyllum scalare) o Peces Disco (Symphysodon) es uno de los mayores hitos para cualquier acuarista. Requiere paciencia, agua impecable y una nutrición de alta gama.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Selección de Parejas</h3>
+      <p>En Escalares y Discos, no es fácil diferenciar sexos a simple vista. Lo ideal es comprar un grupo de 6 juveniles y dejar que la naturaleza siga su curso. Una vez formada la pareja, defenderán un territorio ferozmente.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">El Agua para el Desove</h3>
+      <p>Para que los huevos eclosionen, el agua debe ser extremadamente blanda (gH < 4) y ligeramente ácida (pH 6.2). Si el agua es muy dura, la cáscara del huevo se calcifica y el alevín no puede salir.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Cuidado de los Alevines</h3>
+      <p>Los Discos tienen una característica única: los padres segregan una mucosa en su piel que sirve de alimento inicial para las crías. En Escalares, deberás proveer Artemia recién eclosionada desde el tercer día de nado libre.</p>
+
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://www.cichlid-forum.com" target="_blank">Cichlid-Forum - Breeding Guides</a></li>
+          <li><a href="https://seriouslyfish.com" target="_blank">Seriously Fish - Symphysodon aequifasciatus</a></li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 'iluminacion-led',
+    title: 'Iluminación LED: Ciencia Detrás del Espectro y PAR',
+    tag: 'Técnico',
+    tagColor: 'bg-slate-100 text-slate-700',
+    readTime: '11 min',
+    excerpt: 'No es solo ver el acuario bonito. Entiende qué luz necesitan realmente tus plantas para realizar la fotosíntesis.',
+    content: `
+      <p>La iluminación LED ha cambiado las reglas. Ya no hablamos de watios por litro, sino de PAR (Radiación Fotosintéticamente Activa) y lúmenes.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">¿Qué es el PAR?</h3>
+      <p>El PAR mide la cantidad de luz que las plantas realmente pueden usar para fotosíntesis. Una luz que se ve muy brillante para el ojo humano puede tener un PAR bajo si no emite en los picos de azul y rojo que la clorofila requiere.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Fotoperiodo y Algas</h3>
+      <p>Un acuario equilibrado no debería tener más de 8 horas de luz. Superar las 10 horas es una invitación directa a las algas, independientemente de la potencia de la pantalla.</p>
+
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://www.tropica.com" target="_blank">Tropica - Aquarium Plants and Light</a></li>
+          <li><a href="https://2hraquarist.com" target="_blank">The 2 Hour Aquarist - Lighting Guide</a></li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 'acuario-latino',
+    title: 'El Acuario Latino: Mejores Especies Autóctonas',
+    tag: 'Principiante',
+    tagColor: 'bg-green-100 text-green-700',
+    readTime: '7 min',
+    excerpt: 'Explora las especies de nuestra región ideales para acuarios de bajo mantenimiento.',
+    content: `
+      <p>Latinoamérica es la cuna de los peces más famosos del mundo: el Neón, el Disco, el Óscar y el Escalar son todos sudamericanos. Sin embargo, hay especies menos conocidas que son perfectas para principiantes.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">La Robustez de los Corydoras</h3>
+      <p>Peces de fondo sociales y pacíficos. Ayudan a mantener el sustrato limpio de restos de comida. Necesitan vivir en grupos de al menos 6 individuos y sustrato de arena fina para no dañar sus bigotes (barbillones).</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Tetras: El Color del Amazonas</h3>
+      <p>Casi todos los Tetras prefieren aguas blandas y ácidas, con mucha vegetación y raíces que aporten taninos. Son el corazón de cualquier acuario de comunidad.</p>
+
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://fishbase.se" target="_blank">FishBase.se - Neotropical Database</a></li>
+          <li><a href="https://www.seriouslyfish.com" target="_blank">Seriously Fish - South American Characiforms</a></li>
+        </ul>
+      </div>
     `
   }
 ];
