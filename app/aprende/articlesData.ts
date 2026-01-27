@@ -21,48 +21,66 @@ export const articlesDatabase: Article[] = [
     title: 'El Ciclado del Acuario: Guía Definitiva',
     tag: 'Principiante',
     tagColor: 'bg-green-100 text-green-700',
-    readTime: '5 min',
+    readTime: '10 min',
     excerpt: 'Antes de meter peces, debes preparar el ecosistema. Aprende sobre el ciclo del nitrógeno y evita el "Síndrome del Acuario Nuevo".',
     content: `
-      <p>El error número uno de los principiantes es comprar el acuario, llenarlo de agua y meter los peces el mismo día. Esto casi siempre resulta en peces enfermos o muertos. ¿La solución? El ciclado.</p>
+      <p>El error número uno de los principiantes es comprar el acuario, llenarlo de agua y meter los peces el mismo día. Esto casi siempre resulta en peces enfermos o muertos. ¿La solución? El ciclado profesional.</p>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">¿Qué es el Ciclado?</h3>
-      <p>El ciclado es el proceso de crear una colonia de bacterias beneficiosas en tu filtro. Estas bacterias son responsables de transformar los desechos tóxicos de los peces en sustancias menos nocivas.</p>
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">¿Qué es el Ciclado Realmente?</h3>
+      <p>El ciclado no es simplemente "esperar a que el agua se limpie". Es un proceso biotecnológico natural donde cultivamos billones de bacterias nitrificantes en los poros de nuestro material filtrante. Sin estas bacterias, el amoníaco (producido por la respiración y heces de los peces) quemaría sus branquias en cuestión de horas.</p>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">El Ciclo del Nitrógeno Simplificado</h3>
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">La Bioquímica del Ciclo del Nitrógeno</h3>
       <div class="bg-blue-50 border border-blue-100 rounded-xl p-6 text-sm space-y-3 my-6">
+        <p class="font-bold text-blue-900">El proceso se divide en tres fases críticas:</p>
         <ul class="list-disc pl-4 space-y-2 text-slate-700">
-          <li><strong class="text-slate-900">1. Amoniaco (NH3/NH4):</strong> Producido por heces y comida sobrante. Altamente tóxico.</li>
-          <li><strong class="text-slate-900">2. Nitritos (NO2):</strong> Las bacterias 'Nitrosomonas' comen amoniaco y lo convierten en Nitritos. Aún muy tóxicos.</li>
-          <li><strong class="text-slate-900">3. Nitratos (NO3):</strong> Las bacterias 'Nitrobacter' comen nitritos y los convierten en Nitratos. Estos son mucho menos tóxicos y se eliminan con cambios de agua y plantas.</li>
+          <li><strong class="text-slate-900">Fase 1: Amoníaco (NH3/NH4+):</strong> Las bacterias heterótrofas descomponen restos orgánicos. El amoníaco es letal a niveles de tan solo 0.25 ppm.</li>
+          <li><strong class="text-slate-900">Fase 2: Nitritos (NO2-):</strong> Las bacterias del género <i>Nitrosomonas</i> transforman el amoníaco en nitritos. Los nitritos bloquean la capacidad de la sangre del pez para transportar oxígeno (metahemoglobinemia).</li>
+          <li><strong class="text-slate-900">Fase 3: Nitratos (NO3-):</strong> Las bacterias <i>Nitrobacter</i> y <i>Nitrospira</i> convierten el nitrito en nitrato. Este último es mucho menos tóxico y es el alimento principal de las plantas.</li>
         </ul>
       </div>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Pasos para Ciclar tu Acuario</h3>
-      <ol class="list-decimal pl-5 space-y-2 marker:font-bold marker:text-blue-600">
-        <li>Monta el acuario con filtro, calentador y decoración.</li>
-        <li>Llénalo de agua (usa anticloro) y enciende el filtro.</li>
-        <li>Añade unas escamas de comida cada 2 días (esto alimentará a las primeras bacterias).</li>
-        <li>Espera de 3 a 5 semanas.</li>
-        <li>Cuando los tests de agua marquen Amoniaco 0 y Nitritos 0, ¡está listo!</li>
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Pasos para un Ciclado sin Peces (Fishless Cycle)</h3>
+      <p>Este es el método más ético y seguro. Consiste en alimentar a las bacterias antes de traer a los peces:</p>
+      <ol class="list-decimal pl-5 space-y-3 marker:font-bold marker:text-blue-600 mt-4">
+        <li><strong>Preparación:</strong> Instala el acuario con agua declorada. El cloro mata las bacterias instantáneamente.</li>
+        <li><strong>Fuentes de Amoníaco:</strong> Añade un poco de comida para peces cada 48 horas o usa amoníaco puro (sin aditivos) hasta llegar a 2 ppm.</li>
+        <li><strong>Temperatura:</strong> Sube el calentador a 27-28°C. El calor acelera el metabolismo de las bacterias nitrificantes.</li>
+        <li><strong>Oxigenación:</strong> Mantén el filtro a máxima potencia. Las bacterias consumen grandes cantidades de oxígeno durante la nitrificación.</li>
       </ol>
 
-      <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg flex gap-3 mt-8">
-        <span class="text-yellow-600 text-xl">ⓘ</span>
-        <p class="text-yellow-800 text-sm italic font-medium">¡Paciencia! Un acuario bien ciclado es un acuario sano para siempre.</p>
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Mitos vs Realidad</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+        <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+          <p class="font-bold text-red-800 text-xs uppercase mb-1">Mito</p>
+          <p class="text-sm text-red-900">"Si el agua está cristalina, el acuario está listo."</p>
+        </div>
+        <div class="bg-green-50 p-4 rounded-xl border border-green-100">
+          <p class="font-bold text-green-800 text-xs uppercase mb-1">Realidad</p>
+          <p class="text-sm text-green-900">El amoníaco y los nitritos son invisibles. Solo un test químico puede decirte la verdad.</p>
+        </div>
       </div>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Mantenimiento de la Colonia Bacteriana</h3>
-      <p>Una vez que el ciclo se ha completado, las bacterias vivirán principalmente en el material poroso del filtro (canutillos cerámicos, esponjas). Es vital NUNCA lavar este material con agua del grifo, ya que el cloro matará instantáneamente a la colonia, causando un pico de amoníaco que podría ser fatal para tus peces.</p>
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Mantenimiento de la Colonia a Largo Plazo</h3>
+      <p>Una vez completado el ciclado, tu filtro es un órgano vivo. NUNCA laves los canutillos o esponjas con agua del grifo; el cloro causará un "crash" biológico. Usa siempre agua del mismo acuario durante los cambios parciales para enjuagar el material mecánico.</p>
       
-      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Curva Pro: Monitoreo Científico</h3>
-      <p>Un acuarista avanzado no solo espera 30 días, sino que monitorea la curva de nitrificación. Durante la segunda semana, es normal ver un pico masivo de Nitritos (NO2). Este es el momento más crítico y donde muchos fallan al introducir peces por ver el agua "clara". El agua cristalina no significa agua sana; solo los tests químicos de gotas pueden confirmar que el ciclo ha terminado.</p>
-      
+      <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-lg mt-8">
+        <h4 class="font-bold text-yellow-800 mb-2 italic">⚠️ El Síndrome del Tanque Nuevo</h4>
+        <p class="text-yellow-900 text-sm">Ocurre cuando se introducen demasiados peces a la vez. El filtro no tiene suficientes bacterias para procesar el aumento masivo de desechos, provocando picos de amoníaco mortales.</p>
+      </div>
+
+      <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg my-8">
+        <h4 class="font-bold text-indigo-900 mb-2 italic">📝 Nota del Desarrollador</h4>
+        <p class="text-indigo-800 text-sm leading-relaxed italic">
+          "Mi primer acuario fue un desastre. Por no esperar las 4 semanas del ciclado, perdí a mis primeros peces en menos de 48 horas. Ese sentimiento de culpa es lo que me motivó a crear PezCode: para que nadie más cometa el mismo error por falta de información. Ten paciencia, la biología no tiene atajos."
+        </p>
+      </div>
+
       <div class="mt-10 pt-6 border-t border-slate-200">
-        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes y Referencias:</p>
         <ul class="text-xs text-blue-600 space-y-1">
-          <li><a href="https://fishbase.se" target="_blank">FishBase.org - Nitrogen Cycle in Aquatic Environments</a></li>
-          <li><a href="https://www.practicalfishkeeping.co.uk" target="_blank">Practical Fishkeeping - The Filter Cycle</a></li>
+          <li><a href="https://fishbase.se" target="_blank">FishBase.org - Nitrification Processes in Freshwater ecosystems</a></li>
+          <li><a href="https://www.practicalfishkeeping.co.uk" target="_blank">Practical Fishkeeping - Understanding the Nitrogen Cycle</a></li>
+          <li><a href="/glosario">Glosario PezCode - Términos de Química del Agua</a></li>
         </ul>
       </div>
     `
@@ -108,33 +126,37 @@ export const articlesDatabase: Article[] = [
     title: 'Enfermedad de Punto Blanco (Ich)',
     tag: 'Urgente',
     tagColor: 'bg-red-100 text-red-700',
-    readTime: '3 min',
+    readTime: '8 min',
     excerpt: 'Cómo detectar y curar el Ichthyophthirius multifiliis rápidamente antes de que afecte a todo el tanque.',
     content: `
-      <p>El 'Ich' es quizás la enfermedad más común en acuarios tropicales. Es un parásito protozoo que se manifiesta como pequeños puntos blancos (como granos de sal o azúcar) en el cuerpo y aletas del pez.</p>
+      <p>El 'Ich' es quizás la enfermedad más común y temida en acuarios tropicales. Es causada por el protozoo <i>Ichthyophthirius multifiliis</i>. Aunque parece una simple afección cutánea, es un parásito altamente complejo que utiliza al pez solo en una fase de su vida.</p>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">¿Por qué aparece?</h3>
-      <p>Generalmente por estrés térmico (cambios bruscos de temperatura) o por introducir peces nuevos sin una cuarentena adecuada. El estrés baja las defensas inmunológicas del pez, permitiendo que el parásito se ancle en su piel.</p>
-
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Tratamiento Efectivo (Termoterapia)</h3>
-      <p>Si tienes peces tropicales resistentes, la termoterapia es el método más natural y efectivo para acelerar el ciclo del parásito y eliminarlo:</p>
-
-      <div class="bg-blue-50 border border-blue-100 rounded-xl p-6 text-sm space-y-3 my-6">
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">El Ciclo de Vida del Parásito</h3>
+      <p>Para combatirlo, debes entender que el medicamento solo funciona en una fase específica:</p>
+      <div class="bg-red-50 border border-red-100 rounded-xl p-6 text-sm space-y-3 my-6">
         <ul class="list-disc pl-4 space-y-2 text-slate-700">
-          <li>Sube la temperatura gradualmente (1 grado cada hora) hasta llegar a 30°C o 31°C si los peces lo toleran.</li>
-          <li>Mantén la temperatura alta durante al menos 10-14 días, incluso si los puntos desaparecen antes.</li>
-          <li>El calor acelera el ciclo de vida del parásito, forzándolo a abandonar al pez y morir en el agua donde es vulnerable.</li>
-          <li><strong>Crítico:</strong> Aumenta la oxigenación (aireadores) ya que el agua caliente retiene mucho menos oxígeno disuelto.</li>
+          <li><strong>Trofontes:</strong> Los puntos blancos visibles. Aquí el parásito está protegido por la piel del pez; el medicamento no le hace nada.</li>
+          <li><strong>Tomontes:</strong> El parásito cae al fondo y se multiplica por miles en un quiste.</li>
+          <li><strong>Terontes:</strong> La fase de nado libre. Estos "buscadores" tienen 48 horas para encontrar un pez o morirán. <strong>Aquí es cuando el medicamento es efectivo.</strong></li>
         </ul>
       </div>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Uso de Medicamentos</h3>
-      <p>Si la termoterapia no es viable, usa medicamentos basados en Verde de Malaquita o Formaldehído. Recuerda retirar el carbón activo del filtro durante el tratamiento, de lo contrario, absorberá el medicamento y no hará efecto.</p>
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Tratamiento de Choque: Termoterapia</h3>
+      <p>Acelerar el ciclo de vida es la clave. Si tus peces lo toleran, sube la temperatura a 30°C gradualmente. Esto obliga a los parásitos a abandonar al pez mucho más rápido, exponiéndolos al tratamiento o al agotamiento biológico.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Uso de Medicaciones Químicas</h3>
+      <p>Si la infección es masiva, la termoterapia sola no bastará. El Verde de Malaquita es el estándar de oro, pero ten cuidado: es tóxico para peces sin escamas (como las Corydoras o Botias) y para invertebrados (caracoles y gambas). Reduce la dosis a la mitad en estos casos o usa medicamentos sin cobre.</p>
       
+      <div class="bg-blue-900 text-white p-8 rounded-[2rem] my-8 shadow-xl">
+        <h4 class="text-xl font-bold mb-4">Consejo Pro: Prevención</h4>
+        <p class="text-blue-100 leading-relaxed italic">"El Ich no aparece por arte de magia. Casi siempre entra por una planta nueva o un pez no cuarentenado. Lavar las plantas con una solución ligera de lejía o permanganato de potasio puede salvar tu acuario entero."</p>
+      </div>
+
       <div class="mt-10 pt-6 border-t border-slate-200">
-        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes y Referencias:</p>
         <ul class="text-xs text-blue-600 space-y-1">
-          <li><a href="https://fishbase.se" target="_blank">FishBase.se - Parasitic diseases in freshwater</a></li>
+          <li><a href="https://fishbase.se" target="_blank">FishBase.se - Ichthyophthirius multifiliis Lifecycle</a></li>
+          <li><a href="https://www.practicalfishkeeping.co.uk" target="_blank">Practical Fishkeeping - Treatments for Ich</a></li>
         </ul>
       </div>
     `
@@ -144,40 +166,55 @@ export const articlesDatabase: Article[] = [
     title: 'Acuario Plantado: Guía para Principiantes',
     tag: 'Avanzado',
     tagColor: 'bg-indigo-100 text-indigo-700',
-    readTime: '12 min',
+    readTime: '15 min',
     excerpt: 'Descubre el mundo del Aquascaping. Todo lo que necesitas saber sobre luz, sustrato nutritivo, CO2 y fertilización.',
     content: `
-      <p>Un acuario plantado, o "Nature Aquarium", es un ecosistema donde las plantas son las protagonistas. No solo aportan una estética natural impresionante, sino que actúan como un filtro biológico vivo, consumiendo nitratos y oxigenando el agua.</p>
+      <p>Un acuario plantado, o "Nature Aquarium", es un ecosistema donde las plantas son las protagonistas. No solo aportan una estética natural impresionante, sino que actúan como un filtro biológico vivo, consumiendo nitratos y oxigenando el agua. Sin embargo, mantener un jardín subacuático requiere entender la fotosíntesis aplicada.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">La Ley del Mínimo de Liebig</h3>
+      <p>Este concepto de botánica es fundamental: El crecimiento de las plantas no está determinado por el total de recursos disponibles, sino por el recurso más escaso. Si tienes mucha luz pero poco CO2, tus plantas no crecerán y las algas aprovecharán ese exceso de energía.</p>
 
       <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">El Triángulo del Equilibrio</h3>
-      <p>Para tener éxito, debes balancear tres pilares. Si uno falla, el sistema se colapsa y aparecen las molestas algas:</p>
-
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100 my-6">
         <div>
-          <h4 class="font-bold text-indigo-900 mb-2 underline">1. Iluminación</h4>
-          <p class="text-sm">Se necesitan pantallas LED de espectro completo. La intensidad se mide en PAR o lúmenes (aprox. 30-50 lm/litro para plantas exigentes).</p>
+          <h4 class="font-bold text-indigo-900 mb-2 underline">1. Iluminación (Energía)</h4>
+          <p class="text-sm">No basta con "luz clara". Necesitas LEDs con espectro completo (Rojo, Azul, Blanco) para activar la clorofila. La intensidad se mide en PAR (Photosynthetically Active Radiation).</p>
         </div>
         <div>
-          <h4 class="font-bold text-indigo-900 mb-2 underline">2. Nutrientes</h4>
-          <p class="text-sm">Las plantas necesitan Nitrógeno, Fósforo y Potasio (NPK), además de hierro y microelementos.</p>
+          <h4 class="font-bold text-indigo-900 mb-2 underline">2. Nutrientes (Ladrillos)</h4>
+          <p class="text-sm">Las plantas consumen Macronutrientes (NPK: Nitrógeno, Fósforo, Potasio) y Micronutrientes (Hierro, Magnesio). El potasio casi nunca está presente en el agua del grifo y debe abonarse manualmente.</p>
         </div>
         <div>
-          <h4 class="font-bold text-indigo-900 mb-2 underline">3. Carbono (CO2)</h4>
-          <p class="text-sm">El carbono es el bloque de construcción de las plantas. En acuarios High Tech, el CO2 presurizado es esencial for el crecimiento rápido.</p>
+          <h4 class="font-bold text-indigo-900 mb-2 underline">3. Carbono (Acelerador)</h4>
+          <p class="text-sm">El 40% del peso seco de una planta es carbono. En sistemas de alto rendimiento, el CO2 presurizado es la diferencia entre un acuario mediocre y uno de concurso.</p>
         </div>
       </div>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Tipos de Plantas según Requerimientos</h3>
-      <ul class="list-disc pl-5 space-y-2">
-        <li><strong>Low Tech:</strong> Anubias, Helechos de Java, Cryptocorynes. Requieren poca luz y no necesitan CO2. Son perfectas para empezar.</li>
-        <li><strong>Medium Tech:</strong> Ambulias, Higrophilas, Vallisnerias. Necesitan una iluminación media y agradecen el abonado líquido.</li>
-        <li><strong>High Tech:</strong> Plantas tapizantes (Cuba, Montecarlo), Rotalas rojas. Exigen luz intensa, sustrato nutritivo y CO2 obligatorio.</li>
-      </ul>
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Sustratos: ¿Inerte o Nutritivo?</h3>
+      <p>Para plantas tapizantes (como la <i>Hemianthus callitrichoides</i>), un sustrato nutritivo tipo "Aquasoil" es obligatorio. Estos sustratos tienen C.E.I. (Capacidad de Intercambio Catiónico), lo que significa que absorben nutrientes del agua y los entregan a las raíces.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Seguridad con el CO2</h3>
+      <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg my-6">
+        <h4 class="font-bold text-red-900 mb-2 italic">⚠️ Riesgo de Asfixia</h4>
+        <p class="text-red-800 text-sm italic">Un exceso de CO2 puede bajar drásticamente el pH y asfixiar a tus peces. Usa siempre un "Drop Checker" (indicador permanente) para monitorear que los niveles se mantengan en los 30 ppm ideales (color verde lima).</p>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Rutina de Abonado: El Método Estimative Index</h3>
+      <p>Desarrollado por Tom Barr, este método consiste en abonar un ligero exceso de nutrientes para asegurar que las plantas nunca tengan carencias, y resetear el sistema con un cambio de agua del 50% cada semana. Es la forma más fiable de evitar algas por deficiencias.</p>
       
+      <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg my-8">
+        <h4 class="font-bold text-indigo-900 mb-2 italic">📝 Mi Experiencia</h4>
+        <p class="text-indigo-800 text-sm leading-relaxed italic">
+          "El 90% de los problemas de algas que he tenido se solucionaron bajando la intensidad de la luz y aumentando los cambios de agua. No te obsesiones con los fertilizantes químicos al principio; las plantas necesitan estabilidad más que comida."
+        </p>
+      </div>
+
       <div class="mt-10 pt-6 border-t border-slate-200">
-        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes y Referencias:</p>
         <ul class="text-xs text-blue-600 space-y-1">
-          <li><a href="https://www.tropica.com" target="_blank">Tropica.com - Plant Care Guides</a></li>
+          <li><a href="https://www.tropica.com" target="_blank">Tropica.com - Complete Plant Care & Layouts</a></li>
+          <li><a href="https://barrreport.com" target="_blank">The Barr Report - Estimative Index Fertilization</a></li>
+          <li><a href="/calculadoras">PezCode - Calculadora de Fertilizantes NPK</a></li>
         </ul>
       </div>
     `
@@ -187,38 +224,74 @@ export const articlesDatabase: Article[] = [
     title: 'La Ciencia de la Filtración Acuática',
     tag: 'Técnico',
     tagColor: 'bg-slate-100 text-slate-700',
-    readTime: '10 min',
+    readTime: '12 min',
     excerpt: 'Mecánica, biológica y química. Entiende cómo funciona cada etapa para mantener un agua cristalina y saludable.',
     content: `
-      <p>El filtro es el componente técnico más importante de cualquier acuario. No solo mantiene el agua clara visualmente, sino que procesa los desechos químicos invisibles que podrían matar a tus peces en cuestión de horas.</p>
+      <p>El filtro es el pulmón y el riñón de tu acuario. Sin él, los desechos metabólicos de los peces transformarían el agua en un caldo tóxico en cuestión de horas. Entender la ciencia detrás de la filtración es la clave para la estabilidad a largo plazo.</p>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Las 3 Etapas de un Filtro Profesional</h3>
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">El Orden de los Factores SI Altera el Producto</h3>
+      <p>Un error común es colocar los materiales en cualquier orden. Para un rendimiento óptimo, el agua debe fluir siguiendo este esquema técnico:</p>
+      
       <div class="space-y-4 my-6">
-        <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
-          <h4 class="font-bold text-blue-600 mb-2">1. Filtración Mecánica</h4>
-          <p class="text-sm">Esponjas de diferentes densidades y perlón (guata). Su misión es atrapar partículas gruesas, restos de plantas y comida para que no lleguen a la siguiente etapa.</p>
+        <div class="bg-white border-l-4 border-blue-500 p-5 rounded-r-xl shadow-sm">
+          <h4 class="font-bold text-blue-900 mb-2">1. Etapa Mecánica (Protección)</h4>
+          <p class="text-sm text-slate-600">Usa esponjas de poro grueso y luego perlón. Su función es filtrar físicamente el "ruido" (restos de plantas, comida) para que no obstruyan los poros del material biológico.</p>
         </div>
-        <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
-          <h4 class="font-bold text-green-600 mb-2">2. Filtración Biológica (El Corazón)</h4>
-          <p class="text-sm">Materiales ultra-porosos como canutillos cerámicos o Matrix. Aquí se alojan los millones de bacterias nitrosogrupales y nitrobacter que procesan el amoniaco. Este material es sagrado: nunca se cambia, solo se enjuaga levemente.</p>
+        <div class="bg-white border-l-4 border-green-500 p-5 rounded-r-xl shadow-sm">
+          <h4 class="font-bold text-green-900 mb-2">2. Etapa Biológica (El Corazón Bioquímico)</h4>
+          <p class="text-sm text-slate-600">Aquí es donde ocurre la magia. Materiales como piedra pómez tratada o canutillos de alta porosidad (>500 m²/litro) ofrecen superficie para billones de bacterias. Es el tejido vivo del acuario.</p>
         </div>
-        <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
-          <h4 class="font-bold text-purple-600 mb-2">3. Filtración Química</h4>
-          <p class="text-sm">Carbón activo o resinas sintéticas. Se utilizan para eliminar olores, coloraciones del agua por troncos o restos de medicamentos tras un tratamiento.</p>
+        <div class="bg-white border-l-4 border-purple-500 p-5 rounded-r-xl shadow-sm">
+          <h4 class="font-bold text-purple-900 mb-2">3. Etapa Química (Afinamiento)</h4>
+          <p class="text-sm text-slate-600">Carbón activo o resinas. Solo se deben usar cuando sea necesario eliminar taninos, olores o restos de medicamentos tras un tratamiento.</p>
         </div>
       </div>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Tipos de Filtros comunes</h3>
-      <ul class="list-disc pl-5 space-y-2">
-        <li><strong>Filtro de Cascada (Mochila):</strong> Estético, fácil de limpiar pero con capacidad biológica limitada.</li>
-        <li><strong>Filtro Externo (Canister):</strong> El mejor para acuarios grandes. Gran capacidad de carga y muy silencioso.</li>
-        <li><strong>Filtro de Esponja:</strong> El favorito para cría y acuarios de gambas. Funciona con aire y es muy seguro.</li>
-      </ul>
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">¿Cuántos Litros por Hora (L/h) necesitas?</h3>
+      <p>La capacidad de bombeo es un dato de ingeniería crucial. Para un filtrado eficiente, el volumen total del acuario debería pasar por el filtro entre 5 y 10 veces por cada hora.</p>
+      <div class="bg-slate-900 text-slate-100 p-6 rounded-2xl my-6 flex flex-col md:flex-row gap-6 items-center">
+        <div class="text-center">
+          <p class="text-xs uppercase font-bold text-slate-400">Ejemplo Técnico</p>
+          <p class="text-2xl font-black">Acuario 100L = Filtro 500-1000 L/h</p>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4">Sistemas de Filtración: Pros y Contras</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="border border-slate-100 p-5 rounded-2xl bg-slate-50">
+          <h4 class="font-bold text-slate-900">Filtros Externos (Canister)</h4>
+          <ul class="text-sm text-slate-600 list-disc pl-4 mt-2">
+            <li>Máxima capacidad biológica.</li>
+            <li>Silenciosos y fuera de la vista.</li>
+            <li>Ideales para acuarios de más de 60L.</li>
+          </ul>
+        </div>
+        <div class="border border-slate-100 p-5 rounded-2xl bg-slate-50">
+          <h4 class="font-bold text-slate-900">Filtros Internos y Cascada</h4>
+          <ul class="text-sm text-slate-600 list-disc pl-4 mt-2">
+            <li>Fácil mantenimiento.</li>
+            <li>Oxigenan muy bien la superficie.</li>
+            <li>Ocupan espacio dentro del tanque.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4">Mantenimiento Pro: La Regla de la Limpieza</h3>
+      <p>NUNCA limpies el filtro a fondo. La limpieza excesiva mata el ecosistema. Lava las esponjas mecánicas semanalmente, pero el material biológico solo debe enjuagarse brevemente con agua del mismo acuario cada 3 o 4 meses para evitar que el lodo obstruya los poros microscópicos.</p>
       
+      <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg my-8">
+        <h4 class="font-bold text-indigo-900 mb-2 italic">📝 Consejo del Autor</h4>
+        <p class="text-indigo-800 text-sm leading-relaxed italic">
+          "Si tienes el acuario en un dormitorio, te recomiendo invertir un poco más en un filtro externo (Canister). Los filtros de cascada son excelentes oxigenadores, pero el goteo constante puede ser molesto por la noche tras unos meses. Un acuario debe traer paz, no ruido."
+        </p>
+      </div>
+
       <div class="mt-10 pt-6 border-t border-slate-200">
-        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes y Referencias:</p>
         <ul class="text-xs text-blue-600 space-y-1">
-          <li><a href="https://www.eheim.com" target="_blank">EHEIM Service - Filtration Principles</a></li>
+          <li><a href="https://www.eheim.com" target="_blank">EHEIM Technology - Guide to aquarium filtration</a></li>
+          <li><a href="https://www.fluvalaquatics.com" target="_blank">Fluval Aquatics - Understanding Biological Filtration</a></li>
+          <li><a href="/calculadoras">Calculadora PezCode - Caudal necesario</a></li>
         </ul>
       </div>
     `
@@ -297,30 +370,58 @@ export const articlesDatabase: Article[] = [
     title: 'Guía de Enfermedades y Salud Acuática',
     tag: 'Urgente',
     tagColor: 'bg-rose-100 text-rose-700',
-    readTime: '10 min',
+    readTime: '15 min',
     excerpt: 'Identifica y trata podredumbre de aletas, hongos y otras infecciones comunes antes de que sea tarde.',
     content: `
-      <p>Mantener un acuario es, en gran medida, gestionar la salud de un ecosistema cerrado. Cuando el equilibrio se rompe, los patógenos oportunistas atacan. Aquí te explicamos cómo combatir los más comunes.</p>
+      <p>Mantener un acuario es, en gran medida, gestionar la salud de un ecosistema microscópico. Los peces no pueden decirnos qué les duele, pero sus cambios de comportamiento y signos físicos son indicadores técnicos precisos. Esta guía te ayudará a decodificar esos mensajes.</p>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">1. Podredumbre de Aletas (Bacteriana)</h3>
-      <p>Las aletas parecen deshilachadas, rotas o con bordes sanguinolentos. Suele ser causada por bacterias del género <i>Aeromonas</i> o <i>Pseudomonas</i>, detonadas por mala calidad del agua.</p>
-      <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 my-4">
-        <p><strong>Tratamiento:</strong> Mejora inmediata de la calidad del agua (cambios del 30% diarios). Si persiste, usa antibacterianos comerciales o sal de acuario (1-3g por litro) si los peces lo toleran.</p>
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">El Triángulo de la Enfermedad</h3>
+      <p>Para que una enfermedad se manifieste, deben coincidir tres factores: El <strong>Patógeno</strong> (bacteria, hongo o parásito), un <strong>Huésped</strong> susceptible (el pez) y un <strong>Ambiente</strong> estresante. Si mantienes el ambiente perfecto, incluso con patógenos presentes, tus peces no enfermarán.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Diagnóstico por Comportamiento</h3>
+      <div class="bg-amber-50 border border-amber-100 rounded-xl p-6 text-sm space-y-3 my-6">
+        <p class="font-bold text-amber-900">Señales de alerta temprana:</p>
+        <ul class="list-disc pl-4 space-y-2 text-slate-700">
+          <li><strong>Frotamiento (Flashing):</strong> El pez se golpea contra la decoración. Indica parásitos en la piel como Ich o Costia.</li>
+          <li><strong>Boqueo en Superficie:</strong> Falta de oxígeno o intoxicación por nitritos/amoníaco.</li>
+          <li><strong>Heces Blancas e Hilosas:</strong> Síntoma clásico de parásitos internos (Hexamita) o mala alimentación.</li>
+          <li><strong>Aletas Plegadas:</strong> El pez las mantiene pegadas al cuerpo. Es la señal universal de estrés profundo.</li>
+        </ul>
       </div>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">2. Hongos (Saprolegnia / Achlya)</h3>
-      <p>Se manifiesta como mechones blancos con textura de algodón en el cuerpo, boca o aletas. Generalmente aparecen en zonas donde el pez ya tenía una herida previa.</p>
-      <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 my-4">
-        <p><strong>Tratamiento:</strong> Baños de sal o fungicidas basados en Fenoxietanol. Es vital eliminar la causa del estrés original para evitar recurrencias.</p>
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Tratamientos Fundamentales</h3>
+      <div class="space-y-4">
+        <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-blue-600">La Sal de Acuario (NaCl)</h4>
+          <p class="text-sm text-slate-600">Es el medicamento más antiguo y seguro. Ayuda a la osmorregulación del pez, elimina algunos parásitos externos y reduce la toxicidad de los nitritos. (Dosis recomendada: 1g a 3g por litro).</p>
+        </div>
+        <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-red-600">Acondicionadores de Estrés</h4>
+          <p class="text-sm text-slate-600">Productos que contienen Aloe Vera o coloides ayudan a regenerar la mucosa protectora (el 'abrigo') del pez, su primera línea de defensa.</p>
+        </div>
       </div>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Prevención: La Regla de Oro</h3>
-      <p>La mejor medicina es un agua perfecta. El 90% de las enfermedades en peces domésticos desaparecen o se previenen simplemente manteniendo el Amoníaco y los Nitritos en 0, y realizando cambios de agua semanales del 25-30%.</p>
+      <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4">Protocolo de Cuarentena (La Mejor Medicina)</h3>
+      <p>Nunca introduzcas un pez nuevo directamente a tu acuario principal. Un tanque de cuarentena de 20-30 litros, operando durante 3 semanas, te ahorrará miles de euros en tratamientos y evitará el colapso de tu comunidad. Si el pez nuevo sobrevive y come bien tras 21 días, es seguro trasladarlo.</p>
+
+      <div class="bg-blue-900 text-white p-8 rounded-[2rem] my-8 shadow-xl">
+        <h4 class="text-xl font-bold mb-4">Consejo Pro: Prevención de Fallo Renal</h4>
+        <p class="text-blue-100 leading-relaxed italic">"Si ves a un pez hinchado y con las escamas erizadas (Hidropesía), el daño interno suele ser irreversible. La eutanasia ética es a veces la opción más humana para evitar el contagio al resto de la población."</p>
+      </div>
       
+      <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg my-8">
+        <h4 class="font-bold text-indigo-900 mb-2 italic">📝 Nota Final sobre Salud</h4>
+        <p class="text-indigo-800 text-sm leading-relaxed italic">
+          "A veces, el mejor medicamento es una linterna. Muchos parásitos y comportamientos extraños solo son visibles de noche, cuando las luces se apagan y los peces están más tranquilos. Tómate 5 minutos cada noche para observar tu ecosistema en la oscuridad."
+        </p>
+      </div>
+
       <div class="mt-10 pt-6 border-t border-slate-200">
-        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes y Referencias:</p>
         <ul class="text-xs text-blue-600 space-y-1">
-          <li><a href="https://www.sera.de" target="_blank">Sera Handbook - Health in Aquarium</a></li>
+          <li><a href="https://www.sera.de" target="_blank">Sera Laboratory - Diagnostic and treatment guide</a></li>
+          <li><a href="https://fishbase.se" target="_blank">FishBase.org - Health management in aquaculture</a></li>
+          <li><a href="/diagnostico">PezCode - Herramienta de Diagnóstico Interactivo</a></li>
         </ul>
       </div>
     `

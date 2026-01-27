@@ -117,7 +117,7 @@ export default function SobreNosotrosContent() {
                         <h2 className="text-3xl font-bold text-slate-900 mb-4">Michael Q.</h2>
                         <h3 className="text-blue-600 font-bold mb-6 tracking-wide uppercase text-sm">Fundador & Desarrollador Principal</h3>
                         <p className="text-slate-600 leading-relaxed mb-6 text-lg">
-                            Estudiante ingeniero de profesión y entusiasta de la acuariofilia con más de una década de experiencia práctica. Michael no es un profesional del sector, sino un portavoz que comparte y centraliza información técnica para que sea accesible para todos los amantes del hobby. Pezcode nació de su deseo de integrar la precisión del código con la complejidad de la vida acuática.
+                            PezCode no es una empresa multinacional, sino el proyecto personal de un estudiante de ingeniería que, tras perder a sus primeros peces por falta de información clara, decidió que nadie más debería pasar por eso. Michael combina su pasión por el código con más de una década de aciertos y errores en el mundo de los acuarios. PezCode es el lugar donde la precisión del software se encuentra con la belleza y la fragilidad de la vida acuática. No solo queremos darte datos, queremos que disfrutes de este hobby tanto como nosotros.
                         </p>
                         <div className="flex flex-wrap gap-4">
                             <div className="flex items-center gap-2 text-slate-500 text-sm font-medium bg-slate-50 px-4 py-2 rounded-xl">

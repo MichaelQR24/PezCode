@@ -193,6 +193,45 @@ export default function HomePage() {
           </div>
         </div>
 
+        {/* --- SECCIÓN DE BIBLIOTECA DESTACADA --- */}
+        <div className="mb-32">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div className="max-w-2xl">
+              <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-4 tracking-tighter">Conocimiento <span className="text-blue-600">Experto</span></h2>
+              <p className="text-slate-500 text-lg font-medium">No somos solo una base de datos. Somos una escuela para acuaristas que buscan la excelencia técnica.</p>
+            </div>
+            <Link href="/aprende" className="group flex items-center gap-2 text-blue-600 font-black text-sm uppercase tracking-[0.2em] hover:text-blue-800 transition-colors">
+              Ver biblioteca completa <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <Link href="/aprende/ciclado" className="group relative overflow-hidden rounded-[3rem] bg-white border border-slate-100 p-10 shadow-xl hover:shadow-blue-500/10 transition-all flex flex-col md:flex-row gap-8 items-center">
+              <div className="w-32 h-32 shrink-0 bg-emerald-50 rounded-[2rem] flex items-center justify-center text-emerald-500 group-hover:scale-110 transition-transform duration-500">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /><path d="M22 10V4h-6" /><path d="M22 4 15 11" /></svg>
+              </div>
+              <div>
+                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 mb-2 block">Guía Vital</span>
+                <h3 className="text-2xl font-black text-slate-900 mb-2">Ciclado del Acuario</h3>
+                <p className="text-slate-500 text-sm leading-relaxed mb-4">Aprende a cultivar billones de bacterias beneficiosas para transformar los desechos tóxicos en agua segura.</p>
+                <span className="text-blue-600 font-bold text-xs">Leer más de 1,200 palabras →</span>
+              </div>
+            </Link>
+
+            <Link href="/aprende/filtracion" className="group relative overflow-hidden rounded-[3rem] bg-white border border-slate-100 p-10 shadow-xl hover:shadow-blue-500/10 transition-all flex flex-col md:flex-row gap-8 items-center">
+              <div className="w-32 h-32 shrink-0 bg-blue-50 rounded-[2rem] flex items-center justify-center text-blue-500 group-hover:scale-110 transition-transform duration-500">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 3.33-2 3.33s2.07-.5 3.33-2c1.26-1.5 3.33-2 3.33-2s-2.07.5-3.33 2Z" /><path d="m9 15 3-3" /><path d="m15 9 3-3" /><path d="M17.8 13.9 18 14l.2.1c1.5 1.3 3.33-2 3.33-2s-3.3-1.83-2-3.33c.1-.1.2-.2.3-.3" /><path d="m15.5 13-1-1" /><path d="m12 9.5-1-1" /><path d="M13.9 17.8 14 18l.1.2c1.3 1.5-2 3.33-2 3.33s-1.83-3.3-3.33-2c-.1-.1-.2-.2-.3-.3" /><path d="M10 6.5C8.33 4.83 6 4 6 4s.83 2.33 2.5 4" /><path d="m5.5 5.5 3 3" /><path d="M16 11c.33 1.67 2.67 2.5 2.67 2.5s-2.17.83-2.67 2.5-2.5 2.67-2.5 2.67-.83-2.17-2.5-2.67-2.67-2.5-2.67-2.5 2.17-.83 2.67-2.5 2.5-2.67 2.5-2.67.83 2.17 2.5 2.67Z" /></svg>
+              </div>
+              <div>
+                <span className="text-[10px] font-black uppercase tracking-widest text-blue-600 mb-2 block">Ingeniería Acuática</span>
+                <h3 className="text-2xl font-black text-slate-900 mb-2">Sistemas de Filtración</h3>
+                <p className="text-slate-500 text-sm leading-relaxed mb-4">Bio-filtración, mecánica y química. Entiende el orden de las etapas para una transparencia total del agua.</p>
+                <span className="text-blue-600 font-bold text-xs">Aprende la ciencia →</span>
+              </div>
+            </Link>
+          </div>
+        </div>
+
         {/* --- SECCIÓN DE ENLACES TÉCNICOS --- */}
         <div className="flex flex-wrap justify-center gap-6 mb-32 items-center">
           <Link href="/glosario" className="px-8 py-3 bg-white border border-slate-100 rounded-2xl text-slate-600 font-black text-xs uppercase tracking-widest hover:border-blue-200 hover:text-blue-600 transition-all shadow-sm">

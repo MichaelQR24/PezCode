@@ -78,18 +78,7 @@ export default function AprendePage() {
           ))}
         </div>
 
-        {/* MÁS CONTENIDO PROXIMAMENTE */}
-        <div className="mt-20 p-12 rounded-[3.5rem] bg-slate-900 text-center relative overflow-hidden shadow-2xl">
-          <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-            <BookOpen size={180} className="text-white" />
-          </div>
-          <div className="relative z-10">
-            <h2 className="text-3xl font-black text-white mb-4">Estamos expandiendo nuestra biblioteca</h2>
-            <p className="text-slate-400 max-w-xl mx-auto mb-0 leading-relaxed">
-              Próximamente añadiremos nuevas guías sobre paisajismo acuático avanzado, genética de cíclidos y sistemas de filtración industrial.
-            </p>
-          </div>
-        </div>
+
       </div>
     </div>
   );
