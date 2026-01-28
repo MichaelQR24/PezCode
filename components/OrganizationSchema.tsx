@@ -20,7 +20,7 @@ export default function OrganizationSchema() {
         },
         'contactPoint': {
             '@type': 'ContactPoint',
-            'email': 'contacto@pezcode.me',
+            'email': 'pezcodeall@gmail.com',
             'contactType': 'customer support'
         },
         'knowsAbout': [

@@ -137,7 +137,7 @@ export default function TerminosServicio() {
         </p>
 
         <p>
-          <strong>Email:</strong> legal@pezcode.me<br />
+          <strong>Email:</strong> pezcodeall@gmail.com<br />
           <strong>Web:</strong> pezcode.me
         </p>
       </div>

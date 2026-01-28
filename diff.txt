@@ -1,0 +1,120 @@
+diff --git a/app/avisos/page.tsx b/app/avisos/page.tsx
+index b228b66..89333c3 100644
+--- a/app/avisos/page.tsx
++++ b/app/avisos/page.tsx
+@@ -146,7 +146,7 @@ export default function AvisosLegales() {
+         </p>
+ 
+         <p className="mt-2">
+-          <strong>Email:</strong> legal@pezcode.me<br />
++          <strong>Email:</strong> pezcodeall@gmail.com<br />
+           <strong>Web:</strong> pezcode.me
+         </p>
+       </div>
+diff --git a/app/contacto/page.tsx b/app/contacto/page.tsx
+index 9221b70..909a5a2 100644
+--- a/app/contacto/page.tsx
++++ b/app/contacto/page.tsx
+@@ -36,7 +36,7 @@ export default function Contacto() {
+           <div className="bg-white p-6 rounded-xl border border-slate-200">
+             <h2 className="text-xl font-bold text-slate-800 mb-4">Información General</h2>
+             <p className="text-slate-600 mb-2">
+-              <strong>Email:</strong> castillamerma@gmail.com
++              <strong>Email:</strong> pezcodeall@gmail.com
+             </p>
+             <p className="text-slate-600">
+               Para preguntas generales sobre nuestro contenido, sugerencias sobre qué te gustaría que agreguemos y solicitudes de más contenido y recursos educativos.
+@@ -46,7 +46,7 @@ export default function Contacto() {
+           <div className="bg-white p-6 rounded-xl border border-slate-200">
+             <h2 className="text-xl font-bold text-slate-800 mb-4">Asuntos Comerciales</h2>
+             <p className="text-slate-600 mb-2">
+-              <strong>Email:</strong> mindrawish@gmail.com
++              <strong>Email:</strong> pezcodeall@gmail.com
+             </p>
+             <p className="text-slate-600">
+               ¿Quieres que tu negocio aparezca en nuestra página para publicitarlo, mostrando tus productos y tu ubicación?
+diff --git a/app/cookies/page.tsx b/app/cookies/page.tsx
+index 13eea7e..46bdeeb 100644
+--- a/app/cookies/page.tsx
++++ b/app/cookies/page.tsx
+@@ -151,7 +151,7 @@ export default function PoliticaCookies() {
+         </p>
+ 
+         <p className="mt-2">
+-          <strong>Email:</strong> cookies@pezcode.me<br />
++          <strong>Email:</strong> pezcodeall@gmail.com<br />
+           <strong>Web:</strong> pezcode.me
+         </p>
+       </div>
+diff --git a/app/layout.tsx b/app/layout.tsx
+index 39a8eb4..9448a6f 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -8,6 +8,7 @@ import OrganizationSchema from "@/components/OrganizationSchema";
+ import WebSiteSchema from "@/components/WebSiteSchema";
+ import CookieBanner from "@/components/CookieBanner";
+ import Link from "next/link";
++import { Facebook } from "lucide-react";
+ import "./globals.css";
+ 
+ const geistSans = Geist({
+@@ -108,11 +109,15 @@ export default function RootLayout({
+                   La plataforma líder en educación acuariófila. Nuestra misión es fomentar la tenencia responsable de peces a través de la tecnología y la educación accesible.
+                 </p>
+                 <div className="flex gap-4 pt-2 h-[40px]">
+-                  {['FB', 'IG', 'TW'].map((social) => (
+-                    <div key={social} className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold hover:bg-blue-600 hover:text-white transition-all cursor-pointer hover:scale-110">
+-                      {social}
+-                    </div>
+-                  ))}
++                  <a
++                    href="https://www.facebook.com/profile.php?id=61587282956434"
++                    target="_blank"
++                    rel="noopener noreferrer"
++                    className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all cursor-pointer hover:scale-110"
++                    aria-label="Facebook"
++                  >
++                    <Facebook className="w-5 h-5" />
++                  </a>
+                 </div>
+                 <div className="min-h-[20px]">
+                   <Link href="/seguridad" className="text-xs text-slate-500 hover:text-blue-400 transition-colors">
+diff --git a/app/privacidad/page.tsx b/app/privacidad/page.tsx
+index ba0c5bf..68dd4aa 100644
+--- a/app/privacidad/page.tsx
++++ b/app/privacidad/page.tsx
+@@ -132,7 +132,7 @@ export default function PoliticaPrivacidad() {
+         </p>
+ 
+         <p className="mb-6">
+-          <strong>Email:</strong> privacy@pezcode.me<br />
++          <strong>Email:</strong> pezcodeall@gmail.com<br />
+           <strong>Web:</strong> pezcode.me
+         </p>
+       </div>
+diff --git a/app/terminos/page.tsx b/app/terminos/page.tsx
+index a499503..39070df 100644
+--- a/app/terminos/page.tsx
++++ b/app/terminos/page.tsx
+@@ -137,7 +137,7 @@ export default function TerminosServicio() {
+         </p>
+ 
+         <p>
+-          <strong>Email:</strong> legal@pezcode.me<br />
++          <strong>Email:</strong> pezcodeall@gmail.com<br />
+           <strong>Web:</strong> pezcode.me
+         </p>
+       </div>
+diff --git a/components/OrganizationSchema.tsx b/components/OrganizationSchema.tsx
+index 2a3eb5f..d5fc516 100644
+--- a/components/OrganizationSchema.tsx
++++ b/components/OrganizationSchema.tsx
+@@ -20,7 +20,7 @@ export default function OrganizationSchema() {
+         },
+         'contactPoint': {
+             '@type': 'ContactPoint',
+-            'email': 'contacto@pezcode.me',
++            'email': 'pezcodeall@gmail.com',
+             'contactType': 'customer support'
+         },
+         'knowsAbout': [

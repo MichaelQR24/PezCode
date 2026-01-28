@@ -8,6 +8,7 @@ import OrganizationSchema from "@/components/OrganizationSchema";
 import WebSiteSchema from "@/components/WebSiteSchema";
 import CookieBanner from "@/components/CookieBanner";
 import Link from "next/link";
+import { Facebook } from "lucide-react";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -108,11 +109,15 @@ export default function RootLayout({
                   La plataforma líder en educación acuariófila. Nuestra misión es fomentar la tenencia responsable de peces a través de la tecnología y la educación accesible.
                 </p>
                 <div className="flex gap-4 pt-2 h-[40px]">
-                  {['FB', 'IG', 'TW'].map((social) => (
-                    <div key={social} className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold hover:bg-blue-600 hover:text-white transition-all cursor-pointer hover:scale-110">
-                      {social}
-                    </div>
-                  ))}
+                  <a
+                    href="https://www.facebook.com/profile.php?id=61587282956434"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all cursor-pointer hover:scale-110"
+                    aria-label="Facebook"
+                  >
+                    <Facebook className="w-5 h-5" />
+                  </a>
                 </div>
                 <div className="min-h-[20px]">
                   <Link href="/seguridad" className="text-xs text-slate-500 hover:text-blue-400 transition-colors">

@@ -132,7 +132,7 @@ export default function PoliticaPrivacidad() {
         </p>
 
         <p className="mb-6">
-          <strong>Email:</strong> privacy@pezcode.me<br />
+          <strong>Email:</strong> pezcodeall@gmail.com<br />
           <strong>Web:</strong> pezcode.me
         </p>
       </div>

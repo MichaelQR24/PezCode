@@ -151,7 +151,7 @@ export default function PoliticaCookies() {
         </p>
 
         <p className="mt-2">
-          <strong>Email:</strong> cookies@pezcode.me<br />
+          <strong>Email:</strong> pezcodeall@gmail.com<br />
           <strong>Web:</strong> pezcode.me
         </p>
       </div>
