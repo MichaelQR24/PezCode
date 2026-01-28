@@ -37,10 +37,23 @@ export async function generateMetadata({ params }: { params: Promise<{ fishId: s
   if (!fish) return { title: 'Pez no encontrado - PezCode' };
 
   return {
-    title: `${fish.title} (${fish.scientific}) - Guía Completa de Cuidados | PezCode`,
-    description: `Aprende todo sobre el ${fish.title}. Parámetros del agua: pH ${fish.params.ph}, Temp ${fish.params.temp}. Consejos de expertos para su mantenimiento y compatibilidad.`,
+    title: `${fish.title} (${fish.scientific}) - Guía de Cuidados y Ficha Técnica | PezCode`,
+    description: `Descubre todo lo necesario para cuidar el ${fish.title}. Parámetros técnicos: pH ${fish.params.ph}, Temp ${fish.params.temp}. Guía experta sobre alimentación, comportamiento y compatibilidad.`,
+    keywords: [fish.title, fish.scientific, 'cuidados de peces', 'acuariofilia', fish.category, 'ficha técnica peces', 'pezcode'],
     alternates: {
       canonical: `https://pezcode.me/atlas/${fish.id}`,
+    },
+    openGraph: {
+      title: `${fish.title} - Ficha Técnica Completa`,
+      description: fish.longDescription.substring(0, 160),
+      images: [
+        {
+          url: fish.image || "https://pezcode.me/pezcode_banner.png",
+          width: 1200,
+          height: 630,
+          alt: `Pez ${fish.title}`,
+        },
+      ],
     },
   };
 }
@@ -60,7 +73,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
     "name": fish.title,
     "scientificName": fish.scientific,
     "description": fish.longDescription,
-    "image": fish.image || "https://pezcode.me/og-fish.jpg",
+    "image": fish.image || "https://pezcode.me/pezcode_banner.png",
     "origin": fish.origin,
     "diet": fish.feeding,
     "waterParameters": {

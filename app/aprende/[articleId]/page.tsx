@@ -41,6 +41,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
         '@type': 'Article',
         headline: article.title,
         description: article.excerpt,
+        image: 'https://pezcode.me/pezcode_banner.png',
         author: {
             '@type': 'Person',
             name: 'Michael Q.',
@@ -51,10 +52,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
             name: 'Pezcode',
             logo: {
                 '@type': 'ImageObject',
-                url: 'https://pezcode.me/pezcode_logo.png'
+                url: 'https://pezcode.me/images/iconopezcodeicon.ico'
             }
         },
-        datePublished: '2025-01-01', // Fecha base
+        datePublished: '2025-01-01',
+        dateModified: '2025-12-21',
+        mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `https://pezcode.me/aprende/${article.id}`
+        }
     };
 
     return (

@@ -33,7 +33,6 @@ export const metadata: Metadata = {
   icons: {
     icon: '/images/iconopezcodeicon.ico',
     shortcut: '/images/iconopezcodeicon.ico',
-    apple: '/apple-touch-icon.png',
   },
   openGraph: {
     title: "Pezcode - Acuariofilia Inteligente",
