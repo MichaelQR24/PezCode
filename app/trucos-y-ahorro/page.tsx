@@ -41,8 +41,22 @@ export default function TrucosYAhorroPage() {
       </div>
 
       {/* COMPONENTE INTERACTIVO (CLIENT SIDE) */}
+      <div className="max-w-4xl mx-auto px-4 py-8">
+        <p className="text-sm text-slate-500 leading-relaxed text-center italic">
+          La sección de Trucos y Ahorro es un espacio educativo diseñado para acuaristas que buscan optimizar su mantenimiento mediante el conocimiento y la innovación. Aquí encontrarás soluciones desde la corrección de errores comunes hasta guías DIY y crianza responsable, todo bajo un enfoque ético que prioriza la ciencia y el bienestar animal en cada paso.
+        </p>
+      </div>
+
       <TrucosContent />
 
+      {/* NOTA DE RESPONSABILIDAD DISCRETA */}
+      <footer className="max-w-4xl mx-auto px-4 mt-8 text-center">
+        <p className="text-[10px] md:text-xs text-slate-400 leading-relaxed">
+          Nota de responsabilidad: Las técnicas y consejos compartidos en esta guía son de carácter orientativo.
+          Cada acuario es un ecosistema único con variables propias, por lo que recomendamos actuar con prudencia,
+          observación constante y poner siempre la integridad y el bienestar de tus peces por encima de cualquier otra consideración.
+        </p>
+      </footer>
     </div>
   );
 }
