@@ -33,7 +33,7 @@ const CONDITIONS: Condition[] = [
         name: 'Punto Blanco (Ich)',
         symptoms: ['puntos_blancos', 'frotarse_objetos'],
         treatmentLink: '/aprende/ich',
-        explanation: 'Un parásito muy común que parece granos de sal. Se cura fácilmente con termoterapia.',
+        explanation: 'Parásito común que suele manifestarse como puntos blancos similares a granos de sal. Existen métodos ampliamente documentados para su control.',
         severity: 'Urgente'
     },
     {
@@ -49,7 +49,7 @@ const CONDITIONS: Condition[] = [
         name: 'Intoxicación por Nitritos/Amoníaco',
         symptoms: ['boqueo_superficie', 'letargo', 'branquias_rojas'],
         treatmentLink: '/aprende/quimica',
-        explanation: 'No es una enfermedad, sino agua tóxica. ¡Cambio de agua del 50% inmediato!',
+        explanation: 'No es una enfermedad, sino una alteración grave de la calidad del agua. En la literatura acuarista se describen cambios de agua amplios como una de las medidas más comunes para reducir la toxicidad.',
         severity: 'Crítico'
     },
     {
@@ -238,11 +238,14 @@ export default function DiagnosticoPage() {
                 <div className="inline-block p-5 glass rounded-[2rem] mb-6 shadow-xl animate-float">
                     <Stethoscope size={48} className="text-blue-600" />
                 </div>
-                <h1 className="text-5xl md:text-7xl font-black text-slate-900 mb-6 tracking-tight">
-                    Diagnóstico <span className="text-blue-600">Pro</span>
+                <h1 className="text-5xl md:text-7xl font-black text-slate-900 mb-4 tracking-tight">
+                    Diagnóstico <span className="text-blue-600">Educativo</span>
                 </h1>
+                <p className="text-sm font-bold text-blue-600/80 uppercase tracking-widest mb-6">
+                    Sistema orientativo basado en síntomas comunes (uso educativo, no clínico)
+                </p>
                 <p className="text-xl text-slate-600 max-w-xl mx-auto font-light leading-relaxed">
-                    Identifica problemas de salud en segundos con nuestro sistema experto interactivo.
+                    Aprende a identificar posibles desequilibrios en tu acuario mediante la observación técnica de síntomas comunes. Esta herramienta de apoyo educativo no sustituye la evaluación de un profesional.
                 </p>
             </div>
 
@@ -328,7 +331,7 @@ export default function DiagnosticoPage() {
                                     onClick={performDiagnosis}
                                     className="w-full bg-blue-600 disabled:bg-slate-200 disabled:text-slate-400 text-white font-black py-5 rounded-2xl shadow-xl shadow-blue-200 transition-all active:scale-[0.98] uppercase tracking-[0.2em] text-sm"
                                 >
-                                    Analizar Síntomas
+                                    Analizar Síntomas (orientativo)
                                 </button>
                             </div>
                         )}
@@ -340,7 +343,7 @@ export default function DiagnosticoPage() {
                                     <span className="bg-emerald-100 text-emerald-600 p-2 rounded-lg">
                                         <Activity size={24} />
                                     </span>
-                                    <h2 className="text-3xl font-black text-slate-800 tracking-tight">Resultados de Análisis</h2>
+                                    <h2 className="text-3xl font-black text-slate-800 tracking-tight">Posibles Coincidencias Educativas</h2>
                                 </div>
 
                                 {diagnosis.length > 0 ? (
@@ -366,7 +369,7 @@ export default function DiagnosticoPage() {
                                                         href={res.treatmentLink}
                                                         className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold flex items-center gap-2 hover:bg-blue-700 transition-all"
                                                     >
-                                                        <BookOpen size={18} /> Ver Tratamiento Completo
+                                                        <BookOpen size={18} /> Ver guía educativa
                                                     </Link>
                                                     <button
                                                         onClick={reset}
@@ -406,10 +409,8 @@ export default function DiagnosticoPage() {
                                 <Info className="text-blue-400" size={32} />
                             </div>
                             <p className="text-xs text-slate-400 leading-relaxed">
-                                <strong className="text-white block mb-1">Descargo de Responsabilidad:</strong>
-                                Esta herramienta es puramente educativa y no sustituye el diagnóstico de un veterinario
-                                especializado en animales exóticos. En caso de síntomas graves o pérdida masiva de peces,
-                                acuda a un profesional inmediatamente.
+                                <strong className="text-white block mb-1">Descargo de Responsabilidad Educativo:</strong>
+                                Esta herramienta tiene fines puramente informativos y orientativos. No diagnostica, prescribe ni sustituye el criterio clínico de un veterinario especializado en animales exóticos. La observación diaria y el bienestar de los seres vivos deben primar siempre sobre cualquier recomendación automatizada.
                             </p>
                         </div>
                         {/* Abstract background element */}
