@@ -5,7 +5,7 @@ export default function OrganizationSchema() {
         '@context': 'https://schema.org',
         '@type': 'Organization',
         '@id': 'https://pezcode.me/#organization',
-        'name': 'PezCode',
+        'name': 'Pezcode',
         'url': 'https://pezcode.me',
         'logo': {
             '@type': 'ImageObject',

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: 'Calcula los litros reales de tu pecera con nuestra herramienta de precisión. Obtén el volumen neto, grava necesaria y potencia del calentador para tu acuario.',
   keywords: ['calculadora de litraje', 'calculo de litros pecera', 'volumen acuario', 'calculadora co2 acuario', 'pezcode'],
   openGraph: {
-    title: 'Calculadora de Litraje para Acuarios | PezCode',
+    title: 'Calculadora de Litraje para Acuarios | Pezcode',
     description: 'Herramienta profesional para calcular el volumen de agua, sustrato y requerimientos técnicos de tu acuario.',
     url: 'https://pezcode.me/calculadoras',
     siteName: 'Pezcode',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
         url: '/pezcode_banner.png',
         width: 1200,
         height: 630,
-        alt: 'Calculadora de Litraje PezCode',
+        alt: 'Calculadora de Litraje Pezcode',
       },
     ],
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Calculadora de Litraje PezCode",
+  "name": "Calculadora de Litraje Pezcode",
   "operatingSystem": "All",
   "applicationCategory": "EducationalApplication",
   "offers": {

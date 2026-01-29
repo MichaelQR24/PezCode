@@ -58,7 +58,7 @@ export default function SobreNosotrosContent() {
                     <div className="bg-white p-8 rounded-2xl shadow-md border border-slate-100 hover:border-blue-200 transition-colors">
                         <h3 className="font-bold text-xl text-slate-900 mb-4 tracking-tight">Experiencia</h3>
                         <p className="text-slate-500 text-sm leading-relaxed">
-                            Nuestro contenido es curado por entusiastas experimentados que actúan como portavoces de información técnica y científica contrastada.
+                            Nuestro contenido es curado por entusiastas experimentados que actúan como divulgadores de información técnica y científica contrastada.
                         </p>
                     </div>
                     <div className="bg-white p-8 rounded-2xl shadow-md border border-slate-100 hover:border-blue-200 transition-colors">
@@ -117,12 +117,12 @@ export default function SobreNosotrosContent() {
                         <h2 className="text-3xl font-bold text-slate-900 mb-4">Michael Q.</h2>
                         <h3 className="text-blue-600 font-bold mb-6 tracking-wide uppercase text-sm">Fundador & Desarrollador Principal</h3>
                         <p className="text-slate-600 leading-relaxed mb-6 text-lg">
-                            PezCode no es una empresa multinacional, sino el proyecto personal de un estudiante de ingeniería que, tras perder a sus primeros peces por falta de información clara, decidió que nadie más debería pasar por eso. Michael combina su pasión por el código con más de una década de aciertos y errores en el mundo de los acuarios. PezCode es el lugar donde la precisión del software se encuentra con la belleza y la fragilidad de la vida acuática. No solo queremos darte datos, queremos que disfrutes de este hobby tanto como nosotros.
+                            Pezcode no es una empresa multinacional, sino el proyecto personal de un estudiante de ingeniería que, tras perder a sus primeros peces por falta de información clara, decidió que nadie más debería pasar por eso. Michael combina su pasión por el código con más de una década de aciertos y errores en el mundo de los acuarios. Pezcode es el lugar donde la precisión del software se encuentra con la belleza y la fragilidad de la vida acuática. No solo queremos darte datos, queremos que disfrutes de este hobby tanto como nosotros.
                         </p>
                         <div className="flex flex-wrap gap-4">
                             <div className="flex items-center gap-2 text-slate-500 text-sm font-medium bg-slate-50 px-4 py-2 rounded-xl">
                                 <Users size={18} className="text-blue-600" />
-                                Portavoz de Información
+                                Divulgador de Información
                             </div>
                             <div className="flex items-center gap-2 text-slate-500 text-sm font-medium bg-slate-50 px-4 py-2 rounded-xl">
                                 <BookOpen size={18} className="text-blue-600" />

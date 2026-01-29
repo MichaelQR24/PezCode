@@ -30,7 +30,7 @@ const AquariumAdsBanner = () => {
                             </h2>
 
                             <p className="text-slate-600 text-lg md:text-xl font-medium max-w-xl">
-                                Publicita tu ubicación, productos y servicios ante la mayor comunidad de acuaristas. Convierte PezCode en el escaparate de tu tienda.
+                                Publicita tu ubicación, productos y servicios ante la mayor comunidad de acuaristas. Convierte Pezcode en el escaparate de tu tienda.
                             </p>
 
                             <div className="flex flex-wrap justify-center md:justify-start gap-4 text-sm font-bold text-slate-500">

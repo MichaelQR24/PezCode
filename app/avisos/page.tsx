@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description: 'Información sobre derechos de autor, propiedad intelectual y otros avisos legales de Pezcode.',
     url: 'https://pezcode.me/avisos',
     siteName: 'Pezcode',
-    locale: 'es_ES',
+    locale: 'es',
     type: 'website',
   },
   twitter: {
@@ -26,7 +26,7 @@ export default function AvisosLegales() {
 
       <div className="prose prose-slate max-w-none">
         <p className="text-slate-600 mb-6">
-          <strong>Última actualización:</strong> 21 de diciembre de 2025
+          <strong>Última actualización:</strong> 28 de enero de 2026
         </p>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Derechos de Autor</h2>
@@ -120,6 +120,13 @@ export default function AvisosLegales() {
           Pezcode se reserva el derecho de modificar, suspender, interrumpir o descontinuar
           cualquier aspecto de este sitio web, incluyendo el contenido y la disponibilidad
           de la información, en cualquier momento y sin previo aviso.
+        </p>
+
+        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Responsable del Sitio</h2>
+
+        <p className="mb-6">
+          El presente sitio web es operado por Pezcode. Para cualquier consulta legal,
+          puedes contactarnos a través del correo electrónico indicado en la sección de contacto.
         </p>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Ley Aplicable</h2>

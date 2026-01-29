@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description: 'Condiciones de uso del sitio web Pezcode y términos legales para los usuarios.',
     url: 'https://pezcode.me/terminos',
     siteName: 'Pezcode',
-    locale: 'es_ES',
+    locale: 'es',
     type: 'website',
   },
   twitter: {
@@ -26,7 +26,7 @@ export default function TerminosServicio() {
 
       <div className="prose prose-slate max-w-none">
         <p className="text-slate-600 mb-6">
-          <strong>Última actualización:</strong> 21 de diciembre de 2025
+          <strong>Última actualización:</strong> 28 de enero de 2026
         </p>
 
         <p className="mb-6">
@@ -44,6 +44,7 @@ export default function TerminosServicio() {
         <ul className="list-disc pl-6 mb-6 space-y-2">
           <li>Utilizar el sitio únicamente con fines legales y personales</li>
           <li>No intentar interferir con el funcionamiento del sitio</li>
+          <li>No utilizar sistemas automatizados, bots o scripts para extraer datos del sitio sin autorización</li>
           <li>No usar el sitio para publicar contenido ilegal o inapropiado</li>
           <li>Respetar la propiedad intelectual de terceros</li>
         </ul>
@@ -117,8 +118,8 @@ export default function TerminosServicio() {
 
         <p className="mb-6">
           Cualquier disputa relacionada con el uso de Pezcode será resuelta mediante
-          arbitraje vinculante y se regirá por las leyes del país donde esté establecida
-          la operación del sitio.
+          arbitraje vinculante y se regirá por la legislación aplicable vigente, sin
+          perjuicio de los derechos que puedan corresponder al consumidor según su jurisdicción.
         </p>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Cambios a los Términos</h2>

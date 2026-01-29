@@ -381,7 +381,7 @@ export default function CalculadorasContent() {
                     <div>
                       <h3 className="text-2xl font-black mb-4">Recomendación Pezcode</h3>
                       <p className="leading-relaxed opacity-90 text-sm md:text-base">
-                        En nuestra experiencia manejando acuarios desde hace más de una década, hemos aprendido que la <strong>estabilidad siempre vence a la estética</strong>. Muchos principiantes eligen acuarios pequeños creyendo que son más fáciles, cuando en realidad es al revés. Si tienes espacio, optar por un acuario de 80-100 litros te dará un margen de seguridad mucho mayor ante errores de alimentación o fallos técnicos. En PezCode siempre sugerimos "pecar por exceso de litros": tus peces te lo agradecerán con colores más vivos, mayor actividad y una vida mucho más larga.
+                        En nuestra experiencia manejando acuarios desde hace más de una década, hemos aprendido que la <strong>estabilidad siempre vence a la estética</strong>. Muchos principiantes eligen acuarios pequeños creyendo que son más fáciles, cuando en realidad es al revés. Si tienes espacio, optar por un acuario de 80-100 litros te dará un margen de seguridad mucho mayor ante errores de alimentación o fallos técnicos. En Pezcode siempre sugerimos "pecar por exceso de litros": tus peces te lo agradecerán con colores más vivos, mayor actividad y una vida mucho más larga.
                       </p>
                     </div>
                   </div>
@@ -480,7 +480,7 @@ export default function CalculadorasContent() {
               </p>
               <div className="space-y-4 text-sm text-slate-500 mt-6 leading-relaxed">
                 <p>
-                  En PezCode entendemos que el CO2 (Dióxido de Carbono) es el motor silencioso de los acuarios plantados de alta gama. Mientras que los peces liberan una pequeña cantidad de gas al respirar, esta es insuficiente para sostener el crecimiento vigoroso de plantas exigentes o tapizantes como la Cuba o la Montecarlo. Sin el nivel adecuado de carbono, tus plantas más bellas se estancarán, permitiendo que las algas oportunistas tomen el control de tu ecosistema.
+                  En Pezcode entendemos que el CO2 (Dióxido de Carbono) es el motor silencioso de los acuarios plantados de alta gama. Mientras que los peces liberan una pequeña cantidad de gas al respirar, esta es insuficiente para sostener el crecimiento vigoroso de plantas exigentes o tapizantes como la Cuba o la Montecarlo. Sin el nivel adecuado de carbono, tus plantas más bellas se estancarán, permitiendo que las algas oportunistas tomen el control de tu ecosistema.
                 </p>
                 <p>
                   Mantener el CO2 en el rango óptimo es un arte de equilibrio. Por un lado, necesitamos suficiente gas para que las plantas realicen la fotosíntesis y produzcan oxígeno. Por otro, un exceso de CO2 puede desplazar el oxígeno disuelto y asfixiar a tus peces en cuestión de horas. Es el parámetro más dinámico y crítico en el <em>aquascaping</em> moderno.
@@ -713,7 +713,7 @@ export default function CalculadorasContent() {
                   La sobrepoblación no solo afecta la química del agua; es la raíz del estrés crónico en los peces. En un ambiente saturado, los niveles de oxígeno disminuyen, los desechos metabólicos se acumulan y el espacio vital se reduce, lo que debilita el sistema inmunológico de tus mascotas. Esto abre la puerta a infecciones oportunistas como el punto blanco (Ich) o la podredumbre de aletas.
                 </p>
                 <p>
-                  En PezCode promovemos la tenencia responsable. Creemos que la belleza de un acuario reside en el bienestar de sus habitantes. Un tanque con pocos peces sanos y activos siempre será más espectacular que uno lleno de peces estresados y pálidos. Esta herramienta te ayudará a encontrar ese equilibrio ideal, priorizando siempre la calidad de vida animal sobre la cantidad.
+                  En Pezcode promovemos la tenencia responsable. Creemos que la belleza de un acuario reside en el bienestar de sus habitantes. Un tanque con pocos peces sanos y activos siempre será más espectacular que uno lleno de peces estresados y pálidos. Esta herramienta te ayudará a encontrar ese equilibrio ideal, priorizando siempre la calidad de vida animal sobre la cantidad.
                 </p>
               </div>
             </section>
@@ -903,7 +903,7 @@ export default function CalculadorasContent() {
                     <div>
                       <h3 className="text-2xl font-black mb-4">Recomendación Pezcode</h3>
                       <p className="leading-relaxed opacity-90 text-sm italic">
-                        "En PezCode siempre seguimos la filosofía de 'Menos es Más'. Hemos visto cientos de acuarios colapsar por querer meter 'un pez más' a última hora. Nuestra recomendación es operar siempre al 70-75% de la capacidad. Ese margen del 25% es tu seguro de vida cuando te vas de vacaciones o cuando accidentalmente echas demasiada comida."
+                        "En Pezcode siempre seguimos la filosofía de 'Menos es Más'. Hemos visto cientos de acuarios colapsar por querer meter 'un pez más' a última hora. Nuestra recomendación es operar siempre al 70-75% de la capacidad. Ese margen del 25% es tu seguro de vida cuando te vas de vacaciones o cuando accidentalmente echas demasiada comida."
                       </p>
                     </div>
                   </div>

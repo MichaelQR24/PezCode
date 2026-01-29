@@ -34,10 +34,10 @@ export async function generateMetadata({ params }: { params: Promise<{ fishId: s
   const { fishId } = await params;
   const fish = await getFishById(fishId);
 
-  if (!fish) return { title: 'Pez no encontrado - PezCode' };
+  if (!fish) return { title: 'Pez no encontrado - Pezcode' };
 
   return {
-    title: `${fish.title} (${fish.scientific}) - Guía de Cuidados y Ficha Técnica | PezCode`,
+    title: `${fish.title} (${fish.scientific}) - Guía de Cuidados y Ficha Técnica | Pezcode`,
     description: `Descubre todo lo necesario para cuidar el ${fish.title}. Parámetros técnicos: pH ${fish.params.ph}, Temp ${fish.params.temp}. Guía experta sobre alimentación, comportamiento y compatibilidad.`,
     keywords: [fish.title, fish.scientific, 'cuidados de peces', 'acuariofilia', fish.category, 'ficha técnica peces', 'pezcode'],
     alternates: {

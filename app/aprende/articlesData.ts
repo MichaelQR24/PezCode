@@ -71,7 +71,7 @@ export const articlesDatabase: Article[] = [
       <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg my-8">
         <h4 class="font-bold text-indigo-900 mb-2 italic">📝 Nota del Desarrollador</h4>
         <p class="text-indigo-800 text-sm leading-relaxed italic">
-          "Mi primer acuario fue un desastre. Por no esperar las 4 semanas del ciclado, perdí a mis primeros peces en menos de 48 horas. Ese sentimiento de culpa es lo que me motivó a crear PezCode: para que nadie más cometa el mismo error por falta de información. Ten paciencia, la biología no tiene atajos."
+          "Mi primer acuario fue un desastre. Por no esperar las 4 semanas del ciclado, perdí a mis primeros peces en menos de 48 horas. Ese sentimiento de culpa es lo que me motivó a crear Pezcode: para que nadie más cometa el mismo error por falta de información. Ten paciencia, la biología no tiene atajos."
         </p>
       </div>
 
@@ -80,7 +80,7 @@ export const articlesDatabase: Article[] = [
         <ul class="text-xs text-blue-600 space-y-1">
           <li><a href="https://fishbase.se" target="_blank">FishBase.org - Nitrification Processes in Freshwater ecosystems</a></li>
           <li><a href="https://www.practicalfishkeeping.co.uk" target="_blank">Practical Fishkeeping - Understanding the Nitrogen Cycle</a></li>
-          <li><a href="/glosario">Glosario PezCode - Términos de Química del Agua</a></li>
+          <li><a href="/glosario">Glosario Pezcode - Términos de Química del Agua</a></li>
         </ul>
       </div>
     `
@@ -214,7 +214,7 @@ export const articlesDatabase: Article[] = [
         <ul class="text-xs text-blue-600 space-y-1">
           <li><a href="https://www.tropica.com" target="_blank">Tropica.com - Complete Plant Care & Layouts</a></li>
           <li><a href="https://barrreport.com" target="_blank">The Barr Report - Estimative Index Fertilization</a></li>
-          <li><a href="/calculadoras">PezCode - Calculadora de Fertilizantes NPK</a></li>
+          <li><a href="/calculadoras">Pezcode - Calculadora de Fertilizantes NPK</a></li>
         </ul>
       </div>
     `
@@ -291,7 +291,7 @@ export const articlesDatabase: Article[] = [
         <ul class="text-xs text-blue-600 space-y-1">
           <li><a href="https://www.eheim.com" target="_blank">EHEIM Technology - Guide to aquarium filtration</a></li>
           <li><a href="https://www.fluvalaquatics.com" target="_blank">Fluval Aquatics - Understanding Biological Filtration</a></li>
-          <li><a href="/calculadoras">Calculadora PezCode - Caudal necesario</a></li>
+          <li><a href="/calculadoras">Calculadora Pezcode - Caudal necesario</a></li>
         </ul>
       </div>
     `
@@ -421,7 +421,7 @@ export const articlesDatabase: Article[] = [
         <ul class="text-xs text-blue-600 space-y-1">
           <li><a href="https://www.sera.de" target="_blank">Sera Laboratory - Diagnostic and treatment guide</a></li>
           <li><a href="https://fishbase.se" target="_blank">FishBase.org - Health management in aquaculture</a></li>
-          <li><a href="/diagnostico">PezCode - Herramienta de Diagnóstico Interactivo</a></li>
+          <li><a href="/diagnostico">Pezcode - Herramienta de Diagnóstico Interactivo</a></li>
         </ul>
       </div>
     `

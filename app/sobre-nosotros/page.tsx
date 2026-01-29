@@ -10,7 +10,7 @@ export const metadata: Metadata = {
         description: 'Conoce la misión de Pezcode: transformar la acuariofilia a través de la educación y la tecnología.',
         url: 'https://pezcode.me/sobre-nosotros',
         siteName: 'Pezcode',
-        locale: 'es_ES',
+        locale: 'es',
         type: 'website',
     },
     twitter: {

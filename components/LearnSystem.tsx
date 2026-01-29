@@ -157,7 +157,7 @@ export default function LearnSystem() {
               },
               "publisher": {
                 "@type": "Organization",
-                "name": "PezCode",
+                "name": "Pezcode",
                 "logo": {
                   "@type": "ImageObject",
                   "url": "https://pezcode.me/images/iconopezcodeicon.ico"

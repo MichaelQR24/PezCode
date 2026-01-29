@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description: 'Información sobre cómo utilizamos las cookies y tecnologías similares en nuestro sitio web.',
     url: 'https://pezcode.me/cookies',
     siteName: 'Pezcode',
-    locale: 'es_ES',
+    locale: 'es',
     type: 'website',
   },
   twitter: {
@@ -26,14 +26,16 @@ export default function PoliticaCookies() {
 
       <div className="prose prose-slate max-w-none">
         <p className="text-slate-600 mb-6">
-          <strong>Última actualización:</strong> 21 de diciembre de 2025
+          <strong>Última actualización:</strong> 28 de enero de 2026
         </p>
 
         <p className="mb-6">
           En Pezcode, utilizamos cookies y tecnologías similares para mejorar tu
           experiencia en nuestro sitio web y proporcionarte contenido relevante.
           Esta Política de Cookies explica qué cookies utilizamos y cómo puedes
-          gestionarlas.
+          gestionarlas. Al continuar navegando por este sitio, se entiende que
+          aceptas el uso de cookies conforme a esta Política, salvo que configures
+          tu navegador para rechazarlas.
         </p>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">¿Qué son las cookies?</h2>

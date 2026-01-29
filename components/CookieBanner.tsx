@@ -28,7 +28,7 @@ export default function CookieBanner() {
                         <span className="text-xl">🍪</span> Tu privacidad importa
                     </h3>
                     <p className="text-slate-400 text-sm leading-relaxed">
-                        Para que PezCode funcione correctamente y podamos ofrecerte contenido personalizado, utilizamos cookies de análisis y servicios de terceros. Al cerrar este aviso o seguir navegando, aceptas su uso. Más información en nuestra {' '}
+                        Para que Pezcode funcione correctamente y podamos ofrecerte contenido personalizado, utilizamos cookies de análisis y servicios de terceros. Al cerrar este aviso o seguir navegando, aceptas su uso. Más información en nuestra {' '}
                         <Link href="/privacidad" className="text-blue-400 hover:underline">Política de Privacidad</Link>.
                     </p>
                 </div>
