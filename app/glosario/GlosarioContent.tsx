@@ -202,72 +202,53 @@ export default function GlosarioContent() {
     );
 
     return (
-        <div className="relative min-h-screen py-16 px-4 selection:bg-blue-100 overflow-x-hidden">
-            <WaterBackground />
-
-            <div className="max-w-5xl mx-auto relative z-10">
-                <Breadcrumbs />
-
-                <div className="text-center mb-16">
-                    <div className="inline-flex items-center justify-center p-5 bg-blue-100 rounded-[2rem] mb-6 shadow-inner">
-                        <Book size={48} className="text-blue-600" />
-                    </div>
-                    <h1 className="text-5xl md:text-7xl font-black text-slate-900 mb-6 tracking-tight">
-                        Glosario <br className="hidden md:block" />
-                        <span className="text-blue-600">Técnico</span>
-                    </h1>
-                    <p className="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed">
-                        Domina el lenguaje de la acuariofilia. Entiende los conceptos químicos y biológicos detrás de un acuario saludable.
-                    </p>
+        <>
+            {/* BUSCADOR */}
+            <div className="max-w-xl mx-auto mb-16 relative">
+                <div className="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none">
+                    <Search className="text-slate-400" size={20} />
                 </div>
-
-                {/* BUSCADOR */}
-                <div className="max-w-xl mx-auto mb-16 relative">
-                    <div className="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none">
-                        <Search className="text-slate-400" size={20} />
-                    </div>
-                    <input
-                        type="text"
-                        placeholder="Buscar término o definición..."
-                        className="w-full pl-14 pr-6 py-5 bg-white border border-slate-100 rounded-3xl shadow-xl focus:ring-2 focus:ring-blue-500 transition-all outline-none text-slate-700"
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                    />
-                </div>
-
-                {/* LISTADO DE TÉRMINOS */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {filteredTerminos.map((termino, index) => (
-                        <div
-                            key={index}
-                            className="group bg-white rounded-3xl p-8 border border-slate-50 shadow-lg hover:shadow-blue-200/20 hover:-translate-y-1 transition-all duration-300"
-                        >
-                            <div className="flex justify-between items-start mb-4">
-                                <h3 className="text-2xl font-black text-slate-800 group-hover:text-blue-600 transition-colors">
-                                    {termino.t}
-                                </h3>
-                                <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 bg-slate-50 px-3 py-1 rounded-full">
-                                    {termino.c}
-                                </span>
-                            </div>
-                            <p className="text-slate-500 leading-relaxed">
-                                {termino.d}
-                            </p>
-                        </div>
-                    ))}
-
-                    {filteredTerminos.length === 0 && (
-                        <div className="col-span-full py-20 text-center">
-                            <p className="text-slate-400 text-lg font-medium italic">No se han encontrado términos que coincidan con tu búsqueda.</p>
-                        </div>
-                    )}
-                </div>
-
-                {/* CIERRE */}
-                <div className="mt-24 text-center">
-                    <p className="text-slate-400 text-sm">¿Falta algún término? Ayúdanos a mejorar contactándonos.</p>
-                </div>
+                <input
+                    type="text"
+                    placeholder="Buscar término o definición..."
+                    className="w-full pl-14 pr-6 py-5 bg-white border border-slate-100 rounded-3xl shadow-xl focus:ring-2 focus:ring-blue-500 transition-all outline-none text-slate-700"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                />
             </div>
-        </div>
+
+            {/* LISTADO DE TÉRMINOS */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {filteredTerminos.map((termino, index) => (
+                    <div
+                        key={index}
+                        className="group bg-white rounded-3xl p-8 border border-slate-50 shadow-lg hover:shadow-blue-200/20 hover:-translate-y-1 transition-all duration-300"
+                    >
+                        <div className="flex justify-between items-start mb-4">
+                            <h3 className="text-2xl font-black text-slate-800 group-hover:text-blue-600 transition-colors">
+                                {termino.t}
+                            </h3>
+                            <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 bg-slate-50 px-3 py-1 rounded-full">
+                                {termino.c}
+                            </span>
+                        </div>
+                        <p className="text-slate-500 leading-relaxed">
+                            {termino.d}
+                        </p>
+                    </div>
+                ))}
+
+                {filteredTerminos.length === 0 && (
+                    <div className="col-span-full py-20 text-center">
+                        <p className="text-slate-400 text-lg font-medium italic">No se han encontrado términos que coincidan con tu búsqueda.</p>
+                    </div>
+                )}
+            </div>
+
+            {/* CIERRE */}
+            <div className="mt-24 text-center">
+                <p className="text-slate-400 text-sm">¿Falta algún término? Ayúdanos a mejorar contactándonos.</p>
+            </div>
+        </>
     );
 }

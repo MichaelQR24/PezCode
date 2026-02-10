@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { BookOpen, ArrowLeft, Clock, Star } from 'lucide-react';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import ArticleAuthor from '@/components/ArticleAuthor';
 
 export async function generateStaticParams() {
     return articlesDatabase.map((article) => ({
@@ -100,6 +101,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
                             <h1 className="text-3xl md:text-5xl font-black text-slate-900 leading-tight mb-8">
                                 {article.title}
                             </h1>
+
+                            {/* NUEVO: Byline de Autor para E-E-A-T */}
+                            <ArticleAuthor
+                                publishDate="15 de enero, 2026"
+                                lastUpdate="28 de enero, 2026"
+                            />
 
                             <div
                                 className="prose prose-slate prose-pink max-w-none text-slate-600 leading-relaxed mb-12"
