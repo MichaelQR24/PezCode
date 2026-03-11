@@ -253,6 +253,18 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
           );
         })()}
 
+        {/* Slot de Anuncio AdSense */}
+        <div className="mb-8">
+          <ins
+            className="adsbygoogle"
+            style={{ display: 'block', textAlign: 'center' }}
+            data-ad-client="ca-pub-3749149522926362"
+            data-ad-slot="auto"
+            data-ad-format="auto"
+            data-full-width-responsive="true"
+          />
+        </div>
+
         {/* Contenido Principal */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start mb-16">
           <div className="lg:col-span-2 space-y-12">

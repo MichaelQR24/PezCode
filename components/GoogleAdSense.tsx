@@ -12,10 +12,11 @@ declare global {
 const GoogleAdSense = () => {
   return (
     <Script
+      id="google-adsense"
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3749149522926362"
       crossOrigin="anonymous"
-      strategy="afterInteractive"
+      strategy="lazyOnload"
     />
   );
 };

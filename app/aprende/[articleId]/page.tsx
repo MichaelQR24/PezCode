@@ -128,10 +128,22 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
                             />
 
 
-                            {/* DISCLAIMER */}
+                            {/* AVISO LEGAL */}
                             <p className="text-[10px] text-slate-400 mt-8 italic text-center">
                                 Aviso: La información proporcionada es para fines educativos. Siempre consulta con un especialista calificado para casos de salud específicos de tus ejemplares.
                             </p>
+
+                            {/* SLOT DE ANUNCIO ADSENSE */}
+                            <div className="my-8">
+                                <ins
+                                    className="adsbygoogle"
+                                    style={{ display: 'block', textAlign: 'center' }}
+                                    data-ad-client="ca-pub-3749149522926362"
+                                    data-ad-slot="auto"
+                                    data-ad-format="auto"
+                                    data-full-width-responsive="true"
+                                />
+                            </div>
 
                             <div className="bg-slate-900 rounded-3xl p-8 text-center mt-12 shadow-2xl">
                                 <h3 className="text-xl font-bold text-white mb-2">¿Te ha sido útil esta guía?</h3>

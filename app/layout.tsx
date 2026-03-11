@@ -68,6 +68,14 @@ export default function RootLayout({
   return (
     <html lang="es">
       <head>
+        {/* Verificación de cuenta AdSense — visible en HTML estático */}
+        <meta name="google-adsense-account" content="ca-pub-3749149522926362" />
+        {/* Script AdSense directo en el head — detectado por bots de revisión */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3749149522926362"
+          crossOrigin="anonymous"
+        />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://fundingchoicesmessages.google.com" crossOrigin="anonymous" />
