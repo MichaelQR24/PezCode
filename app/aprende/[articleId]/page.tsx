@@ -1,10 +1,20 @@
 import { articlesDatabase, type ArticleId } from '../articlesData';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { BookOpen, ArrowLeft, Clock, Star } from 'lucide-react';
+import { BookOpen, ArrowLeft, Clock, Star, Fish as FishIcon, ChevronRight } from 'lucide-react';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ArticleAuthor from '@/components/ArticleAuthor';
+import { getFishByCategory } from '@/lib/fishService';
+
+// Mapa de ID de artículo → categoría de peces del atlas
+const ARTICLE_FISH_CATEGORY: Partial<Record<ArticleId, string>> = {
+  'guia-tetras':                 'Tetras',
+  'guia-viviparios':             'Vivíparos',
+  'guia-ciclidos-sudamericanos': 'Cíclidos',
+  'guia-corydoras':              'Siluriformes',
+  'guia-loricariidos':            'Loricáridos',
+};
 
 export async function generateStaticParams() {
     return articlesDatabase.map((article) => ({
@@ -36,6 +46,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
     if (!article) {
         notFound();
     }
+
+    // Si el artículo es una guía maestra, cargar los peces de esa categoría
+    const fishCategory = ARTICLE_FISH_CATEGORY[articleId as ArticleId];
+    const relatedFish = fishCategory ? await getFishByCategory(fishCategory) : [];
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -136,33 +150,76 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
 
                     {/* SIDEBAR */}
                     <div className="space-y-6">
-                        <div className="sticky top-24 bg-white/80 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white shadow-xl">
-                            <h4 className="font-black text-slate-900 mb-6 flex items-center gap-2 text-lg">
-                                <Star size={20} className="text-yellow-400 fill-yellow-400" />
-                                Relacionados
-                            </h4>
-                            <div className="space-y-4">
-                                {articlesDatabase.filter(a => a.id !== articleId).slice(0, 4).map(a => (
-                                    <Link
-                                        key={a.id}
-                                        href={`/aprende/${a.id}`}
-                                        className="group block p-4 rounded-2xl hover:bg-pink-50 transition-all border border-transparent hover:border-pink-100"
-                                    >
-                                        <h5 className="font-bold text-slate-700 group-hover:text-pink-600 transition-colors mb-1 leading-snug">
-                                            {a.title}
-                                        </h5>
-                                        <div className="flex items-center gap-2">
-                                            <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest">{a.tag}</span>
-                                            <span className="text-[10px] text-slate-300">•</span>
-                                            <span className="text-[10px] text-slate-400">{a.readTime}</span>
-                                        </div>
-                                    </Link>
-                                ))}
-                            </div>
+                        <div className="sticky top-24 space-y-6">
 
-                            <Link href="/aprende" className="mt-8 flex items-center justify-center w-full py-4 rounded-2xl bg-slate-100 text-slate-600 font-bold hover:bg-slate-200 transition-all text-sm">
-                                Ver todas las guías
-                            </Link>
+                            {/* Bloque: Fichas del Atlas (solo en guías maestras) */}
+                            {relatedFish.length > 0 && (
+                                <div className="bg-white/80 backdrop-blur-xl p-6 rounded-[2.5rem] border border-white shadow-xl">
+                                    <h4 className="font-black text-slate-900 mb-4 flex items-center gap-2 text-base">
+                                        <FishIcon size={18} className="text-blue-500" />
+                                        Fichas del Atlas
+                                    </h4>
+                                    <div className="space-y-2">
+                                        {relatedFish.map(fish => (
+                                            <Link
+                                                key={fish.id}
+                                                href={`/atlas/${fish.id}`}
+                                                className="group flex items-center justify-between p-3 rounded-2xl hover:bg-blue-50 transition-all border border-transparent hover:border-blue-100"
+                                            >
+                                                <div>
+                                                    <h5 className="font-bold text-slate-800 group-hover:text-blue-600 transition-colors text-sm leading-tight">
+                                                        {fish.title}
+                                                    </h5>
+                                                    <p className="text-[10px] text-slate-400 italic">{fish.scientific}</p>
+                                                </div>
+                                                <div className="flex items-center gap-2">
+                                                    <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
+                                                        fish.difficulty === 'Fácil' ? 'bg-emerald-100 text-emerald-700' :
+                                                        fish.difficulty === 'Intermedio' ? 'bg-blue-100 text-blue-700' :
+                                                        'bg-rose-100 text-rose-700'
+                                                    }`}>
+                                                        {fish.difficulty}
+                                                    </span>
+                                                    <ChevronRight size={14} className="text-slate-300 group-hover:text-blue-400 transition-colors" />
+                                                </div>
+                                            </Link>
+                                        ))}
+                                    </div>
+                                    <Link href="/atlas" className="mt-4 flex items-center justify-center w-full py-3 rounded-2xl bg-blue-50 text-blue-600 font-bold hover:bg-blue-100 transition-all text-sm border border-blue-100">
+                                        Ver todo el Atlas →
+                                    </Link>
+                                </div>
+                            )}
+
+                            {/* Bloque: Artículos relacionados */}
+                            <div className="bg-white/80 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white shadow-xl">
+                                <h4 className="font-black text-slate-900 mb-6 flex items-center gap-2 text-lg">
+                                    <Star size={20} className="text-yellow-400 fill-yellow-400" />
+                                    Relacionados
+                                </h4>
+                                <div className="space-y-4">
+                                    {articlesDatabase.filter(a => a.id !== articleId).slice(0, 4).map(a => (
+                                        <Link
+                                            key={a.id}
+                                            href={`/aprende/${a.id}`}
+                                            className="group block p-4 rounded-2xl hover:bg-pink-50 transition-all border border-transparent hover:border-pink-100"
+                                        >
+                                            <h5 className="font-bold text-slate-700 group-hover:text-pink-600 transition-colors mb-1 leading-snug">
+                                                {a.title}
+                                            </h5>
+                                            <div className="flex items-center gap-2">
+                                                <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest">{a.tag}</span>
+                                                <span className="text-[10px] text-slate-300">•</span>
+                                                <span className="text-[10px] text-slate-400">{a.readTime}</span>
+                                            </div>
+                                        </Link>
+                                    ))}
+                                </div>
+
+                                <Link href="/aprende" className="mt-8 flex items-center justify-center w-full py-4 rounded-2xl bg-slate-100 text-slate-600 font-bold hover:bg-slate-200 transition-all text-sm">
+                                    Ver todas las guías
+                                </Link>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -15,6 +15,21 @@ export async function getAllFish(): Promise<Fish[]> {
     return (data as DbFish[]).map(mapDbToFish);
 }
 
+export async function getFishByCategory(category: string): Promise<Fish[]> {
+    const { data, error } = await supabase
+        .from('fish')
+        .select('id, title, scientific, difficulty, image, category')
+        .eq('category', category)
+        .order('title', { ascending: true });
+
+    if (error) {
+        console.error(`Error fetching fish by category ${category}:`, error);
+        return [];
+    }
+
+    return (data as DbFish[]).map(mapDbToFish);
+}
+
 export async function getFishById(id: string): Promise<Fish | null> {
     const { data, error } = await supabase
         .from('fish')

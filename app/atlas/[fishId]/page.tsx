@@ -222,6 +222,37 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
           </div>
         </div>
 
+        {/* Banner de Enlace a Guía Maestra por Categoría */}
+        {(() => {
+          const guideMap: Record<string, { id: string; label: string }> = {
+            'Tetra':        { id: 'guia-tetras',                 label: 'Guía Maestra de Tetras' },
+            'Loricárido':   { id: 'guia-loricariidos',            label: 'Guía Maestra de Loricáridos' },
+            'Vivíparo':     { id: 'guia-viviparios',             label: 'Guía Maestra de Vivíparos' },
+            'Cíclido':      { id: 'guia-ciclidos-sudamericanos', label: 'Guía Maestra de Cíclidos' },
+            'Corydoras':    { id: 'guia-corydoras',              label: 'Guía Maestra de Corydoras' },
+          };
+          const guide = guideMap[fish.category];
+          if (!guide) return null;
+          return (
+            <div className="mb-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <Link href={`/aprende/${guide.id}`}
+                className="flex items-center gap-4 bg-white border-2 border-blue-100 hover:border-blue-400 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all group">
+                <div className="p-3 bg-blue-100 rounded-xl text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors shrink-0">
+                  <BookOpen size={22} />
+                </div>
+                <div className="flex-1">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-blue-500 mb-0.5">
+                    ¿Eres nuevo con el {fish.title}?
+                  </p>
+                  <p className="font-black text-slate-800 group-hover:text-blue-600 transition-colors">
+                    Lee nuestra {guide.label} →
+                  </p>
+                </div>
+              </Link>
+            </div>
+          );
+        })()}
+
         {/* Contenido Principal */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start mb-16">
           <div className="lg:col-span-2 space-y-12">

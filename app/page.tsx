@@ -194,7 +194,7 @@ export default function HomePage() {
         </div>
 
         {/* --- SECCIÓN DE BIBLIOTECA DESTACADA --- */}
-        <div className="mb-32">
+        <div className="mb-20">
           <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
             <div className="max-w-2xl">
               <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-4 tracking-tighter">Conocimiento <span className="text-blue-600">Experto</span></h2>
@@ -205,7 +205,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
             <Link href="/aprende/ciclado" className="group relative overflow-hidden rounded-[3rem] bg-white border border-slate-100 p-10 shadow-xl hover:shadow-blue-500/10 transition-all flex flex-col md:flex-row gap-8 items-center">
               <div className="w-32 h-32 shrink-0 bg-emerald-50 rounded-[2rem] flex items-center justify-center text-emerald-500 group-hover:scale-110 transition-transform duration-500">
                 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /><path d="M22 10V4h-6" /><path d="M22 4 15 11" /></svg>
@@ -213,7 +213,7 @@ export default function HomePage() {
               <div>
                 <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 mb-2 block">Guía Vital</span>
                 <h3 className="text-2xl font-black text-slate-900 mb-2">Ciclado del Acuario</h3>
-                <p className="text-slate-500 text-sm leading-relaxed mb-4">Aprende a cultivar billones de bacterias beneficiosas para transformar los desechos tóxicos en agua segura.</p>
+                <p className="text-slate-500 text-sm leading-relaxed mb-4">Aprende a cultivar billones de bacterias beneficiosas para transformar los desechos tóxicos en agua segura. Un acuario sin ciclar mata peces en días.</p>
                 <span className="text-blue-600 font-bold text-xs">Leer más de 1,200 palabras →</span>
               </div>
             </Link>
@@ -225,10 +225,109 @@ export default function HomePage() {
               <div>
                 <span className="text-[10px] font-black uppercase tracking-widest text-blue-600 mb-2 block">Ingeniería Acuática</span>
                 <h3 className="text-2xl font-black text-slate-900 mb-2">Sistemas de Filtración</h3>
-                <p className="text-slate-500 text-sm leading-relaxed mb-4">Bio-filtración, mecánica y química. Entiende el orden de las etapas para una transparencia total del agua.</p>
+                <p className="text-slate-500 text-sm leading-relaxed mb-4">Bio-filtración, mecánica y química. Entiende el orden de las etapas para una transparencia total del agua sin medicamentos.</p>
                 <span className="text-blue-600 font-bold text-xs">Aprende la ciencia →</span>
               </div>
             </Link>
+          </div>
+        </div>
+
+        {/* --- GUÍAS MAESTRAS POR FAMILIA --- */}
+        <div className="mb-20">
+          <div className="mb-10">
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-3 tracking-tighter">Guías Maestras <span className="text-cyan-600">por Familia</span></h2>
+            <p className="text-slate-500 font-medium">Domina cada grupo de peces con nuestras guías especializadas. Más de 800 palabras por guía con información que no encontrarás en fichas individuales.</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                href: '/aprende/guia-tetras',
+                color: 'bg-cyan-50',
+                textColor: 'text-cyan-700',
+                borderColor: 'border-cyan-100 hover:border-cyan-300',
+                tagBg: 'bg-cyan-100 text-cyan-700',
+                emoji: '🐟',
+                title: 'Guía de Tetras',
+                excerpt: 'Por qué los tetras necesitan cardumen, qué parámetros de agua blanda son críticos y cómo conseguir colores increíblemente vibrantes en Neones y Cardenales.',
+                time: '14 min'
+              },
+              {
+                href: '/aprende/guia-viviparios',
+                color: 'bg-orange-50',
+                textColor: 'text-orange-700',
+                borderColor: 'border-orange-100 hover:border-orange-300',
+                tagBg: 'bg-orange-100 text-orange-700',
+                emoji: '🐠',
+                title: 'Guía de Vivíparos',
+                excerpt: 'Guppy, Molly, Platy y Espada: cómo controlar la reproducción explosiva, distinguir sexos y conseguir los colores más intensos en machos de concurso.',
+                time: '12 min'
+              },
+              {
+                href: '/aprende/guia-ciclidos-sudamericanos',
+                color: 'bg-purple-50',
+                textColor: 'text-purple-700',
+                borderColor: 'border-purple-100 hover:border-purple-300',
+                tagBg: 'bg-purple-100 text-purple-700',
+                emoji: '👑',
+                title: 'Guía de Cíclidos',
+                excerpt: 'Disco, Escalar, Ramirezi y Oscar: los reyes del acuario. Protocolo de agua para Disco, el error del Escalar con los Neones y el fascinante cuidado parental.',
+                time: '16 min'
+              },
+              {
+                href: '/aprende/guia-corydoras',
+                color: 'bg-green-50',
+                textColor: 'text-green-700',
+                borderColor: 'border-green-100 hover:border-green-300',
+                tagBg: 'bg-green-100 text-green-700',
+                emoji: '🪨',
+                title: 'Guía de Corydoras',
+                excerpt: 'Por qué la arena fina no es opcional para los Corydoras, cómo funciona su respiración intestinal única, y el truco de la "lluvia fría" para reproductores.',
+                time: '10 min'
+              },
+              {
+                href: '/aprende/guia-loricariidos',
+                color: 'bg-amber-50',
+                textColor: 'text-amber-700',
+                borderColor: 'border-amber-100 hover:border-amber-300',
+                tagBg: 'bg-amber-100 text-amber-700',
+                emoji: '🪵',
+                title: 'Guía de Loricáridos',
+                excerpt: 'La diferencia crítica entre Ancistrus (8 cm) y Pleco común (60 cm). Por qué la madera es alimento real para estos peces, no decoración.',
+                time: '11 min'
+              },
+              {
+                href: '/aprende/ich',
+                color: 'bg-red-50',
+                textColor: 'text-red-700',
+                borderColor: 'border-red-100 hover:border-red-300',
+                tagBg: 'bg-red-100 text-red-700',
+                emoji: '🔬',
+                title: 'Cómo Curar el Ich',
+                excerpt: 'La enfermedad más común en acuarios. Protocolo definitivo de tratamiento con calor + sal + medicamento para eliminar el parásito en todos sus estadios.',
+                time: '9 min'
+              },
+            ].map((article) => (
+              <Link key={article.href} href={article.href}
+                className={`group bg-white border ${article.borderColor} rounded-[2rem] p-7 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col`}>
+                <div className={`w-12 h-12 ${article.color} rounded-2xl flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform duration-300`}>
+                  {article.emoji}
+                </div>
+                <span className={`text-[10px] font-black uppercase tracking-widest mb-2 ${article.textColor}`}>
+                  {article.time} de lectura
+                </span>
+                <h3 className="text-lg font-black text-slate-900 mb-3 leading-tight group-hover:text-blue-600 transition-colors">
+                  {article.title}
+                </h3>
+                <p className="text-slate-500 text-sm leading-relaxed flex-1">
+                  {article.excerpt}
+                </p>
+                <span className={`mt-4 text-xs font-bold ${article.textColor} flex items-center gap-1`}>
+                  Leer guía completa
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
 
@@ -242,6 +341,9 @@ export default function HomePage() {
           </Link>
           <Link href="/trucos-y-ahorro" className="px-8 py-3 bg-white border border-slate-100 rounded-2xl text-slate-600 font-black text-xs uppercase tracking-widest hover:border-emerald-200 hover:text-emerald-600 transition-all shadow-sm">
             Guía de Ahorro
+          </Link>
+          <Link href="/aprende" className="px-8 py-3 bg-white border border-slate-100 rounded-2xl text-slate-600 font-black text-xs uppercase tracking-widest hover:border-cyan-200 hover:text-cyan-600 transition-all shadow-sm">
+            Todos los Artículos
           </Link>
         </div>
 

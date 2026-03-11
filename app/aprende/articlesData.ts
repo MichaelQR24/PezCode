@@ -2,7 +2,8 @@
 
 export type ArticleId =
   'ciclado' | 'guppys' | 'ich' | 'plantado' | 'filtracion' | 'nutricion' | 'quimica' | 'enfermedades' |
-  'nano-acuarios' | 'control-algas' | 'aclimatacion-goteo' | 'gambas-neocaridinas' | 'reproduccion-ciclidos' | 'iluminacion-led' | 'acuario-latino';
+  'nano-acuarios' | 'control-algas' | 'aclimatacion-goteo' | 'gambas-neocaridinas' | 'reproduccion-ciclidos' | 'iluminacion-led' | 'acuario-latino' |
+  'guia-tetras' | 'guia-viviparios' | 'guia-ciclidos-sudamericanos' | 'guia-corydoras' | 'guia-loricariidos';
 
 export interface Article {
   id: ArticleId;
@@ -1870,5 +1871,609 @@ export const articlesDatabase: Article[] = [
         </ul>
       </div>
     `
+  },
+  // ────────────────────────────────────────────────────────────────────────────
+  //  GUÍAS MAESTRAS POR CATEGORÍA DE PEZ
+  // ────────────────────────────────────────────────────────────────────────────
+  {
+    id: 'guia-tetras',
+    title: 'Guía Maestra de Tetras: Todo sobre los Carácidos Tropicales',
+    tag: 'Guía Maestra',
+    tagColor: 'bg-cyan-100 text-cyan-700',
+    readTime: '14 min',
+    excerpt: 'La guía definitiva para mantener tetras sanos y brillantes. Parámetros de agua blanda, comportamiento en cardumen, compatibilidad y reproducción de Neones, Cardenales y más.',
+    content: `
+      <p>Los tetras son la columna vertebral de la acuariofilia tropical. Con más de 1,500 especies dentro del orden Characiformes, el término «tetra» se aplica en el hobby a los carácidos de acuario: pequeños, resistentes, coloridos y perfectos para mantener en cardumen.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">¿Por qué los Tetras necesitan cardumen?</h3>
+      <p>Los tetras son presas naturales en sus hábitats; viven en ríos amazónicos donde pirañas y cormoranes los acechan. La estrategia evolutiva fue vivir en grupos densos. Un pez solo queda expuesto; un banco de 20 peces coordina movimientos erráticos que confunden depredadores. En cautividad, esta biología no desaparece: un tetra solitario es un tetra estresado, con colores apagados y mayor susceptibilidad a enfermedades.</p>
+      <div class="bg-cyan-50 border border-cyan-100 rounded-xl p-6 my-6">
+        <h4 class="font-bold text-cyan-900 mb-3">Regla General para Tetras en Acuario</h4>
+        <ul class="list-disc pl-4 space-y-2 text-sm text-slate-700">
+          <li><strong>Mínimo 6 ejemplares</strong> de la misma especie para comportamiento natural.</li>
+          <li><strong>Grupos de 12-20</strong> para los cardúmenes más vistosos y menor estrés individual.</li>
+          <li>En grupos reducidos los machos a veces «se ensañan» con las hembras. Mayor número reduce la agresión intraespecie.</li>
+        </ul>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Parámetros de Agua: Por Qué Importa el Agua Blanda</h3>
+      <p>La gran mayoría de los tetras provienen de la cuenca amazónica y del Orinoco — ríos de aguas negras con características muy distintas al agua del grifo urbano típico. El agua del grifo en muchas ciudades tiene GH de 10-25 dGH y pH de 7.5-8.5. Esta agua dura causa estrés crónico en Neones y Cardenales.</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
+        <div class="bg-blue-50 p-4 rounded-xl text-center border border-blue-100">
+          <p class="text-xs font-black text-blue-600 uppercase tracking-widest mb-1">pH</p>
+          <p class="text-xl font-black text-blue-900">5.5–7.0</p>
+        </div>
+        <div class="bg-blue-50 p-4 rounded-xl text-center border border-blue-100">
+          <p class="text-xs font-black text-blue-600 uppercase tracking-widest mb-1">GH</p>
+          <p class="text-xl font-black text-blue-900">0–8 dGH</p>
+        </div>
+        <div class="bg-blue-50 p-4 rounded-xl text-center border border-blue-100">
+          <p class="text-xs font-black text-blue-600 uppercase tracking-widest mb-1">Temperatura</p>
+          <p class="text-xl font-black text-blue-900">23–28°C</p>
+        </div>
+        <div class="bg-blue-50 p-4 rounded-xl text-center border border-blue-100">
+          <p class="text-xs font-black text-blue-600 uppercase tracking-widest mb-1">Nitratos</p>
+          <p class="text-xl font-black text-blue-900">&lt;20 ppm</p>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Especies Más Populares</h3>
+      <div class="space-y-4 my-6">
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-1">Tetra Neón – <i>Paracheirodon innesi</i></h4>
+          <p class="text-sm text-slate-600">El más icónico. Raya roja de la mitad del cuerpo a la cola y raya azul iridiscente desde el ojo. Extremadamente sensible a la enfermedad del Neón (<i>Pleistophora hyphessobryconis</i>), sin tratamiento conocido. Requiere agua muy blanda (GH &lt;4) para máxima expresión de color.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-1">Tetra Cardenal – <i>Paracheirodon axelrodi</i></h4>
+          <p class="text-sm text-slate-600">Primo del Neón con la raya roja extendida por todo el cuerpo. Más resistente en agua blanda extrema. Oriundo del río Negro y Orinoco. Acepta pH neutro para acuarios mixtos.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-1">Tetra Fantasma Negro – <i>Hyphessobrycon megalopterus</i></h4>
+          <p class="text-sm text-slate-600">Cuerpo plateado semitransparente con altísima aleta dorsal negra. Más robusto: aguanta pH de hasta 7.5 y GH de hasta 12. Excelente para acuarios de agua blanda sin osmosis.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-1">Tetra Limón – <i>Hyphessobrycon pulchripinnis</i></h4>
+          <p class="text-sm text-slate-600">Cuerpo amarillo brillante con aleta anal negra. La especie más robusta: acepta pH 6.0-7.5 y GH hasta 18. Ideal para principiantes que quieren tetras coloridos sin agua osmotizada.</p>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Alimentación: El Tamaño Importa</h3>
+      <p>Los tetras tienen bocas muy pequeñas. Un error común es usar escamas estándar demasiado grandes para que puedan tragar enteras, resultando en mala nutrición y agua sucia. Usa siempre micro-pellets o escamas finamente trituradas (máximo 0.5mm). Combinación ganadora: micro-pellets como base + artemia nauplii congelada + dafnia + micro-gusanos de sangre. Alimenta 2 veces al día en porciones que consuman en 2 minutos.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Compatibilidad</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+        <div class="bg-green-50 p-5 rounded-xl border border-green-100">
+          <h4 class="font-bold text-green-900 mb-2 text-sm uppercase tracking-widest">✅ Excelentes compañeros</h4>
+          <ul class="text-sm text-green-800 space-y-1">
+            <li>• Corydoras (mismos parámetros, fondo)</li>
+            <li>• Ancistrus/Otocinclus (eliminan algas)</li>
+            <li>• Apistogramma (nanociclidos inofensivos)</li>
+            <li>• Otros tetras de tamaño similar</li>
+            <li>• Ramirezi (agua blanda, pacífico)</li>
+          </ul>
+        </div>
+        <div class="bg-red-50 p-5 rounded-xl border border-red-100">
+          <h4 class="font-bold text-red-900 mb-2 text-sm uppercase tracking-widest">❌ Evitar</h4>
+          <ul class="text-sm text-red-800 space-y-1">
+            <li>• Betta macho (puede atacar aletas)</li>
+            <li>• Peces grandes carnívoros</li>
+            <li>• Cíclidos africanos (agua muy distinta)</li>
+            <li>• Goldfish (agua fría)</li>
+            <li>• Pez Ángel adulto (los come)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg my-8">
+        <h4 class="font-bold text-indigo-900 mb-2">💡 Consejo Pro</h4>
+        <p class="text-indigo-800 text-sm leading-relaxed">Para los colores más vibrantes en Neones y Cardenales, mantén el acuario bien plantado con madera de mopani y hojas de catappa. Los taninos que liberan crean el ambiente de «aguas negras» que hace que los colores iridiscentes brillen al máximo, especialmente bajo iluminación de espectro cálido.</p>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://www.seriouslyfish.com" target="_blank">Seriously Fish – Characiformes profiles</a></li>
+          <li><a href="https://fishbase.se" target="_blank">FishBase – Paracheirodon innesi and axelrodi</a></li>
+          <li>Géry, J. – «Characoids of the World» (T.F.H. Publications, 1977)</li>
+          <li><a href="/atlas">Atlas Pezcode – Ver todas las especies de Tetras</a></li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 'guia-viviparios',
+    title: 'Guía Maestra de Vivíparos: Guppy, Molly, Platy y Espada',
+    tag: 'Guía Maestra',
+    tagColor: 'bg-orange-100 text-orange-700',
+    readTime: '12 min',
+    excerpt: 'Todo sobre los peces que dan a luz crías vivas. Cómo distinguir sexos, controlar la reproducción, prevenir sobrepoblación y elegir la variedad perfecta para tu acuario.',
+    content: `
+      <p>Los vivíparos (familia Poeciliidae) son el punto de entrada de millones de acuaristas al hobby. Resistentes, coloridos, se reproducen con facilidad y toleran parámetros de agua que matarían a otras especies. Pero esa misma facilidad reproductiva puede convertirse en problema si no se gestiona adecuadamente.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">¿Qué los hace «vivíparos»?</h3>
+      <p>A diferencia de la mayoría de los peces que ponen huevos externos, los vivíparos (técnicamente ovovivíparos) fertilizan internamente los huevos. Los embriones se desarrollan dentro de la madre, nutridos por un saco vitelino, y nacen completamente formados — capaces de nadar y alimentarse desde el primer día.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Las 4 Especies Principales</h3>
+      <div class="space-y-4 my-6">
+        <div class="bg-orange-50 p-5 rounded-2xl border border-orange-100">
+          <h4 class="font-bold text-orange-900 mb-2">Guppy – <i>Poecilia reticulata</i></h4>
+          <p class="text-sm text-orange-800">El rey de los vivíparos. Machos de 3-4 cm con colas de colores imposibles; hembras plateadas de 5-6 cm. Con más de 100 variedades registradas (Cobra, Tuxedo, Moscow, Dumbo), es la especie con mayor diversidad artificial del hobby. Temperatura: 22-28°C | pH: 6.8-7.8 | GH: 8-14 dGH.</p>
+        </div>
+        <div class="bg-orange-50 p-5 rounded-2xl border border-orange-100">
+          <h4 class="font-bold text-orange-900 mb-2">Molly – <i>Poecilia sphenops / latipinna</i></h4>
+          <p class="text-sm text-orange-800">Mayor que el guppy (5-10 cm). Tolera agua ligeramente salobre — una cucharada de sal marina por cada 10 litros mejora su salud. Los Mollys negros son especialmente apreciados. Temperatura: 24-30°C | pH: 7.0-8.5.</p>
+        </div>
+        <div class="bg-orange-50 p-5 rounded-2xl border border-orange-100">
+          <h4 class="font-bold text-orange-900 mb-2">Platy – <i>Xiphophorus maculatus</i></h4>
+          <p class="text-sm text-orange-800">El más robusto. Acepta pH 6.8-8.5 y temperatura 18-28°C. Los Platys de marigold, sunset y halloween son los más populares. Excelente para principiantes que quieren vivíparos sin exceso reproductivo.</p>
+        </div>
+        <div class="bg-orange-50 p-5 rounded-2xl border border-orange-100">
+          <h4 class="font-bold text-orange-900 mb-2">Espada – <i>Xiphophorus hellerii</i></h4>
+          <p class="text-sm text-orange-800">Reconocible por su «espada» caudal inferior (solo los machos). Puede alcanzar los 12 cm. Algo territorial entre machos de su especie. Temperatura: 22-28°C | pH: 7.0-8.0.</p>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Control de la Reproducción</h3>
+      <div class="bg-amber-50 border-l-4 border-amber-400 p-6 rounded-r-lg my-6">
+        <p class="text-amber-900 font-bold mb-2">El Cálculo del Problema:</p>
+        <p class="text-amber-800 text-sm">Una hembra de guppy puede almacenar esperma hasta 6 meses y producir una camada de 20-80 crías cada 28 días. Trío inicial (1♂+2♀): potencialmente 1,000+ peces en 6 meses sin intervención.</p>
+      </div>
+      <ul class="list-disc pl-5 space-y-3 mt-4">
+        <li><strong>Separación de sexos:</strong> La solución más efectiva — solo machos en el acuario.</li>
+        <li><strong>Depredadores controlados:</strong> Bettas hembra, Pez Ángel joven comen alevines sin dañar adultos.</li>
+        <li><strong>Reducir temperatura:</strong> A 23-24°C el metabolismo baja y la reproducción es menos frecuente.</li>
+        <li><strong>Plantas densas:</strong> Musgo de Java, Ambulia y Cola de Zorro dan refugio a las crías que sobreviven.</li>
+      </ul>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Enfermedades Comunes</h3>
+      <div class="space-y-4 my-6">
+        <div class="bg-red-50 p-5 rounded-xl border border-red-100">
+          <h4 class="font-bold text-red-900 mb-2">Shimmying (Molly disease)</h4>
+          <p class="text-sm text-red-800">Movimiento ondulante del cuerpo sin avanzar. Exclusivamente en Mollys. Casi siempre causado por agua muy blanda o fría. Tratamiento: sal de acuario (1 cdita/10L) + subir temperatura a 28°C. No es infecciosa.</p>
+        </div>
+        <div class="bg-red-50 p-5 rounded-xl border border-red-100">
+          <h4 class="font-bold text-red-900 mb-2">Pudrición de Aletas</h4>
+          <p class="text-sm text-red-800">Causada por bacterias en agua de mala calidad. Las aletas aparecen deshilachadas con bordes blancos o rojos. Tratamiento: cambios de agua del 30% diarios + Kanaplex.</p>
+        </div>
+      </div>
+
+      <div class="bg-blue-900 text-white p-8 rounded-[2rem] my-8 shadow-xl">
+        <h4 class="text-xl font-bold mb-4">🎯 El Secreto de los Colores Vibrantes</h4>
+        <p class="text-blue-100 leading-relaxed italic">«La diferencia entre un guppy mediocre y uno de concurso es 80% alimentación y 20% agua. Artemia viva recién eclosionada 3 veces por semana, spirulina como base, y cambios de agua del 25% dos veces por semana. Los colores de un guppy bien alimentado son literalmente imposibles de superar con cualquier producto comercial.»</p>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://seriouslyfish.com" target="_blank">SeriouslyFish – Poeciliidae profiles</a></li>
+          <li><a href="https://fishbase.se" target="_blank">FishBase – Poecilia reticulata, Xiphophorus spp.</a></li>
+          <li>Kempkes, M. & Staeck, W. – «Guppies» (Barron's Educational Series, 2004)</li>
+          <li><a href="/atlas">Atlas Pezcode – Fichas individuales de Guppy, Molly, Platy y Espada</a></li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 'guia-ciclidos-sudamericanos',
+    title: 'Guía Maestra de Cíclidos Sudamericanos: Disco, Escalar y Ramirezi',
+    tag: 'Guía Maestra',
+    tagColor: 'bg-purple-100 text-purple-700',
+    readTime: '16 min',
+    excerpt: 'La guía completa para los reyes del acuario: Disco, Pez Ángel, Ramirezi y Oscar. Parámetros críticos, comportamiento territorial, reproducción y cuidado parental.',
+    content: `
+      <p>Los cíclidos sudamericanos son el epítome de la acuariofilia de alto nivel. Inteligentes, territoriales, con comportamientos reproductivos fascinantes y con los colores más espectaculares de la acuariofilia de agua dulce. También son exigentes: los errores en parámetros o alimentación se pagan caro.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Pez Disco – <i>Symphysodon spp.</i>: El Rey del Amazonas</h3>
+      <p>La especie más exigente del hobby de agua dulce. El Disco requiere agua muy blanda y ácida (pH 5.5-6.5, GH 0-5 dGH), temperatura alta y constante (28-31°C), y nitratos por debajo de 10 ppm. Cualquier desviación se manifiesta en oscurecimiento de color, inapetencia o enfermedad. La mayoría de fracasos con Discos se deben a agua dura o nitratos altos, no a infecciones.</p>
+      <div class="bg-purple-50 border border-purple-100 rounded-xl p-6 my-6">
+        <h4 class="font-bold text-purple-900 mb-3">El Protocolo de Agua para Disco</h4>
+        <ul class="list-disc pl-4 space-y-2 text-sm text-slate-700">
+          <li>Usa agua osmotizada mezclada con agua del grifo para alcanzar GH 2-4.</li>
+          <li>Cambia el 30-50% del agua cada 2-3 días — son peces de aguas con corriente.</li>
+          <li>La temperatura alta acelera el metabolismo bacteriano: filtro de alto rendimiento (mínimo 5x el volumen por hora).</li>
+          <li>Nunca uses carbón activo de forma permanente; elimina los taninos beneficiosos.</li>
+        </ul>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Pez Ángel / Escalar – <i>Pterophyllum scalare</i>: La Elegancia Accesible</h3>
+      <p>Tolera un rango más amplio (pH 6.0-7.5, GH hasta 15, temperatura 24-30°C). Su comportamiento monogámico durante la reproducción es uno de los espectáculos más fascinantes de la acuariofilia — forman parejas de por vida y ambos padres cuidan los huevos.</p>
+      <p class="mt-4"><strong>Punto crítico:</strong> los Escalares adultos (15-20 cm de altura con aletas) se comen a cualquier pez que quepa en su boca. Un banco de Tetras Neón con Escalares adultos es una trampa: conviven siendo juveniles, pero cuando los Escalares maduran, los neones desaparecen progresivamente.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Ramirezi – <i>Mikrogeophagus ramirezi</i>: La Joya Miniatura</h3>
+      <p>Con apenas 5-7 cm es uno de los peces más coloridos del hobby: azul iridiscente, rojo en el vientre, negro en la aleta dorsal. Son suaves de carácter — a diferencia de la mayoría de cíclidos, convive con tetras y corydoras sin incidentes. Sus exigencias de agua son similares al Disco: pH 5.5-6.8, GH bajo, temperatura 26-30°C.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Oscar – <i>Astronotus ocellatus</i>: El Perro del Acuario</h3>
+      <p>Grande (30-35 cm en cautividad), inteligente (reconoce a su dueño, puede aprender trucos), voraz y destructor de decoración. No es apto para acuarios comunitarios. Necesita mínimo 300-400L para un par de adultos, filtración masiva y cambios de agua del 50% dos veces por semana.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Reproducción: El Cuidado Parental</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-2">Fase de Cortejo</h4>
+          <p class="text-sm text-slate-600">Los colores se intensifican dramáticamente. La pareja limpia una superficie plana. El macho puede volverse agresivo con otros peces del acuario — es normal y pasajero.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-2">Puesta y Fecundación</h4>
+          <p class="text-sm text-slate-600">La hembra deposita filas de huevos; el macho las fecunda pasando por encima. Ambos ventilarán los huevos con sus aletas para oxigenarlos constantemente.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-2">Cuidado de Huevos</h4>
+          <p class="text-sm text-slate-600">Los padres retiran huevos infértiles (blancos) para evitar infecciones fúngicas. Atacan cualquier pez que se acerque a menos de 30 cm del nido — separa otros peces del acuario.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-2">Fase de Alevines</h4>
+          <p class="text-sm text-slate-600">Los padres mueven a las larvas a fosas en el sustrato. Los Discos producen una secreción proteica especial en su piel que alimenta a las crías — un comportamiento único en el reino animal acuático.</p>
+        </div>
+      </div>
+
+      <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg my-8">
+        <h4 class="font-bold text-indigo-900 mb-2">💡 El Secreto del Disco</h4>
+        <p class="text-indigo-800 text-sm leading-relaxed">El 90% de los problemas con Discos se resuelven mejorando la calidad del agua, no medicando. Antes de tratar cualquier síntoma, haz 3 cambios de agua del 30% en días consecutivos y observa la respuesta. Si el Disco no mejora con agua limpia, entonces considera tratamiento farmacológico.</p>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://seriouslyfish.com" target="_blank">Seriously Fish – Cichlidae profiles</a></li>
+          <li><a href="https://fishbase.se" target="_blank">FishBase – Symphysodon, Pterophyllum, Mikrogeophagus</a></li>
+          <li>Kullander, S.O. – «Cichlid Fishes of the Amazon River Drainage of Peru» (1986)</li>
+          <li><a href="/atlas">Atlas Pezcode – Fichas de Disco, Escalar, Ramirezi y Oscar</a></li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 'guia-corydoras',
+    title: 'Guía Maestra de Corydoras: Los Limpiadores del Fondo Perfecto',
+    tag: 'Guía Maestra',
+    tagColor: 'bg-green-100 text-green-700',
+    readTime: '10 min',
+    excerpt: 'Todo sobre los Corydoras: por qué necesitan arena fina, cómo forman grupos sociales, su respiración intestinal única y cómo reproducirlos en casa.',
+    content: `
+      <p>Los Corydoras son los compañeros por excelencia del acuario tropical. Pequeños (2-8 cm según especie), pacíficos, gregarios y perfectamente adaptados para el fondo. Con más de 170 especies validadas, el género <i>Corydoras</i> es uno de los más diversos de la acuariofilia y el complemento ideal para prácticamente cualquier comunidad tropical.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Anatomía Especializada para el Fondo</h3>
+      <div class="space-y-4 my-6">
+        <div class="bg-green-50 p-5 rounded-xl border border-green-100">
+          <h4 class="font-bold text-green-900 mb-2">Barbillones Sensoriales</h4>
+          <p class="text-sm text-green-800">Los filamentos sensoriales alrededor de su boca detectan comida enterrada en el sustrato. Son extremadamente sensibles: la grava gruesa con bordes afilados los daña irreversiblemente en pocas semanas. <strong>Arena fina es obligatoria</strong>, no opcional.</p>
+        </div>
+        <div class="bg-green-50 p-5 rounded-xl border border-green-100">
+          <h4 class="font-bold text-green-900 mb-2">Respiración Intestinal</h4>
+          <p class="text-sm text-green-800">Los Corydoras pueden «respirar» tragando aire en la superficie, absorbiéndolo a través del intestino. Verás salir a los Corydoras a la superficie y volver al fondo — esto es normal y saludable. En agua mal oxigenada, este comportamiento se vuelve más frecuente e indica un problema.</p>
+        </div>
+        <div class="bg-green-50 p-5 rounded-xl border border-green-100">
+          <h4 class="font-bold text-green-900 mb-2">Placas Óseas y Espinas</h4>
+          <p class="text-sm text-green-800">No tienen escamas sino placas óseas (escudos). Las espinas de las aletas pectoral y dorsal son puntiagudas y pueden engancharse en redes de acuario — úsalas con cuidado al capturarlos.</p>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Sustrato: Por Qué la Arena es Innegociable</h3>
+      <p>La grava estándar (granulometría 3-8mm con bordes angulosos) corta los barbillones de los Corydoras. Los barbillones lesionados son la puerta de entrada a infecciones bacterianas y una vez dañados, no se recuperan completamente.</p>
+      <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg my-6">
+        <h4 class="font-bold text-red-900 mb-2">Arena apropiada para Corydoras</h4>
+        <ul class="list-disc pl-4 space-y-2 text-sm text-red-800">
+          <li><strong>Arena de cuarzo lavada:</strong> Granulometría 0.1-0.5mm. Disponible en tiendas de acuariofilia o ferreterías.</li>
+          <li><strong>Arena de río natural:</strong> Lavada repetidamente hasta que el agua salga limpia.</li>
+          <li><strong>Evitar:</strong> Arena de playa con sal, arena de coral (sube el pH), grava de cualquier tipo.</li>
+        </ul>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Comportamiento Social</h3>
+      <p>Un Corydoras solo queda oculto, nervioso e inactivo. En grupo de 6+ ejemplares se vuelven activos, exploran el acuario juntos y exhiben comportamientos fascinantes: el «play» conjunto (nadan en círculos a alta velocidad) y la búsqueda de alimento coordinada. Mezclar especies de Corydoras es generalmente seguro, aunque prefieren bancos de su propia especie.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Reproducción en Casa</h3>
+      <p>El detonante principal es la simulación de lluvia: hacer un cambio de agua del 50% con agua 3-5°C más fría que el acuario. Esto imita las lluvias amazónicas que activan el ciclo reproductivo. Las hembras recogen el esperma durante la postura en «T» y fertilizan los 2-4 huevos que depositan sobre vidrios o plantas. Los huevos deben separarse a un acuario de cría — los padres los comerán. Con temperatura de 26°C eclosionan en 3-5 días.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">Especies más populares</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+        <div class="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">C. paleatus – Corydoras Pimentado</h4>
+          <p class="text-xs text-slate-600">El más resistente. Tolera temperaturas desde 15°C. Ideal para principiantes.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">C. sterbai – Corydoras de Sterba</h4>
+          <p class="text-xs text-slate-600">El más elegante. Tolera hasta 30°C, compatible con Discos.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-1 text-sm">C. aeneus – Corydoras Verde</h4>
+          <p class="text-xs text-slate-600">Uno de los más comunes y prolíficos. Cuerpo bronceado con reflejos verdes.</p>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://seriouslyfish.com" target="_blank">Seriously Fish – Corydoradinae profiles</a></li>
+          <li><a href="https://www.planetcatfish.com" target="_blank">Planet Catfish – Corydoras database</a></li>
+          <li>Fuller, I. & Evers, H.G. – «Identifying Corydoradinae Catfish» (2011)</li>
+          <li><a href="/atlas">Atlas Pezcode – Fichas individuales de Corydoras</a></li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 'guia-loricariidos',
+    title: 'Guía Maestra de Loricáridos: Ancistrus, Otocinclus y Plecos',
+    tag: 'Guía Maestra',
+    tagColor: 'bg-amber-100 text-amber-700',
+    readTime: '22 min',
+    excerpt: 'Guía completa sobre los peces limpiadores acorazados. Diferencias críticas entre Ancistrus y Pleco común, la madera como alimento, y por qué el Otocinclus es el arma secreta contra las algas.',
+    content: `
+      <p>Los loricáridos (familia Loricariidae) son los peces acorazados del mundo dulceacuícola. Con más de 900 especies descritas, es la familia más diversa de peces del mundo. En acuariofilia, los términos «Pleco», «Ancistrus» y «Otocinclus» concentran la gran mayoría del interés del hobby. Son fascinantes no solo por su apariencia blindada, sino por sus adaptaciones únicas para raspar algas y biofilm de rocas y madera — adaptaciones que los hacen irreemplazables en cualquier acuario bien mantenido.</p>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">La Diferencia Clave: Ancistrus vs Pleco Común</h3>
+      <p>El error más frecuente en acuariofilia: vender «Plecostomus» (o «Pleco») como pez limpiador para acuarios pequeños sin aclarar que estás comprando un <i>Pterygoplichthys pardalis</i> que crecerá hasta 60 cm y necesitará mínimo 400L de adulto.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+        <div class="bg-amber-50 p-6 rounded-2xl border border-amber-100">
+          <h4 class="font-bold text-amber-900 mb-3">Ancistrus sp. – El Limpiador Correcto</h4>
+          <ul class="text-sm text-amber-800 space-y-2">
+            <li>• Tamaño adulto: <strong>8-12 cm</strong></li>
+            <li>• Acuario mínimo: <strong>60L</strong></li>
+            <li>• Raspan algas de vidrios, plantas duras y decoración</li>
+            <li>• Los machos tienen <strong>tentáculos</strong> en la nariz (las hembras no)</li>
+            <li>• Se reproducen fácilmente en cuevas</li>
+            <li>• Nocturno: activo principalmente de noche</li>
+          </ul>
+        </div>
+        <div class="bg-red-50 p-6 rounded-2xl border border-red-100">
+          <h4 class="font-bold text-red-900 mb-3">Pleco Común (Pterygoplichthys) – El Error Común</h4>
+          <ul class="text-sm text-red-800 space-y-2">
+            <li>• Tamaño adulto: <strong>40-60 cm</strong></li>
+            <li>• Acuario mínimo: <strong>400L adulto</strong></li>
+            <li>• Produce cantidades masivas de desechos biológicos</li>
+            <li>• Puede dañar peces durmientes raspando su moco protector</li>
+            <li>• Solo apto para acuarios grandes o estanques</li>
+            <li>• Especie invasora declarada en EEUU, México y varios países asiáticos</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Parámetros de Agua para Loricáridos</h3>
+      <p>La mayoría de los loricáridos de acuario provienen de ríos sudamericanos con aguas blandas y ligeramente ácidas. Sin embargo, el género varía enormemente: hay especies de agua blanda extrema (como los Hypancistrus del río Xingu) y otras que toleran agua dura (como los Ancistrus de distribución amplia).</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
+        <div class="bg-amber-50 p-4 rounded-xl text-center border border-amber-100">
+          <p class="text-xs font-black text-amber-600 uppercase tracking-widest mb-1">pH</p>
+          <p class="text-xl font-black text-amber-900">6.0–7.5</p>
+          <p class="text-xs text-amber-700 mt-1">Ancistrus</p>
+        </div>
+        <div class="bg-amber-50 p-4 rounded-xl text-center border border-amber-100">
+          <p class="text-xs font-black text-amber-600 uppercase tracking-widest mb-1">Temperatura</p>
+          <p class="text-xl font-black text-amber-900">23–30°C</p>
+          <p class="text-xs text-amber-700 mt-1">Según especie</p>
+        </div>
+        <div class="bg-amber-50 p-4 rounded-xl text-center border border-amber-100">
+          <p class="text-xs font-black text-amber-600 uppercase tracking-widest mb-1">GH</p>
+          <p class="text-xl font-black text-amber-900">2–15 dGH</p>
+          <p class="text-xs text-amber-700 mt-1">Amplio rango</p>
+        </div>
+        <div class="bg-amber-50 p-4 rounded-xl text-center border border-amber-100">
+          <p class="text-xs font-black text-amber-600 uppercase tracking-widest mb-1">Corriente</p>
+          <p class="text-xl font-black text-amber-900">Moderada</p>
+          <p class="text-xs text-amber-700 mt-1">Bien oxigenada</p>
+        </div>
+      </div>
+      <div class="bg-amber-50 border-l-4 border-amber-400 p-6 rounded-r-lg my-4">
+        <p class="text-amber-900 text-sm"><strong>Importante:</strong> Los loricáridos necesitan agua bien oxigenada. A diferencia de los peces que respiran en superficie, la mayoría depende completamente del oxígeno disuelto. Una filtración adecuada con buena circulación es esencial, especialmente en acuarios calientes donde el O₂ disuelto baja.</p>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">La Necesidad de la Madera: No es Opcional</h3>
+      <p>Los loricáridos necesitan madera en su dieta. No como decoración — como alimento real. Rascan la lignina y celulosa de la madera con su boca en disco, extraen el biofilm (bacterias, hongos y levaduras) que la recubre, y utilizan la celulosa como fibra digestiva esencial. Un loricárido sin acceso a madera desarrolla problemas digestivos en semanas, que se manifiestan en heces blanquecinas acuosas y pérdida de color progresiva.</p>
+      <div class="bg-amber-50 border border-amber-100 rounded-xl p-5 my-6">
+        <h4 class="font-bold text-amber-900 mb-2">Maderas Recomendadas y Cómo Prepararlas</h4>
+        <ul class="text-sm text-amber-800 space-y-2">
+          <li>• <strong>Mopani:</strong> La preferida. Dura, libera taninos, ideal para aguas negras. Hervir 30 minutos para acelerar la eliminación de taninos si no quieres agua oscura.</li>
+          <li>• <strong>Catappa/Almendro India:</strong> Hojas y ramas. Bajan el pH de forma natural y tienen propiedades antibacterianas comprobadas.</li>
+          <li>• <strong>Cholla (Cylindropuntia):</strong> Cactus seco con estructura porosa que los loricáridos perforan activamente. Excelente para criar microorganismos que también comen los alevines.</li>
+          <li>• <strong>Raíces de turba:</strong> Oscurecen mucho el agua pero son ideales para biotopos de aguas negras.</li>
+          <li>• <strong>Evitar siempre:</strong> Madera pintada, barnizada, tratada con pesticidas o proveniente del exterior/jardín (pueden contener hongos tóxicos).</li>
+        </ul>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Dieta Completa: Más Allá de las Algas</h3>
+      <p>El mayor error con los loricáridos es asumir que «limpian el acuario» y no necesitan alimentación adicional. En un acuario limpio y bien mantenido hay muy poca alga disponible — exactamente lo opuesto a lo que los loricáridos necesitan. La dieta correcta combina:</p>
+      <div class="space-y-4 my-6">
+        <div class="bg-green-50 p-5 rounded-xl border border-green-100">
+          <h4 class="font-bold text-green-900 mb-2">Vegetales Blanqueados (3× semana)</h4>
+          <p class="text-sm text-green-800">Calabacín (zucchini), pepino, judías verdes, espinacas, rodajas de zanahoria. Blanquear 30 segundos en agua hirviendo antes de poner en el acuario para ablandarlos y eliminar pesticidas superficiales. Sujetar con un clip de acero inoxidable o una piedra para que no floten.</p>
+        </div>
+        <div class="bg-green-50 p-5 rounded-xl border border-green-100">
+          <h4 class="font-bold text-green-900 mb-2">Pastillas de Espirulina (noche)</h4>
+          <p class="text-sm text-green-800">Las pastillas de fondo con base de algas y espirulina son el alimento base ideal. Colocarlas al apagar las luces — así los loricáridos nocturnos las encuentran sin competencia de otros peces. Una pastilla por cada 2-3 Ancistrus adultos.</p>
+        </div>
+        <div class="bg-green-50 p-5 rounded-xl border border-green-100">
+          <h4 class="font-bold text-green-900 mb-2">Madera + Biofilm (permanente)</h4>
+          <p class="text-sm text-green-800">Una pieza de madera en el acuario es el único alimento que no necesitas reponer conscientemente — el biofilm crece solo constantemente. Es su fuente de fibra y micronutrientes que ningún alimento comercial replica completamente.</p>
+        </div>
+        <div class="bg-yellow-50 p-5 rounded-xl border border-yellow-100">
+          <h4 class="font-bold text-yellow-900 mb-2">Proteína Animal (ocasional, 1× semana)</h4>
+          <p class="text-sm text-yellow-800">Gusanos de sangre congelados, artemia o gambas peladas picadas. Especialmente importantes para las hembras grávidas y durante la crianza de alevines. Muchos aficionados olvidan que los loricáridos son omnívoros, no estrictamente vegetarianos.</p>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Otocinclus: El Arma Secreta contra las Algas</h3>
+      <p>El <i>Otocinclus</i> («Oto») es el loricárido perfecto para acuarios plantados y nano-acuarios. Con apenas 3-4 cm, son incansables comedores de algas verdes y diatomeas (las algas marrones que ensubian los vidrios en acuarios recientes). Viven en grupos (mínimo 6 — son muy sociables) y son completamente pacíficos con todo el resto de habitantes.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-2">Por qué son tan efectivos</h4>
+          <p class="text-sm text-slate-600">Su tamaño diminuto les permite alcanzar hojas de plantas, ángulos y esquinas donde el Ancistrus no puede llegar. Son también los únicos loricáridos que se alimentan activamente de algas en todas las superficies sin importar el ángulo.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-2">La Trampa del Otocinclus Nuevo</h4>
+          <p class="text-sm text-slate-600">El 90% de las muertes ocurren en las primeras 2 semanas. Causas: agua inmadura, transporte estresante, y ayuno previo en la tienda. Cómpralos solo para acuarios con 3+ meses de madurez y parámetros impecables. Observa que tengan la panza redondeada — los Otos con panza hundida están en ayuno avanzado y difficilmente sobrevivirán.</p>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Variedades Populares de Ancistrus</h3>
+      <div class="space-y-4 my-6">
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-1">Ancistrus sp. «Común» – el original</h4>
+          <p class="text-sm text-slate-600">El más común en tiendas. Cuerpo marrón oscuro con puntos blancos o amarillos. Fácil, prolífico, tolera un rango amplio de pH y temperatura. El mejor punto de entrada para el género. Los tentáculos del macho son su característica más icónica.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-1">Ancistrus «Albino»</h4>
+          <p class="text-sm text-slate-600">Mutación albina del Ancistrus común. Cuerpo naranja claro con ojos rojos. Mismo comportamiento y cuidados que el original. Muy popular en el hobby por su contraste con sustratos oscuros. No es una especie distinguida sino una variedad de color.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-1">Ancistrus «Starlight» (L182 / L183)</h4>
+          <p class="text-sm text-slate-600">Cuerpo negro intenso con puntos blancos brillantes y aleta dorsal con borde blanco. Uno de los más cotizados del género. Oriundo de ríos de aguas negras del Brasil, prefiere pH ácido (6.0–6.8) y temperatura cálida (26–29°C).</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-1">Ancistrus «Bristlenose Longfin»</h4>
+          <p class="text-sm text-slate-600">Variedad de aleta larga del Ancistrus común. Aletas dorsales y caudales muy desarrolladas y vistosas. Los machos de longfin son especialmente espectaculares pero más delicados que la variedad estándar — necesitan agua de alta calidad.</p>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Loricáridos de Colección: L-Numbers</h3>
+      <p>El sistema de numeración «L» (de Loricariidae) fue creado por la revista alemana DATZ en los años 1980 para catalogar las docenas de especies nuevas que llegaban del Amazonas sin clasificación científica. Cada número identifica una especie o variedad, y algunos se han convertido en los peces más buscados del hobby:</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+        <div class="bg-slate-900 text-white p-5 rounded-2xl">
+          <h4 class="font-bold text-amber-400 mb-2">L018 – Gold Nugget Pleco</h4>
+          <p class="text-sm text-slate-300"><i>Baryancistrus xanthellus</i>. Cuerpo negro con puntos dorados brillantes y aleta dorsal con borde amarillo. Río Xingu. Exige agua muy blanda (GH 0-5) y temperatura alta (28-31°C). Precio elevado, comportamiento pacífico.</p>
+        </div>
+        <div class="bg-slate-900 text-white p-5 rounded-2xl">
+          <h4 class="font-bold text-amber-400 mb-2">L134 – Leopard Frog Pleco</h4>
+          <p class="text-sm text-slate-300"><i>Peckoltia compta</i>. Patrón de rayas amarillas y negras que recuerda a una rana leopardo. Río Tapajós. 10-12 cm. Carácter algo territorial con sus conespecíficos — proporciona refugios separados.</p>
+        </div>
+        <div class="bg-slate-900 text-white p-5 rounded-2xl">
+          <h4 class="font-bold text-amber-400 mb-2">L144 – Ancistrus Short Body</h4>
+          <p class="text-sm text-slate-300">Variedad corporal del Ancistrus con cuerpo acortado por mutación. Mismo cuidado que el estándar pero con mayor predisposición a problemas de vejiga por la compresión interna. Apariencia característica y compacta.</p>
+        </div>
+        <div class="bg-slate-900 text-white p-5 rounded-2xl">
+          <h4 class="font-bold text-amber-400 mb-2">L397 / L137 – Hypancistrus</h4>
+          <p class="text-sm text-slate-300">Género con algunos de los patrones más espectaculares del hobby. <i>H. contradens</i> y <i>H. debilittera</i>. Exigen agua muy blanda, cálida y buena corriente. Omnívoros con mayor componente proteínico que otros loricáridos.</p>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Enfermedades y Problemas Frecuentes</h3>
+      <div class="space-y-4 my-6">
+        <div class="bg-red-50 p-5 rounded-xl border border-red-100">
+          <h4 class="font-bold text-red-900 mb-2">Heces Blancas / Acuosas</h4>
+          <p class="text-sm text-red-800">El síntoma de alarma más claro en loricáridos. Indica intestino vacío (no comen) o infección parasitaria interna (<i>Hexamita</i> o nematodos). Si el pez come normalmente pero las heces son blancas, tratar con Metronidazol. Si no come, mejorar la dieta con alimentos de mayor palatabilidad (gusanos de sangre + calabacín).</p>
+        </div>
+        <div class="bg-red-50 p-5 rounded-xl border border-red-100">
+          <h4 class="font-bold text-red-900 mb-2">Pérdida de Color / Palidez</h4>
+          <p class="text-sm text-red-800">Un Ancistrus pálido puede indicar: (1) estrés por calidad de agua (revisar nitratos), (2) falta de madera en la dieta, (3) enfermedad interna. Primero cambiar el 30% del agua y añadir madera. Si en 48h no mejora, investigar más.</p>
+        </div>
+        <div class="bg-red-50 p-5 rounded-xl border border-red-100">
+          <h4 class="font-bold text-red-900 mb-2">Flotación / Problemas de Flotabilidad</h4>
+          <p class="text-sm text-red-800">Los loricáridos rara vez tienen problemas de vejiga natatoria como los peces con cuerpo de torpedo, pero pueden verse flotando en la superficie si hicieron un cambio de temperatura brusco o si hay gas en el tracto digestivo. Revisar la temperatura y asegurar que la dieta incluye suficiente fibra (madera + verduras).</p>
+        </div>
+        <div class="bg-red-50 p-5 rounded-xl border border-red-100">
+          <h4 class="font-bold text-red-900 mb-2">Finrot / Rasgado de Aletas</h4>
+          <p class="text-sm text-red-800">Las variedades de aleta larga (Longfin) son especialmente susceptibles. Causas: compañeros de acuario agresivos que muerden las aletas, o calidad de agua deficiente. Tratamiento: mejora de calidad de agua + antibacteriano suave. Los cortes limpios cicatrizan solos con agua de calidad.</p>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Reproducción del Ancistrus en Casa</h3>
+      <p>La reproducción del Ancistrus es de los eventos más satisfactorios del hobby. A diferencia de muchos peces, el proceso es observable y predecible.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-2">1. Preparar la Cueva</h4>
+          <p class="text-sm text-slate-600">Necesitas una cueva de arcilla, bambú o PVC de tamaño justo para el macho: debe caber ajustado pero cómodamente. Demasiado grande y el macho no la defenderá; demasiado pequeña y no podrá girar dentro. Diámetro ideal: 1.5x el cuerpo del macho.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-2">2. El Cortejo y la Puesta</h4>
+          <p class="text-sm text-slate-600">El macho limpia el interior de la cueva obsesivamente durante 24-48h. Atrae a la hembra que entra brevemente para depositar 30-150 huevos amarillos en las paredes. Acto seguido, el macho expulsa a la hembra y clausura la entrada.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-2">3. Cuidado Paterno Exclusivo</h4>
+          <p class="text-sm text-slate-600">El macho es el único cuidador. Ventila los huevos constantemente con sus aletas pectorales, retira los infértiles para evitar hongos, y permanece en la cueva sin comer hasta la eclosión (5-7 días). Si hay estrés externo, puede comer los huevos — mantén el acuario tranquilo.</p>
+        </div>
+        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+          <h4 class="font-bold text-slate-900 mb-2">4. Alevines y Primera Comida</h4>
+          <p class="text-sm text-slate-600">Los alevines absorben el saco vitelino durante 2-3 días sin salir de la cueva. Cuando emergen, ya pueden comer: calabacín, algas, microorganismos del biofilm. El macho los guía brevemente pero los alevines son autónomos desde los primeros días.</p>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Tabla Comparativa de Especies</h3>
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="p-3 text-left rounded-tl-xl">Especie</th>
+              <th class="p-3 text-center">Tamaño</th>
+              <th class="p-3 text-center">Dificultad</th>
+              <th class="p-3 text-center">Algas</th>
+              <th class="p-3 text-center rounded-tr-xl">Para principiantes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="bg-amber-50 border-b border-amber-100">
+              <td class="p-3 font-bold">Ancistrus sp.</td>
+              <td class="p-3 text-center">8-12 cm</td>
+              <td class="p-3 text-center text-green-700 font-bold">Fácil</td>
+              <td class="p-3 text-center">Alta</td>
+              <td class="p-3 text-center">✅ Sí</td>
+            </tr>
+            <tr class="bg-white border-b border-slate-100">
+              <td class="p-3 font-bold">Otocinclus sp.</td>
+              <td class="p-3 text-center">3-4 cm</td>
+              <td class="p-3 text-center text-blue-700 font-bold">Intermedio</td>
+              <td class="p-3 text-center">Muy alta</td>
+              <td class="p-3 text-center">⚠️ Con caution</td>
+            </tr>
+            <tr class="bg-amber-50 border-b border-amber-100">
+              <td class="p-3 font-bold">Hypancistrus spp.</td>
+              <td class="p-3 text-center">8-15 cm</td>
+              <td class="p-3 text-center text-orange-700 font-bold">Avanzado</td>
+              <td class="p-3 text-center">Baja</td>
+              <td class="p-3 text-center">❌ No</td>
+            </tr>
+            <tr class="bg-white border-b border-slate-100">
+              <td class="p-3 font-bold">Baryancistrus spp.</td>
+              <td class="p-3 text-center">15-30 cm</td>
+              <td class="p-3 text-center text-orange-700 font-bold">Avanzado</td>
+              <td class="p-3 text-center">Media</td>
+              <td class="p-3 text-center">❌ No</td>
+            </tr>
+            <tr class="bg-amber-50">
+              <td class="p-3 font-bold rounded-bl-xl">Pterygoplichthys</td>
+              <td class="p-3 text-center">40-60 cm</td>
+              <td class="p-3 text-center text-green-700 font-bold">Fácil</td>
+              <td class="p-3 text-center">Muy alta</td>
+              <td class="p-3 text-center rounded-br-xl">❌ Solo estanques</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">Preguntas Frecuentes</h3>
+      <div class="space-y-4 my-6">
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+          <h4 class="font-bold text-slate-900 mb-2">¿Cuántos Ancistrus puedo tener en un acuario?</h4>
+          <p class="text-sm text-slate-700 leading-relaxed">Los machos son territoriales entre sí — 2 machos en el mismo acuario van a pelear por las cuevas. La combinación ideal es 1 macho + 2-3 hembras en un acuario de 80L+. También puedes tener solo hembras sin problemas, o un solo ejemplar por acuario.</p>
+        </div>
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+          <h4 class="font-bold text-slate-900 mb-2">¿Mi Ancistrus limpiará el acuario?</h4>
+          <p class="text-sm text-slate-700 leading-relaxed">Parcialmente. Mantendrán vidrios y decoración libres de algas, pero <strong>no eliminan restos de comida ni excreciones de otros peces</strong>. El «limpiador del acuario» es un mito — el Ancistrus complementa un buen filtro y cambios de agua regulares, no los reemplaza.</p>
+        </div>
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+          <h4 class="font-bold text-slate-900 mb-2">¿El Ancistrus dañará mis plantas?</h4>
+          <p class="text-sm text-slate-700 leading-relaxed">Generalmente no — se alimentan de las algas que crecen sobre las hojas, no de la hoja en sí. Excepciones: plantas de hojas muy blandas como Vallisneria o Ceratophyllum pueden tener perforaciones si el Ancistrus tiene hambre. Mantén siempre calabacín disponible y no habrá problema.</p>
+        </div>
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+          <h4 class="font-bold text-slate-900 mb-2">¿A qué temperatura ideal mantener al Ancistrus?</h4>
+          <p class="text-sm text-slate-700 leading-relaxed">Para la vida diaria: 24-27°C. Para reproducción: una bajada temporal a 22-23°C seguida de un retorno a 26-27°C puede estimular la puesta. Para comportamiento más activo y mayor apetito: 25-26°C. Evita temperaturas por encima de 30°C (estrés térmico) y por debajo de 20°C (peligro real).</p>
+        </div>
+      </div>
+
+      <div class="bg-blue-900 text-white p-8 rounded-[2rem] my-8 shadow-xl">
+        <h4 class="text-xl font-bold mb-4">🎯 El Error Más Costoso</h4>
+        <p class="text-blue-100 leading-relaxed italic">«Creer que el Ancistrus "limpia el acuario" y no necesita alimentación adicional. Ningún pez vive solo de algas — especialmente en acuarios limpios donde hay poca alga disponible. Calabacín blanqueado 3 veces por semana + pastillas de spirulina al anochecer + madera siempre disponible: esta es la dieta mínima para un loricárido saludable. Un Ancistrus bien alimentado vive 10-15 años. Uno mal alimentado, 2-3.»</p>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <p class="text-xs text-slate-500 uppercase font-black mb-3 italic">Fuentes Consultadas:</p>
+        <ul class="text-xs text-blue-600 space-y-1">
+          <li><a href="https://www.planetcatfish.com" target="_blank">Planet Catfish – Loricariidae Database (base de datos de L-numbers)</a></li>
+          <li><a href="https://seriouslyfish.com" target="_blank">Seriously Fish – Ancistrus sp., Otocinclus sp. profiles</a></li>
+          <li><a href="https://fishbase.se" target="_blank">FishBase – Loricariidae taxonomy</a></li>
+          <li>Evers, H.G. & Seidel, I. – «Baensch Catfish Atlas Vol. 1» (Mergus, 2002)</li>
+          <li>Seidel, I. – «Back to Nature Guide to L-catfishes» (Fohrman Aquaristik, 1996)</li>
+          <li><a href="/atlas">Atlas Pezcode – Fichas de Ancistrus y Otocinclus</a></li>
+        </ul>
+      </div>
+    `
+
   }
 ];
