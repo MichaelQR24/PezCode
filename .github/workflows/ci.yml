@@ -1,0 +1,34 @@
+name: Integración Continua (CI)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    name: Construcción y Pruebas
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Clonar el repositorio
+        uses: actions/checkout@v4
+
+      - name: ⚙️ Configurar Entorno Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Versión estable y recomendada
+          cache: 'npm'       # Acelera las instalaciones futuras
+
+      - name: 📦 Instalar Dependencias
+        run: npm ci # Instalación limpia y exacta según package-lock.json
+
+      - name: 🔍 Verificar Código (ESLint)
+        run: npm run lint
+
+      - name: 🧪 Ejecutar Pruebas (Vitest)
+        run: npm run test
+
+      - name: 🏗️ Construir Proyecto (Next.js Export)
+        run: npm run build
