@@ -33,5 +33,5 @@ jobs:
       - name: 🏗️ Construir Proyecto (Next.js Export)
         run: npm run build
         env:
-          NEXT_PUBLIC_SUPABASE_URL: "https://your-project.supabase.co"
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: "fake-anon-key-for-build"
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
