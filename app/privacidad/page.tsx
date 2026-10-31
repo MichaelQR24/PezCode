@@ -47,7 +47,7 @@ export default function PoliticaPrivacidad() {
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Cookies y Web Beacons</h2>
         <p className="mb-4">
-          Actualmente, Pezcode no utiliza formularios de registro ni solicita nombres o correos electrónicos directamente.
+          Actualmente, Pezcode es una plataforma exclusivamente informativa y educativa; no utiliza formularios de registro ni de comentarios públicos, y no solicita nombres, apodos ni correos electrónicos directamente en sus páginas.
           Sin embargo, utilizamos cookies para almacenar información sobre las preferencias de los visitantes,
           registrar información específica del usuario sobre qué páginas accede o visita,
           y personalizar el contenido de nuestra página web en función del tipo de navegador de los visitantes

@@ -1,6 +1,5 @@
 import { getAllFish, getFishById } from '@/lib/fishService';
 import { fishUniqueContent } from '../fishUniqueContent';
-import ExperienceForm from '@/components/ExperienceForm';
 import {
   Thermometer,
   Droplet,
@@ -906,11 +905,6 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
               </div>
             </div>
           </section>
-        </div>
-
-        {/* Sección de experiencias de la comunidad */}
-        <div className="mt-16 border-t border-slate-200 pt-16">
-          <ExperienceForm fishTitle={fish.title} fishId={fish.id} />
         </div>
 
         <div className="mt-8 border-t border-slate-200 pt-16">

@@ -45,7 +45,7 @@ export default function TerminosServicio() {
           <li>Utilizar el sitio únicamente con fines legales y personales</li>
           <li>No intentar interferir con el funcionamiento del sitio</li>
           <li>No utilizar sistemas automatizados, bots o scripts para extraer datos del sitio sin autorización</li>
-          <li>No usar el sitio para publicar contenido ilegal o inapropiado</li>
+          <li>No usar el sitio ni sus herramientas con fines ilegales o inapropiados</li>
           <li>Respetar la propiedad intelectual de terceros</li>
         </ul>
 
