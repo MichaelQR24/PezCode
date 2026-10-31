@@ -18,7 +18,7 @@ jobs:
       - name: ⚙️ Configurar Entorno Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20' # Versión estable y recomendada
+          node-version: '26' # Versión estable y recomendada
           cache: 'npm'       # Acelera las instalaciones futuras
 
       - name: 📦 Instalar Dependencias
