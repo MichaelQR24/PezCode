@@ -51,7 +51,7 @@ vi.mock('@/components/MoreArticles', () => ({
 import FishDetailPage from './[fishId]/page';
 
 describe('React 19 Hydration & Responsive DOM Integrity Suite', () => {
-  const targetSpecies = ['betta', 'barbo-tigre', 'ancistrus', 'neon-tetra'];
+  const targetSpecies = ['betta', 'barbo-tigre', 'ancistrus', 'neon-tetra', 'guppy', 'cory'];
 
   for (const fishId of targetSpecies) {
     it(`garantiza hidratación 100% limpia sin hydration mismatch para /atlas/${fishId}`, async () => {

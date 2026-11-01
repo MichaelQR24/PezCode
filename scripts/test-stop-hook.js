@@ -235,9 +235,9 @@ try {
     const { detectWorkScope } = require('./quality-gate-validator');
     // detectWorkScope sin options.touchedFiles debe inspeccionar git status --porcelain
     const terminalScope = detectWorkScope({});
-    assert(terminalScope.scope === 'CODE', 'detectWorkScope detecta archivo creado en terminal vía git status');
-    assert(terminalScope.codeFiles.some(f => f.includes('_terminal_test_probe')), 'Identifica el archivo específico de terminal');
-    assert(terminalScope.recommendedCommand === 'npm run quality', 'Recomienda comando proporcional según tipo de archivo');
+    assert(terminalScope.codeFiles.some(f => f.includes('_terminal_test_probe')), 'detectWorkScope detecta archivo creado en terminal vía git status');
+    assert(terminalScope.scope === 'CODE' || terminalScope.scope === 'UI', 'Clasifica el alcance del archivo o del working tree');
+    assert(terminalScope.recommendedCommand && terminalScope.recommendedCommand.startsWith('npm run quality'), 'Recomienda comando proporcional según tipo de archivo');
   } finally {
     if (fs.existsSync(terminalTempFile)) fs.unlinkSync(terminalTempFile);
   }

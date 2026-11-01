@@ -27,6 +27,9 @@ import { TableOfContents } from './TableOfContents';
 import { BettaSetupChecklist } from './BettaSetupChecklist';
 import { BarboCompatibilityModule } from './BarboCompatibilityModule';
 import { AncistrusPlecoComparison } from './AncistrusPlecoComparison';
+import { NeonSchoolSimulator } from './NeonSchoolSimulator';
+import { GuppyRatioCalculator } from './GuppyRatioCalculator';
+import { CorydorasSubstrateGuide } from './CorydorasSubstrateGuide';
 import { RelatedVarietiesNav } from './RelatedVarietiesNav';
 
 interface FishDetailV2Props {
@@ -400,6 +403,15 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
         {v2.interactiveType === 'ancistrus-comparison' && (
           <AncistrusPlecoComparison />
         )}
+        {v2.interactiveType === 'neon-school-simulator' && (
+          <NeonSchoolSimulator />
+        )}
+        {v2.interactiveType === 'guppy-ratio-calculator' && (
+          <GuppyRatioCalculator />
+        )}
+        {v2.interactiveType === 'corydoras-substrate-guide' && (
+          <CorydorasSubstrateGuide />
+        )}
 
         {/* Variedades del Catálogo */}
         {v2.varietiesSection && (
@@ -477,7 +489,7 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
                   </span>
                 </div>
                 <h3 className="text-lg font-black text-slate-900">
-                  {v2.citation.work}
+                  {v2.citation.author ? `${v2.citation.author} — ` : ''}{v2.citation.work}
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed italic">
                   &quot;{v2.citation.verifiedNotes}&quot;

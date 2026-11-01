@@ -166,7 +166,7 @@ for (const route of TARGET_ROUTES) {
         await page.goto(route.path, { waitUntil: 'domcontentloaded' });
         await page.locator('h1').waitFor({ state: 'visible', timeout: 10000 });
 
-        const heroImg = page.locator('img[alt*="Betta"], img[alt*="Barbo"], img[alt*="Ancistrus"], img[alt*="Tetra"], img[alt*="Fotografía"]').first();
+        const heroImg = page.locator('img[alt*="Betta"], img[alt*="Barbo"], img[alt*="Ancistrus"], img[alt*="Tetra"], img[alt*="Guppy"], img[alt*="Corydoras"], img[alt*="Fotografía"]').first();
         await expect(heroImg).toBeVisible({ timeout: 10000 });
 
         await expect(heroImg).toHaveJSProperty('complete', true, { timeout: 25000 });
@@ -255,6 +255,62 @@ test.describe('Componentes Interactivos V2', () => {
     await interactWithControl(ancistrusTab, isMobile);
     await expect(ancistrusTab).toHaveClass(/bg-emerald-600/);
     await expect(compSection.locator('h4:has-text("sí es adecuado")')).toBeVisible();
+  });
+
+  test('Neón Tetra: Interacción real con el Simulador de Cardumen y Espacio de Nado', async ({ page, isMobile }) => {
+    await page.goto('/atlas/neon-tetra', { waitUntil: 'domcontentloaded' });
+    await acceptCookiesIfVisible(page, isMobile);
+
+    const simulator = page.locator('#simulador-cardumen');
+    await expect(simulator).toBeVisible();
+
+    const btn25 = simulator.locator('button:has-text("25")');
+    await interactWithControl(btn25, isMobile);
+    await expect(simulator).toContainText('Cardumen biotopo natural');
+
+    const btn100 = simulator.locator('button:has-text("100 cm")');
+    await interactWithControl(btn100, isMobile);
+    await expect(simulator).toContainText('Espacio de Nado Apto');
+  });
+
+  test('Guppy: Interacción real con la Calculadora de Ratio Sexual y Población', async ({ page, isMobile }) => {
+    await page.goto('/atlas/guppy', { waitUntil: 'domcontentloaded' });
+    await acceptCookiesIfVisible(page, isMobile);
+
+    const calc = page.locator('#calculadora-ratio-guppy');
+    await expect(calc).toBeVisible();
+
+    // Seleccionar machos 3 y hembras 1 -> Estrés Sexual Peligroso
+    const btnM3 = calc.locator('button:has-text("3")').first();
+    await interactWithControl(btnM3, isMobile);
+
+    const btnF1 = calc.locator('button:has-text("1")').last();
+    await interactWithControl(btnF1, isMobile);
+
+    await expect(calc).toContainText('Estrés Sexual Peligroso');
+
+    // Cambiar hembras a 6 -> Proporción Saludable
+    const btnF6 = calc.locator('button:has-text("6")');
+    await interactWithControl(btnF6, isMobile);
+    await expect(calc).toContainText('Proporción Saludable');
+  });
+
+  test('Corydoras: Interacción real con el Evaluador de Sustrato y Barbillones', async ({ page, isMobile }) => {
+    await page.goto('/atlas/cory', { waitUntil: 'domcontentloaded' });
+    await acceptCookiesIfVisible(page, isMobile);
+
+    const guide = page.locator('#guia-sustrato-corydoras');
+    await expect(guide).toBeVisible();
+
+    // Seleccionar grava volcánica cortante
+    const volcanicBtn = guide.locator('button:has-text("Grava Volcánica")');
+    await interactWithControl(volcanicBtn, isMobile);
+    await expect(guide).toContainText('Peligro crítico');
+
+    // Seleccionar arena fina de sílice
+    const sandBtn = guide.locator('button:has-text("Arena Fina de Sílice")');
+    await interactWithControl(sandBtn, isMobile);
+    await expect(guide).toContainText('Riesgo nulo');
   });
 
   test('Regresión: Un elemento flotante superpuesto impide legítimamente click() y demuestra por qué se prohíbe dispatchEvent', async ({ page }) => {

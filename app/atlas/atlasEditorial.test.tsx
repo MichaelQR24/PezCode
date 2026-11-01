@@ -261,9 +261,9 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
   /* PRUEBAS ESPECÍFICAS MODELO EDITORIAL V2 (BETTA, BARBO-TIGRE, ANCISTRUS)   */
   /* -------------------------------------------------------------------------- */
 
-  it('1. Renderiza correctamente la arquitectura V2 para las tres especies piloto con contenido diferenciado', async () => {
+  it('1. Renderiza correctamente la arquitectura V2 para las seis especies piloto y wave2 con contenido diferenciado', async () => {
     const v2Keys = Object.keys(v2SpeciesMap);
-    expect(v2Keys).toEqual(['betta', 'barbo-tigre', 'ancistrus']);
+    expect(v2Keys.sort()).toEqual(['ancistrus', 'barbo-tigre', 'betta', 'cory', 'guppy', 'neon-tetra']);
 
     // Betta splendens V2
     {
@@ -328,14 +328,63 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(text).toContain('Ancistrus Kner, 1854');
       unmount();
     }
+
+    // Neón Tetra V2
+    {
+      const { container, unmount } = await renderFishPage('neon-tetra');
+      const text = container.textContent || '';
+      const html = container.innerHTML;
+
+      expect(text).toContain('Guía especializada');
+      expect(text).toContain('Guía Especializada de Cardumen y Aguas Blandas');
+      expect(text).toContain('Simulador de Cardumen y Espacio de Nado');
+      expect(text).toContain('Myers, G. S. (1936)');
+      expect(html).toContain('id="simulador-cardumen"');
+      expect(html).toContain('href="/atlas/tetra-neon-diamante"');
+      expect(html).toContain('href="/atlas/neon-verde"');
+      unmount();
+    }
+
+    // Guppy V2
+    {
+      const { container, unmount } = await renderFishPage('guppy');
+      const text = container.textContent || '';
+      const html = container.innerHTML;
+
+      expect(text).toContain('Guía especializada');
+      expect(text).toContain('Guía Especializada de Vivíparos y Control Demográfico');
+      expect(text).toContain('Calculadora de Ratio Sexual y Población de Guppys');
+      expect(text).toContain('Peters, W. (1859)');
+      expect(html).toContain('id="calculadora-ratio-guppy"');
+      expect(html).toContain('href="/atlas/guppy-endler"');
+      expect(html).toContain('href="/atlas/guppy-mosaico"');
+      unmount();
+    }
+
+    // Corydoras V2
+    {
+      const { container, unmount } = await renderFishPage('cory');
+      const text = container.textContent || '';
+      const html = container.innerHTML;
+
+      expect(text).toContain('Guía especializada');
+      expect(text).toContain('Guía Especializada de Siluriformes Bentónicos y Bienestar Social');
+      expect(text).toContain('Evaluador de Sustrato y Seguridad de Barbillones');
+      expect(text).toContain('Lacépède, B. G. E. (1803)');
+      expect(html).toContain('id="guia-sustrato-corydoras"');
+      expect(html).toContain('href="/atlas/corydoras-panda"');
+      expect(html).toContain('href="/atlas/corydoras-pimienta"');
+      expect(html).toContain('href="/atlas/corydoras-sterbai"');
+      unmount();
+    }
   });
 
-  it('2. Conserva la plantilla original y el hotfix en las restantes 63 fichas', async () => {
+  it('2. Conserva la plantilla original y el hotfix en las restantes 60 fichas legacy', async () => {
     const nonV2Fish = allFish.filter((f) => !v2SpeciesMap[f.id]);
-    expect(nonV2Fish).toHaveLength(63);
+    expect(nonV2Fish).toHaveLength(60);
 
     // Muestra representativa de especies que no son V2
-    for (const testId of ['neon-tetra', 'guppy', 'escalar', 'kuhli', 'cherry', 'goldfish']) {
+    for (const testId of ['escalar', 'kuhli', 'cherry', 'goldfish', 'oscar', 'disco']) {
       const { container, unmount } = await renderFishPage(testId);
       const text = container.textContent || '';
 
@@ -375,10 +424,23 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
     expect(ancistrusMeta.description).toBe(v2SpeciesMap['ancistrus'].seoDescription);
     expect(ancistrusMeta.alternates?.canonical).toBe('https://pezcode.me/atlas/ancistrus');
 
-    // Ficha no V2
+    // Neón Tetra V2 metadata
     const neonMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'neon-tetra' }) });
-    expect(neonMeta.title).toContain('Paracheirodon innesi');
+    expect(neonMeta.title).toBe(v2SpeciesMap['neon-tetra'].seoTitle);
     expect(neonMeta.alternates?.canonical).toBe('https://pezcode.me/atlas/neon-tetra');
+
+    // Guppy V2 metadata
+    const guppyMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'guppy' }) });
+    expect(guppyMeta.title).toBe(v2SpeciesMap['guppy'].seoTitle);
+
+    // Corydoras V2 metadata
+    const coryMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'cory' }) });
+    expect(coryMeta.title).toBe(v2SpeciesMap['cory'].seoTitle);
+
+    // Ficha legacy no V2
+    const escalarMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'escalar' }) });
+    expect(escalarMeta.title).toContain('Pterophyllum scalare');
+    expect(escalarMeta.alternates?.canonical).toBe('https://pezcode.me/atlas/escalar');
   });
 
   it('5. Funcionamiento y reactividad de los módulos interactivos V2 en el DOM', async () => {
@@ -433,6 +495,48 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
       fireEvent.click(plecoTab!);
       expect(comp?.textContent).toContain('45-55 cm');
       expect(comp?.textContent).toContain('Bioload: Extremo');
+      unmount();
+    }
+
+    // Neón School Simulator
+    {
+      const { container, unmount } = await renderFishPage('neon-tetra');
+      const simulator = container.querySelector('#simulador-cardumen');
+      expect(simulator).toBeDefined();
+
+      const buttons = simulator?.querySelectorAll('button');
+      const btn25 = Array.from(buttons!).find((b) => b.textContent?.includes('25'));
+      expect(btn25).toBeDefined();
+      fireEvent.click(btn25!);
+
+      expect(simulator?.textContent).toContain('Cardumen Confortable');
+      unmount();
+    }
+
+    // Guppy Ratio Calculator
+    {
+      const { container, unmount } = await renderFishPage('guppy');
+      const calc = container.querySelector('#calculadora-ratio-guppy');
+      expect(calc).toBeDefined();
+
+      const buttons = calc?.querySelectorAll('button');
+      expect(buttons?.length).toBeGreaterThanOrEqual(8);
+      expect(calc?.textContent).toContain('Proporción Saludable');
+      unmount();
+    }
+
+    // Corydoras Substrate Guide
+    {
+      const { container, unmount } = await renderFishPage('cory');
+      const guide = container.querySelector('#guia-sustrato-corydoras');
+      expect(guide).toBeDefined();
+
+      const buttons = guide?.querySelectorAll('button');
+      const volcanicBtn = Array.from(buttons!).find((b) => b.textContent?.includes('Grava Volcánica'));
+      expect(volcanicBtn).toBeDefined();
+      fireEvent.click(volcanicBtn!);
+
+      expect(guide?.textContent).toContain('Peligro crítico');
       unmount();
     }
   });
@@ -498,7 +602,7 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
   }, 30000);
 
   it('7. Accesibilidad de controles y estructura semántica de landmarks', async () => {
-    for (const v2Id of ['betta', 'barbo-tigre', 'ancistrus']) {
+    for (const v2Id of ['betta', 'barbo-tigre', 'ancistrus', 'neon-tetra', 'guppy', 'cory']) {
       const { container, unmount } = await renderFishPage(v2Id);
 
       const navTOC = container.querySelector('nav[aria-label="Índice de la guía"]');

@@ -57,7 +57,13 @@ export interface SpeciesEditorialV2 {
   searchIntentTarget: string;
   verifiedParams: VerifiedParams;
   sections: EditorialSection[];
-  interactiveType: 'betta-checklist' | 'barbo-compatibility' | 'ancistrus-comparison';
+  interactiveType:
+    | 'betta-checklist'
+    | 'barbo-compatibility'
+    | 'ancistrus-comparison'
+    | 'neon-school-simulator'
+    | 'guppy-ratio-calculator'
+    | 'corydoras-substrate-guide';
   varietiesSection?: {
     title: string;
     subtitle: string;
