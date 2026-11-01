@@ -51,17 +51,17 @@ export function BarboCompatibilityModule() {
   return (
     <section
       id="analizador-cardumen-barbo"
-      className="my-12 p-8 md:p-10 rounded-3xl bg-linear-to-br from-amber-50/80 via-orange-50/50 to-white border border-amber-200 shadow-md not-prose"
+      className="my-8 sm:my-12 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-linear-to-br from-amber-50/80 via-orange-50/50 to-white border border-amber-200 shadow-md not-prose"
       aria-label="Simulador de Cardumen y Convivencia para Barbo Tigre"
     >
-      <div className="mb-6 pb-6 border-b border-amber-100">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs uppercase tracking-wider mb-2">
-          <Users size={14} /> Simulador de Dinámica de Cardumen
+      <div className="mb-6 pb-6 border-b border-amber-100 space-y-1">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs uppercase tracking-wider">
+          <Users size={13} /> Simulador de Dinámica de Cardumen
         </div>
-        <h3 className="text-2xl font-black text-slate-900 tracking-tight">
+        <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
           Calculador de Agresividad y Matriz de Convivencia
         </h3>
-        <p className="text-sm text-slate-600 mt-1">
+        <p className="text-xs sm:text-sm text-slate-600">
           Comprueba cómo el número de individuos regula la jerarquía del Barbo Tigre y cómo reacciona ante diferentes compañeros de tanque.
         </p>
       </div>
@@ -71,13 +71,13 @@ export function BarboCompatibilityModule() {
           <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">
             Paso 1: Selecciona el tamaño de tu grupo de Barbos
           </label>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {[3, 6, 10, 14].map((size) => (
               <button
                 key={size}
                 type="button"
                 onClick={() => setShoalSize(size)}
-                className={`py-3 rounded-xl font-black text-sm transition-all border ${
+                className={`py-2.5 sm:py-3 rounded-xl font-black text-xs sm:text-sm transition-all border min-h-[44px] touch-manipulation cursor-pointer flex items-center justify-center ${
                   shoalSize === size
                     ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
                     : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'
@@ -114,7 +114,7 @@ export function BarboCompatibilityModule() {
                 key={comp.id}
                 type="button"
                 onClick={() => setSelectedCompanionId(comp.id)}
-                className={`w-full p-3 rounded-xl text-left transition-all border flex items-center justify-between ${
+                className={`w-full p-3 sm:p-3.5 rounded-xl text-left transition-all border flex items-center justify-between min-h-[48px] touch-manipulation cursor-pointer ${
                   selectedCompanionId === comp.id
                     ? 'bg-white border-amber-500 shadow-xs ring-1 ring-amber-500'
                     : 'bg-white/70 border-slate-200 hover:bg-white'

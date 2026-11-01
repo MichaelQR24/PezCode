@@ -2,7 +2,6 @@ import React from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
-import GoogleAdSense from "@/components/GoogleAdSense";
 import GoogleAnalyticsScript from "@/components/GoogleAnalyticsScript";
 import OrganizationSchema from "@/components/OrganizationSchema";
 import WebSiteSchema from "@/components/WebSiteSchema";
@@ -85,7 +84,6 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900`}
       >
-        <GoogleAdSense />
         <GoogleAnalyticsScript />
         <OrganizationSchema />
         <WebSiteSchema />

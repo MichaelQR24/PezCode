@@ -1,24 +1,7 @@
 'use client';
 
-import Script from 'next/script';
-
-declare global {
-  interface Window {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    adsbygoogle: any[];
-  }
+// Google AdSense is loaded canonically in <head> via layout.tsx
+// This component is preserved as a clean no-op to prevent duplicate script injection
+export default function GoogleAdSense() {
+  return null;
 }
-
-const GoogleAdSense = () => {
-  return (
-    <Script
-      id="google-adsense"
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3749149522926362"
-      crossOrigin="anonymous"
-      strategy="lazyOnload"
-    />
-  );
-};
-
-export default GoogleAdSense;

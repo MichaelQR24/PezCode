@@ -191,36 +191,39 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
             Volver al Atlas
           </Link>
 
-          <div className="flex flex-col lg:flex-row gap-12 items-start">
-            <div className="lg:w-1/2 relative">
-              {fish.image ? (
-                <div className="relative h-[400px] w-full rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/60">
-                  <Image
-                    src={fish.image}
-                    alt={fish.title}
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-linear-to-t from-slate-950/40 to-transparent"></div>
-                </div>
-              ) : (
-                <div className="h-[400px] w-full rounded-[2.5rem] bg-linear-to-br from-blue-600 to-slate-900 flex items-center justify-center shadow-2xl border-4 border-white/60">
-                  <Activity size={120} className="text-white/20" />
-                </div>
-              )}
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+            <div className="w-full lg:w-1/2 relative mb-4 lg:mb-0">
+              <div className="relative w-full aspect-4/3 sm:aspect-16/10 lg:aspect-4/3 lg:h-[400px] rounded-3xl sm:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/60 bg-gradient-to-br from-slate-900/10 via-blue-950/20 to-slate-900/30">
+                {fish.image ? (
+                  <>
+                    <Image
+                      src={fish.image}
+                      alt={fish.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
+                      className="object-cover object-center"
+                      priority
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent pointer-events-none"></div>
+                  </>
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-blue-600 to-slate-900 flex items-center justify-center shadow-2xl border-4 border-white/60">
+                    <Activity size={100} className="text-white/20" />
+                  </div>
+                )}
 
-              {/* Badge de Dificultad */}
-              <div className={`absolute -bottom-4 -right-4 px-8 py-4 rounded-3xl shadow-2xl backdrop-blur-xl border-4 border-white font-black text-sm uppercase tracking-widest ${fish.difficulty === 'Fácil' ? 'bg-emerald-500/90 text-white' :
-                fish.difficulty === 'Intermedio' ? 'bg-blue-500/90 text-white' :
-                  'bg-rose-500/90 text-white'
-                }`}>
-                {fish.difficulty}
+                {/* Badge de Dificultad integrado sin desbordamiento */}
+                <div className={`absolute bottom-3 sm:bottom-4 right-3 sm:right-6 px-4 sm:px-6 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl shadow-xl backdrop-blur-xl border border-white/80 font-black text-xs uppercase tracking-widest ${fish.difficulty === 'Fácil' ? 'bg-emerald-500/90 text-white' :
+                  fish.difficulty === 'Intermedio' ? 'bg-blue-500/90 text-white' :
+                    'bg-rose-500/90 text-white'
+                  }`}>
+                  {fish.difficulty}
+                </div>
               </div>
             </div>
 
-            <div className="lg:w-1/2 space-y-6">
-              <h1 className="text-6xl md:text-7xl font-black text-slate-900 tracking-tighter leading-none">
+            <div className="w-full lg:w-1/2 space-y-4 sm:space-y-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight break-words">
                 {fish.title}
               </h1>
               <p className="text-2xl text-blue-600 font-medium italic mb-4">{fish.scientific}</p>
@@ -340,17 +343,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
           );
         })()}
 
-        {/* Slot de Anuncio AdSense */}
-        <div className="mb-8">
-          <ins
-            className="adsbygoogle"
-            style={{ display: 'block', textAlign: 'center' }}
-            data-ad-client="ca-pub-3749149522926362"
-            data-ad-slot="auto"
-            data-ad-format="auto"
-            data-full-width-responsive="true"
-          />
-        </div>
+
 
         {/* Contenido Principal */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start mb-16">

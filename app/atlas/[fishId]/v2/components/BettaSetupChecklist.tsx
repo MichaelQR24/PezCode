@@ -67,24 +67,24 @@ export function BettaSetupChecklist() {
   return (
     <section
       id="checklist-montaje-betta"
-      className="my-12 p-8 md:p-10 rounded-3xl bg-linear-to-br from-indigo-50/80 via-blue-50/60 to-white border border-indigo-100 shadow-md not-prose"
+      className="my-8 sm:my-12 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-linear-to-br from-indigo-50/80 via-blue-50/60 to-white border border-indigo-100 shadow-md not-prose"
       aria-label="Lista de Comprobación del Montaje para Betta"
     >
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-indigo-100">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs uppercase tracking-wider mb-2">
-            <Sparkles size={14} /> Guía Interactiva de Preparación
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-indigo-100">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs uppercase tracking-wider">
+            <Sparkles size={13} /> Guía Interactiva de Preparación
           </div>
-          <h3 className="text-2xl font-black text-slate-900 tracking-tight">
+          <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
             Comprobador de Preparación del Hábitat para Betta
           </h3>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600">
             Marca los elementos que ya tienes preparados para evaluar si tu acuario cumple los requisitos de bienestar.
           </p>
         </div>
 
-        <div className="text-right shrink-0">
-          <div className="text-3xl font-black text-indigo-600">{progress}%</div>
+        <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center shrink-0 bg-white/70 sm:bg-transparent p-3 sm:p-0 rounded-xl sm:rounded-none border border-indigo-100/60 sm:border-0">
+          <div className="text-2xl sm:text-3xl font-black text-indigo-600">{progress}%</div>
           <p className="text-xs font-semibold text-slate-500">
             {checkedIds.length} de {CHECKLIST_ITEMS.length} comprobados
           </p>
@@ -104,7 +104,7 @@ export function BettaSetupChecklist() {
         />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
         {CHECKLIST_ITEMS.map((item) => {
           const isChecked = checkedIds.includes(item.id);
           return (
@@ -112,7 +112,7 @@ export function BettaSetupChecklist() {
               key={item.id}
               type="button"
               onClick={() => toggleItem(item.id)}
-              className={`flex items-start gap-3.5 p-4 rounded-2xl text-left transition-all border ${
+              className={`flex items-start gap-3 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl text-left transition-all border min-h-[48px] touch-manipulation cursor-pointer ${
                 isChecked
                   ? 'bg-white border-indigo-200 shadow-xs'
                   : 'bg-white/40 border-slate-200/80 hover:bg-white/80'

@@ -19,7 +19,7 @@ export function RelatedVarietiesNav({
   return (
     <section
       id="variedades-catalogo"
-      className="my-14 p-8 md:p-10 rounded-3xl bg-white border border-slate-200 shadow-sm not-prose"
+      className="my-8 sm:my-14 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm not-prose"
       aria-label={title}
     >
       <div className="mb-6">
@@ -30,12 +30,12 @@ export function RelatedVarietiesNav({
         <p className="text-sm text-slate-600 mt-1">{subtitle}</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
         {items.map((item) => (
           <Link
             key={item.id}
             href={item.href}
-            className="group p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/50 hover:border-blue-300 transition-all flex flex-col justify-between"
+            className="group p-4 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-blue-50/50 hover:border-blue-300 transition-all flex flex-col justify-between min-h-[110px]"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">

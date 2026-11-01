@@ -115,50 +115,54 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
             Volver al Atlas
           </Link>
 
-          <div className="flex flex-col lg:flex-row gap-12 items-start">
-            <div className="lg:w-1/2 relative">
-              {fish.image ? (
-                <div className="relative h-[420px] w-full rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/60">
-                  <Image
-                    src={fish.image}
-                    alt={fish.title}
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-linear-to-t from-slate-950/40 via-transparent to-transparent"></div>
-                </div>
-              ) : (
-                <div className="h-[420px] w-full rounded-[2.5rem] bg-linear-to-br from-blue-600 to-slate-900 flex items-center justify-center shadow-2xl border-4 border-white/60">
-                  <Activity size={120} className="text-white/20" />
-                </div>
-              )}
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+            <div className="w-full lg:w-1/2 relative mb-4 lg:mb-0">
+              <div className="relative w-full aspect-4/3 sm:aspect-16/10 lg:aspect-4/3 lg:h-[420px] rounded-3xl sm:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/60 bg-gradient-to-br from-slate-900/10 via-blue-950/20 to-slate-900/30">
+                {fish.image ? (
+                  <>
+                    <Image
+                      src={fish.image}
+                      alt={`Fotografía representativa de ${fish.title} (${fish.scientific})`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
+                      className="object-cover object-center transition-transform duration-700 hover:scale-105"
+                      priority
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/15 to-transparent pointer-events-none"></div>
+                  </>
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-blue-600 to-slate-900 flex flex-col items-center justify-center p-6 text-center text-white/80">
+                    <Activity size={80} className="text-white/30 mb-3 animate-pulse" />
+                    <p className="text-xs font-bold uppercase tracking-wider text-white/60">Fotografía en catalogación</p>
+                  </div>
+                )}
 
-              {/* Badges de Dificultad y Guía Especializada */}
-              <div className="absolute -bottom-4 left-6 px-5 py-2.5 rounded-2xl shadow-xl backdrop-blur-xl border border-white/80 bg-blue-600 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2">
-                <Sparkles size={14} />
-                <span>Guía especializada</span>
-              </div>
+                {/* Badges de Dificultad y Guía Especializada integrados sin desbordamiento */}
+                <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-6 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl shadow-xl backdrop-blur-xl border border-white/80 bg-blue-600 text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider flex items-center gap-1.5 max-w-[55%]">
+                  <Sparkles size={13} className="shrink-0" />
+                  <span className="truncate">Guía especializada</span>
+                </div>
 
-              <div
-                className={`absolute -bottom-4 -right-4 px-8 py-3.5 rounded-3xl shadow-2xl backdrop-blur-xl border-4 border-white font-black text-xs uppercase tracking-widest ${
-                  fish.difficulty === 'Fácil'
-                    ? 'bg-emerald-500/95 text-white'
-                    : fish.difficulty === 'Intermedio'
-                    ? 'bg-blue-500/95 text-white'
-                    : 'bg-rose-500/95 text-white'
-                }`}
-              >
-                {fish.difficulty}
+                <div
+                  className={`absolute bottom-3 sm:bottom-4 right-3 sm:right-6 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl shadow-xl backdrop-blur-xl border border-white/80 font-black text-[10px] sm:text-xs uppercase tracking-widest ${
+                    fish.difficulty === 'Fácil'
+                      ? 'bg-emerald-500/95 text-white'
+                      : fish.difficulty === 'Intermedio'
+                      ? 'bg-blue-500/95 text-white'
+                      : 'bg-rose-500/95 text-white'
+                  }`}
+                >
+                  {fish.difficulty}
+                </div>
               </div>
             </div>
 
-            <div className="lg:w-1/2 space-y-5">
+            <div className="w-full lg:w-1/2 space-y-4 sm:space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">
                 <span>{v2.heroBadge}</span>
               </div>
 
-              <h1 className="text-5xl md:text-6xl font-black text-slate-900 tracking-tighter leading-none">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight break-words">
                 {fish.title}
               </h1>
               <p className="text-2xl text-blue-600 font-medium italic">
@@ -317,17 +321,7 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
         {/* Tabla de Contenido / Índice */}
         <TableOfContents items={tocItems} />
 
-        {/* Bloque Publicitario AdSense */}
-        <div className="my-8">
-          <ins
-            className="adsbygoogle"
-            style={{ display: 'block', textAlign: 'center' }}
-            data-ad-client="ca-pub-3749149522926362"
-            data-ad-slot="auto"
-            data-ad-format="auto"
-            data-full-width-responsive="true"
-          />
-        </div>
+
 
         {/* Secciones Editoriales Differentiated */}
         <div className="space-y-12">
@@ -335,7 +329,7 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
             <section
               key={section.id}
               id={section.id}
-              className="p-8 md:p-12 rounded-[2.5rem] bg-white border border-slate-200 shadow-sm scroll-mt-24"
+              className="p-5 sm:p-8 md:p-12 rounded-2xl sm:rounded-3xl md:rounded-[2.5rem] bg-white border border-slate-200 shadow-sm scroll-mt-24"
             >
               {section.badge && (
                 <span className="inline-block px-3 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
@@ -465,7 +459,7 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
         {/* Referencias Científicas y Fuentes Verificadas */}
         <section
           id="referencias-cientificas"
-          className="my-12 p-8 md:p-10 rounded-3xl bg-blue-50/70 border border-blue-200 shadow-sm scroll-mt-24 not-prose"
+          className="my-8 sm:my-12 p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-blue-50/70 border border-blue-200 shadow-sm scroll-mt-24 not-prose"
         >
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="flex items-start gap-4">
@@ -491,12 +485,12 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
               </div>
             </div>
 
-            <div className="shrink-0">
+            <div className="w-full sm:w-auto shrink-0 pt-2 sm:pt-0">
               <Link
                 href={v2.citation.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-blue-700 font-bold text-xs uppercase tracking-wider rounded-xl border border-blue-200 shadow-xs hover:bg-blue-600 hover:text-white transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 bg-white text-blue-700 font-bold text-xs uppercase tracking-wider rounded-xl border border-blue-200 shadow-xs hover:bg-blue-600 hover:text-white transition-all min-h-[44px]"
               >
                 <span>Consultar Registro Oficial</span>
                 <ExternalLink size={14} />
