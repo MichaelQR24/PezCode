@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 
 const TARGET_ROUTES = [
   { path: '/', titleKeyword: 'Pezcode' },
@@ -7,6 +7,29 @@ const TARGET_ROUTES = [
   { path: '/atlas/ancistrus', titleKeyword: 'Ancistrus' },
   { path: '/atlas/neon-tetra', titleKeyword: 'Neón' },
 ];
+
+async function acceptCookiesIfVisible(page: Page, isMobile?: boolean): Promise<void> {
+  const acceptBtn = page.locator('button:has-text("Aceptar todo")');
+  if (await acceptBtn.isVisible()) {
+    if (isMobile) {
+      await acceptBtn.tap();
+    } else {
+      await acceptBtn.click();
+    }
+    await expect(acceptBtn).not.toBeVisible();
+  }
+}
+
+async function interactWithControl(locator: Locator, isMobile?: boolean): Promise<void> {
+  await locator.scrollIntoViewIfNeeded();
+  await expect(locator).toBeVisible();
+  await expect(locator).toBeEnabled();
+  if (isMobile) {
+    await locator.tap();
+  } else {
+    await locator.click();
+  }
+}
 
 for (const route of TARGET_ROUTES) {
   test.describe(`Ruta: ${route.path}`, () => {
@@ -23,7 +46,6 @@ for (const route of TARGET_ROUTES) {
         consoleErrors.push(error.message);
       });
       page.on('requestfailed', request => {
-        // Track local request failures, excluding browser navigation aborts or connection changes
         const errorText = request.failure()?.errorText || '';
         if (errorText === 'net::ERR_ABORTED' || errorText.includes('ERR_NETWORK_CHANGED') || errorText.includes('ERR_CONNECTION_RESET')) {
           return;
@@ -37,18 +59,14 @@ for (const route of TARGET_ROUTES) {
       const response = await page.goto(route.path, { waitUntil: 'domcontentloaded' });
       expect(response?.status()).toBe(200);
 
-      // Wait for main content to render (dismissing any transient loading state)
       await page.locator('h1').waitFor({ state: 'visible', timeout: 10000 });
 
-      // Verify page title
       const title = await page.title();
       expect(title.toLowerCase()).toContain(route.titleKeyword.toLowerCase());
 
-      // Verify single H1
       const h1Count = await page.locator('h1').count();
       expect(h1Count).toBe(1);
 
-      // Verify internal links integrity (no empty or invalid hrefs in visible navigation/content)
       const invalidLinks = await page.evaluate(() => {
         const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href]'));
         const issues: string[] = [];
@@ -62,7 +80,6 @@ for (const route of TARGET_ROUTES) {
       });
       expect(invalidLinks, `Enlaces con atributos href inválidos encontrados: ${invalidLinks.join(', ')}`).toEqual([]);
 
-      // Filter out external network/ad blockers or analytics warnings if any
       const criticalErrors = consoleErrors.filter(
         err =>
           err.includes('Hydration failed') ||
@@ -81,7 +98,6 @@ for (const route of TARGET_ROUTES) {
         const scrollW = document.documentElement.scrollWidth;
         const rootOverflow = scrollW > vw;
 
-        // Scan rendered visible layout elements for geometric bounds
         const candidateElements = document.querySelectorAll(
           'header, nav, main, footer, section, article, h1, h2, h3, p, a, button, img'
         );
@@ -105,7 +121,6 @@ for (const route of TARGET_ROUTES) {
           const rect = el.getBoundingClientRect();
           if (rect.width <= 0 || rect.height <= 0) continue;
 
-          // Check if element spills past viewport right edge (+1.5px tolerance for subpixel rounding)
           if (rect.right > vw + 1.5) {
             offenders.push({
               tag: el.tagName,
@@ -117,7 +132,6 @@ for (const route of TARGET_ROUTES) {
           }
         }
 
-        // If a horizontal scroll wrapper exists, verify the wrapper itself does not exceed viewport width
         const scrollWrappers = document.querySelectorAll('.overflow-x-auto');
         const wrapperOffenders: { className: string; right: number }[] = [];
         for (const w of scrollWrappers) {
@@ -155,7 +169,6 @@ for (const route of TARGET_ROUTES) {
         const heroImg = page.locator('img[alt*="Betta"], img[alt*="Barbo"], img[alt*="Ancistrus"], img[alt*="Tetra"], img[alt*="Fotografía"]').first();
         await expect(heroImg).toBeVisible({ timeout: 10000 });
 
-        // Wait for CDN image to finish loading using Playwright auto-retrying assertion
         await expect(heroImg).toHaveJSProperty('complete', true, { timeout: 25000 });
 
         const naturalDimensions = await heroImg.evaluate((img: HTMLImageElement) => ({
@@ -168,7 +181,6 @@ for (const route of TARGET_ROUTES) {
         expect(naturalDimensions.width).toBeGreaterThan(0);
         expect(naturalDimensions.height).toBeGreaterThan(0);
 
-        // Verify rendered geometric dimensions (image is not collapsed or 0-sized)
         const boundingBox = await heroImg.boundingBox();
         expect(boundingBox).not.toBeNull();
         expect(boundingBox!.width).toBeGreaterThan(120);
@@ -179,40 +191,116 @@ for (const route of TARGET_ROUTES) {
 }
 
 test.describe('Componentes Interactivos V2', () => {
-  test('Betta: Interacción con el Checklist de Ciclado y Montaje', async ({ page }) => {
+  test('Betta: Interacción real con el Checklist de Ciclado y Montaje', async ({ page, isMobile }) => {
     await page.goto('/atlas/betta', { waitUntil: 'domcontentloaded' });
+    await acceptCookiesIfVisible(page, isMobile);
 
-    const firstCheckbox = page.locator('input[type="checkbox"]').first();
-    if (await firstCheckbox.isVisible()) {
-      const initialChecked = await firstCheckbox.isChecked();
-      await firstCheckbox.dispatchEvent('click');
-      const afterClick = await firstCheckbox.isChecked();
-      expect(afterClick).toBe(!initialChecked);
-    }
+    const checklistSection = page.locator('#checklist-montaje-betta');
+    await expect(checklistSection).toBeVisible();
+
+    const progressCount = checklistSection.locator('p:has-text("de 6 comprobados")');
+    await expect(progressCount).toHaveText('3 de 6 comprobados');
+
+    const cicladoButton = checklistSection.locator('button:has-text("Acuario ciclado")');
+    await interactWithControl(cicladoButton, isMobile);
+
+    await expect(progressCount).toHaveText('4 de 6 comprobados');
+    await expect(cicladoButton.locator('h4')).toHaveClass(/text-slate-900/);
+
+    await interactWithControl(cicladoButton, isMobile);
+    await expect(progressCount).toHaveText('3 de 6 comprobados');
   });
 
-  test('Barbo Tigre: Selector dinámico de tamaño de cardumen', async ({ page }) => {
+  test('Barbo Tigre: Selección real en el selector dinámico de tamaño de cardumen', async ({ page, isMobile }) => {
     await page.goto('/atlas/barbo-tigre', { waitUntil: 'domcontentloaded' });
+    await acceptCookiesIfVisible(page, isMobile);
 
     const selectorSection = page.locator('#analizador-cardumen-barbo');
-    if (await selectorSection.isVisible()) {
-      const shoalButtons = selectorSection.locator('button:has-text("peces")');
-      if ((await shoalButtons.count()) > 1) {
-        const secondButton = shoalButtons.nth(1);
-        await secondButton.dispatchEvent('click');
-        await expect(secondButton).toHaveClass(/bg-amber-600/);
-      }
-    }
+    await expect(selectorSection).toBeVisible();
+
+    const button10 = selectorSection.locator('button:has-text("10 peces")');
+    await expect(button10).toHaveClass(/bg-amber-600/);
+
+    const button6 = selectorSection.locator('button:has-text("6 peces")');
+    await interactWithControl(button6, isMobile);
+
+    await expect(button6).toHaveClass(/bg-amber-600/);
+    await expect(button10).not.toHaveClass(/bg-amber-600/);
+    await expect(selectorSection).toContainText('GRUPO LÍMITE: Nivel mínimo');
+
+    const rapidCompanion = selectorSection.locator('button:has-text("Cebritas")');
+    await interactWithControl(rapidCompanion, isMobile);
+    await expect(selectorSection).toContainText('Danio rerio');
   });
 
-  test('Ancistrus: Alternancia de pestañas comparativas Ancistrus vs Pleco', async ({ page }) => {
+  test('Ancistrus: Alternancia real de pestañas comparativas Ancistrus vs Pleco', async ({ page, isMobile }) => {
     await page.goto('/atlas/ancistrus', { waitUntil: 'domcontentloaded' });
+    await acceptCookiesIfVisible(page, isMobile);
 
-    const tabButtons = page.locator('button:has-text("Tamaño"), button:has-text("Acuario"), button:has-text("Dieta")');
-    if ((await tabButtons.count()) > 1) {
-      const secondTab = tabButtons.nth(1);
-      await secondTab.dispatchEvent('click');
-      await expect(secondTab).toBeVisible();
+    const compSection = page.locator('#comparativa-ancistrus-pleco');
+    await expect(compSection).toBeVisible();
+
+    const parallelTab = compSection.locator('button:has-text("Vista Paralela")');
+    await expect(parallelTab).toHaveClass(/bg-emerald-600/);
+    await expect(compSection.locator('table')).toBeVisible();
+
+    const plecoTab = compSection.locator('button:has-text("Alerta Pleco")');
+    await interactWithControl(plecoTab, isMobile);
+
+    await expect(plecoTab).toHaveClass(/bg-rose-600/);
+    await expect(compSection.locator('h4:has-text("Pterygoplichthys")')).toBeVisible();
+    await expect(compSection.locator('table')).not.toBeVisible();
+
+    const ancistrusTab = compSection.locator('button:has-text("Ficha Ancistrus")');
+    await interactWithControl(ancistrusTab, isMobile);
+    await expect(ancistrusTab).toHaveClass(/bg-emerald-600/);
+    await expect(compSection.locator('h4:has-text("sí es adecuado")')).toBeVisible();
+  });
+
+  test('Regresión: Un elemento flotante superpuesto impide legítimamente click() y demuestra por qué se prohíbe dispatchEvent', async ({ page }) => {
+    await page.goto('/atlas/betta', { waitUntil: 'domcontentloaded' });
+    const targetButton = page.locator('#checklist-montaje-betta button').first();
+    await targetButton.scrollIntoViewIfNeeded();
+    await expect(targetButton).toBeVisible();
+
+    await page.evaluate(() => {
+      const blocker = document.createElement('div');
+      blocker.id = 'blocking-overlay-test';
+      blocker.style.position = 'fixed';
+      blocker.style.top = '0';
+      blocker.style.left = '0';
+      blocker.style.width = '100vw';
+      blocker.style.height = '100vh';
+      blocker.style.zIndex = '99999';
+      blocker.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+      blocker.style.pointerEvents = 'auto';
+      document.body.appendChild(blocker);
+    });
+
+    let realClickRejected = false;
+    try {
+      await targetButton.click({ timeout: 1500 });
+    } catch (err: unknown) {
+      realClickRejected = true;
+      const msg = err instanceof Error ? err.message : String(err);
+      expect(msg).toMatch(/intercepts pointer events|Timeout/);
     }
+    expect(realClickRejected, 'Un clic real sobre un elemento físicamente cubierto DEBE fallar').toBe(true);
+
+    let dispatchBypassed = false;
+    try {
+      await targetButton.dispatchEvent('click');
+      dispatchBypassed = true;
+    } catch {
+      dispatchBypassed = false;
+    }
+    expect(
+      dispatchBypassed,
+      'dispatchEvent produce falsos positivos porque ignora colisiones y superposiciones reales'
+    ).toBe(true);
+
+    await page.evaluate(() => {
+      document.getElementById('blocking-overlay-test')?.remove();
+    });
   });
 });

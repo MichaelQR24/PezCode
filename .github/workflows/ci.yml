@@ -2,7 +2,7 @@ name: Integración Continua (CI) — PezCode
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, feat/engineering-os ]
   pull_request:
     branches: [ main ]
 
@@ -57,6 +57,12 @@ jobs:
 
       - name: 🛡️ Auditoría de Seguridad y Secretos
         run: npm run audit:security
+
+      - name: 📦 Auditoría de Pre-Release y Freshness
+        run: npm run audit:release
+
+      - name: 🧪 Ensayos de Detección de Defectos
+        run: node scripts/test-defect-detection.js
 
       - name: 📤 Subir Artefactos en Caso de Fallo
         uses: actions/upload-artifact@v4

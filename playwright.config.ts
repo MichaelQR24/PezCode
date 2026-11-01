@@ -24,6 +24,7 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         viewport: { width: 320, height: 640 },
         isMobile: true,
+        hasTouch: true,
       },
     },
     {
@@ -32,6 +33,7 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         viewport: { width: 375, height: 667 },
         isMobile: true,
+        hasTouch: true,
       },
     },
     {
@@ -40,6 +42,7 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         viewport: { width: 390, height: 844 },
         isMobile: true,
+        hasTouch: true,
       },
     },
     {
@@ -47,6 +50,7 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 768, height: 1024 },
+        hasTouch: true,
       },
     },
     {

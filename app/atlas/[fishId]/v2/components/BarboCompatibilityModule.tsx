@@ -51,7 +51,7 @@ export function BarboCompatibilityModule() {
   return (
     <section
       id="analizador-cardumen-barbo"
-      className="my-8 sm:my-12 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-linear-to-br from-amber-50/80 via-orange-50/50 to-white border border-amber-200 shadow-md not-prose"
+      className="my-8 sm:my-12 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-linear-to-br from-amber-50/80 via-orange-50/50 to-white border border-amber-200 shadow-md not-prose scroll-mt-24 sm:scroll-mt-28"
       aria-label="Simulador de Cardumen y Convivencia para Barbo Tigre"
     >
       <div className="mb-6 pb-6 border-b border-amber-100 space-y-1">

@@ -55,7 +55,7 @@ export function AncistrusPlecoComparison() {
   return (
     <section
       id="comparativa-ancistrus-pleco"
-      className="my-8 sm:my-12 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-linear-to-br from-emerald-50/80 via-teal-50/50 to-white border border-emerald-200 shadow-md not-prose"
+      className="my-8 sm:my-12 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-linear-to-br from-emerald-50/80 via-teal-50/50 to-white border border-emerald-200 shadow-md not-prose scroll-mt-24 sm:scroll-mt-28"
       aria-label="Comparativa Visual: Ancistrus frente a Pleco Común"
     >
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-emerald-100">
@@ -75,7 +75,7 @@ export function AncistrusPlecoComparison() {
           <button
             type="button"
             onClick={() => setActiveTab('comparador')}
-            className={`px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all border min-h-[40px] text-center flex items-center justify-center touch-manipulation cursor-pointer ${
+            className={`px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all border min-h-[44px] text-center flex items-center justify-center touch-manipulation cursor-pointer ${
               activeTab === 'comparador'
                 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-emerald-50'
@@ -86,7 +86,7 @@ export function AncistrusPlecoComparison() {
           <button
             type="button"
             onClick={() => setActiveTab('ancistrus')}
-            className={`px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all border min-h-[40px] text-center flex items-center justify-center touch-manipulation cursor-pointer ${
+            className={`px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all border min-h-[44px] text-center flex items-center justify-center touch-manipulation cursor-pointer ${
               activeTab === 'ancistrus'
                 ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-emerald-50'
@@ -97,7 +97,7 @@ export function AncistrusPlecoComparison() {
           <button
             type="button"
             onClick={() => setActiveTab('pleco')}
-            className={`px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all border min-h-[40px] text-center flex items-center justify-center touch-manipulation cursor-pointer ${
+            className={`px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all border min-h-[44px] text-center flex items-center justify-center touch-manipulation cursor-pointer ${
               activeTab === 'pleco'
                 ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-rose-50'
@@ -193,4 +193,3 @@ export function AncistrusPlecoComparison() {
     </section>
   );
 }
-

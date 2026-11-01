@@ -67,7 +67,7 @@ export function BettaSetupChecklist() {
   return (
     <section
       id="checklist-montaje-betta"
-      className="my-8 sm:my-12 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-linear-to-br from-indigo-50/80 via-blue-50/60 to-white border border-indigo-100 shadow-md not-prose"
+      className="my-8 sm:my-12 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-linear-to-br from-indigo-50/80 via-blue-50/60 to-white border border-indigo-100 shadow-md not-prose scroll-mt-24 sm:scroll-mt-28"
       aria-label="Lista de Comprobación del Montaje para Betta"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-indigo-100">
@@ -167,4 +167,3 @@ export function BettaSetupChecklist() {
     </section>
   );
 }
-
