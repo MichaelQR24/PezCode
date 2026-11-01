@@ -2197,7 +2197,7 @@ export const articlesDatabase: Article[] = [
     tag: 'Guía Maestra',
     tagColor: 'bg-amber-100 text-amber-700',
     readTime: '22 min',
-    excerpt: 'Guía completa sobre los peces limpiadores acorazados. Diferencias críticas entre Ancistrus y Pleco común, la madera como alimento, y por qué el Otocinclus es el arma secreta contra las algas.',
+    excerpt: 'Guía completa sobre los peces limpiadores acorazados. Diferencias críticas entre Ancistrus y Pleco común, el papel de los troncos como refugio y superficie de pastoreo de biofilm, y el cuidado del Otocinclus.',
     content: `
       <p>Los loricáridos (familia Loricariidae) son los peces acorazados del mundo dulceacuícola. Con más de 900 especies descritas, es la familia más diversa de peces del mundo. En acuariofilia, los términos «Pleco», «Ancistrus» y «Otocinclus» concentran la gran mayoría del interés del hobby. Son fascinantes no solo por su apariencia blindada, sino por sus adaptaciones únicas para raspar algas y biofilm de rocas y madera — adaptaciones que los hacen irreemplazables en cualquier acuario bien mantenido.</p>
 
@@ -2256,8 +2256,8 @@ export const articlesDatabase: Article[] = [
         <p class="text-amber-900 text-sm"><strong>Importante:</strong> Los loricáridos necesitan agua bien oxigenada. A diferencia de los peces que respiran en superficie, la mayoría depende completamente del oxígeno disuelto. Una filtración adecuada con buena circulación es esencial, especialmente en acuarios calientes donde el O₂ disuelto baja.</p>
       </div>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">La Necesidad de la Madera: No es Opcional</h3>
-      <p>Los loricáridos necesitan madera en su dieta. No como decoración — como alimento real. Rascan la lignina y celulosa de la madera con su boca en disco, extraen el biofilm (bacterias, hongos y levaduras) que la recubre, y utilizan la celulosa como fibra digestiva esencial. Un loricárido sin acceso a madera desarrolla problemas digestivos en semanas, que se manifiestan en heces blanquecinas acuosas y pérdida de color progresiva.</p>
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">El Papel de los Troncos: Refugio y Superficie de Pastoreo</h3>
+      <p>En géneros como <i>Ancistrus</i>, los troncos de madera natural cumplen una función ecológica clave como refugio diurno y como superficie de pastoreo donde se desarrolla el biofilm (bacterias, microalgas, hongos y microorganismos) que raspan con su boca en disco. Aunque en la acuariofilia tradicional suele atribuirse a <i>Ancistrus</i> la necesidad de digerir celulosa o lignina como nutriente esencial, la evidencia ictiológica distingue a los géneros verdaderamente xilófagos (como <i>Panaque</i>) de los raspadores omnívoros de perifiton y detritos como <i>Ancistrus</i>.</p>
       <div class="bg-amber-50 border border-amber-100 rounded-xl p-5 my-6">
         <h4 class="font-bold text-amber-900 mb-2">Maderas Recomendadas y Cómo Prepararlas</h4>
         <ul class="text-sm text-amber-800 space-y-2">
@@ -2282,7 +2282,7 @@ export const articlesDatabase: Article[] = [
         </div>
         <div class="bg-green-50 p-5 rounded-xl border border-green-100">
           <h4 class="font-bold text-green-900 mb-2">Madera + Biofilm (permanente)</h4>
-          <p class="text-sm text-green-800">Una pieza de madera en el acuario es el único alimento que no necesitas reponer conscientemente — el biofilm crece solo constantemente. Es su fuente de fibra y micronutrientes que ningún alimento comercial replica completamente.</p>
+          <p class="text-sm text-green-800">Una pieza de madera natural en el acuario ofrece refugio y mantiene una superficie colonizada de forma continua por biofilm y perifiton para el pastoreo natural de estos loricáridos.</p>
         </div>
         <div class="bg-yellow-50 p-5 rounded-xl border border-yellow-100">
           <h4 class="font-bold text-yellow-900 mb-2">Proteína Animal (ocasional, 1× semana)</h4>

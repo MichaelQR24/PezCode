@@ -349,18 +349,18 @@ export const fishUniqueContent: Record<string, FishUniqueData> = {
         habitatDetail: 'Exclusivo de las aguas negras del río Negro en Brasil. Vive en aguas extremadamente ácidas (pH 3.5-5.5), casi sin minerales (GH 0-1), teñidas como té fuerte por taninos. Temperatura 24-28°C. Un biotopo de aguas negras con turba y hojas es esencial.'
     },
     'tetra-neon-diamante': {
-        hook: 'El Tetra Neón Diamante (Moenkhausia pittieri) brilla como un diamante bajo la luz del acuario gracias a sus escamas con cristales reflectantes que crean un efecto de "purpurina plateada". Originario de Venezuela, es uno de los tetras más brillantes literalmente.',
+        hook: 'El Tetra Neón Diamante (Paracheirodon innesi var. Diamond) es una variedad ornamental de selección del clásico Tetra Neón, caracterizada por un intenso reflejo metálico azulado en la región dorsal y cefálica. No debe confundirse con el Tetra Diamante venezolano (Moenkhausia pittieri), que pertenece a otro género.',
         curiosities: [
-            'El brillo "diamante" se produce por una densidad inusualmente alta de iridóforos (células reflectantes) en cada escama. Bajo iluminación puntual, cada escama actúa como un micro-espejo creando destellos individuales.',
-            'A diferencia de otros tetras, el Diamante intensifica su brillo con la edad. Los ejemplares juveniles son relativamente opacos; ejemplares de 2-3 años muestran un brillo espectacular.',
-            'El Diamante es endémico del Lago Valencia en Venezuela, un lago que está sufriendo severa contaminación. La especie salvaje está clasificada como "vulnerable" y los ejemplares de acuario son ahora más numerosos que los silvestres.'
+            'El brillo metálico de la cabeza y el dorso se debe a una mayor concentración de iridóforos seleccionada en criaderos sobre la línea base de Paracheirodon innesi.',
+            'En el comercio acuarístico es frecuente la confusión nominal entre esta variedad de Neón (Paracheirodon innesi var. Diamond) y Moenkhausia pittieri; verificar el nombre científico evita errores de compatibilidad térmica y química.',
+            'Como variedad doméstica de Paracheirodon innesi, conserva el temperamento pacífico y gregario de la especie original, mostrando mayor seguridad y coloración en cardúmenes de al menos 8 a 10 ejemplares.'
         ],
-        reproductionTip: 'La reproducción es moderadamente difícil. Necesitan un tanque de cría con musgo de Java y agua blanda (GH 4-8). Los huevos eclosionan en 24-36 horas y son sensibles a hongos – añade unas gotas de azul de metileno al agua de cría.',
-        careTip: 'Para maximizar el efecto diamante, usa iluminación LED direccional (no difusa) que cree puntos de luz. Un solo foco LED lateral produce el efecto de "lluvia de diamantes" cuando el cardumen nada a través del haz de luz. Grupo de 8+ ejemplares.',
-        habitatDetail: 'Endémico del Lago Valencia, Venezuela. Agua moderadamente blanda (GH 4-10), pH 6.5-7.5, temperatura 24-28°C. A diferencia de otros tetras sudamericanos, tolera agua ligeramente más dura, haciéndolo más fácil de mantener.'
+        reproductionTip: 'Presenta las mismas exigencias reproductivas que Paracheirodon innesi: requiere agua muy blanda, ácida y oscuridad para proteger los huevos fotosensibles. Su reproducción doméstica es compleja y requiere separar a los reproductores tras la puesta.',
+        careTip: 'Mantenlo en cardumen dentro de un acuario plantado con iluminación tamizada y sustrato oscuro para resaltar su reflejo dorsal. Respeta el rango térmico templado-cálido de la ficha (20-25°C) y evita aguas alcalinas.',
+        habitatDetail: 'Variedad desarrollada mediante cría selectiva a partir de Paracheirodon innesi. Requiere condiciones equivalentes a las aguas blandas y ácidas amazónicas (temperatura 20-25°C, pH 5.0-7.0, GH 1-10 dGH), con vegetación natural y corriente suave.'
     },
     'borrachito': {
-        hook: 'El Tetra Borrachito (Hemigrammus rhodostomus) recibe su nombre por su "nariz roja" que parece la de alguien que ha bebido demasiado. Esta coloración rojo intenso en la cabeza es un indicador de salud: cuanto más rojo, más sano y feliz está el pez.',
+        hook: 'El Tetra Borrachito (Petitella rhodostoma, conocido tradicionalmente en acuariofilia por su sinónimo Hemigrammus rhodostomus) recibe su nombre por su "nariz roja" intensa. Esta coloración cefálica actúa como indicador visual de bienestar: cuando los parámetros son estables, el rojo se mantiene vivo y definido.',
         curiosities: [
             'El Borrachito es el tetra más utilizado como "indicador de calidad del agua". Cuando el agua se deteriora, su nariz pierde el rojo intenso y se vuelve rosada o blanca. Es un sensor biológico vivo.',
             'En cardumen, los Borrachitos crean formaciones geométricas impresionantes. Son uno de los tetras con mejor comportamiento de cardumen, moviéndose en sincronía perfecta como un ballet acuático.',
@@ -371,15 +371,15 @@ export const fishUniqueContent: Record<string, FishUniqueData> = {
         habitatDetail: 'Habita en ríos de aguas negras y claras del Amazonas brasileño y del río Orinoco. Agua blanda (GH 2-8), ácida (pH 5.5-7.0), temperatura 24-28°C. Un acuario largo con corriente suave, sustrato oscuro y plantas laterales es el setup ideal.'
     },
     'borrachito-verdadero': {
-        hook: 'El Borrachito Verdadero (Petitella georgiae) es frecuentemente confundido con el Hemigrammus rhodostomus, pero es una especie completamente diferente con una distribución de color rojo más extensa en la cabeza y un patrón caudal ligeramente distinto. Los expertos lo consideran más elegante.',
+        hook: 'Bajo el nombre comercial de "Borrachito" o "Nariz Roja" se agrupan tres especies amazónicas muy similares: Petitella bleheri (registrada en esta ficha por su sinónimo tradicional Hemigrammus bleheri, donde el rojo supera el opérculo branquial), Petitella rhodostoma (antes Hemigrammus rhodostomus) y Petitella georgiae. Se distinguen por la extensión de la máscara roja y el patrón de bandas en el pedúnculo caudal.',
         curiosities: [
-            'La diferencia clave entre el Borrachito "falso" (H. rhodostomus) y el "verdadero" (P. georgiae) está en la extensión del rojo: en el verdadero, el rojo se extiende detrás de las branquias, mientras que en el falso se limita al hocico.',
-            'El Borrachito Verdadero es más raro en el comercio porque proviene de zonas más remotas del Amazonas peruano, haciendo su recolección y transporte más costoso.',
-            'Existe incluso una tercera especie, el Hemigrammus bleheri, que a menudo se vende indistintamente como "Borrachito". Solo un ojo experto puede distinguir las tres especies en una tienda.'
+            'En Petitella bleheri (sin. Hemigrammus bleheri) la coloración roja de la cabeza es especialmente intensa y se extiende más allá de las branquias, rasgo que ayuda a diferenciarlo visualmente de Petitella rhodostoma y Petitella georgiae.',
+            'Revisión taxonómica: Hemigrammus bleheri y Hemigrammus rhodostomus se consideran sinónimos de Petitella bleheri y Petitella rhodostoma respectivamente, según la revisión filogenética de Bittencourt et al. (2020) y el Eschmeyer\'s Catalog of Fishes, que agrupa a las tres especies de "nariz roja" (P. bleheri, P. rhodostoma y P. georgiae) en el género Petitella.',
+            'Al igual que otros carácidos de nariz roja, la intensidad de su pigmentación cefálica disminuye rápidamente ante fluctuaciones de pH, amoniaco o estrés por transporte, actuando como indicador visual del estado del acuario.'
         ],
-        reproductionTip: 'Las condiciones de cría son idénticas al H. rhodostomus pero la especie es ligeramente más difícil de reproducir. Agua ultrablanda (GH 0-2) y ácida (pH 5.0-6.0) es obligatoria. Las camadas son más pequeñas (50-100 huevos).',
-        careTip: 'El Borrachito Verdadero es ligeramente más exigente con la calidad del agua que su prima H. rhodostomus. Es mejor para acuaristas con experiencia en tetras sudamericanos. La intensidad del rojo es el mejor termómetro de su bienestar.',
-        habitatDetail: 'Originario de ríos tributarios del Amazonas en Perú. Agua muy blanda (GH 0-4), ácida (pH 5.0-6.5), temperatura 24-27°C. Su biotopo natural es de aguas negras con abundante materia orgánica, replicable con filtración de turba.'
+        reproductionTip: 'Su reproducción en acuario doméstico es exigente: requiere agua blanda y ácida, iluminación muy tenue por la sensibilidad de los huevos y separación de los adultos tras la freza.',
+        careTip: 'Sensible a los cambios bruscos de parámetros y a la acumulación de compuestos nitrogenados. Realiza aclimatación por goteo lenta al introducirlos y mantén un cardumen de al menos 10 ejemplares en un acuario largo y maduro.',
+        habitatDetail: 'Originario de cuencas de aguas negras y claras de la región amazónica (río Negro y tributarios). Requiere agua blanda y ácida (pH 5.5-7.0, GH 2-10 dGH, temperatura 24-28°C), sustrato oscuro, taninos naturales y espacio longitudinal de nado.'
     },
     'cory': {
         hook: 'Las Corydoras son los "mejores amigos" del acuarista: pacíficas, sociables y excelentes limpiafondos. Con más de 170 especies descritas (y probablemente 100+ sin describir), son uno de los géneros de peces más diversos del planeta. Tienen placas óseas en vez de escamas y pueden "parpadear" moviendo los ojos.',
@@ -426,14 +426,14 @@ export const fishUniqueContent: Record<string, FishUniqueData> = {
         habitatDetail: 'Originaria del río Guaporé en el Mato Grosso brasileño. Agua cálida (26-30°C), blanda (GH 1-6), ácida (pH 6.0-7.0). Fondo arenoso con hojas en descomposición y madera. Es el setup ideal para un biotopo amazónico de fondo.'
     },
     'ancistrus': {
-        hook: 'El Ancistrus (Plecostomus Común del acuarismo) es el limpiafondos más popular del mundo. Los machos desarrollan "tentáculos" ramificados en el hocico que, según investigadores, imitan a larvas de mosquito para atraer a las hembras – una forma única de engaño sexual en el reino animal.',
+        hook: 'El Ancistrus (conocido como loricárido de hocico barbado o Bristlenose) es uno de los loricáridos más adecuados para acuarios comunitarios porque, a diferencia del Pleco común (Hypostomus plecostomus), mantiene una talla compacta. Los machos adultos desarrollan odontodos y tentáculos carnosos ramificados sobre el hocico.',
         curiosities: [
             'Los tentáculos del Ancistrus macho son un ejemplo de selección sexual femenina. Las hembras prefieren machos con tentáculos más largos y ramificados porque indican buena salud y genética. Los machos sin tentáculos tienen dificultad para reproducirse.',
-            'A pesar de su fama de "limpia algas", el Ancistrus es omnívoro. Necesita madera en su dieta (la raspa para obtener celulosa y lignina) y vegetales. Un trozo de madera de mopani es esencial en su acuario.',
+            'A pesar de su fama de "limpia algas", el Ancistrus presenta una dieta omnívora y detritívora de fondo. Utiliza los troncos de madera natural como refugio y como superficie de pastoreo para raspar biofilm, perifiton y microorganismos, sin presentar xilofagia obligatoria ni requerir digerir celulosa o lignina como nutriente esencial.',
             'El Ancistrus es nocturno: durante el día se esconde en cuevas y grietas, y sale a alimentarse cuando se apaga la luz. Si lo ves activo de día, generalmente tiene hambre o el acuario no tiene suficientes escondites.'
         ],
         reproductionTip: 'El macho Ancistrus custodia los huevos dentro de una cueva (coco, tubo PVC, o cueva comercial). Abanea los huevos con sus aletas durante 4-10 días hasta que eclosionan. Es uno de los mejores padres del mundo de los peces. Puede criar 30-100 alevines por puesta.',
-        careTip: 'Necesita madera obligatoriamente en el acuario para su digestión. Suplementa con verduras blanqueadas (calabacín, pepino) 2-3 veces por semana. Un Ancistrus bien alimentado no dañará las plantas; uno hambriento devorará hojas blandas.',
+        careTip: 'Proporciona troncos de madera natural como refugio diurno y superficie de pastoreo de biofilm, y complementa su alimentación con obleas de fondo y verduras blanqueadas (calabacín, pepino) 2-3 veces por semana. Un Ancistrus bien alimentado rara vez daña las plantas; si pasa hambre puede raspar hojas blandas.',
         habitatDetail: 'Habita en ríos y arroyos de toda Sudamérica con corriente moderada y fondos rocosos con madera sumergida. pH 6.0-7.5, GH 2-15, temperatura 22-28°C. En el acuario: cuevas, madera, y buena oxigenación con algo de corriente.'
     },
     'otocinclus': {
@@ -514,15 +514,15 @@ export const fishUniqueContent: Record<string, FishUniqueData> = {
         habitatDetail: 'Habita en arroyos forestales de aguas negras en Malasia y Sumatra. Agua muy blanda (GH 1-5), ácida (pH 5.0-6.5), temperatura 23-28°C. Hojas de Catappa y luz tenue replican su biotopo.'
     },
     'arlequin-negro': {
-        hook: 'La Rasbora Arlequín Negra (Trigonostigma espei) tiene la mancha triangular más estrecha y alargada que su prima, con un cuerpo de tono más anaranjado-rojizo. Es nativa de Tailandia y fue frecuentemente confundida con T. heteromorpha hasta los años 1960.',
+        hook: 'La Rasbora Arlequín Negra o Púrpura (Trigonostigma heteromorpha var. Black) es una variedad de selección cromática del Arlequín clásico donde la pigmentación melánica y los reflejos violáceos cubren gran parte de los flancos. No debe confundirse con la especie distinta Trigonostigma espei.',
         curiosities: [
-            'La principal diferencia visual con el Arlequín estándar es la forma de la mancha: en el Negro es más delgada como una "cuña" o "filo de hacha", mientras que en el estándar es un triángulo más ancho.',
-            'El "negro" del nombre no se refiere al color del cuerpo (que es cobrizo) sino a la intensidad de la mancha oscura que es proporcionalmente más prominente que en el Arlequín estándar.',
-            'Es ligeramente más pequeña (3-3.5cm vs 4-5cm del estándar), haciéndola más adecuada para nano-acuarios de 30-40L.'
+            'A diferencia de la forma salvaje de Trigonostigma heteromorpha (donde el negro se limita a una cuña triangular posterior), en esta variedad de criadero la zona oscura se extiende ampliamente sobre el cuerpo.',
+            'En tiendas especializadas a veces se etiqueta erróneamente junto con Trigonostigma espei; sin embargo, T. heteromorpha var. Black presenta un cuerpo más alto y romboidal propio de T. heteromorpha.',
+            'Al igual que la variedad ancestral, deposita sus huevos adheridos al envés de hojas anchas como Cryptocoryne o Anubias tras un cortejo en posición invertida.'
         ],
-        reproductionTip: 'Ligeramente más fácil de reproducir que T. heteromorpha, pero aún desafiante. Agua ultrablanda y plantas de hoja ancha son esenciales. Las camadas son pequeñas (40-80 huevos).',
-        careTip: 'Perfecta para nano-acuarios por su tamaño. Grupo de 10+ para cardumen visual espectacular. Los colores se intensifican con alimentación variada que incluya artemia y dafnia.',
-        habitatDetail: 'Nativa de arroyos forestales de Tailandia. Agua blanda (GH 2-8), ácida a neutra (pH 5.5-7.0), temperatura 23-28°C. Tolera un rango ligeramente más amplio que T. heteromorpha.'
+        reproductionTip: 'Comparte el comportamiento reproductivo de Trigonostigma heteromorpha: requiere agua blanda, ligeramente ácida y plantas de hoja ancha donde la pareja pueda adherir la puesta.',
+        careTip: 'Mantén un cardumen de al menos 8 a 10 ejemplares en un acuario plantado con sustrato oscuro y plantas flotantes que tamicen la iluminación para reducir la timidez y destacar sus tonos oscuros.',
+        habitatDetail: 'Variedad ornamental obtenida por cría selectiva a partir de Trigonostigma heteromorpha. Requiere parámetros de agua blanda a moderada (GH 5-12 dGH), pH ácido a neutro (5.0-7.0) y temperatura entre 22-27°C.'
     },
     'zebra': {
         hook: 'El Pez Cebra (Danio rerio) revolucionó la ciencia: es el organismo modelo más importante en biología del desarrollo y genética, solo superado por ratones y moscas. Científicos han usado Cebras para descubrir genes de desarrollo humano, probar medicamentos contra el cáncer y estudiar la regeneración de órganos.',
@@ -532,7 +532,7 @@ export const fishUniqueContent: Record<string, FishUniqueData> = {
             'El Cebra fue el primer pez en ir al espacio, a bordo de la estación espacial china en 2024, para estudiar cómo la microgravedad afecta el desarrollo óseo.'
         ],
         reproductionTip: 'Los Cebras son los peces más fáciles de reproducir en cautividad. Una pareja sana desova cada mañana al amanecer, produciendo 100-200 huevos. Los huevos transparentes eclosionan en 48 horas. Retira los adultos o usa una rejilla de protección – devoran sus propios huevos vorazmente.',
-        careTip: 'Los Cebras son prácticamente indestructibles: toleran 18-28°C, pH 6.0-8.0 y son inmunes a la mayoría de enfermedades comunes. Son perfectos para ciclado con peces. Grupo de 6+ en acuario alargado con espacio para nadar.',
+        careTip: 'Es una especie muy adaptable (18-26°C, pH 6.5-7.5), pero como todo teleósteo es sensible al amoniaco y a los nitritos; introdúcelo únicamente en acuarios previamente ciclados. Mantén un grupo mínimo de 6 a 8 ejemplares en un tanque alargado con tapa y buen espacio longitudinal de nado.',
         habitatDetail: 'Originario de arroyos y arrozales del subcontinente indio (India, Bangladesh, Nepal). Agua moderada (GH 5-15), pH 6.5-7.5, temperatura 18-26°C. Muy adaptable – uno de los peces más tolerantes del hobby.'
     },
     'cebra-glofish': {
@@ -619,8 +619,8 @@ export const fishUniqueContent: Record<string, FishUniqueData> = {
             'Las Blue Velvet pierden intensidad de color si se cruzan con otras variedades de color. Para mantener el azul intenso, NUNCA mezcles con Cherry, Yellow u otras variantes en el mismo acuario.',
             'Las hembras Blue Velvet son más intensas en color que los machos y también más grandes. Una hembra adulta mide 3cm con un azul profundo; los machos son 2cm con azul más claro.'
         ],
-        reproductionTip: 'Se reproducen fácilmente en acuarios maduros con biofilm. Las hembras cargan 20-30 huevos bajo el abdomen durante 28-30 días. Las crías nacen como miniaturas perfectas de los adultos y son independientes desde el primer día.',
-        careTip: 'Un acuario pequeño (20L+) sin peces es ideal. Cualquier pez, incluso los más pacíficos, se comerá las crías de gamba. Alimenta con spirulina, hojas de ortiga secas y biofilm natural. Evita cobre en cualquier forma – es letal para gambas.',
+        reproductionTip: 'Se reproducen en acuarios maduros con biofilm. Presentan desarrollo directo (sin fase larvaria libre): las hembras incuban los huevos bajo el abdomen y las gambitas recién nacidas emergen como crías juveniles bentónicas independientes desde el primer día.',
+        careTip: 'Un acuario específico sin peces o con abundante musgo es ideal, ya que incluso peces pequeños aparentemente pacíficos pueden depredar las crías juveniles de gamba. Alimenta con espirulina, hojas botánicas y biofilm natural. Evita medicamentos o alguicidas con cobre libre disuelto en el agua (tóxico para crustáceos), diferenciándolo de las trazas nutricionales de cobre presentes en alimentos específicos para su hemocianina.',
         habitatDetail: 'Agua moderada a dura (GH 6-15), pH 6.5-8.0, temperatura 20-26°C. Muy adaptable. Un nano acuario plantado con musgo de Java y hojas de Catappa es el setup perfecto.'
     },
     'cherry': {
@@ -631,7 +631,7 @@ export const fishUniqueContent: Record<string, FishUniqueData> = {
             'Las Cherry son los mejores limpiadores de algas microscópicas del acuario. Un equipo de 20+ Cherry mantiene las hojas de plantas impecables, comiendo la bio-película de algas que otros limpiadores no tocan.'
         ],
         reproductionTip: 'Las Cherry se reproducen constantemente si tienen agua estable, biofilm y escondites (musgo). No necesitan intervención alguna. Para maximizar la supervivencia de crías, usa un filtro de esponja (los filtros de cascada aspiran las crías diminutas).',
-        careTip: 'Las Cherry son extremadamente sensibles al cobre. Muchos acondicionadores de agua, fertilizantes y medicamentos contienen cobre. Lee SIEMPRE las etiquetas. El cobre es letal incluso en cantidades microscópicas.',
+        careTip: 'Las Neocaridina son muy sensibles a la exposición tóxica al cobre libre disuelto en la columna de agua (frecuente en medicamentos antiparasitarios para peces o alguicidas). Revisa siempre las etiquetas de tratamientos químicos; esta toxicidad en el agua debe distinguirse del cobre como oligoelemento nutricional en trazas que los crustáceos requieren en su dieta para sintetizar hemocianina.',
         habitatDetail: 'Taiwán, arroyos con vegetación. Agua 20-26°C, pH 6.5-8.0, GH 6-15. Muy adaptable. El setup ideal es un nano plantado con musgo, hojas de Catappa y alimentación de biofilm. Sin peces depredadores.'
     },
     'gamba-red-fire': {
@@ -678,7 +678,7 @@ export const fishUniqueContent: Record<string, FishUniqueData> = {
         careTip: 'Mismos cuidados que la Kuhli rayada: arena fina, escondites abundantes, alimentación nocturna. Por ser menos tímida, es la mejor opción para quien quiere ver actividad de lochas con mayor frecuencia.',
         habitatDetail: 'Habita en los mismos biotopes que P. kuhlii pero parece más tolerante a condiciones variables. Agua blanda a moderada (GH 2-10), pH 6.0-7.5, temperatura 24-28°C. Arena fina con hojas y escondites.'
     },
-    'kill-payaso': {
+    'killi-payaso': {
         hook: 'El Killifish Payaso (Epiplatys annulatus) es una joya de color diminuta: con solo 3-4cm, su cuerpo presenta franjas horizontales brillantes de rojo, azul y amarillo sobre fondo marrón dorado. Su cola en forma de llama roja es espectacular. Es uno de los killis más populares para nano-acuarios.',
         curiosities: [
             'Los Killis son famosos por producir huevos que pueden sobrevivir meses fuera del agua. El Payaso, siendo un killi "no anual", no tiene esta característica extrema, pero sus huevos son resistentes y eclosionan en 10-14 días.',
