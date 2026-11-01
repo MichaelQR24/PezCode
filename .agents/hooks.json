@@ -1,0 +1,24 @@
+{
+  "pezcode-guard": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p = require('fs').existsSync('scripts/hook-post-tool.js') ? 'scripts/hook-post-tool.js' : '../scripts/hook-post-tool.js'; require(require('path').resolve(p));\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node -e \"const p = require('fs').existsSync('scripts/hook-stop.js') ? 'scripts/hook-stop.js' : '../scripts/hook-stop.js'; require(require('path').resolve(p));\"",
+        "timeout": 15
+      }
+    ]
+  }
+}

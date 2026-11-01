@@ -116,7 +116,7 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
           </Link>
 
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
-            <div className="w-full lg:w-1/2 relative mb-4 lg:mb-0">
+            <div className="w-full lg:w-1/2 lg:flex-1 min-w-0 relative mb-4 lg:mb-0">
               <div className="relative w-full aspect-4/3 sm:aspect-16/10 lg:aspect-4/3 lg:h-[420px] rounded-3xl sm:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/60 bg-gradient-to-br from-slate-900/10 via-blue-950/20 to-slate-900/30">
                 {fish.image ? (
                   <>
@@ -157,7 +157,7 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
               </div>
             </div>
 
-            <div className="w-full lg:w-1/2 space-y-4 sm:space-y-5">
+            <div className="w-full lg:w-1/2 lg:flex-1 min-w-0 space-y-4 sm:space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">
                 <span>{v2.heroBadge}</span>
               </div>

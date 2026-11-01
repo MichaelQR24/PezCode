@@ -53,8 +53,8 @@ export default function HomePage() {
           </div>
 
           {/* Depth Clouds */}
-          <div className="absolute top-1/4 -left-20 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[140px] animate-float opacity-30"></div>
-          <div className="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px] animate-float-slow opacity-20"></div>
+          <div className="absolute top-1/4 -left-20 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[140px] animate-float opacity-30 pointer-events-none"></div>
+          <div className="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px] animate-float-slow opacity-20 pointer-events-none"></div>
 
           {/* Vignette */}
           <div className="absolute inset-0 bg-radial-[circle_at_center,transparent_0%,rgba(2,6,23,0.8)_100%]"></div>
@@ -146,8 +146,8 @@ export default function HomePage() {
         {/* --- SECCIÓN DE CONFIANZA --- */}
         <div className="glass rounded-[4rem] p-12 md:p-24 mb-32 border-white/60 relative overflow-hidden text-center shadow-2xl">
           {/* Background sparkle for depth */}
-          <div className="absolute -top-20 -left-20 w-80 h-80 bg-blue-500/10 rounded-full blur-[120px] animate-pulse"></div>
-          <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+          <div className="absolute -top-20 -left-20 w-80 h-80 bg-blue-500/10 rounded-full blur-[120px] animate-pulse pointer-events-none"></div>
+          <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-[120px] animate-pulse-slow pointer-events-none"></div>
 
           <div className="relative z-10 mb-20">
             <h2 className="text-5xl md:text-7xl font-black mb-8 tracking-tighter leading-none">

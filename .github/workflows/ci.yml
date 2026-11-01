@@ -1,4 +1,4 @@
-name: Integración Continua (CI)
+name: Integración Continua (CI) — PezCode
 
 on:
   push:
@@ -6,10 +6,14 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
-  build-and-test:
-    name: Construcción y Pruebas
+  quality-gate:
+    name: Quality Gate & E2E Testing
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: 📥 Clonar el repositorio
@@ -18,20 +22,48 @@ jobs:
       - name: ⚙️ Configurar Entorno Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '26' # Versión estable y recomendada
-          cache: 'npm'       # Acelera las instalaciones futuras
+          node-version: '22' # Node.js 22 LTS (Coherencia con Cloudflare Pages)
+          cache: 'npm'
 
       - name: 📦 Instalar Dependencias
-        run: npm ci # Instalación limpia y exacta según package-lock.json
+        run: npm ci
 
-      - name: 🔍 Verificar Código (ESLint)
+      - name: 🔍 Verificación Estricta TypeScript
+        run: npx --no-install tsc --noEmit --pretty false
+
+      - name: 🧹 Linting (ESLint)
         run: npm run lint
 
-      - name: 🧪 Ejecutar Pruebas (Vitest)
-        run: npm run test
+      - name: 🧪 Pruebas Unitarias y de Hidratación (Vitest)
+        run: npm run test -- --run
 
-      - name: 🏗️ Construir Proyecto (Next.js Export)
+      - name: 🏗️ Construcción Estática (Next.js Export)
         run: npm run build
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+
+      - name: 🎭 Instalar Chromium para Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: 🌐 Pruebas de Navegador y Responsividad (Playwright E2E)
+        run: npm run test:e2e
+
+      - name: 🧬 Auditoría Científica y Taxonómica
+        run: npm run audit:scientific
+
+      - name: 🔎 Auditoría SEO, JSON-LD y Sitemaps
+        run: npm run audit:seo
+
+      - name: 🛡️ Auditoría de Seguridad y Secretos
+        run: npm run audit:security
+
+      - name: 📤 Subir Artefactos en Caso de Fallo
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: qa-failure-reports
+          path: |
+            .qa/
+            playwright-report/
+          retention-days: 14
