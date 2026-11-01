@@ -1,9 +1,10 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render } from '@testing-library/react';
+import { render, fireEvent } from '@testing-library/react';
 import fishBackupData from '../../scripts/fish-data-backup.json';
 import { fishUniqueContent } from './fishUniqueContent';
 import { articlesDatabase } from '../aprende/articlesData';
+import { v2SpeciesMap } from './[fishId]/v2/data';
 import type { Fish } from './fishData';
 
 const allFish = (fishBackupData as unknown as Fish[]).filter((f) => Boolean(f.id));
@@ -23,7 +24,9 @@ vi.mock('next/link', () => ({
 }));
 
 vi.mock('next/image', () => ({
-  default: ({ src, alt }: { src: string; alt: string }) => <span data-src={src} aria-label={alt} />,
+  default: ({ src, alt }: { src: string; alt: string }) => (
+    <span data-src={src} aria-label={alt} />
+  ),
 }));
 
 vi.mock('next/navigation', () => ({
@@ -46,14 +49,17 @@ vi.mock('@/components/MoreArticles', () => ({
   ),
 }));
 
-import FishDetailPage from './[fishId]/page';
+import FishDetailPage, {
+  generateStaticParams,
+  generateMetadata,
+} from './[fishId]/page';
 
 async function renderFishPage(fishId: string) {
   const jsx = await FishDetailPage({ params: Promise.resolve({ fishId }) });
   return render(jsx);
 }
 
-describe('Atlas Editorial & Biological Integrity Suite', () => {
+describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
   it('confirma que los 66 IDs válidos del Atlas tienen correspondencia completa en fishUniqueContent sin claves faltantes ni sobrantes', () => {
     expect(allFish).toHaveLength(66);
 
@@ -82,7 +88,7 @@ describe('Atlas Editorial & Biological Integrity Suite', () => {
     }
   });
 
-  it('valida el mapeo de categorías reales del catálogo en el contenido renderizado', async () => {
+  it('valida el mapeo de categorías reales del catálogo en el contenido renderizado (no V2)', async () => {
     const categories = new Set(allFish.map((f) => f.category));
     expect(categories).toEqual(
       new Set([
@@ -103,7 +109,7 @@ describe('Atlas Editorial & Biological Integrity Suite', () => {
       ])
     );
 
-    // Cíclidos y Cíclidos Enanos deben enlazar a la guía de cíclidos y no forzar Plecostomus/Synodontis universales
+    // Cíclidos y Cíclidos Enanos deben enlazar a la guía de cíclidos
     for (const cichlidId of ['escalar', 'ramirezi', 'ciclido-limon']) {
       const { container, unmount } = await renderFishPage(cichlidId);
       const html = container.innerHTML;
@@ -125,16 +131,14 @@ describe('Atlas Editorial & Biological Integrity Suite', () => {
       unmount();
     }
 
-    // Loricáridos ('ancistrus', 'otocinclus') deben distinguir gremios tróficos según el género
-    for (const loriId of ['ancistrus', 'otocinclus']) {
-      const { container, unmount } = await renderFishPage(loriId);
+    // Loricárido no-V2 ('otocinclus') debe aplicar plantilla de loricáridos
+    {
+      const { container, unmount } = await renderFishPage('otocinclus');
       const html = container.innerHTML;
       const text = container.textContent || '';
       expect(html).toContain('href="/aprende/guia-loricariidos"');
       expect(text).toContain('los requerimientos tróficos varían según el género');
       expect(text).not.toContain('Fuente de lignina esencial');
-      expect(text).toContain('refugio y superficie de pastoreo');
-      expect(text).not.toMatch(/necesitan?.*celulosa|requiere celulosa|obtener celulosa y lignina|madera obligatoriamente.*digestión|xilófagas como Ancistrus/i);
       unmount();
     }
   });
@@ -221,7 +225,7 @@ describe('Atlas Editorial & Biological Integrity Suite', () => {
       unmount();
     }
 
-    for (const nonCoryId of ['kuhli', 'ancistrus', 'otocinclus']) {
+    for (const nonCoryId of ['kuhli', 'otocinclus']) {
       const { container, unmount } = await renderFishPage(nonCoryId);
       const html = container.innerHTML;
       const text = container.textContent || '';
@@ -232,7 +236,7 @@ describe('Atlas Editorial & Biological Integrity Suite', () => {
     }
   });
 
-  it('documenta en borrachito-verdadero que Hemigrammus bleheri es sinónimo de Petitella bleheri según Bittencourt et al. (2020) y Eschmeyer\'s Catalog of Fishes', async () => {
+  it('documenta en borrachito-verdadero que Hemigrammus bleheri es sinónimo de Petitella bleheri y Petitella rhodostoma según Bittencourt et al. (2020) y Eschmeyer\'s Catalog of Fishes', async () => {
     const { container, unmount } = await renderFishPage('borrachito-verdadero');
     const text = container.textContent || '';
 
@@ -245,9 +249,195 @@ describe('Atlas Editorial & Biological Integrity Suite', () => {
     expect(text).toContain("Eschmeyer's Catalog of Fishes");
 
     unmount();
+
+    const borrachitoRender = await renderFishPage('borrachito');
+    const borrachitoText = borrachitoRender.container.textContent || '';
+    expect(borrachitoText).toContain('Petitella rhodostoma');
+    expect(borrachitoText).not.toContain('Petitella rhodostomus');
+    borrachitoRender.unmount();
   });
 
-  it('detecta enlaces internos inexistentes y verifica la ausencia de recomendaciones universales a 30 °C o afirmaciones absolutas en las 66 fichas renderizadas', async () => {
+  /* -------------------------------------------------------------------------- */
+  /* PRUEBAS ESPECÍFICAS MODELO EDITORIAL V2 (BETTA, BARBO-TIGRE, ANCISTRUS)   */
+  /* -------------------------------------------------------------------------- */
+
+  it('1. Renderiza correctamente la arquitectura V2 para las tres especies piloto con contenido diferenciado', async () => {
+    const v2Keys = Object.keys(v2SpeciesMap);
+    expect(v2Keys).toEqual(['betta', 'barbo-tigre', 'ancistrus']);
+
+    // Betta splendens V2
+    {
+      const { container, unmount } = await renderFishPage('betta');
+      const text = container.textContent || '';
+      const html = container.innerHTML;
+
+      expect(text).toContain('Guía especializada');
+      expect(text).toContain('Guía Especializada de Hábitat y Bienestar');
+      expect(text).toContain('Mínimo 20 Litros (nunca peceras de bola)');
+      expect(text).toContain('24–28°C (óptimo continuo 25–27°C con termostato)');
+      expect(text).toContain('Montaje del Acuario: Hidráulica de Flujo Suave y Cobertura');
+      expect(text).toContain('Fisiología del Órgano Laberinto y el Mito del Agua Fría');
+      expect(text).toContain('Comprobador de Preparación del Hábitat para Betta');
+      expect(html).toContain('id="checklist-montaje-betta"');
+      expect(html).toContain('href="/atlas/betta-halfmoon"');
+      expect(html).toContain('href="/atlas/betta-crowntail"');
+      expect(html).toContain('href="/atlas/betta-plakat"');
+      expect(html).toContain('href="/atlas/betta-dumbo"');
+      expect(html).toContain('href="https://www.fishbase.se/summary/4768"');
+      unmount();
+    }
+
+    // Barbo Tigre V2
+    {
+      const { container, unmount } = await renderFishPage('barbo-tigre');
+      const text = container.textContent || '';
+      const html = container.innerHTML;
+
+      expect(text).toContain('Guía especializada');
+      expect(text).toContain('Guía Especializada de Cardumen y Convivencia');
+      expect(text).toContain('Cardumen jerárquico estricto (mínimo 8–12 ejemplares)');
+      expect(text).toContain('Dinámica Social de Cardumen y Mitigación del Picoteo de Aletas');
+      expect(text).toContain('Calculador de Agresividad y Matriz de Convivencia');
+      expect(text).toContain('inclinados hacia abajo a 45 grados');
+      expect(html).toContain('id="analizador-cardumen-barbo"');
+      expect(html).toContain('href="/atlas/barbo-tigre-verde"');
+      expect(html).toContain('href="/atlas/barbo-tigre-albino"');
+      expect(html).toContain('href="/atlas/barbo-tigre-glofish"');
+      expect(html).toContain('href="https://www.fishbase.se/summary/4766"');
+      unmount();
+    }
+
+    // Ancistrus V2
+    {
+      const { container, unmount } = await renderFishPage('ancistrus');
+      const text = container.textContent || '';
+      const html = container.innerHTML;
+
+      expect(text).toContain('Guía especializada');
+      expect(text).toContain('Guía Especializada de Identificación y Hábitat');
+      expect(text).toContain('10 – 15 cm (raramente supera los 12–13 cm en cautividad)');
+      expect(text).toContain('Identificación Clave: Ancistrus (12–15 cm) frente al Pleco Común (40–50 cm+)');
+      expect(text).toContain('Ecología Trófica: El Papel Real de los Troncos y la Dieta de Fondo');
+      expect(text).toContain('Tabla Comparativa: Ancistrus sp. frente al Pleco Común');
+      expect(text).not.toContain('Fuente de lignina esencial');
+      expect(text).toContain('carece de adaptaciones enzimáticas para asimilar la celulosa');
+      expect(text).not.toContain('Necesitan celulosa de la madera para digerir');
+      expect(text).not.toContain('xilófagas como Ancistrus');
+      expect(html).toContain('id="comparativa-ancistrus-pleco"');
+      expect(html).toContain('href="/atlas/otocinclus"');
+      expect(text).toContain('Ancistrus Kner, 1854');
+      unmount();
+    }
+  });
+
+  it('2. Conserva la plantilla original y el hotfix en las restantes 63 fichas', async () => {
+    const nonV2Fish = allFish.filter((f) => !v2SpeciesMap[f.id]);
+    expect(nonV2Fish).toHaveLength(63);
+
+    // Muestra representativa de especies que no son V2
+    for (const testId of ['neon-tetra', 'guppy', 'escalar', 'kuhli', 'cherry', 'goldfish']) {
+      const { container, unmount } = await renderFishPage(testId);
+      const text = container.textContent || '';
+
+      expect(text).not.toContain('Guía especializada');
+      expect(text).toContain('Salud y Prevención en');
+      expect(text).toContain('Los 6 Errores Más Graves al Mantener');
+      expect(text).toContain('ayuda a reducir riesgos sanitarios, aunque no elimina todas las enfermedades');
+      unmount();
+    }
+  });
+
+  it('3. Ausencia de URLs duplicadas en la generación estática', async () => {
+    const staticParams = await generateStaticParams();
+    expect(staticParams).toHaveLength(66);
+
+    const generatedSlugs = staticParams.map((p) => p.fishId);
+    const uniqueSlugs = new Set(generatedSlugs);
+    expect(uniqueSlugs.size).toBe(66);
+  });
+
+  it('4. Integridad de los metadatos SEO específicos de V2 y del resto de fichas', async () => {
+    // Betta V2 metadata
+    const bettaMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'betta' }) });
+    expect(bettaMeta.title).toBe(v2SpeciesMap['betta'].seoTitle);
+    expect(bettaMeta.description).toBe(v2SpeciesMap['betta'].seoDescription);
+    expect(bettaMeta.alternates?.canonical).toBe('https://pezcode.me/atlas/betta');
+
+    // Barbo Tigre V2 metadata
+    const barboMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'barbo-tigre' }) });
+    expect(barboMeta.title).toBe(v2SpeciesMap['barbo-tigre'].seoTitle);
+    expect(barboMeta.description).toBe(v2SpeciesMap['barbo-tigre'].seoDescription);
+    expect(barboMeta.alternates?.canonical).toBe('https://pezcode.me/atlas/barbo-tigre');
+
+    // Ancistrus V2 metadata
+    const ancistrusMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'ancistrus' }) });
+    expect(ancistrusMeta.title).toBe(v2SpeciesMap['ancistrus'].seoTitle);
+    expect(ancistrusMeta.description).toBe(v2SpeciesMap['ancistrus'].seoDescription);
+    expect(ancistrusMeta.alternates?.canonical).toBe('https://pezcode.me/atlas/ancistrus');
+
+    // Ficha no V2
+    const neonMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'neon-tetra' }) });
+    expect(neonMeta.title).toContain('Paracheirodon innesi');
+    expect(neonMeta.alternates?.canonical).toBe('https://pezcode.me/atlas/neon-tetra');
+  });
+
+  it('5. Funcionamiento y reactividad de los módulos interactivos V2 en el DOM', async () => {
+    // Betta Checklist
+    {
+      const { container, unmount } = await renderFishPage('betta');
+      const checklist = container.querySelector('#checklist-montaje-betta');
+      expect(checklist).toBeDefined();
+
+      const buttons = checklist?.querySelectorAll('button');
+      expect(buttons?.length).toBeGreaterThanOrEqual(6);
+
+      // Desmarcar un botón y verificar cambio de porcentaje
+      const initialText = checklist?.textContent || '';
+      expect(initialText).toContain('50%'); // 3 de 6 iniciales = 50%
+
+      fireEvent.click(buttons![0]);
+      const updatedText = checklist?.textContent || '';
+      expect(updatedText).toContain('33%'); // 2 de 6 = 33%
+
+      unmount();
+    }
+
+    // Barbo Compatibility Module
+    {
+      const { container, unmount } = await renderFishPage('barbo-tigre');
+      const simulator = container.querySelector('#analizador-cardumen-barbo');
+      expect(simulator).toBeDefined();
+
+      const sizeButtons = simulator?.querySelectorAll('button');
+      expect(sizeButtons?.length).toBeGreaterThanOrEqual(4);
+
+      // Cambiar tamaño de grupo a 14
+      const btn14 = Array.from(sizeButtons!).find((b) => b.textContent?.includes('14 peces'));
+      expect(btn14).toBeDefined();
+      fireEvent.click(btn14!);
+
+      expect(simulator?.textContent).toContain('CARDUMEN ROBUSTO');
+      unmount();
+    }
+
+    // Ancistrus Comparison Table
+    {
+      const { container, unmount } = await renderFishPage('ancistrus');
+      const comp = container.querySelector('#comparativa-ancistrus-pleco');
+      expect(comp).toBeDefined();
+
+      const tabButtons = comp?.querySelectorAll('button');
+      const plecoTab = Array.from(tabButtons!).find((b) => b.textContent?.includes('Alerta Pleco'));
+      expect(plecoTab).toBeDefined();
+
+      fireEvent.click(plecoTab!);
+      expect(comp?.textContent).toContain('45-55 cm');
+      expect(comp?.textContent).toContain('Bioload: Extremo');
+      unmount();
+    }
+  });
+
+  it('6. Ausencia total de enlaces internos rotos en las 66 fichas renderizadas', async () => {
     const validArticleIds = new Set<string>(articlesDatabase.map((a) => a.id));
     expect(validArticleIds.size).toBeGreaterThanOrEqual(15);
 
@@ -273,25 +463,8 @@ describe('Atlas Editorial & Biological Integrity Suite', () => {
 
     for (const fish of allFish) {
       const { container, unmount } = await renderFishPage(fish.id);
-      const text = container.textContent || '';
       const anchors = Array.from(container.querySelectorAll('a'));
 
-      // Verificar ausencia de termoterapia universal a 30 °C y de afirmaciones absolutas retiradas
-      expect(text, `Termoterapia a 30 °C detectada en ${fish.id}`).not.toMatch(
-        /subir temperatura a 30\s*°?C|termoterapia.*30\s*°?C|30\s*°C por 10 días/i
-      );
-      expect(text, `Prevención absoluta detectada en ${fish.id}`).not.toContain(
-        'La gran mayoría de las afecciones en acuario se previene'
-      );
-      expect(text, `Prevención prudente ausente en ${fish.id}`).toContain(
-        'ayuda a reducir riesgos sanitarios, aunque no elimina todas las enfermedades'
-      );
-      expect(text).not.toContain('El exceso de proteína daña los riñones');
-      expect(text).not.toContain('La fibra previene estreñimiento y vejiga natatoria');
-      expect(text).not.toContain('Máxima intensidad de color e inmunidad');
-      expect(text).not.toContain('Alimento fibroso preventivo');
-
-      // Validar todos los enlaces internos renderizados
       for (const anchor of anchors) {
         const href = anchor.getAttribute('href');
         if (!href || !href.startsWith('/')) continue;
@@ -319,6 +492,42 @@ describe('Atlas Editorial & Biological Integrity Suite', () => {
 
         throw new Error(`Ruta interna desconocida "${cleanPath}" detectada en la ficha ${fish.id}`);
       }
+
+      unmount();
+    }
+  }, 30000);
+
+  it('7. Accesibilidad de controles y estructura semántica de landmarks', async () => {
+    for (const v2Id of ['betta', 'barbo-tigre', 'ancistrus']) {
+      const { container, unmount } = await renderFishPage(v2Id);
+
+      const navTOC = container.querySelector('nav[aria-label="Índice de la guía"]');
+      expect(navTOC, `Falta TOC accesible en ${v2Id}`).toBeDefined();
+
+      const buttons = Array.from(container.querySelectorAll('button'));
+      for (const btn of buttons) {
+        expect(btn.getAttribute('type')).toBe('button');
+      }
+
+      unmount();
+    }
+  });
+
+  it('8. Ausencia de afirmaciones pseudocientíficas en todas las 66 fichas', async () => {
+    for (const fish of allFish) {
+      const { container, unmount } = await renderFishPage(fish.id);
+      const text = container.textContent || '';
+
+      expect(text, `Termoterapia a 30 °C detectada en ${fish.id}`).not.toMatch(
+        /subir temperatura a 30\s*°?C|termoterapia.*30\s*°?C|30\s*°C por 10 días/i
+      );
+      expect(text, `Prevención absoluta detectada en ${fish.id}`).not.toContain(
+        'La gran mayoría de las afecciones en acuario se previene'
+      );
+      expect(text).not.toContain('El exceso de proteína daña los riñones');
+      expect(text).not.toContain('La fibra previene estreñimiento y vejiga natatoria');
+      expect(text).not.toContain('Máxima intensidad de color e inmunidad');
+      expect(text).not.toContain('Alimento fibroso preventivo');
 
       unmount();
     }

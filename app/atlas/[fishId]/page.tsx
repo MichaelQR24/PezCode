@@ -1,5 +1,7 @@
 import { getAllFish, getFishById } from '@/lib/fishService';
 import { fishUniqueContent } from '../fishUniqueContent';
+import { v2SpeciesMap } from './v2/data';
+import { FishDetailV2 } from './v2/components/FishDetailV2';
 import {
   Thermometer,
   Droplet,
@@ -43,6 +45,30 @@ export async function generateMetadata({ params }: { params: Promise<{ fishId: s
 
   if (!rawFish) {
     notFound();
+  }
+
+  const v2Data = v2SpeciesMap[fishId];
+  if (v2Data) {
+    return {
+      title: v2Data.seoTitle,
+      description: v2Data.seoDescription,
+      keywords: [rawFish.title, rawFish.scientific, 'cuidados de peces', 'acuariofilia', rawFish.category, 'ficha técnica peces', 'pezcode'],
+      alternates: {
+        canonical: `https://pezcode.me/atlas/${rawFish.id}`,
+      },
+      openGraph: {
+        title: `${rawFish.title} - Guía Especializada de Cuidados`,
+        description: v2Data.seoDescription,
+        images: [
+          {
+            url: rawFish.image || "https://pezcode.me/pezcode_banner.png",
+            width: 1200,
+            height: 630,
+            alt: `Pez ${rawFish.title}`,
+          },
+        ],
+      },
+    };
   }
 
   const fish = rawFish.id === 'ancistrus'
@@ -113,6 +139,11 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
     }
     : rawFish;
 
+  const v2Data = v2SpeciesMap[fishId];
+  if (v2Data) {
+    return <FishDetailV2 fish={fish} v2={v2Data} />;
+  }
+
   const isInvertebrate = fish.category === 'Invertebrados';
   const isCorydoras = fish.id === 'cory' || fish.id.startsWith('corydoras-') || fish.scientific.toLowerCase().includes('corydoras');
   const isColdWater = fish.category === 'Agua Fría' || fish.category === 'Goldfish';
@@ -123,17 +154,17 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
   // Schema de Datos Estructurados (JSON-LD)
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "BiologicalEntity",
-    "name": fish.title,
-    "scientificName": fish.scientific,
+    "@type": "WebPage",
+    "name": `${fish.title} - Ficha Técnica y Cuidados`,
     "description": fish.longDescription,
-    "image": fish.image || "https://pezcode.me/pezcode_banner.png",
-    "origin": fish.origin,
-    "diet": fish.feeding,
-    "waterParameters": {
-      "ph": fish.params.ph,
-      "temperature": fish.params.temp,
-      "hardness": fish.params.gh
+    "url": `https://pezcode.me/atlas/${fish.id}`,
+    "about": {
+      "@type": "Taxon",
+      "name": fish.scientific,
+      "alternateName": fish.title,
+      "description": fish.longDescription,
+      "image": fish.image || "https://pezcode.me/pezcode_banner.png",
+      ...(fish.citation?.link ? { "sameAs": fish.citation.link } : {})
     }
   };
 
