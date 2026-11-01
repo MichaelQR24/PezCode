@@ -1,10 +1,12 @@
 /**
  * Antigravity PostToolUse Hook Handler
  * Reads protojson payload from stdin, performs lightweight proportional checks,
- * and responds with valid {} on stdout according to the Antigravity hook contract.
+ * tracks touched files for delivery validation, and responds with valid {} on stdout.
  */
 const fs = require('fs');
 const path = require('path');
+const { execSync } = require('child_process');
+const { recordTouchedFile } = require('./quality-gate-validator');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 
@@ -19,12 +21,12 @@ process.stdin.on('end', () => {
   try {
     const payload = inputData.trim() ? JSON.parse(inputData) : {};
     const toolCall = payload.toolCall || {};
-    const toolName = toolCall.name || '';
     const args = toolCall.args || {};
     const targetPath = args.Path || args.path || '';
 
     // Proportional check: Only inspect if modifying source files or configuration
     if (targetPath) {
+      recordTouchedFile(targetPath);
       const relPath = path.relative(ROOT_DIR, targetPath).replace(/\\/g, '/');
 
       // 1. Immediate Secret Leak Guard
@@ -46,6 +48,27 @@ process.stdin.on('end', () => {
           // ignore read error
         }
       }
+    }
+
+    // 3. Capture real working tree modifications made via terminal (run_command) or other tools
+    try {
+      const statusOut = execSync('git status --porcelain', {
+        cwd: ROOT_DIR,
+        encoding: 'utf8',
+        stdio: ['pipe', 'pipe', 'ignore'],
+      });
+      if (statusOut) {
+        statusOut.split(/\r?\n/).forEach(line => {
+          if (!line.trim()) return;
+          const filePart = line.slice(3).trim();
+          const actualFile = filePart.includes(' -> ') ? filePart.split(' -> ')[1] : filePart;
+          if (actualFile && !actualFile.startsWith('.qa/')) {
+            recordTouchedFile(actualFile);
+          }
+        });
+      }
+    } catch {
+      // ignore
     }
   } catch (err) {
     // Non-blocking fallback

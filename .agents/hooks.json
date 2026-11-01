@@ -3,7 +3,7 @@
     "enabled": true,
     "PostToolUse": [
       {
-        "matcher": "edit_file|write_file",
+        "matcher": "*",
         "hooks": [
           {
             "type": "command",

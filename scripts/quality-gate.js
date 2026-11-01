@@ -118,6 +118,7 @@ const reportData = {
   timestamp: new Date().toISOString(),
   mode,
   status: overallSuccess ? 'PASSED' : 'FAILED',
+  technicalStatus: overallSuccess ? 'PASSED' : 'FAILED',
   driftDetected,
   totalDurationMs,
   codeState: finalCodeState,

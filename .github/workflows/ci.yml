@@ -2,7 +2,10 @@ name: Integración Continua (CI) — PezCode
 
 on:
   push:
-    branches: [ main, feat/engineering-os ]
+    branches:
+      - main
+      - 'feat/**'
+      - 'fix/**'
   pull_request:
     branches: [ main ]
 
