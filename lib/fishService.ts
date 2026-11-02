@@ -1,5 +1,8 @@
 import { supabase } from './supabase';
 import { Fish } from '@/app/atlas/fishData';
+import fishBackupData from '@/scripts/fish-data-backup.json';
+
+const fallbackFishList: Fish[] = (fishBackupData as unknown as Fish[]).filter((f) => Boolean(f && f.id && f.id.trim()));
 
 export async function getAllFish(): Promise<Fish[]> {
     const { data, error } = await supabase
@@ -7,9 +10,11 @@ export async function getAllFish(): Promise<Fish[]> {
         .select('*')
         .order('title', { ascending: true });
 
-    if (error) {
-        console.error('Error fetching all fish:', error);
-        return [];
+    if (error || !data || data.length === 0) {
+        if (error) {
+            console.error('Error fetching all fish:', error);
+        }
+        return fallbackFishList;
     }
 
     return (data as DbFish[]).map(mapDbToFish);
@@ -22,9 +27,11 @@ export async function getFishByCategory(category: string): Promise<Fish[]> {
         .eq('category', category)
         .order('title', { ascending: true });
 
-    if (error) {
-        console.error(`Error fetching fish by category ${category}:`, error);
-        return [];
+    if (error || !data || data.length === 0) {
+        if (error) {
+            console.error(`Error fetching fish by category ${category}:`, error);
+        }
+        return fallbackFishList.filter(f => f.category === category);
     }
 
     return (data as DbFish[]).map(mapDbToFish);
@@ -37,9 +44,11 @@ export async function getFishById(id: string): Promise<Fish | null> {
         .eq('id', id)
         .single();
 
-    if (error) {
-        console.error(`Error fetching fish with id ${id}:`, error);
-        return null;
+    if (error || !data) {
+        if (error) {
+            console.error(`Error fetching fish with id ${id}:`, error);
+        }
+        return fallbackFishList.find(f => f.id === id) || null;
     }
 
     return mapDbToFish(data);
@@ -50,9 +59,12 @@ export async function getFishCategories(): Promise<string[]> {
         .from('fish')
         .select('category');
 
-    if (error) {
-        console.error('Error fetching categories:', error);
-        return [];
+    if (error || !data || data.length === 0) {
+        if (error) {
+            console.error('Error fetching categories:', error);
+        }
+        const categories = fallbackFishList.map(f => f.category);
+        return Array.from(new Set(categories)).sort();
     }
 
     const categories = data.map(f => f.category);

@@ -361,7 +361,7 @@ test.describe('Componentes Interactivos V2', () => {
     });
   });
 
-  test('Hero Home: Invitación destacada al Atlas con 66 especies y navegación funcional a /atlas', async ({ page, isMobile }) => {
+  test('Hero Home: Botón «Explorar Atlas completo» visible sin scroll en primera pantalla y correspondencia con /atlas', async ({ page, isMobile }, testInfo) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await acceptCookiesIfVisible(page, isMobile);
 
@@ -374,14 +374,53 @@ test.describe('Componentes Interactivos V2', () => {
     const atlasCta = page.locator('a[href="/atlas"]:has-text("Explorar Atlas completo")');
     await expect(atlasCta).toBeVisible();
 
+    // 1. Verificación sin scroll inicial: el botón DEBE estar en el viewport visible
+    await expect(atlasCta).toBeInViewport();
+
+    // 2. Medición geométrica real en el DOM del navegador
+    const geo = await atlasCta.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      return {
+        top: Math.round(rect.top),
+        bottom: Math.round(rect.bottom),
+        height: Math.round(rect.height),
+        viewportHeight: window.innerHeight,
+        viewportWidth: window.innerWidth,
+        scrollY: window.scrollY,
+      };
+    });
+
+    expect(geo.scrollY, 'La verificación debe ocurrir en la posición inicial (scrollY === 0)').toBe(0);
+    expect(geo.top, 'El botón debe ubicarse debajo de la cabecera fija').toBeGreaterThan(0);
+    expect(
+      geo.bottom,
+      `El botón (bottom: ${geo.bottom}px) debe estar completamente dentro de la primera pantalla (${geo.viewportHeight}px) sin desplazamiento`
+    ).toBeLessThanOrEqual(geo.viewportHeight);
+
+    // 3. Captura real de la primera pantalla (above the fold) para evidencia
+    const screenshotName = `hero-${testInfo.project.name.toLowerCase()}.png`;
+    await page.screenshot({
+      path: `.qa/screenshots/${screenshotName}`,
+      fullPage: false,
+    });
+
+    // 4. Correspondencia exacta de conteo entre portada y catálogo en /atlas
+    const descText = (await atlasDescription.textContent()) || '';
+    const matchCount = descText.match(/(\d+)/);
+    const homeSpeciesCount = matchCount ? parseInt(matchCount[1], 10) : 0;
+    expect(homeSpeciesCount, 'El conteo en portada debe ser 66 especies').toBe(66);
+
+    // 5. Navegación real e interacción con control
     await interactWithControl(atlasCta, isMobile);
     await page.waitForURL('**/atlas', { timeout: 15000 });
     expect(page.url()).toContain('/atlas');
     await expect(page.locator('h1')).toBeVisible();
 
-    // Comprobar presencia de tarjetas de especies
-    const fishCards = page.locator('a[href^="/atlas/"]');
-    const cardCount = await fishCards.count();
-    expect(cardCount).toBeGreaterThanOrEqual(50);
+    const fishCards = page.locator('a[href^="/atlas/"]:has-text("Analizar Especie")');
+    const atlasCardCount = await fishCards.count();
+    expect(
+      atlasCardCount,
+      `El número de tarjetas en /atlas (${atlasCardCount}) debe coincidir exactamente con el número anunciado en portada (${homeSpeciesCount})`
+    ).toBe(homeSpeciesCount);
   });
 });

@@ -38,7 +38,7 @@ export default async function HomePage() {
       {/* =========================================
           SECCIÓN 1: HERO
           ========================================= */}
-      <section className="relative w-full pt-32 pb-24 px-4 overflow-hidden min-h-[90vh] flex items-center justify-center">
+      <section className="relative w-full pt-16 sm:pt-20 md:pt-20 lg:pt-22 pb-6 sm:pb-8 md:pb-10 px-3 sm:px-4 overflow-hidden flex items-center justify-center">
         {/* Deep Ocean Liquid Background */}
         <div className="absolute inset-0 bg-[#020617] -z-10 overflow-hidden">
           {/* Base Gradient Layer */}
@@ -65,24 +65,24 @@ export default async function HomePage() {
           <div className="absolute inset-0 bg-radial-[circle_at_center,transparent_0%,rgba(2,6,23,0.8)_100%]"></div>
         </div>
 
-        <div className="relative z-10 flex flex-col items-center text-center max-w-5xl mx-auto py-12">
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl mb-10 shadow-2xl transition-transform hover:scale-105 duration-500">
-            <span className="relative flex h-2.5 w-2.5">
+        <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto py-1 sm:py-2 md:py-3">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl mb-2 sm:mb-3 md:mb-4 shadow-2xl transition-transform hover:scale-105 duration-500">
+            <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
             </span>
-            <span className="text-cyan-100/80 font-semibold text-xs md:text-sm tracking-[0.2em] uppercase">
+            <span className="text-cyan-100/80 font-semibold text-[9px] sm:text-xs md:text-sm tracking-[0.2em] uppercase">
               The Aquarium Intelligence Platform
             </span>
           </div>
 
-          <h1 className="text-7xl md:text-9xl lg:text-[11rem] font-black mb-8 tracking-tighter leading-none select-none">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-1.5 sm:mb-2 md:mb-3 tracking-tighter leading-none select-none">
             <span className="bg-clip-text text-transparent bg-linear-to-b from-white via-white to-white/40 drop-shadow-[0_20px_50px_rgba(34,211,238,0.2)]">
               Pezcode
             </span>
           </h1>
 
-          <p className="text-lg md:text-2xl text-blue-100/70 max-w-2xl mb-14 leading-relaxed font-normal tracking-tight">
+          <p className="text-xs sm:text-sm md:text-base lg:text-lg text-blue-100/70 max-w-2xl mb-2 sm:mb-3 md:mb-4 leading-snug sm:leading-relaxed font-normal tracking-tight">
             Evoluciona tu pasión. Tecnología de precisión para el cuidado de <span className="text-white font-semibold relative inline-block mx-1">
               especies exóticas
               <span className="absolute bottom-0 left-0 w-full h-[2px] bg-cyan-500/50 blur-[1px]"></span>
@@ -90,35 +90,32 @@ export default async function HomePage() {
           </p>
 
           {/* Tarjeta destacada de invitación al Atlas */}
-          <div className="w-full max-w-3xl mx-auto mb-10 p-6 sm:p-8 rounded-3xl bg-white/[0.07] border border-white/20 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] transition-all hover:border-cyan-400/40 text-center relative overflow-hidden group">
+          <div className="w-full max-w-2xl mx-auto mb-2 sm:mb-3 md:mb-4 p-3 sm:p-5 md:p-6 rounded-2xl sm:rounded-3xl bg-white/[0.07] border border-white/20 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] transition-all hover:border-cyan-400/40 text-center relative overflow-hidden group">
             <div className="absolute top-0 right-0 -mr-16 -mt-16 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-cyan-500/20 transition-all duration-700"></div>
             <div className="relative z-10 flex flex-col items-center">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-xs font-bold tracking-widest uppercase mb-4">
+              <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-0.5 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-[9px] sm:text-xs font-bold tracking-widest uppercase mb-1 sm:mb-1.5">
                 <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
                 Enciclopedia de Especies
               </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3 text-center">
+              <h2 className="text-sm sm:text-lg md:text-2xl lg:text-3xl font-extrabold text-white tracking-tight mb-1 sm:mb-1.5 text-center">
                 ¿Quieres conocer todos los peces de nuestro Atlas?
               </h2>
-              <p className="text-sm sm:text-base md:text-lg text-blue-100/80 max-w-2xl mx-auto mb-6 leading-relaxed text-center">
+              <p className="text-[11px] sm:text-xs md:text-sm text-blue-100/80 max-w-xl mx-auto mb-2 sm:mb-3 leading-normal sm:leading-relaxed text-center">
                 Explora nuestras {speciesCount} especies de peces, descubre sus características, cuidados, alimentación, parámetros del agua y compatibilidad para aprender a mantener un acuario saludable.
               </p>
-              <Link
-                href="/atlas"
-                className="group/btn relative inline-flex items-center justify-center gap-3 bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 font-black py-4 px-8 sm:px-10 rounded-2xl shadow-[0_15px_35px_-5px_rgba(34,211,238,0.4)] transition-all hover:scale-105 active:scale-95 text-base sm:text-lg"
-              >
+              <Link href="/atlas" className="group/btn relative inline-flex items-center justify-center gap-2 sm:gap-3 bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 font-black py-2 sm:py-2.5 md:py-3 px-5 sm:px-7 md:px-8 rounded-xl sm:rounded-2xl shadow-[0_12px_30px_-5px_rgba(34,211,238,0.4)] transition-all hover:scale-105 active:scale-95 text-xs sm:text-sm md:text-base">
                 <span>Explorar Atlas completo</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-950 transition-transform group-hover/btn:translate-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-950 transition-transform group-hover/btn:translate-x-1">
                   <path d="M5 12h14m-7-7 7 7-7 7" />
                 </svg>
               </Link>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 md:gap-6 w-full justify-center items-center">
             <Link
               href="/compatibilidad"
-              className="group relative flex items-center justify-center gap-3 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-bold py-3.5 px-8 rounded-2xl backdrop-blur-xl transition-all shadow-lg hover:border-cyan-400/40 text-sm sm:text-base w-full sm:w-auto"
+              className="group relative flex items-center justify-center gap-3 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-bold py-2 sm:py-3 md:py-3.5 px-5 sm:px-8 rounded-xl sm:rounded-2xl backdrop-blur-xl transition-all shadow-lg hover:border-cyan-400/40 text-xs sm:text-sm md:text-base w-full sm:w-auto"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-cyan-400"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L12 3Z" /></svg>
               <span>Laboratorio de Convivencia</span>
@@ -126,7 +123,7 @@ export default async function HomePage() {
 
             <Link
               href="/calculadoras"
-              className="group relative flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border border-white/10 font-medium py-3.5 px-8 rounded-2xl backdrop-blur-xl transition-all shadow-lg text-sm sm:text-base w-full sm:w-auto"
+              className="group relative flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border border-white/10 font-medium py-2 sm:py-3 md:py-3.5 px-5 sm:px-8 rounded-xl sm:rounded-2xl backdrop-blur-xl transition-all shadow-lg text-xs sm:text-sm md:text-base w-full sm:w-auto"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-300"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>
               <span>Calculadoras Técnicas</span>
