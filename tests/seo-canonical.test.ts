@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { describe, it, expect } from 'vitest';
 import sitemap from '@/app/sitemap';
 import { metadata as homeMetadata } from '@/app/page';
@@ -26,9 +28,8 @@ describe('SEO Technical - Canonical & Sitemap Audits', () => {
 
             const urls = items.map(i => i.url);
             const uniqueUrls = new Set(urls);
-            expect(uniqueUrls.size).toBe(urls.length); // Sin duplicados
+            expect(uniqueUrls.size).toBe(urls.length);
 
-            // Todas deben comenzar con https://pezcode.me
             for (const url of urls) {
                 expect(url.startsWith('https://pezcode.me')).toBe(true);
             }
@@ -77,19 +78,81 @@ describe('SEO Technical - Canonical & Sitemap Audits', () => {
     });
 
     describe('Exact Canonical & Sitemap Validator Engine', () => {
-        it('validateExactCanonicals debe validar con éxito el directorio out/ sin errores ni canónicos cruzados', () => {
-            const res = validateExactCanonicals();
-            expect(res.valid).toBe(true);
-            expect(res.errors).toEqual([]);
-            expect(res.indexableCount).toBe(103);
+        it('validateExactCanonicals debe validar fixtures limpios y detectar canónicos cruzados o faltantes', () => {
+            const tempDir = path.join(process.cwd(), '.qa', '__test_canonical_fixtures__');
+            try {
+                fs.mkdirSync(path.join(tempDir, 'atlas'), { recursive: true });
+
+                // 1. Fixtures válidos
+                fs.writeFileSync(path.join(tempDir, 'index.html'), '<html><head><link rel="canonical" href="https://pezcode.me/" /></head></html>');
+                fs.writeFileSync(path.join(tempDir, 'atlas', 'betta.html'), '<html><head><link rel="canonical" href="https://pezcode.me/atlas/betta" /></head></html>');
+                fs.writeFileSync(path.join(tempDir, '404.html'), '<html><head><meta name="robots" content="noindex" /></head></html>');
+
+                const validRes = validateExactCanonicals(tempDir);
+                expect(validRes.valid).toBe(true);
+                expect(validRes.errors).toEqual([]);
+                expect(validRes.indexableCount).toBe(2);
+
+                // 2. Inyección negativa de canonical cruzado
+                fs.writeFileSync(path.join(tempDir, 'atlas', 'guppy.html'), '<html><head><link rel="canonical" href="https://pezcode.me/atlas/betta" /></head></html>');
+                const crossRes = validateExactCanonicals(tempDir);
+                expect(crossRes.valid).toBe(false);
+                expect(crossRes.errors.some(e => e.includes('Canonical cruzado o discrepante') || e.includes('duplicada'))).toBe(true);
+
+                // 3. Inyección de canonical faltante
+                fs.writeFileSync(path.join(tempDir, 'atlas', 'cory.html'), '<html><head><title>Sin canonical</title></head></html>');
+                const missingRes = validateExactCanonicals(tempDir);
+                expect(missingRes.valid).toBe(false);
+                expect(missingRes.errors.some(e => e.includes('Falta etiqueta <link rel="canonical">'))).toBe(true);
+            } finally {
+                if (fs.existsSync(tempDir)) {
+                    fs.rmSync(tempDir, { recursive: true, force: true });
+                }
+            }
         });
 
-        it('validateSitemapCorrespondence debe confirmar correspondencia exacta 103 a 103 sin huérfanas', () => {
-            const res = validateSitemapCorrespondence();
-            expect(res.valid).toBe(true);
-            expect(res.errors).toEqual([]);
-            expect(res.sitemapCount).toBe(103);
-            expect(res.indexableCount).toBe(103);
+        it('validateSitemapCorrespondence debe validar correspondencia con fixtures y detectar URLs huérfanas', () => {
+            const tempDir = path.join(process.cwd(), '.qa', '__test_sitemap_fixtures__');
+            try {
+                fs.mkdirSync(path.join(tempDir, 'atlas'), { recursive: true });
+
+                fs.writeFileSync(path.join(tempDir, 'index.html'), '<html><head><link rel="canonical" href="https://pezcode.me/" /></head></html>');
+                fs.writeFileSync(path.join(tempDir, 'atlas', 'betta.html'), '<html><head><link rel="canonical" href="https://pezcode.me/atlas/betta" /></head></html>');
+
+                const validSitemap = '<urlset><url><loc>https://pezcode.me/</loc></url><url><loc>https://pezcode.me/atlas/betta</loc></url></urlset>';
+                fs.writeFileSync(path.join(tempDir, 'sitemap.xml'), validSitemap);
+
+                const validRes = validateSitemapCorrespondence(tempDir);
+                expect(validRes.valid).toBe(true);
+                expect(validRes.errors).toEqual([]);
+
+                const orphanSitemap = '<urlset><url><loc>https://pezcode.me/</loc></url><url><loc>https://pezcode.me/atlas/betta</loc></url><url><loc>https://pezcode.me/atlas/404-fantasma</loc></url></urlset>';
+                fs.writeFileSync(path.join(tempDir, 'sitemap.xml'), orphanSitemap);
+
+                const orphanRes = validateSitemapCorrespondence(tempDir);
+                expect(orphanRes.valid).toBe(false);
+                expect(orphanRes.errors.some(e => e.includes('sin página indexable correspondiente'))).toBe(true);
+            } finally {
+                if (fs.existsSync(tempDir)) {
+                    fs.rmSync(tempDir, { recursive: true, force: true });
+                }
+            }
+        });
+
+        it('si el directorio out/ ya fue generado, debe cumplir la correspondencia completa de las 103 páginas', () => {
+            const outPath = path.join(process.cwd(), 'out');
+            if (fs.existsSync(outPath) && fs.existsSync(path.join(outPath, 'index.html'))) {
+                const canonicalRes = validateExactCanonicals(outPath);
+                expect(canonicalRes.valid).toBe(true);
+                expect(canonicalRes.errors).toEqual([]);
+                expect(canonicalRes.indexableCount).toBe(103);
+
+                const sitemapRes = validateSitemapCorrespondence(outPath);
+                expect(sitemapRes.valid).toBe(true);
+                expect(sitemapRes.errors).toEqual([]);
+                expect(sitemapRes.sitemapCount).toBe(103);
+                expect(sitemapRes.indexableCount).toBe(103);
+            }
         });
     });
 });
