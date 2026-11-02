@@ -360,10 +360,116 @@ describe('Defect Injection Hydration', () => {
   }
 
   // -------------------------------------------------------------------------
+  // Ensayo 8: Inyección de Referencia Canónica Cruzada o Discrepante (audit-seo.js)
+  // -------------------------------------------------------------------------
+  console.log('\n[Ensayo 8/10] Inyección de Referencia Canónica Cruzada en out/ (audit-seo.js)...');
+  const { validateExactCanonicals, validateSitemapCorrespondence } = require('./audit-seo');
+  const crossProbe = path.join(ROOT_DIR, 'out', 'atlas', '__defect_cross_probe__.html');
+  try {
+    // Inyectar HTML en /atlas/__defect_cross_probe__ que apunte falsamente a /atlas/guppy
+    fs.writeFileSync(
+      crossProbe,
+      '<!DOCTYPE html><html><head><link rel="canonical" href="https://pezcode.me/atlas/guppy" /></head><body>Test Cross Canonical</body></html>',
+      'utf-8'
+    );
+    const auditRes = validateExactCanonicals(path.join(ROOT_DIR, 'out'));
+    const caught = !auditRes.valid && auditRes.errors.some(e => e.includes('Canonical cruzado o discrepante'));
+    console.log(`  Detector: Validador de Correspondencia Canónica Exacta (scripts/audit-seo.js)`);
+    console.log(`  Resultado de auditoría: ${auditRes.valid ? 'Inválidamente Aprobado' : 'Rechazado (Esperado)'}`);
+    console.log(`  Resultado: ${caught ? '✔ DETECTADO Y BLOQUEADO CON ÉXITO' : '✖ NO DETECTADO'}`);
+    results.push({
+      trial: 8,
+      defect: 'Canonical Cruzado entre Especies (/atlas/betta -> /atlas/guppy)',
+      tool: 'scripts/audit-seo.js (validateExactCanonicals)',
+      caught,
+      evidence: caught ? 'Detectada discrepancia: Obtenido: https://pezcode.me/atlas/guppy | Esperado: https://pezcode.me/atlas/__defect_cross_probe__' : 'No detectado',
+    });
+  } finally {
+    if (fs.existsSync(crossProbe)) {
+      fs.unlinkSync(crossProbe);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Ensayo 9: Inyección de Canonical Faltante o Duplicado (audit-seo.js)
+  // -------------------------------------------------------------------------
+  console.log('\n[Ensayo 9/10] Inyección de Etiqueta Canónica Faltante y Duplicada (audit-seo.js)...');
+  const missingProbe = path.join(ROOT_DIR, 'out', 'atlas', '__defect_missing_probe__.html');
+  try {
+    // 1. Probar canonical faltante en página indexable
+    fs.writeFileSync(missingProbe, '<!DOCTYPE html><html><head><title>Sin Canonical</title></head><body>Probe</body></html>', 'utf-8');
+    const missingRes = validateExactCanonicals(path.join(ROOT_DIR, 'out'));
+    const caughtMissing = !missingRes.valid && missingRes.errors.some(e => e.includes('Falta etiqueta <link rel="canonical">'));
+
+    // 2. Probar canonical duplicado en la misma página
+    fs.writeFileSync(
+      missingProbe,
+      '<!DOCTYPE html><html><head><link rel="canonical" href="https://pezcode.me/atlas/probe1" /><link rel="canonical" href="https://pezcode.me/atlas/probe2" /></head><body>Probe</body></html>',
+      'utf-8'
+    );
+    const multiRes = validateExactCanonicals(path.join(ROOT_DIR, 'out'));
+    const caughtMulti = !multiRes.valid && multiRes.errors.some(e => e.includes('Múltiples etiquetas canonical'));
+
+    const caught = caughtMissing && caughtMulti;
+    console.log(`  Detector: Unicidad Canónica por Página (scripts/audit-seo.js)`);
+    console.log(`  Captura Faltante: ${caughtMissing ? '✔' : '✖'} | Captura Duplicado: ${caughtMulti ? '✔' : '✖'}`);
+    console.log(`  Resultado: ${caught ? '✔ DETECTADO Y BLOQUEADO CON ÉXITO' : '✖ NO DETECTADO'}`);
+    results.push({
+      trial: 9,
+      defect: 'Canonical Faltante y Múltiples Etiquetas Canónicas',
+      tool: 'scripts/audit-seo.js (validateExactCanonicals)',
+      caught,
+      evidence: caught ? 'Falta de canonical y tags duplicados detectados y rechazados' : 'Falló alguna detección',
+    });
+  } finally {
+    if (fs.existsSync(missingProbe)) {
+      fs.unlinkSync(missingProbe);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Ensayo 10: Inyección de Discrepancia en Sitemap vs HTML (audit-seo.js)
+  // -------------------------------------------------------------------------
+  console.log('\n[Ensayo 10/10] Inyección de URL Huérfana en sitemap.xml vs out/ (audit-seo.js)...');
+  const sitemapFile = path.join(ROOT_DIR, 'out', 'sitemap.xml');
+  const sitemapBackup = path.join(ROOT_DIR, 'out', 'sitemap.xml.defect_bak');
+  try {
+    if (fs.existsSync(sitemapFile)) {
+      fs.copyFileSync(sitemapFile, sitemapBackup);
+      const originalXml = fs.readFileSync(sitemapFile, 'utf-8');
+      const corruptedXml = originalXml.replace(
+        '</urlset>',
+        '<url><loc>https://pezcode.me/atlas/pez-fantasma-inexistente-404</loc></url></urlset>'
+      );
+      fs.writeFileSync(sitemapFile, corruptedXml, 'utf-8');
+
+      const sitemapAudit = validateSitemapCorrespondence(path.join(ROOT_DIR, 'out'));
+      const caught = !sitemapAudit.valid && sitemapAudit.errors.some(e => e.includes('sin página indexable correspondiente'));
+
+      console.log(`  Detector: Correspondencia Bidireccional Sitemap/HTML (scripts/audit-seo.js)`);
+      console.log(`  Resultado: ${caught ? '✔ DETECTADO Y BLOQUEADO CON ÉXITO' : '✖ NO DETECTADO'}`);
+      results.push({
+        trial: 10,
+        defect: 'URL Huérfana en Sitemap sin Página Indexable en out/',
+        tool: 'scripts/audit-seo.js (validateSitemapCorrespondence)',
+        caught,
+        evidence: caught ? 'Detectada URL en sitemap.xml sin página indexable: https://pezcode.me/atlas/pez-fantasma-inexistente-404' : 'No detectado',
+      });
+    } else {
+      console.log('  out/sitemap.xml no existe, omitiendo ensayo 10');
+    }
+  } finally {
+    if (fs.existsSync(sitemapBackup)) {
+      fs.copyFileSync(sitemapBackup, sitemapFile);
+      fs.unlinkSync(sitemapBackup);
+    }
+  }
+
+  // -------------------------------------------------------------------------
   // Resumen Final
   // -------------------------------------------------------------------------
   console.log('\n' + '='.repeat(70));
-  console.log(' RESUMEN DE CALIBRACIÓN DE DETECTORES (7/7 ENSAYOS):');
+  console.log(` RESUMEN DE CALIBRACIÓN DE DETECTORES (${results.length}/${results.length} ENSAYOS):`);
   console.log('='.repeat(70));
   let allCaught = true;
   results.forEach(r => {

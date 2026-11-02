@@ -16,6 +16,7 @@ import { metadata as avisosMetadata } from '@/app/avisos/page';
 import { metadata as seguridadMetadata } from '@/app/seguridad/page';
 import { metadata as contactoMetadata } from '@/app/contacto/page';
 import { metadata as sobreNosotrosMetadata } from '@/app/sobre-nosotros/page';
+import { validateExactCanonicals, validateSitemapCorrespondence } from '@/scripts/audit-seo';
 
 describe('SEO Technical - Canonical & Sitemap Audits', () => {
     describe('Sitemap integrity', () => {
@@ -48,7 +49,6 @@ describe('SEO Technical - Canonical & Sitemap Audits', () => {
 
     describe('Canonical URLs in metadata', () => {
         it('app/layout.tsx no debe forzar canonical global a la raíz (evitando herencia errónea)', async () => {
-            // app/layout.tsx exporta metadata
             const { metadata } = await import('@/app/layout');
             expect(metadata.alternates?.canonical).toBeUndefined();
         });
@@ -75,5 +75,21 @@ describe('SEO Technical - Canonical & Sitemap Audits', () => {
             expect(seguridadMetadata.alternates?.canonical).toBe('https://pezcode.me/seguridad');
         });
     });
-});
 
+    describe('Exact Canonical & Sitemap Validator Engine', () => {
+        it('validateExactCanonicals debe validar con éxito el directorio out/ sin errores ni canónicos cruzados', () => {
+            const res = validateExactCanonicals();
+            expect(res.valid).toBe(true);
+            expect(res.errors).toEqual([]);
+            expect(res.indexableCount).toBe(103);
+        });
+
+        it('validateSitemapCorrespondence debe confirmar correspondencia exacta 103 a 103 sin huérfanas', () => {
+            const res = validateSitemapCorrespondence();
+            expect(res.valid).toBe(true);
+            expect(res.errors).toEqual([]);
+            expect(res.sitemapCount).toBe(103);
+            expect(res.indexableCount).toBe(103);
+        });
+    });
+});
