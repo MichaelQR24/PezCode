@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Contacto - Pezcode',
   description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia o asuntos comerciales.',
+  alternates: {
+    canonical: 'https://pezcode.me/contacto',
+  },
   openGraph: {
     title: 'Contacto - Pezcode',
     description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia o asuntos comerciales.',

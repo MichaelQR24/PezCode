@@ -22,6 +22,7 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import MoreArticles from '@/components/MoreArticles';
@@ -197,7 +198,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                 {fish.image ? (
                   <>
                     <Image
-                      src={fish.image}
+                      src={getOptimizedCloudinaryUrl(fish.image, { width: 1000 })}
                       alt={fish.title}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"

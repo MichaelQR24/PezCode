@@ -6,6 +6,9 @@ export const metadata: Metadata = {
     metadataBase: new URL('https://pezcode.me'),
     title: 'Sobre Nosotros - Pezcode',
     description: 'Conoce la misión de Pezcode: transformar la acuariofilia a través de la educación y la tecnología. Descubre quién está detrás de la plataforma líder de acuariofilia en español.',
+  alternates: {
+    canonical: 'https://pezcode.me/sobre-nosotros',
+  },
     openGraph: {
         title: 'Sobre Nosotros - Pezcode',
         description: 'Conoce la misión de Pezcode: transformar la acuariofilia a través de la educación y la tecnología.',

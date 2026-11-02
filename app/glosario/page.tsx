@@ -8,6 +8,9 @@ export const metadata: Metadata = {
     metadataBase: new URL('https://pezcode.me'),
     title: 'Glosario de Acuariofilia - Términos Técnicos | Pezcode',
     description: 'Diccionario completo de términos técnicos de acuariofilia. Entiende conceptos como pH, GH, Ciclo del Nitrógeno, bacterias nitrificantes y más de 30 términos esenciales.',
+  alternates: {
+    canonical: 'https://pezcode.me/glosario',
+  },
     openGraph: {
         title: 'Glosario Técnico de Acuariofilia - Pezcode',
         description: 'Diccionario especializado para amantes de los acuarios con definiciones científicas y técnicas.',

@@ -31,6 +31,9 @@ export async function generateMetadata({ params }: { params: Promise<{ articleId
     return {
         title: `${article.title} - Aprende | Pezcode`,
         description: article.excerpt,
+        alternates: {
+            canonical: `https://pezcode.me/aprende/${article.id}`,
+        },
         openGraph: {
             title: article.title,
             description: article.excerpt,

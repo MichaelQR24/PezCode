@@ -361,6 +361,35 @@ test.describe('Componentes Interactivos V2', () => {
     });
   });
 
+  test('AtlasGrid: Accesibilidad semántica y control del acordeón de filtros', async ({ page, isMobile }) => {
+    await page.goto('/atlas', { waitUntil: 'domcontentloaded' });
+    await acceptCookiesIfVisible(page, isMobile);
+
+    const toggleButton = page.locator('#catalog-filters-toggle');
+    await expect(toggleButton).toBeVisible();
+
+    // Comprobar atributos ARIA obligatorios para WCAG 2.2
+    await expect(toggleButton).toHaveAttribute('aria-controls', 'catalog-filters-content');
+    const initialExpanded = await toggleButton.getAttribute('aria-expanded');
+    expect(initialExpanded).toBe('false');
+
+    // Interacción accesible (click/tap) para desplegar filtros
+    await interactWithControl(toggleButton, isMobile);
+    await expect(toggleButton).toHaveAttribute('aria-expanded', 'true');
+    const filterContent = page.locator('#catalog-filters-content');
+    await expect(filterContent).toBeVisible();
+
+    // Comprobar interacción por teclado (Enter / Space) en desktop
+    if (!isMobile) {
+      await toggleButton.focus();
+      await page.keyboard.press('Enter');
+      await expect(toggleButton).toHaveAttribute('aria-expanded', 'false');
+
+      await page.keyboard.press('Space');
+      await expect(toggleButton).toHaveAttribute('aria-expanded', 'true');
+    }
+  });
+
   test('Hero Home: Botón «Explorar Atlas completo» visible sin scroll en primera pantalla y correspondencia con /atlas', async ({ page, isMobile }, testInfo) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await acceptCookiesIfVisible(page, isMobile);

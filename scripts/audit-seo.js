@@ -73,6 +73,51 @@ if (fs.existsSync(OUT_DIR)) {
     }
     return null;
   });
+
+  check('Integridad de URLs canónicas en todas las páginas de out/', () => {
+    function getAllHtml(dir) {
+      let files = [];
+      for (const item of fs.readdirSync(dir)) {
+        const full = path.join(dir, item);
+        if (fs.statSync(full).isDirectory()) {
+          files = files.concat(getAllHtml(full));
+        } else if (item.endsWith('.html')) {
+          files.push(full);
+        }
+      }
+      return files;
+    }
+    const htmlFiles = getAllHtml(OUT_DIR);
+    const errors = [];
+    for (const f of htmlFiles) {
+      const rel = path.relative(OUT_DIR, f).replace(/\\/g, '/');
+      const content = fs.readFileSync(f, 'utf8');
+      const match = content.match(/<link rel="canonical" href="([^"]+)"/);
+      if (!match) {
+        if (rel !== '404.html' && rel !== '_not-found.html') {
+          errors.push(`${rel}: canonical faltante`);
+        }
+      } else {
+        const canonical = match[1];
+        if ((canonical === 'https://pezcode.me' || canonical === 'https://pezcode.me/') && rel !== 'index.html') {
+          errors.push(`${rel}: canonical erróneo a la raíz (${canonical})`);
+        }
+      }
+    }
+    if (errors.length > 0) {
+      return `Se detectaron ${errors.length} problemas de canonical:\n  - ${errors.slice(0, 5).join('\n  - ')}`;
+    }
+    return null;
+  });
+
+  check('Presencia de cabeceras de seguridad Cloudflare (public/_headers)', () => {
+    const pub = path.join(ROOT_DIR, 'public', '_headers');
+    if (!fs.existsSync(pub)) return 'public/_headers no existe';
+    const content = fs.readFileSync(pub, 'utf8');
+    if (!content.includes('X-Content-Type-Options: nosniff')) return 'Falta X-Content-Type-Options en _headers';
+    if (!content.includes('X-Frame-Options: SAMEORIGIN')) return 'Falta X-Frame-Options en _headers';
+    return null;
+  });
 } else {
   console.log('ℹ Directorio out/ no generado aún. Ejecuta npm run build para auditar el bundle exportado.');
 }

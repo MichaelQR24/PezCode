@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Política de Cookies - Pezcode',
   description: 'Información sobre cómo utilizamos las cookies y tecnologías similares en nuestro sitio web.',
+  alternates: {
+    canonical: 'https://pezcode.me/cookies',
+  },
   openGraph: {
     title: 'Política de Cookies - Pezcode',
     description: 'Información sobre cómo utilizamos las cookies y tecnologías similares en nuestro sitio web.',

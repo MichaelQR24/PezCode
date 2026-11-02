@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Inicio - Pezcode',
   description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, parámetros acuáticos y acuarios plantados.',
+  alternates: {
+    canonical: 'https://pezcode.me/',
+  },
   openGraph: {
     title: 'Inicio - Pezcode',
     description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, parámetros acuáticos y acuarios plantados.',
@@ -103,7 +106,7 @@ export default async function HomePage() {
               <p className="text-[11px] sm:text-xs md:text-sm text-blue-100/80 max-w-xl mx-auto mb-2 sm:mb-3 leading-normal sm:leading-relaxed text-center">
                 Explora nuestras {speciesCount} especies de peces, descubre sus características, cuidados, alimentación, parámetros del agua y compatibilidad para aprender a mantener un acuario saludable.
               </p>
-              <Link href="/atlas" className="group/btn relative inline-flex items-center justify-center gap-2 sm:gap-3 bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 font-black py-2 sm:py-2.5 md:py-3 px-5 sm:px-7 md:px-8 rounded-xl sm:rounded-2xl shadow-[0_12px_30px_-5px_rgba(34,211,238,0.4)] transition-all hover:scale-105 active:scale-95 text-xs sm:text-sm md:text-base">
+              <Link href="/atlas" className="group/btn relative inline-flex items-center justify-center gap-2 sm:gap-3 bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 font-black min-h-[44px] sm:min-h-[48px] py-2.5 sm:py-3 px-5 sm:px-7 md:px-8 rounded-xl sm:rounded-2xl shadow-[0_12px_30px_-5px_rgba(34,211,238,0.4)] transition-all hover:scale-105 active:scale-95 text-xs sm:text-sm md:text-base">
                 <span>Explorar Atlas completo</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-950 transition-transform group-hover/btn:translate-x-1">
                   <path d="M5 12h14m-7-7 7 7-7 7" />

@@ -26,9 +26,6 @@ export const metadata: Metadata = {
   description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
   keywords: ["acuariofilia", "peces de agua dulce", "atlas de peces", "calculadoras de acuario", "cuidados de peces", "pezcode", "acuarios"],
   authors: [{ name: "M.M" }],
-  alternates: {
-    canonical: 'https://pezcode.me',
-  },
   icons: {
     icon: '/images/iconopezcodeicon.ico',
     shortcut: '/images/iconopezcodeicon.ico',

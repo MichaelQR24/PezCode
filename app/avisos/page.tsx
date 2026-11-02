@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Avisos Legales - Pezcode',
   description: 'Información sobre derechos de autor, propiedad intelectual y otros avisos legales de Pezcode.',
+  alternates: {
+    canonical: 'https://pezcode.me/avisos',
+  },
   openGraph: {
     title: 'Avisos Legales - Pezcode',
     description: 'Información sobre derechos de autor, propiedad intelectual y otros avisos legales de Pezcode.',
