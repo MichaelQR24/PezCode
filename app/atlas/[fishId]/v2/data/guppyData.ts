@@ -163,12 +163,12 @@ export const guppyV2Data: SpeciesEditorialV2 = {
     },
   ],
   citation: {
-    author: 'Peters, W. (1859)',
-    work: 'Eine neue Gattung und Art von Fischen aus Venezuela: Poecilia reticulata. Monatsberichte der Königlichen Preussischen Akademie der Wissenschaften zu Berlin.',
+    author: 'Peters, W. (1859) / Magurran, A. E. (2005)',
+    work: 'Eine neue Gattung und Art von Fischen aus Venezuela: Poecilia reticulata. Monatsberichte K. Preuss. Akad. Wiss. Berlin / Evolutionary Ecology: The Trinidadian Guppy (Oxford Univ. Press).',
     link: 'https://www.fishbase.se/summary/Poecilia-reticulata.html',
-    label: 'FishBase — Taxonomía y Distribución de Poecilia reticulata',
-    databaseName: 'FishBase & Eschmeyer Catalog of Fishes',
+    label: 'FishBase & Eschmeyer — Taxonomía y Ecología de Poecilia reticulata',
+    databaseName: "FishBase & Eschmeyer's Catalog of Fishes",
     verifiedNotes:
-      'Especie confirmada en cuencas costeras y ríos de corriente suave en Venezuela, Trinidad y Tobago y Barbados. Adaptación a aguas con conductividades medias y altas (> 300 µS/cm) y pH 7.0–8.2.',
+      'Descripción taxonómica original validada (Peters 1859). Las pautas etológicas de proporción sexual y dinámica demográfica proceden de investigaciones ecológicas (Magurran 2005; Houde 1997); los rangos de mineralización (GH 10–25 dGH, pH 7.0–8.2) derivan de registros ecológicos de FishBase, estando pendiente de validación clínica controlada la curva exacta de descalcificación iónica.',
   },
 };

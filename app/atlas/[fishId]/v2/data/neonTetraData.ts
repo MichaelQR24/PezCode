@@ -171,12 +171,12 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
     },
   ],
   citation: {
-    author: 'Myers, G. S. (1936)',
-    work: 'A new characid fish of the genus Hyphessobrycon from the Peruvian Amazon (reubicado en Paracheirodon por Géry, 1960).',
+    author: 'Myers, G. S. (1936) / Géry, J. (1960)',
+    work: 'A new characid fish of the genus Hyphessobrycon from the Peruvian Amazon. Proc. Biol. Soc. Wash., 49: 97–98 (reubicado en Paracheirodon por Géry, 1960).',
     link: 'https://www.fishbase.se/summary/Paracheirodon-innesi.html',
-    label: 'FishBase — Taxonomía y Distribución de Paracheirodon innesi',
-    databaseName: 'FishBase & Eschmeyer Catalog of Fishes',
+    label: 'FishBase & Eschmeyer — Taxonomía y Distribución de Paracheirodon innesi',
+    databaseName: "FishBase & Eschmeyer's Catalog of Fishes",
     verifiedNotes:
-      'Especie confirmada en cuencas de aguas negras y claras tributarias del río Marañón y Ucayali (Perú) y río Solimões (Brasil). Parámetros hidroquímicos nativos verificados con pH 4.5–6.8 y conductividad < 25 µS/cm.',
+      'Descripción morfológica y taxonómica original validada (Myers 1936; Géry 1960). Los parámetros de aguas negras nativas (pH 4.5–6.0, conductividad < 25 µS/cm) provienen de limnología amazónica; los rangos de mantenimiento comercial (pH 6.0–7.2, GH 3–8 dGH) provienen de compilaciones de acuicultura en FishBase, permaneciendo pendiente de mayor investigación histológica el límite superior exacto de dureza mineral prolongada.',
   },
 };

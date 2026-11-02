@@ -9,7 +9,7 @@ export const coryV2Data: SpeciesEditorialV2 = {
   leadSummary:
     'Las Corydoras (subfamilia Corydoradinae dentro de la familia Callichthyidae, recientemente revisada filogenéticamente por Dias et al. en 2024 en linajes como Hoplisoma, Osteogaster y Brochis) son los siluriformes bentónicos más pacíficos y apreciados de la acuariofilia mundial. Nativas de las cuencas fluviales de Sudamérica, estas especies presentan dos hileras de placas óseas dérmicas superpuestas a modo de armadura y barbillones sensoriales especializados en el lecho. Como calíctido bentónico, cargan erróneamente con el estigma de "peces basureros": NO comen excrementos de otros peces, sufren desgaste en los barbillones sobre gravas cortantes combinado con suciedad orgánica y su osmorregulación se resiente si se usa sal de acuario de forma rutinaria. Su bienestar exige arena fina de sílice limpia, pastillas ricas en proteína animal y un cardumen homogéneo de al menos 6 congéneres.',
   verifiedParams: {
-    temp: '20–26°C (según especie: H. paleatum 18–23°C; C. aeneus 22–26°C; O. sterbai 24–28°C)',
+    temp: '20–26°C (según especie: H. paleatum 18–23°C; Osteogaster aenea 22–26°C; H. sterbai 24–28°C)',
     ph: '6.0 – 7.5 (ligeramente ácido a neutro con buena estabilidad)',
     gh: '3 – 12 dGH (agua blanda a moderadamente blanda)',
     minAquarium: 'Mínimo 60–80 Litros (priorizando superficie de fondo de al menos 60x30 cm)',
@@ -27,13 +27,13 @@ export const coryV2Data: SpeciesEditorialV2 = {
         'A diferencia de la mayoría de los peces teleósteos, las Corydoras carecen por completo de escamas dérmicas tradicionales. En su lugar, su cuerpo está protegido por dos filas longitudinales de placas óseas dérmicas imbricadas que se solapan como un tejado, dotándolas de una protección mecánica eficaz frente a ataques de depredadores pequeños (de ahí el nombre griego *kory* = casco y *doras* = piel/coraza).',
         'Su herramienta biológica más especializada son los **barbillones sensoriales** que rodean la mandíbula inferior. Estos apéndices filiformes están densamente poblados de receptores quimiosensoriales y mecanosensoriales que les permiten "oler" y "sentir" pequeños invertebrados, gusanos y partículas nutritivas enterradas a varios milímetros de profundidad bajo el lodo o la arena de los ríos.',
         'Los radios de sus aletas pectorales y dorsal están modificados en espinas óseas rígidas que pueden trabar al sentirse amenazadas. Al manipularlas con redes de malla fina, estas espinas pueden enredarse fácilmente y desgarrarse si no se actúa con paciencia.',
-        'En 2024, un estudio filogenómico fundamental publicado por Dias et al. en el *Zoological Journal of the Linnean Society* redefinió la subfamilia Corydoradinae. Especies tradicionales de Corydoras han sido reasignadas a géneros revalidados y erigidos como *Hoplisoma* (para *Hoplisoma paleatum*, antes *C. paleatus*, y *Hoplisoma panda*), *Osteogaster* (para *Osteogaster sterbai*) o *Gastrodermus*. Aunque en el comercio acuarístico se mantiene "Corydoras" como nombre común paraguas, documentar su verdadera taxonomía refleja el compromiso de PezCode con el rigor zoológico.',
+        'En 2024, un estudio filogenómico fundamental publicado por Dias et al. en el *Zoological Journal of the Linnean Society* (DOI: 10.1093/zoolinnean/zlae053) redefinió la subfamilia Corydoradinae. Especies tradicionales de Corydoras han sido reasignadas a géneros revalidados y erigidos como *Hoplisoma* (para especies como *Hoplisoma paleatum*, *Hoplisoma panda* y *Hoplisoma sterbai*), *Osteogaster* (para *Osteogaster aenea*) o *Gastrodermus* (para *Gastrodermus pygmaeus*). Aunque en el comercio acuarístico se mantiene "Corydoras" como nombre común paraguas, documentar su verdadera taxonomía refleja el compromiso de PezCode con el rigor zoológico.',
       ],
       bulletPoints: [
         'Cuerpo acorazado con dos hileras de placas óseas dérmicas en lugar de escamas.',
         'Barbillones táctiles y quimiorreceptores indispensables para detectar el alimento en el lecho.',
         'Espinas pectorales rígidas de defensa: manipular con cuidado para evitar atrapamientos.',
-        'Actualización taxonómica 2024 (Dias et al.): linajes revalidados como *Hoplisoma* y *Osteogaster*.',
+        'Actualización taxonómica 2024 (Dias et al., zlae053): linajes revalidados como *Hoplisoma* (paleatum, panda, sterbai), *Osteogaster* (aenea) y *Brochis*.',
       ],
     },
     {
@@ -115,7 +115,7 @@ export const coryV2Data: SpeciesEditorialV2 = {
       bulletPoints: [
         'Evitar la adición rutinaria de sal en el agua de mantenimiento para preservar su equilibrio osmótico.',
         'Posología farmacológica adaptada: consultar las instrucciones para siluriformes y evitar compuestos cúpricos libres.',
-        'Respetar las temperaturas biológicas: *Hoplisoma paleatum* procede de cuencas templadas (18–23°C); mantenerla continuamente a 28°C acelera su metabolismo de forma perjudicial.',
+        'Respetar las temperaturas biológicas: *Hoplisoma paleatum* procede de cuencas templadas (18–23°C); *Hoplisoma sterbai* tolera aguas cálidas (24–28°C). Mantener especies de aguas frescas a 28°C de forma continua acelera su metabolismo perjudicialmente.',
       ],
     },
   ],
@@ -135,14 +135,14 @@ export const coryV2Data: SpeciesEditorialV2 = {
         id: 'corydoras-panda',
         name: 'Corydoras Panda (Hoplisoma panda)',
         badge: 'Ríos Claros',
-        description: 'Especie peruana de aguas frescas y oxigenadas con característico antifaz negro en los ojos.',
+        description: 'Especie peruana de aguas frescas y oxigenadas con característico antifaz negro en los ojos (reubicada en Hoplisoma).',
         href: '/atlas/corydoras-panda',
       },
       {
         id: 'corydoras-sterbai',
-        name: 'Corydoras Sterbai (Osteogaster sterbai)',
+        name: 'Corydoras Sterbai (Hoplisoma sterbai)',
         badge: 'Tolerante al Calor',
-        description: 'Especie amazónica con aletas pectorales anaranjadas (reubicada en Osteogaster) capaz de tolerar 26–28°C.',
+        description: 'Especie amazónica con aletas pectorales anaranjadas (reubicada en Hoplisoma según Dias et al. 2024 y Eschmeyer) capaz de tolerar 26–28°C.',
         href: '/atlas/corydoras-sterbai',
       },
     ],
@@ -179,12 +179,12 @@ export const coryV2Data: SpeciesEditorialV2 = {
     },
   ],
   citation: {
-    author: 'Dias, C. W. et al. (2024) / Lacépède, B. G. E. (1803) / Nijssen & Isbrücker (1980)',
-    work: 'Phylogenomic analyses reveal unprecedented phylogenetic and morphological diversity in the Corydoradinae (Siluriformes: Callichthyidae). Zoological Journal of the Linnean Society, 201(4).',
-    link: 'https://doi.org/10.1093/zoolinnean/zlae033',
-    label: 'Zoological Journal of the Linnean Society — Filogenia de Corydoradinae (2024)',
-    databaseName: 'Zoological Journal of the Linnean Society & Eschmeyer Catalog of Fishes',
+    author: 'Dias, A. C. et al. (2024) / Lacépède, B. G. E. (1803) / Nijssen & Isbrücker (1980)',
+    work: 'Phylogenomic analyses in the complex Neotropical subfamily Corydoradinae (Siluriformes: Callichthyidae) with a new classification based on morphological and molecular data. Zoological Journal of the Linnean Society, 203(3), zlae053.',
+    link: 'https://doi.org/10.1093/zoolinnean/zlae053',
+    label: 'Zoological Journal of the Linnean Society — Filogenia de Corydoradinae (Dias et al., 2024, zlae053)',
+    databaseName: "Zoological Journal of the Linnean Society & Eschmeyer's Catalog of Fishes",
     verifiedNotes:
-      'Revisión filogenómica mayor que redistribuye las especies históricas de Corydoras en linajes como Hoplisoma, Osteogaster y Brochis. Parámetros dulceacuícolas y fisiología de respiración intestinal accesoria verificados zoológicamente.',
+      'Revisión filogenómica mayor que clasifica a Corydoras sterbai en Hoplisoma (Hoplisoma sterbai), a Corydoras paleatus en Hoplisoma paleatum, a Corydoras panda en Hoplisoma panda y a Corydoras aeneus en Osteogaster aenea. Parámetros dulceacuícolas y respiración intestinal accesoria verificados zoológicamente.',
   },
 };

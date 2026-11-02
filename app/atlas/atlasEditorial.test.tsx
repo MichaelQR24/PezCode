@@ -643,14 +643,36 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
   }, 30000);
 
   it('9. Rigor biológico y científico en la expansión Wave 2 (Corydoras, Neón Tetra, Guppy)', async () => {
-    // Corydoras: Taxonomía moderna Dias et al. (2024), barbillones multifactoriales, sal matizada
+    // Corydoras: Taxonomía moderna Dias et al. (2024, zlae053), asignación exacta de especies a sus géneros
     {
       const { container, unmount } = await renderFishPage('cory');
       const text = container.textContent || '';
+      const html = container.innerHTML;
 
+      // 1. Verificación bibliográfica precisa de Dias et al. (2024)
       expect(text).toContain('Dias et al.');
-      expect(text).toContain('Hoplisoma');
-      expect(text).toContain('Osteogaster');
+      expect(text).toContain('zlae053');
+      expect(html).toContain('doi.org/10.1093/zoolinnean/zlae053');
+      expect(text).not.toContain('zlae033');
+
+      // 2. Asociación taxonómica verificada con Eschmeyer y Dias et al. (2024)
+      // - Corydoras sterbai pertenece a Hoplisoma (Hoplisoma sterbai), NUNCA Osteogaster
+      expect(text).toContain('Corydoras Sterbai (Hoplisoma sterbai)');
+      expect(text).toContain('Hoplisoma sterbai');
+      expect(text).not.toContain('Osteogaster sterbai');
+
+      // - Corydoras paleatus pertenece a Hoplisoma (Hoplisoma paleatum)
+      expect(text).toContain('Corydoras Pimienta (Hoplisoma paleatum)');
+      expect(text).toContain('Hoplisoma paleatum');
+
+      // - Corydoras panda pertenece a Hoplisoma (Hoplisoma panda)
+      expect(text).toContain('Corydoras Panda (Hoplisoma panda)');
+      expect(text).toContain('Hoplisoma panda');
+
+      // - Corydoras aeneus pertenece a Osteogaster (Osteogaster aenea)
+      expect(text).toContain('Osteogaster aenea');
+
+      // 3. Fisiología y bienestar: barbillones multifactoriales y sal matizada
       expect(text).toContain('multifactorial');
       expect(text).not.toContain('nefrolitiasis');
       expect(text).not.toContain('reducir al 50%');
@@ -659,11 +681,12 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
       unmount();
     }
 
-    // Neón Tetra: Sin nefrolitiasis, parámetros de criadero vs biotipo silvestre, compatibilidad matizada
+    // Neón Tetra: Asociación taxonómica Paracheirodon innesi, parámetros y compatibilidad matizada
     {
       const { container, unmount } = await renderFishPage('neon-tetra');
       const text = container.textContent || '';
 
+      expect(text).toContain('Paracheirodon innesi');
       expect(text).not.toContain('nefrolitiasis');
       expect(text).not.toContain('cálculos renales de sales de calcio');
       expect(text).toContain('estrés metabólico');
@@ -671,11 +694,12 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
       unmount();
     }
 
-    // Guppy: Manejo etológico de cortejo, proyección teórica a 90 días, sin escoliosis por descalcificación
+    // Guppy: Asociación taxonómica Poecilia reticulata, manejo etológico y proyección teórica a 90 días
     {
       const { container, unmount } = await renderFishPage('guppy');
       const text = container.textContent || '';
 
+      expect(text).toContain('Poecilia reticulata');
       expect(text).not.toContain('escoliosis por descalcificación');
       expect(text).not.toContain('sentencia de muerte');
       expect(text).not.toContain('acoso letal');
