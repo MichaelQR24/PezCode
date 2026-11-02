@@ -4,14 +4,16 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import WaterBackground from '@/components/WaterBackground';
 import WaveSeparator from '@/components/WaveSeparator';
 import FishOfTheDayCard from '@/components/FishOfTheDayCard';
+import { getAllFish } from '@/lib/fishService';
+import fishBackupData from '@/scripts/fish-data-backup.json';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Inicio - Pezcode',
-  description: 'La comunidad #1 de Acuariofilia. Herramientas inteligentes para tu acuario.',
+  description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, parámetros acuáticos y acuarios plantados.',
   openGraph: {
     title: 'Inicio - Pezcode',
-    description: 'La comunidad #1 de Acuariofilia. Herramientas inteligentes para tu acuario.',
+    description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, parámetros acuáticos y acuarios plantados.',
     url: 'https://pezcode.me',
     siteName: 'Pezcode',
     locale: 'es_ES',
@@ -20,11 +22,14 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Inicio - Pezcode',
-    description: 'La comunidad #1 de Acuariofilia. Herramientas inteligentes para tu acuario.',
+    description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, parámetros acuáticos y acuarios plantados.',
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const allFish = await getAllFish();
+  const backupCount = (fishBackupData as { id?: string }[]).filter((f) => Boolean(f?.id)).length;
+  const speciesCount = allFish.length > 0 ? allFish.length : backupCount;
   return (
     <div className="relative min-h-screen font-sans selection:bg-blue-200 overflow-x-hidden">
       <WaterBackground />
@@ -84,17 +89,47 @@ export default function HomePage() {
             </span> y ecosistemas plantados.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-8 w-full justify-center items-center">
-            <Link href="/compatibilidad" className="group relative flex items-center gap-4 bg-white text-slate-950 font-black py-6 px-12 rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(255,255,255,0.3)] transition-all hover:scale-105 active:scale-95 overflow-hidden">
-              <div className="absolute inset-0 bg-linear-to-r from-cyan-400 to-blue-500 opacity-0 group-hover:opacity-10 transition-opacity"></div>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-cyan-600"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L12 3Z" /></svg>
-              <span>Explorar Laboratorio</span>
+          {/* Tarjeta destacada de invitación al Atlas */}
+          <div className="w-full max-w-3xl mx-auto mb-10 p-6 sm:p-8 rounded-3xl bg-white/[0.07] border border-white/20 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] transition-all hover:border-cyan-400/40 text-center relative overflow-hidden group">
+            <div className="absolute top-0 right-0 -mr-16 -mt-16 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-cyan-500/20 transition-all duration-700"></div>
+            <div className="relative z-10 flex flex-col items-center">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-xs font-bold tracking-widest uppercase mb-4">
+                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                Enciclopedia de Especies
+              </span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3 text-center">
+                ¿Quieres conocer todos los peces de nuestro Atlas?
+              </h2>
+              <p className="text-sm sm:text-base md:text-lg text-blue-100/80 max-w-2xl mx-auto mb-6 leading-relaxed text-center">
+                Explora nuestras {speciesCount} especies de peces, descubre sus características, cuidados, alimentación, parámetros del agua y compatibilidad para aprender a mantener un acuario saludable.
+              </p>
+              <Link
+                href="/atlas"
+                className="group/btn relative inline-flex items-center justify-center gap-3 bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 font-black py-4 px-8 sm:px-10 rounded-2xl shadow-[0_15px_35px_-5px_rgba(34,211,238,0.4)] transition-all hover:scale-105 active:scale-95 text-base sm:text-lg"
+              >
+                <span>Explorar Atlas completo</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-950 transition-transform group-hover/btn:translate-x-1">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full justify-center items-center">
+            <Link
+              href="/compatibilidad"
+              className="group relative flex items-center justify-center gap-3 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-bold py-3.5 px-8 rounded-2xl backdrop-blur-xl transition-all shadow-lg hover:border-cyan-400/40 text-sm sm:text-base w-full sm:w-auto"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-cyan-400"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L12 3Z" /></svg>
+              <span>Laboratorio de Convivencia</span>
             </Link>
 
-            <Link href="/calculadoras" className="group relative flex items-center gap-4 bg-white/5 text-white hover:bg-white/10 border border-white/20 font-bold py-6 px-12 rounded-[2rem] backdrop-blur-3xl transition-all shadow-2xl overflow-hidden">
-              <div className="absolute inset-0 bg-linear-to-r from-white to-transparent opacity-0 group-hover:opacity-5 transition-opacity"></div>
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-300"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>
-              <span>Herramientas</span>
+            <Link
+              href="/calculadoras"
+              className="group relative flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border border-white/10 font-medium py-3.5 px-8 rounded-2xl backdrop-blur-xl transition-all shadow-lg text-sm sm:text-base w-full sm:w-auto"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-300"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>
+              <span>Calculadoras Técnicas</span>
             </Link>
           </div>
         </div>
@@ -128,7 +163,7 @@ export default function HomePage() {
               </svg>
             </div>
             <h3 className="text-3xl font-black text-slate-900 mb-4 tracking-tight">Biblioteca</h3>
-            <p className="text-slate-500 leading-relaxed font-medium">Guías certificadas para elevar tu nivel de acuarista de amateur a <span className="text-cyan-600 font-bold">experto</span>.</p>
+            <p className="text-slate-500 leading-relaxed font-medium">Guías técnicas basadas en literatura científica para acompañarte desde los fundamentos hasta el mantenimiento <span className="text-cyan-600 font-bold">avanzado</span>.</p>
           </Link>
 
           <Link href="/compatibilidad" className="group glass p-12 rounded-[3rem] shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-2 transition-all duration-700 border-white/60 flex flex-col items-center text-center">
@@ -138,7 +173,7 @@ export default function HomePage() {
               </svg>
             </div>
             <h3 className="text-3xl font-black text-slate-900 mb-4 tracking-tight">Convivencia</h3>
-            <p className="text-slate-500 leading-relaxed font-medium">Algoritmo predictivo diseñado para asegurar la <span className="text-emerald-600 font-bold">paz</span> en tu ecosistema.</p>
+            <p className="text-slate-500 leading-relaxed font-medium">Matriz de compatibilidad basada en requerimientos fisicoquímicos y etología para prevenir conflictos en tu <span className="text-emerald-600 font-bold">acuario</span>.</p>
           </Link>
 
         </div>
@@ -168,7 +203,7 @@ export default function HomePage() {
                 </svg>
               </div>
               <h3 className="font-bold text-xl text-slate-800 mb-3 tracking-tight">Datos Verificados</h3>
-              <p className="text-slate-500 text-sm">Información contrastada con especialistas.</p>
+              <p className="text-slate-500 text-sm">Información contrastada con bases ictiológicas y literatura zoológica.</p>
             </div>
 
             <div className="flex flex-col items-center group">
@@ -304,7 +339,7 @@ export default function HomePage() {
                 tagBg: 'bg-red-100 text-red-700',
                 emoji: '🔬',
                 title: 'Cómo Curar el Ich',
-                excerpt: 'La enfermedad más común en acuarios. Protocolo definitivo de tratamiento con calor + sal + medicamento para eliminar el parásito en todos sus estadios.',
+                excerpt: 'La enfermedad más común en acuarios. Comprende el ciclo biológico de Ichthyophthirius multifiliis y aplica los protocolos terapéuticos adecuados según las especies de tu acuario.',
                 time: '9 min'
               },
             ].map((article) => (

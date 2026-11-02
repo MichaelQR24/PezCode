@@ -26,7 +26,7 @@ export const fishUniqueContent: Record<string, FishUniqueData> = {
             'Los Halfmoon son más propensos a "cola mordida" (tail biting) que otras variedades, un comportamiento de estrés donde el pez muerde su propia cola. Se previene con suficiente espacio y estimulación visual.'
         ],
         reproductionTip: 'Cruzar dos Halfmoon perfectos no garantiza crías Halfmoon. La genética de las aletas es compleja y poligénica. Los criadores profesionales mantienen registros genealógicos detallados y seleccionan durante múltiples generaciones para fijar el rasgo de 180°.',
-        careTip: 'Sus aletas largas son propensas a desgarros e infecciones. El acuario debe estar libre de decoraciones afiladas – usa solo plantas vivas o de seda. Inspecciona las aletas diariamente; cualquier desgarro debe tratarse inmediatamente con agua limpia y sal de acuario.',
+        careTip: 'Sus aletas largas son propensas a desgarros e infecciones secundarias. El acuario debe estar libre de decoraciones afiladas – usa exclusivamente plantas vivas o de seda suave. Inspecciona las aletas a diario; ante pequeños desgarros, prioriza mantener el agua cristalina mediante cambios regulares y aprovecha los taninos protectores de las hojas de Catappa antes de recurrir a agentes terapéuticos o baños salinos.',
         habitatDetail: 'Aunque es una variedad de cría, sus necesidades son las del Betta salvaje tailandés: agua cálida sin corriente, pH neutro a ligeramente ácido, y abundante vegetación superficial. Un acuario plantado de 30L con iluminación tenue es el setup perfecto.'
     },
     'betta-crowntail': {
@@ -114,7 +114,7 @@ export const fishUniqueContent: Record<string, FishUniqueData> = {
             'En acuarios marinos de arrecife, los Black Mollys se usan como peces de transición para ciclar el tanque, gracias a su tolerancia extrema a la salinidad. Son los únicos "peces de agua dulce" que sobreviven en agua marina pura.'
         ],
         reproductionTip: 'Al cruzar Black Mollys puros, aproximadamente el 95% de las crías serán negras. Las crías nacen de color gris oscuro y se oscurecen completamente en 3-4 semanas. Ocasionalmente aparecen crías doradas o plateadas (genes recesivos) que pueden usarse para refrescar la línea genética.',
-        careTip: 'El Black Molly es más propenso al "ich" (punto blanco) que otros Mollys, especialmente cuando la temperatura baja de 24°C. Mantén la temperatura estable en 26-28°C y añade sal de acuario como preventivo. Son herbívoros voraces – necesitan spirulina o vegetales blanqueados regularmente.',
+        careTip: 'El Black Molly es susceptible al "ich" (punto blanco) ante bajadas térmicas. Mantén la temperatura estable en 26-28°C. En acuarios específicos de vivíparos tolera salinidad moderada, pero en comunitarios plantados con especies bentónicas evita salar el agua y prioriza la estabilidad térmica y biológica. Son herbívoros voraces – aporta spirulina y verduras blanqueadas regularmente.',
         habitatDetail: 'Aunque es una variedad de cría, sus ancestros provienen de ríos costeros de México y Guatemala. Prefiere agua dura y alcalina (pH 7.5-8.5, GH 15-25) con algo de salinidad. Un acuario con Vallisneria y sustrato claro hace que su negro aterciopelado resalte espectacularmente.'
     },
     'platy': {
@@ -401,7 +401,7 @@ export const fishUniqueContent: Record<string, FishUniqueData> = {
         ],
         reproductionTip: 'La Panda se reproduce mejor con agua fría (20-22°C). Un cambio de agua grande con agua 4-5°C más fría que la del acuario estimula el desove. Las camadas son pequeñas (20-40 huevos) pero consistentes si las condiciones son correctas.',
         careTip: 'Evita temperaturas superiores a 25°C por períodos prolongados. La Panda es ideal para acuarios sin calentador en climas templados. Son las Corydoras perfectas para compañeros de Goldfish jóvenes (ambos prefieren agua fresca).',
-        habitatDetail: 'Endémica de ríos de montaña en Perú, a elevaciones donde el agua es fría (18-24°C), cristalina y bien oxigenada. pH 6.0-7.0, GH 2-10. Un acuario con buena oxigenación, corriente moderada y temperatura fresca replica su hábitat andino.'
+        habitatDetail: 'Endémica de cursos fluviales de la cuenca del Ucayali en Perú, a elevaciones donde el agua es fresca (20-25°C, con preferencia por 20-24°C), cristalina y bien oxigenada. pH 6.0-7.0, GH 2-10. Un acuario con buena oxigenación, corriente moderada y temperatura fresca replica su hábitat andino.'
     },
     'corydoras-pimienta': {
         hook: 'La Corydoras Pimienta (C. paleatus) fue una de las primeras Corydoras en llegar al hobby en 1876 y sigue siendo la más resistente. Su patrón moteado gris-verde recuerda a granos de pimienta, y es capaz de tolerar condiciones que matarían a otros peces tropicales.',
@@ -422,7 +422,7 @@ export const fishUniqueContent: Record<string, FishUniqueData> = {
             'La Sterbai salvaje proviene del río Guaporé en Brasil, una zona remota que ha dificultado su estudio en la naturaleza. La mayoría de ejemplares en el comercio son de cría en cautividad.'
         ],
         reproductionTip: 'La Sterbai es más difícil de reproducir que la Pimienta o la Panda. Necesita agua blanda (GH 2-6), ácida (pH 6.0-6.5) y un cambio de temperatura para estimular el desove. Las camadas son de 100-200 huevos adhesivos.',
-        careTip: 'La única Corydoras recomendada para acuarios de Discos por su tolerancia al calor. Aliméntala con pastillas de fondo, artemia congelada y spirulina. Sus barbillones necesitan arena fina – la grava afilada los erosiona causando infecciones.',
+        careTip: 'La Corydoras más recomendada para acuarios de Discos por su tolerancia al calor (hasta 28-30°C). Debe mantenerse en cardumen de al menos 6 ejemplares sobre arena fina de sílice para proteger sus barbillones sensoriales. Aliméntala con pastillas de fondo ricas en proteína, artemia y spirulina.',
         habitatDetail: 'Originaria del río Guaporé en el Mato Grosso brasileño. Agua cálida (26-30°C), blanda (GH 1-6), ácida (pH 6.0-7.0). Fondo arenoso con hojas en descomposición y madera. Es el setup ideal para un biotopo amazónico de fondo.'
     },
     'ancistrus': {
@@ -599,7 +599,7 @@ export const fishUniqueContent: Record<string, FishUniqueData> = {
         ],
         reproductionTip: 'La cría de Ranchus de calidad es un arte que requiere años de experiencia. De una camada de 1,000+ crías, menos del 5% tendrán la forma corporal correcta. Los criadores hacen múltiples "culling" (selección) eliminando ejemplares defectuosos durante los primeros 6 meses.',
         careTip: 'El Ranchu es un nadador pobre por su forma. Nunca lo mezcles con Goldfish de cuerpo alargado (cometas, shubunkin) que le robarán la comida. Acuario sin corriente, con fondo liso y sin decoración puntiaguda que pueda dañar su wen.',
-        habitatDetail: 'Agua fría (15-22°C), pH 7.0-8.0. El Ranchu es más sensible a la calidad del agua que el Goldfish común. Cambios de agua del 30% semanales son obligatorios. Acuario ancho y poco profundo (30-40cm de alto) es preferible al formato vertical.'
+        habitatDetail: 'Agua fría (15-22°C), pH 7.0-8.0. El Ranchu es más sensible a la calidad del agua que el Goldfish común. Requiere cambios regulares de agua y monitoreo estricto de nitratos por su elevada tasa de excreción metabólica. Acuario ancho y poco profundo (30-40cm de alto) es preferible al formato vertical.'
     },
     'goldfish-telescopio': {
         hook: 'El Goldfish Telescopio tiene ojos enormes que protruyen del cráneo como telescopios, resultado de una mutación seleccionada en China hace más de 300 años. A pesar de sus ojos prominentes, su visión es paradójicamente pobre – depende más del olfato y la línea lateral para orientarse.',

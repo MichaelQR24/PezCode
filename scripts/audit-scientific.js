@@ -12,6 +12,8 @@ const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const uniqueContentPath = path.join(ROOT_DIR, 'app', 'atlas', 'fishUniqueContent.ts');
+const homePagePath = path.join(ROOT_DIR, 'app', 'page.tsx');
+const backupPath = path.join(ROOT_DIR, 'scripts', 'fish-data-backup.json');
 
 console.log('='.repeat(70));
 console.log(' PEZCODE — AUDITORÍA CIENTÍFICA, TAXONÓMICA Y BIOLÓGICA');
@@ -82,21 +84,37 @@ check('Trofiología: Función de la madera en Ancistrus sp. (biofilm/refugio, no
   return null;
 });
 
-// ====================================================================
-// NIVEL 2: INTEGRIDAD EDITORIAL Y CITAS ACADÉMICAS
-// ====================================================================
-checkSection('NIVEL 2: Integridad Editorial y Referencias Académicas');
+check('Bienestar y Farmacología: Ausencia de sal de rutina indiscriminada en Betta Halfmoon y Black Molly', () => {
+  if (content.includes('tratarse inmediatamente con agua limpia y sal de acuario')) {
+    return 'Se detectó recomendación genérica de sal para desgarros en Betta Halfmoon; debe priorizarse agua limpia y taninos naturales.';
+  }
+  if (content.includes('añade sal de acuario como preventivo')) {
+    return 'Se detectó recomendación indiscriminada de sal como preventivo rutinario en Black Molly.';
+  }
+  return null;
+});
 
-check('Cobertura Editorial: Presencia de fichas con contenido extendido en fishUniqueContent.ts', () => {
+check('Coherencia Térmica: Hábitat andino de Corydoras Panda (20-25°C)', () => {
+  if (content.includes('donde el agua es fría (18-24°C)')) {
+    return 'Se detectó inconsistencia térmica en hábitat de Corydoras Panda frente al parámetro técnico 20-25°C.';
+  }
+  return null;
+});
+
+// ====================================================================
+// NIVEL 2: INTEGRIDAD EDITORIAL, CITAS ACADÉMICAS Y POLÍTICA ADSENSE
+// ====================================================================
+checkSection('NIVEL 2: Integridad Editorial, Referencias Académicas y AdSense');
+
+check('Cobertura Editorial: Presencia exacta de 66 especies en fishUniqueContent.ts', () => {
   const matches = content.match(/^\s*['"]?([a-z0-9-]+)['"]?:\s*\{/gm) || [];
-  if (matches.length < 50) {
-    return `Se detectaron solo ${matches.length} especies con contenido extendido. Esperadas: >50.`;
+  if (matches.length !== 66) {
+    return `Se detectaron ${matches.length} especies con contenido extendido. Esperadas: 66 exactas.`;
   }
   return null;
 });
 
 check('Validez de Fuentes: Enlaces de referencia apuntan a bases zoológicas reconocidas', () => {
-  // Extract all link properties from citation objects
   const linkMatches = content.match(/link:\s*['"]([^'"]+)['"]/g) || [];
   let invalidLinks = 0;
   for (const lm of linkMatches) {
@@ -126,13 +144,46 @@ check('Ausencia de Caracteres Corruptos o Fallos de Codificación UTF-8', () => 
   return null;
 });
 
+check('Honestidad Institucional y Rigor Editorial en app/page.tsx', () => {
+  if (!fs.existsSync(homePagePath)) {
+    return 'app/page.tsx no existe.';
+  }
+  const homeCode = fs.readFileSync(homePagePath, 'utf-8');
+  if (homeCode.includes('comunidad #1')) {
+    return 'Se detectó claim no verificable "comunidad #1" en app/page.tsx.';
+  }
+  if (homeCode.includes('Guías certificadas')) {
+    return 'Se detectó claim de certificación no verificable en app/page.tsx.';
+  }
+  if (homeCode.includes('Algoritmo predictivo diseñado para asegurar la')) {
+    return 'Se detectó claim pseudocientífico de algoritmo predictivo garantizado en app/page.tsx.';
+  }
+  if (!homeCode.includes('¿Quieres conocer todos los peces de nuestro Atlas?')) {
+    return 'Falta la tarjeta de invitación destacada al Atlas en el Hero de app/page.tsx.';
+  }
+  return null;
+});
+
+check('Catálogo Canónico: 66 especies válidas en scripts/fish-data-backup.json', () => {
+  if (!fs.existsSync(backupPath)) {
+    return 'scripts/fish-data-backup.json no existe.';
+  }
+  const backup = JSON.parse(fs.readFileSync(backupPath, 'utf-8'));
+  const valid = backup.filter(f => f && f.id && f.id.trim().length > 0);
+  if (valid.length !== 66) {
+    return `Se detectaron ${valid.length} especies válidas en el backup. Esperadas: 66.`;
+  }
+  return null;
+});
+
 // ====================================================================
 // NIVEL 3: DECLARACIÓN DE ALCANCE Y LÍMITES DE VALIDACIÓN
 // ====================================================================
 console.log('\n' + '='.repeat(70));
 console.log(' DECLARACIÓN DE ALCANCE Y LIMITACIONES DE LA AUDITORÍA CIENTÍFICA:');
-console.log('  - Verificado automáticamente: 4 regresiones taxonómicas críticas, sintaxis');
-console.log('    de nomenclatura, enlaces de referencia académica y consistencia de claves.');
+console.log('  - Verificado automáticamente: 6 regresiones taxonómicas y terapéuticas críticas,');
+console.log('    sintaxis de nomenclatura, enlaces de referencia académica, honestidad editorial');
+console.log('    y consistencia del catálogo de 66 especies.');
 console.log('  - Requiere Revisión Humana Especializada (Peer Review): Parámetros físico-químicos');
 console.log('    específicos, compatibilidad social fina y pautas etológicas de las 66 especies.');
 console.log('  - Nivel de Confianza: PARCIAL (Regresión y Estructura Sintáctica Validada).');

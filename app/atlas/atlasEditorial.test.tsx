@@ -49,6 +49,12 @@ vi.mock('@/components/MoreArticles', () => ({
   ),
 }));
 
+vi.mock('@/components/FishOfTheDayCard', () => ({
+  default: () => <div data-testid="fish-of-the-day-card" />,
+}));
+
+import HomePage from '@/app/page';
+
 import FishDetailPage, {
   generateStaticParams,
   generateMetadata,
@@ -707,5 +713,55 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(text).toContain('pauta de manejo');
       unmount();
     }
+  });
+
+  it('16. verifica el Hero de inicio: invitación destacada al Atlas con 66 especies y ausencia de claims institucionales exagerados', async () => {
+    const jsx = await HomePage();
+    const { container, unmount } = render(jsx);
+    const text = container.textContent || '';
+    const html = container.innerHTML;
+
+    // Invitación al Atlas destacada en el Hero
+    expect(text).toContain('¿Quieres conocer todos los peces de nuestro Atlas?');
+    expect(text).toContain('Explora nuestras 66 especies de peces');
+    expect(html).toContain('href="/atlas"');
+    expect(text).toContain('Explorar Atlas completo');
+
+    // Botones secundarios integrados
+    expect(html).toContain('href="/compatibilidad"');
+    expect(text).toContain('Laboratorio de Convivencia');
+    expect(html).toContain('href="/calculadoras"');
+    expect(text).toContain('Calculadoras Técnicas');
+
+    // Ausencia de afirmaciones pseudocientíficas o exageradas
+    expect(text).not.toContain('comunidad #1');
+    expect(text).not.toContain('Guías certificadas');
+    expect(text).not.toContain('Algoritmo predictivo diseñado para asegurar la');
+    expect(text).not.toContain('Información contrastada con especialistas');
+    expect(text).toContain('Información contrastada con bases ictiológicas');
+
+    unmount();
+  });
+
+  it('17. valida correcciones científicas y bienestar animal en Betta Halfmoon, Black Molly, Corydoras Panda y Corydoras Sterbai', () => {
+    // Betta Halfmoon: No recomendar sal de rutina para desgarros de aletas
+    const bettaHalfmoon = fishUniqueContent['betta-halfmoon'];
+    expect(bettaHalfmoon.careTip).not.toContain('sal de acuario');
+    expect(bettaHalfmoon.careTip).toContain('taninos protectores de las hojas de Catappa');
+
+    // Black Molly: No recomendar sal indiscriminada como preventivo en comunitarios
+    const blackMolly = fishUniqueContent['molly-negro'];
+    expect(blackMolly.careTip).not.toContain('añade sal de acuario como preventivo');
+    expect(blackMolly.careTip).toContain('evita salar el agua y prioriza la estabilidad térmica');
+
+    // Corydoras Panda: Coherencia de hábitat fresco 20-25°C
+    const coryPanda = fishUniqueContent['corydoras-panda'];
+    expect(coryPanda.habitatDetail).toContain('20-25°C');
+    expect(coryPanda.habitatDetail).not.toContain('18-24°C');
+
+    // Corydoras Sterbai: Especificación expresa de cardumen mínimo de 6
+    const corySterbai = fishUniqueContent['corydoras-sterbai'];
+    expect(corySterbai.careTip).toContain('cardumen de al menos 6 ejemplares');
+    expect(corySterbai.careTip).toContain('arena fina de sílice');
   });
 });

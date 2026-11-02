@@ -2,6 +2,7 @@ import { test, expect, type Locator, type Page } from '@playwright/test';
 
 const TARGET_ROUTES = [
   { path: '/', titleKeyword: 'Pezcode' },
+  { path: '/atlas', titleKeyword: 'Atlas' },
   { path: '/atlas/betta', titleKeyword: 'Betta' },
   { path: '/atlas/barbo-tigre', titleKeyword: 'Barbo' },
   { path: '/atlas/ancistrus', titleKeyword: 'Ancistrus' },
@@ -358,5 +359,29 @@ test.describe('Componentes Interactivos V2', () => {
     await page.evaluate(() => {
       document.getElementById('blocking-overlay-test')?.remove();
     });
+  });
+
+  test('Hero Home: Invitación destacada al Atlas con 66 especies y navegación funcional a /atlas', async ({ page, isMobile }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await acceptCookiesIfVisible(page, isMobile);
+
+    const atlasInvitationHeading = page.locator('h2:has-text("¿Quieres conocer todos los peces de nuestro Atlas?")');
+    await expect(atlasInvitationHeading).toBeVisible({ timeout: 10000 });
+
+    const atlasDescription = page.locator('text=Explora nuestras 66 especies de peces');
+    await expect(atlasDescription).toBeVisible();
+
+    const atlasCta = page.locator('a[href="/atlas"]:has-text("Explorar Atlas completo")');
+    await expect(atlasCta).toBeVisible();
+
+    await interactWithControl(atlasCta, isMobile);
+    await page.waitForURL('**/atlas', { timeout: 15000 });
+    expect(page.url()).toContain('/atlas');
+    await expect(page.locator('h1')).toBeVisible();
+
+    // Comprobar presencia de tarjetas de especies
+    const fishCards = page.locator('a[href^="/atlas/"]');
+    const cardCount = await fishCards.count();
+    expect(cardCount).toBeGreaterThanOrEqual(50);
   });
 });
