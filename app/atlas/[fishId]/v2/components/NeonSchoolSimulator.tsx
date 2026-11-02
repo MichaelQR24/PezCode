@@ -17,7 +17,7 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
     size: 6,
     label: '6 ejemplares',
     status: 'insufficient',
-    description: 'Grupo precario. En menos de 8-10 individuos, el Neón Tetra experimenta estrés social crónico, pierde coloración y permanece oculto.',
+    description: 'Grupo reducido. En grupos menores a 8-10 individuos, los neones muestran mayor timidez, reducen su actividad exploratoria y pueden perder temporalmente intensidad en su coloración.',
     minLiters: 45,
     recommendedLengthCm: 50,
   },
@@ -25,7 +25,7 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
     size: 10,
     label: '10 ejemplares',
     status: 'good',
-    description: 'Mínimo biológico recomendado. Dispersa tensiones intraespecíficas y permite observar dinámicas de cardumen sincronizado.',
+    description: 'Cardumen funcional mínimo. Ofrece suficiente cohesión para reducir el estrés individual y permitir dinámicas de nado coordinado.',
     minLiters: 60,
     recommendedLengthCm: 60,
   },
@@ -33,7 +33,7 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
     size: 15,
     label: '15 ejemplares',
     status: 'optimal',
-    description: 'Cardumen óptimo para acuarios comunitarios medianos. Mayor sensación de seguridad y despliegue vibrante de la banda azul iridiscente.',
+    description: 'Cardumen óptimo y seguro. Mayor dispersión de atenciones, comportamiento natural activo y nado fluido en el estrato medio.',
     minLiters: 80,
     recommendedLengthCm: 70,
   },
@@ -41,7 +41,7 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
     size: 25,
     label: '25 ejemplares',
     status: 'magnificent',
-    description: 'Cardumen biotopo natural. Movimiento colectivo fluido que recrea su hábitat en afluentes de aguas negras amazónicas.',
+    description: 'Cardumen biotopo amplio. Movimiento coordinado que reproduce las pautas etológicas observadas en cursos amazónicos protegidos.',
     minLiters: 120,
     recommendedLengthCm: 90,
   },
@@ -155,7 +155,7 @@ export function NeonSchoolSimulator() {
             )}
             <span>
               {currentPreset.status === 'insufficient'
-                ? 'Cardumen Insuficiente'
+                ? 'Cardumen Reducido'
                 : currentPreset.status === 'good'
                 ? 'Cardumen Viable'
                 : 'Cardumen Confortable'}
@@ -185,7 +185,7 @@ export function NeonSchoolSimulator() {
           <p className="text-xs leading-relaxed text-slate-300">
             {isLengthAdequate
               ? `Tus ${tankLength} cm de frontal permiten carreras lineales de cardumen sin colisión ni estrés hidrodinámico.`
-              : `Para ${selectedSize} neones se aconsejan al menos ${currentPreset.recommendedLengthCm} cm frontales. Con ${tankLength} cm el nado se vuelve circular y monótono.`}
+              : `Para ${selectedSize} neones se aconsejan al menos ${currentPreset.recommendedLengthCm} cm frontales. Con ${tankLength} cm el nado se vuelve circular.`}
           </p>
         </div>
 
@@ -193,17 +193,17 @@ export function NeonSchoolSimulator() {
         <div className="p-5 rounded-2xl border bg-slate-800/60 border-cyan-500/30 text-slate-200">
           <div className="flex items-center gap-2 mb-2 font-black text-sm text-cyan-300">
             <Droplets size={18} className="shrink-0" />
-            <span>Volumen y Química Crítica</span>
+            <span>Volumen y Química Recomendada</span>
           </div>
           <div className="text-xs space-y-1.5 text-slate-300">
             <p>
               • <strong className="text-white">Volumen mínimo recomendado:</strong> {currentPreset.minLiters} L.
             </p>
             <p>
-              • <strong className="text-white">Dureza (GH):</strong> 2–8 dGH (agua blanda amazónica; no tolera aguas duras calcáreas).
+              • <strong className="text-white">Dureza (GH):</strong> 3–8 dGH (agua blanda a moderada; hasta 10 dGH en líneas comerciales aclimatadas).
             </p>
             <p>
-              • <strong className="text-white">pH:</strong> 6.0–7.0 (ácido a neutro con filtración biológica madura).
+              • <strong className="text-white">pH:</strong> 6.0–7.2 (estable, ligeramente ácido a neutro, con filtración madura).
             </p>
           </div>
         </div>
@@ -213,10 +213,9 @@ export function NeonSchoolSimulator() {
       <div className="p-4 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3 text-xs text-slate-400">
         <Info size={16} className="text-cyan-400 shrink-0 mt-0.5" />
         <p>
-          <strong className="text-slate-200">Aviso etológico:</strong> El Neón Tetra es un pez presa por naturaleza. En aguas con peces de mayor porte (escalares adultos, barbos de gran tamaño) o en cardúmenes menores a 10 ejemplares, el estrés hormonal mantenido suprime su sistema inmune y desencadena infecciones bacterianas secundarias.
+          <strong className="text-slate-200">Aviso etológico:</strong> El Neón Tetra es un pez de cardumen que depende de la cohesión grupal para sentirse seguro. En acuarios con compañeros excesivamente grandes o activos, una vegetación periférica densa y un grupo de al menos 10-12 congéneres son esenciales para disipar el estrés y fortalecer su sistema inmunitario.
         </p>
       </div>
     </section>
   );
 }
-

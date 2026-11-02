@@ -536,7 +536,7 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(volcanicBtn).toBeDefined();
       fireEvent.click(volcanicBtn!);
 
-      expect(guide?.textContent).toContain('Peligro crítico');
+      expect(guide?.textContent).toContain('Riesgo elevado de abrasión');
       unmount();
     }
   });
@@ -632,8 +632,56 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(text).not.toContain('La fibra previene estreñimiento y vejiga natatoria');
       expect(text).not.toContain('Máxima intensidad de color e inmunidad');
       expect(text).not.toContain('Alimento fibroso preventivo');
+      expect(text, `Nefrolitiasis detectada en ${fish.id}`).not.toContain('nefrolitiasis');
+      expect(text, `Cálculos renales detectados en ${fish.id}`).not.toContain('cálculos renales de sales de calcio');
+      expect(text, `Regla dogmática del 50% de medicamentos detectada en ${fish.id}`).not.toMatch(/reducir al 50%.*principio activo/i);
+      expect(text, `Escoliosis por descalcificación detectada en ${fish.id}`).not.toContain('escoliosis por descalcificación');
+      expect(text, `Acoso letal categórico detectado en ${fish.id}`).not.toContain('sentencia de muerte para la hembra');
 
       unmount();
     }
   }, 30000);
+
+  it('9. Rigor biológico y científico en la expansión Wave 2 (Corydoras, Neón Tetra, Guppy)', async () => {
+    // Corydoras: Taxonomía moderna Dias et al. (2024), barbillones multifactoriales, sal matizada
+    {
+      const { container, unmount } = await renderFishPage('cory');
+      const text = container.textContent || '';
+
+      expect(text).toContain('Dias et al.');
+      expect(text).toContain('Hoplisoma');
+      expect(text).toContain('Osteogaster');
+      expect(text).toContain('multifactorial');
+      expect(text).not.toContain('nefrolitiasis');
+      expect(text).not.toContain('reducir al 50%');
+      expect(text).not.toContain('shock osmótico y fallo renal rápido');
+      expect(text).not.toContain('mueren intoxicadas si se añaden tratamientos comunes con sal marina');
+      unmount();
+    }
+
+    // Neón Tetra: Sin nefrolitiasis, parámetros de criadero vs biotipo silvestre, compatibilidad matizada
+    {
+      const { container, unmount } = await renderFishPage('neon-tetra');
+      const text = container.textContent || '';
+
+      expect(text).not.toContain('nefrolitiasis');
+      expect(text).not.toContain('cálculos renales de sales de calcio');
+      expect(text).toContain('estrés metabólico');
+      expect(text).toContain('plasticidad fisiológica');
+      unmount();
+    }
+
+    // Guppy: Manejo etológico de cortejo, proyección teórica a 90 días, sin escoliosis por descalcificación
+    {
+      const { container, unmount } = await renderFishPage('guppy');
+      const text = container.textContent || '';
+
+      expect(text).not.toContain('escoliosis por descalcificación');
+      expect(text).not.toContain('sentencia de muerte');
+      expect(text).not.toContain('acoso letal');
+      expect(text).toContain('Proyección Teórica a 90 Días');
+      expect(text).toContain('pauta de manejo');
+      unmount();
+    }
+  });
 });

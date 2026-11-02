@@ -4,14 +4,14 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
   fishId: 'neon-tetra',
   heroBadge: 'Guía Especializada de Cardumen y Aguas Blandas',
   seoTitle: 'Neón Tetra (Paracheirodon innesi) - Guía Real de Cuidados y Cardumen | Pezcode',
-  seoDescription: 'Aprende a cuidar al Neón Tetra (Paracheirodon innesi): cardumen mínimo de 10-12, agua blanda (GH 2-8), pH ácido 6.0-7.0, acuario de 60L y prevención de enfermedades.',
+  seoDescription: 'Aprende a cuidar al Neón Tetra (Paracheirodon innesi): cardumen mínimo de 10-12, agua blanda a moderada (GH 3-8), pH 6.0-7.2, acuario de 60L y prevención de patologías.',
   searchIntentTarget: 'Cómo mantener vivos a los neones tetras, evitar el síndrome del acuario nuevo, calcular el cardumen y regular el pH y GH.',
   leadSummary:
-    'El Neón Tetra (Paracheirodon innesi) es indiscutiblemente el carácido ornamental más icónico del acuarismo global. Descubierto en los tributarios selváticos de la cuenca amazónica occidental, su llamativa franja azul eléctrico y su vientre escarlata no son meros adornos: actúan como balizas reflectantes que cohesionan el cardumen en aguas sombrías de curso lento. Pese a su amplia comercialización, es una especie biológicamente frágil ante aguas alcalinas, duras o inmaduras. Un cuidado ético exige agua blanda (GH < 8), pH ligeramente ácido, filtración madura sin amonio y un cardumen mínimo de 10 a 12 individuos para dispersar el estrés.',
+    'El Neón Tetra (Paracheirodon innesi) es indiscutiblemente el carácido ornamental más icónico del acuarismo global. Descubierto en los tributarios selváticos de la cuenca amazónica occidental, su llamativa franja azul eléctrico y su vientre escarlata actúan como señales reflectantes para coordinar el cardumen en aguas sombrías de curso lento. Mientras que las poblaciones silvestres y los programas de cría requieren aguas extremadamente blandas y ácidas, los ejemplares comerciales de criadero prosperan en aguas estables con pH de 6.0 a 7.2 y durezas moderadamente bajas (GH 3–8 dGH). Su bienestar a largo plazo exige una filtración madura libre de amonio y un cardumen homogéneo de al menos 10 a 12 congéneres.',
   verifiedParams: {
-    temp: '20–26°C (rango óptimo continuo 22–24°C para prolongar longevidad)',
-    ph: '5.5 – 7.0 (ligeramente ácido a neutro; evitar aguas alcalinas > 7.4)',
-    gh: '2 – 8 dGH (agua blanda amazónica; riesgo de nefropatía en aguas duras)',
+    temp: '20–26°C (rango óptimo continuo 22–24°C para equilibrar su tasa metabólica)',
+    ph: '6.0 – 7.2 (en acuario comunitario de criadero; aguas silvestres 4.5–6.0)',
+    gh: '3 – 8 dGH (agua blanda a moderadamente blanda; hasta 10 dGH en líneas de cría aclimatadas)',
     minAquarium: 'Mínimo 60 Litros (longitud frontal recomendada >= 60 cm)',
     adultSize: '3.5 – 4.0 cm',
     dietCategory: 'Microdepredador / Omnívoro de partículas finas',
@@ -24,15 +24,16 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
       title: '1. Biotopo Amazónico de Aguas Negras y Requisitos de Nado Lineal',
       badge: 'Hábitat Natural',
       paragraphs: [
-        'En la naturaleza, Paracheirodon innesi habita las cabeceras de afluentes selváticos, arroyos sombreados (*igarapés*) y lagunas de aguas negras y claras en Perú, Colombia y el oeste de Brasil. Estas aguas se caracterizan por una bajísima conductividad eléctrica, niveles casi indetectables de sales disueltas y una alta concentración de taninos y ácidos húmicos derivados de la descomposición de materia vegetal sumergida.',
-        'La creencia habitual de que un pez de 3.5 cm cabe en cualquier acuario es errónea desde el punto de vista hidrodinámico. Los Neones son nadadores activos que efectúan desplazamientos horizontales sincronizados en línea recta. Mantenerlos en urnas cúbicas de 30 o 40 cm les impide desplegar su natación natural, obligándolos a un nado en círculos que genera estrés conductual.',
+        'En la naturaleza, Paracheirodon innesi habita las cabeceras de afluentes selváticos, arroyos sombreados (*igarapés*) y lagunas de aguas negras y claras en Perú, Colombia y el oeste de Brasil. Estas aguas de biotopo presentan una conductividad eléctrica prácticamente nula (< 25 µS/cm), ausencia casi total de sales minerales disueltas y una alta concentración de taninos y ácidos húmicos derivados de la descomposición vegetal.',
+        'En la acuariofilia actual, la inmensa mayoría de ejemplares proceden de centros de piscicultura comercial, habiendo desarrollado una mayor plasticidad fisiológica que les permite habitar aguas neutras o ligeramente ácidas (pH 6.0–7.2) con durezas moderadas (GH 3–8 dGH), siempre que se eviten variaciones bruscas y el agua esté biológicamente madura.',
+        'Los Neones son nadadores activos que efectúan desplazamientos horizontales coordinados en línea recta. Mantenerlos en urnas cúbicas de menos de 50–60 cm les impide desplegar su patrón natural de nado en línea recta, induciendo estrés conductual.',
         'Se recomienda un acuario con una longitud frontal mínima de 60 cm, densamente plantado en la periferia y el fondo (con especies como *Vallisneria*, *Echinodorus* o *Cryptocoryne*), pero reservando el tercio frontal despejado para permitir el nado libre del cardumen.',
       ],
       bulletPoints: [
         'Acuario maduro y ciclado de al menos 60 litros (nunca introducir en acuarios con menos de 4-6 semanas de ciclado).',
         'Longitud frontal mínima de 60 cm para permitir carreras lineales coordinadas.',
         'Iluminación amortiguada con plantas flotantes (*Salvinia*, *Phyllanthus fluitans*) que recreen la penumbra selvática.',
-        'Sustrato oscuro y adición de hojas de castaño o piñas de aliso para acidificar suavemente.',
+        'Sustrato oscuro y adición de hojas de castaño o piñas de aliso para acondicionar suavemente el medio.',
       ],
       callout: {
         tone: 'warning',
@@ -43,18 +44,18 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
     },
     {
       id: 'quimica-agua-blanda',
-      title: '2. Hidrogeoquímica: El Impacto de la Dureza en la Fisiología Renal',
+      title: '2. Hidroquímica y Fisiología: Osmorregulación y Calidad del Agua',
       badge: 'Fisiología Osmótica',
       paragraphs: [
-        'A diferencia de vivíparos como el Guppy o el Molly, el sistema osmorregulador de Paracheirodon innesi evolucionó en aguas prácticamente destiladas con durezas inferiores a 3 dGH. Los túbulos renales del Neón están especializados en retener sales con un mínimo esfuerzo osmótico en medios hipoosmóticos extremos.',
-        'Cuando un aficionado introduce neones en agua de red con dureza elevada (GH > 12–15 dGH) y pH superior a 7.5, los riñones del pez sufren una sobrecarga mineral constante. A mediano plazo, esto desencadena nefrolitiasis (formación de cálculos renales de sales de calcio), degeneración tubular y una muerte prematura que suele atribuirse equivocadamente a "vejez".',
-        'Para garantizar una vida plena de 5 a 8 años, el agua debe ajustarse mediante agua de ósmosis inversa mezclada con sales remineralizadoras específicas para aguas amazónicas hasta alcanzar un GH de 3 a 6 dGH y un KH de 1 a 3.',
+        'A diferencia de peces eurihalinos como los vivíparos, el sistema osmorregulador de los carácidos amazónicos como Paracheirodon innesi evolucionó en medios hipoosmóticos de muy baja mineralización. Las branquias y túbulos renales del Neón están adaptados a retener iones esenciales contra un gradiente de concentración casi nulo con un mínimo gasto energético.',
+        'Si se mantienen de forma prolongada en aguas duras y alcalinas (GH > 12–15 dGH, pH > 7.6), los mecanismos de transporte iónico y los epitelios branquiales sufren un esfuerzo osmorregulador continuo. Este estrés metabólico crónico debilita la respuesta inmunitaria del pez, reduce su coloración iridiscente y disminuye su longevidad media, aumentando la susceptibilidad a patologías oportunistas.',
+        'Para mantener un cardumen vigoroso por 4 a 6 años, es recomendable un agua con dureza blanda a moderada (GH 3 a 8 dGH) y pH estable entre 6.0 y 7.0, empleando si es necesario mezclas con agua osmotizada o filtración con turba suave para reproducir la química amazónica.',
       ],
       callout: {
         tone: 'alert',
-        title: 'Mito: "Los Neones de criadero ya toleran el agua dura del grifo"',
+        title: 'Tolerancia de criadero vs. requerimientos reproductivos',
         content:
-          'Aunque la cría comercial ha aumentado su tolerancia a variaciones moderadas, sus adaptaciones fisiológicas renales no han cambiado. El agua dura calcárea reduce drásticamente su esperanza de vida y atenúa la intensidad de su bioluminiscencia estructural.',
+          'Aunque los neones criados en cautividad toleran aguas de dureza media para su mantenimiento rutinario, la reproducción viable y la maduración ovocitaria siguen requiriendo aguas ultra-blandas (GH < 3 dGH) y pH ácido (< 6.2).',
       },
     },
     {
@@ -64,7 +65,7 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
       paragraphs: [
         'El comportamiento de cardumen (*shoaling* y *schooling*) del Neón Tetra es un mecanismo antidepredatorio adaptativo. En la naturaleza, la brillante franja azul refracta la escasa luz ambiental desconcertando a los depredadores ópticos cuando el grupo vira al unísono.',
         'Comprar 4 o 5 neones somete a los individuos a un estado de hipervigilancia perjudicial. Al no sentirse resguardados por la densidad del grupo, los niveles plasmáticos de cortisol permanecen elevados, su apetito decae y se aíslan cerca del fondo o detrás del filtro.',
-        'El número mínimo funcional es de 10 a 12 ejemplares de la misma especie. En grupos de 15 a 25 individuos, la agresividad intraspecífica se dispersa por completo, el cardumen se desplaza con confianza por la zona media y el color azul fosforescente alcanza su máximo esplendor.',
+        'El número mínimo funcional es de 10 a 12 ejemplares de la misma especie. En grupos de 15 a 25 individuos, la agresividad intraespecífica se dispersa por completo, el cardumen se desplaza con confianza por la zona media y el color azul fosforescente alcanza su máximo esplendor.',
       ],
       bulletPoints: [
         'Cardumen mínimo ético: 10 a 12 ejemplares (nunca tríos ni parejas solitarias).',
@@ -89,18 +90,18 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
     },
     {
       id: 'compatibilidad-comunitaria',
-      title: '5. Compatibilidad Comunitaria y la Regla de "Pez Grande se Come al Chico"',
+      title: '5. Compatibilidad Comunitaria: Tamaño Relativo y Dinámica de Población',
       badge: 'Convivencia Pacífica',
       paragraphs: [
-        'El Neón Tetra es un vecino comunitario modélico: es completamente pacífico, no mordisquea aletas ni compite violentamente por alimento. Sin embargo, su reducido tamaño lo convierte en una presa inmediata para cualquier compañero con boca suficientemente ancha.',
-        'El error más extendido en tiendas es combinar Neones con Escalares (*Pterophyllum scalare*). Si bien conviven en el mismo río amazónico, en el acuario cerrado un escalar adulto de 15 cm cazará a los neones durante la noche sin dudarlo. Asimismo, peces rápidos y nerviosos como los Barbos Tigre los intimidan y les impiden alimentarse.',
-        'Los compañeros ideales son otros carácidos pacíficos de tamaño similar (*Petitella*, *Hemigrammus*), peces de fondo tranquilos (*Corydoras*, *Ancistrus*) y peces de superficie como el Pez Hacha (*Carnegiella*).',
+        'El Neón Tetra es un vecino comunitario modélico: es completamente pacífico, no mordisquea aletas ni compite violentamente por alimento. Sin embargo, su reducido tamaño adulto (3.5–4 cm) lo sitúa en la base trófica del acuario si convive con especies de apertura bucal amplia.',
+        'La convivencia con Escalares (*Pterophyllum scalare*) debe abordarse con prudencia: ejemplares adultos grandes pueden depredar sobre neones jóvenes si el cardumen se introduce con posterioridad o en urnas sin suficiente cobertura vegetal. En acuarios amplios y densamente plantados donde los neones han alcanzado tamaño adulto previo, la convivencia puede ser armónica, pero siempre existe un riesgo biológico natural debido a la diferencia de talla.',
+        'Los compañeros ideales son otros carácidos pacíficos de tamaño similar (*Petitella*, *Hemigrammus*), peces de fondo tranquilos (*Corydoras* / *Hoplisoma*, *Ancistrus*) y peces de superficie como el Pez Hacha (*Carnegiella*).',
       ],
       callout: {
         tone: 'alert',
-        title: 'Incompatibilidad estricta con Escalares adultos y Goldfish',
+        title: 'Regla de tamaño relativo en el acuario comunitario',
         content:
-          'Cualquier pez cuya apertura bucal supere los 2 cm verá a un Neón Tetra como alimento vivo. Nunca alojes Neones con Escalares adultos, Cíclidos africanos ni Goldfish.',
+          'Evita introducir neones pequeños con peces que superen ampliamente su tamaño y posean hábitos piscívoros. La presencia de vegetación densa y troncos ofrece zonas de seguridad indispensables.',
       },
     },
     {
@@ -113,7 +114,7 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
         '2. **Verdadera Enfermedad del Neón (*Pleistophora hyphessobryconis*)**: Es una microsporidiosis parasitaria intratable. Las esporas invaden el tejido muscular, provocando decoloración irregular en parches lechosos, nado errático en ángulo y emaciación corporal. No existe tratamiento farmacológico efectivo; los ejemplares afectados deben aislarse de inmediato para evitar que los congéneres ingieran cadáveres infectados.',
       ],
       bulletPoints: [
-        'Acuario hospital obligatorio ante cualquier ejemplar con decoloración segmentaria o nado invertido.',
+        'Acuario hospital recomendado ante cualquier ejemplar con decoloración segmentaria o nado invertido.',
         'Cuarentena rigurosa de al menos 14 días para nuevos ejemplares antes de introducirlos al acuario principal.',
         'Cambios regulares de agua del 20-25% semanal para mantener los nitratos (< 15 ppm).',
       ],
@@ -156,17 +157,17 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
     {
       question: '¿Cuántos Neones Tetras caben en un acuario de 60 litros?',
       answer:
-        'En un acuario estándar de 60 litros (60x30x35 cm) con filtración madura y plantas naturales, un cardumen de 12 a 15 ejemplares es ideal como grupo principal. Permite un nado holgado y una carga biológica moderada fácilmente metabolizable por el filtro.',
+        'En un acuario estándar de 60 litros (60x30x35 cm) con filtración madura y plantas naturales, un cardumen de 12 a 15 ejemplares es ideal como grupo principal. Permite un nado holgado y una carga biológica moderada fácilmente asimilable por el filtro.',
     },
     {
       question: '¿Puedo mezclar Neones Tetras con camarones Neocaridina (Red Cherry)?',
       answer:
-        'Sí con camarones adultos, pero con precaución. Los neones ignorarán a las gambas adultas debido a su tamaño, pero cazarán activamente a las crías recién nacidas si el acuario no cuenta con una densa alfombra de musgo (Java, Christmas) o vegetación fina para su refugio.',
+        'Sí con camarones adultos, pero con precaución. Los neones ignorarán a las gambas adultas debido a su tamaño, pero pueden cazar a crías recién nacidas si el acuario no cuenta con una densa alfombra de musgo (Java, Christmas) o vegetación fina para su refugio.',
     },
     {
       question: '¿Qué esperanza de vida tiene un Neón Tetra en cautiverio?',
       answer:
-        'En aguas blandas (GH < 8), temperaturas templadas (22–24°C) y con cambios regulares de agua, un Neón Tetra vive habitualmente entre 5 y 8 años. En aguas duras y cálidas (>27°C continuo), su metabolismo se acelera y rara vez superan los 2 años.',
+        'En condiciones estables de agua blanda a moderada (GH 3–8 dGH), temperaturas templadas (22–24°C) y buena calidad biológica, un Neón Tetra suele vivir entre 4 y 6 años. Temperaturas continuadas elevadas (>26–27°C) o aguas excesivamente duras y alcalinas aceleran su metabolismo y pueden acortar notablemente su ciclo vital.',
     },
   ],
   citation: {
@@ -179,4 +180,3 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
       'Especie confirmada en cuencas de aguas negras y claras tributarias del río Marañón y Ucayali (Perú) y río Solimões (Brasil). Parámetros hidroquímicos nativos verificados con pH 4.5–6.8 y conductividad < 25 µS/cm.',
   },
 };
-

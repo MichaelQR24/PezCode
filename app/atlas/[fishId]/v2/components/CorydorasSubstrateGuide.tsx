@@ -18,32 +18,32 @@ const SUBSTRATE_OPTIONS: SubstrateOption[] = [
     name: 'Arena Fina de Sílice',
     granulometry: '0.2 – 0.8 mm (grano redondo inerte)',
     safety: 'optimal',
-    barbelRisk: 'Riesgo nulo. Permite a las Corydoras enterrar el hocico completamente sin abrasión.',
-    foragingCapability: 'Óptima. Tamizan la arena a través de las branquias expulsando los granos limpios.',
+    barbelRisk: 'Riesgo mínimo de abrasión. Permite a las Corydoras enterrar el hocico y tamizar el sedimento sin desgaste dérmico.',
+    foragingCapability: 'Óptima. Tamizan la arena a través de las branquias reteniendo micropartículas y expulsando los granos limpios.',
   },
   {
     id: 'round-gravel',
     name: 'Grava Rodada Fina',
     granulometry: '1.0 – 2.5 mm (canto pulido sin aristas)',
     safety: 'moderate',
-    barbelRisk: 'Bajo, siempre que ningún grano presente cortes vivos. Puede desgastar levemente a largo plazo.',
-    foragingCapability: 'Limitada. Buscan alimento en los intersticios superficiales pero no pueden tamizar.',
+    barbelRisk: 'Bajo a moderado. Aunque las superficies redondeadas evitan cortes directos, dificulta el tamizado profundo.',
+    foragingCapability: 'Limitada. Buscan alimento en los intersticios superficiales pero no pueden tamizar el sustrato.',
   },
   {
     id: 'aquasoil',
     name: 'Sustrato Arcilloso Nutritivo',
     granulometry: '1.5 – 3.0 mm (gránulos horneados blandos)',
     safety: 'moderate',
-    barbelRisk: 'Seguro físicamente por su textura blanda, pero puede acumular zonas anóxicas si no se sifona con cuidado.',
-    foragingCapability: 'Moderada. Se aconseja destinar una "playa" frontal de arena de sílice sin plantas.',
+    barbelRisk: 'Bajo mecánicamente por su consistencia blanda, pero requiere sifonado cuidadoso para evitar zonas anóxicas con carga orgánica.',
+    foragingCapability: 'Moderada. Se aconseja destinar una "playa" frontal de arena de sílice sin plantas para su forrajeo.',
   },
   {
     id: 'volcanic-gravel',
     name: 'Grava Volcánica o Cuarzo Partido',
     granulometry: '2.0 – 5.0 mm (bordes irregulares y cortantes)',
     safety: 'dangerous',
-    barbelRisk: 'Peligro crítico. Las aristas afiladas actúan como cuchillas, cercenando los barbillones y provocando infecciones bacterianas letales.',
-    foragingCapability: 'Inviable. Los peces rehúyen el fondo o sufren mutilaciones irreversibles.',
+    barbelRisk: 'Riesgo elevado de abrasión mecánica. Las aristas afiladas lesionan los barbillones, facilitando infecciones bacterianas secundarias en fondos con materia orgánica.',
+    foragingCapability: 'Inviable. Los peces rehúyen el fondo o sufren erosión continuada de sus apéndices sensoriales.',
   },
 ];
 
@@ -119,10 +119,10 @@ export function CorydorasSubstrateGuide() {
                 }`}
               >
                 {opt.safety === 'dangerous'
-                  ? 'Peligro Letal'
+                  ? 'Riesgo Elevado'
                   : opt.safety === 'moderate'
                   ? 'Precaución'
-                  : '100% Seguro'}
+                  : 'Recomendado / Seguro'}
               </span>
             </button>
           ))}
@@ -207,13 +207,13 @@ export function CorydorasSubstrateGuide() {
           </div>
           <div className="text-xs space-y-1.5 text-slate-300">
             <p>
-              • <strong className="text-white">Prohibición de Sal:</strong> Carecen de escamas verdaderas. La sal de acuario lesiona su mucosa y daña sus riñones.
+              • <strong className="text-white">Osmorregulación y Sal:</strong> Evitar la adición rutinaria de sal en el agua de mantenimiento, ya que compromete su equilibrio osmótico. Tratamientos terapéuticos solo breves y controlados.
             </p>
             <p>
-              • <strong className="text-white">Respiración Aérea:</strong> Suben a la superficie en ráfagas rápidas para tragar aire. Deja siempre espacio libre bajo la tapa.
+              • <strong className="text-white">Respiración Aérea:</strong> Suben a la superficie en ráfagas rápidas para tragar aire por vía intestinal. Deja siempre espacio libre bajo la tapa.
             </p>
             <p>
-              • <strong className="text-white">Oxígeno Disuelto:</strong> Exigen agua muy oxigenada con buena agitación superficial.
+              • <strong className="text-white">Oxígeno Disuelto:</strong> Exigen agua bien oxigenada con buena agitación superficial para mantener activo el fondo.
             </p>
           </div>
         </div>
@@ -229,4 +229,3 @@ export function CorydorasSubstrateGuide() {
     </section>
   );
 }
-

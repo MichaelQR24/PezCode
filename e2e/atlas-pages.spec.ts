@@ -266,7 +266,7 @@ test.describe('Componentes Interactivos V2', () => {
 
     const btn25 = simulator.locator('button:has-text("25")');
     await interactWithControl(btn25, isMobile);
-    await expect(simulator).toContainText('Cardumen biotopo natural');
+    await expect(simulator).toContainText('Cardumen biotopo amplio');
 
     const btn100 = simulator.locator('button:has-text("100 cm")');
     await interactWithControl(btn100, isMobile);
@@ -287,7 +287,7 @@ test.describe('Componentes Interactivos V2', () => {
     const btnF1 = calc.locator('button:has-text("1")').last();
     await interactWithControl(btnF1, isMobile);
 
-    await expect(calc).toContainText('Estrés Sexual Peligroso');
+    await expect(calc).toContainText('Desbalance Reproductivo Elevado');
 
     // Cambiar hembras a 6 -> Proporción Saludable
     const btnF6 = calc.locator('button:has-text("6")');
@@ -305,12 +305,12 @@ test.describe('Componentes Interactivos V2', () => {
     // Seleccionar grava volcánica cortante
     const volcanicBtn = guide.locator('button:has-text("Grava Volcánica")');
     await interactWithControl(volcanicBtn, isMobile);
-    await expect(guide).toContainText('Peligro crítico');
+    await expect(guide).toContainText('Riesgo elevado de abrasión');
 
     // Seleccionar arena fina de sílice
     const sandBtn = guide.locator('button:has-text("Arena Fina de Sílice")');
     await interactWithControl(sandBtn, isMobile);
-    await expect(guide).toContainText('Riesgo nulo');
+    await expect(guide).toContainText('Riesgo mínimo de abrasión');
   });
 
   test('Regresión: Un elemento flotante superpuesto impide legítimamente click() y demuestra por qué se prohíbe dispatchEvent', async ({ page }) => {

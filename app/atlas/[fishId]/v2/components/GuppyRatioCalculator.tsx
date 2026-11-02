@@ -16,13 +16,13 @@ export function GuppyRatioCalculator() {
 
   if (males > 0 && females === 0) {
     ratioStatus = 'all-males';
-    ratioMessage = 'Acuario exclusivo de machos: Excelente opción si no deseas reproducción. Disfrutarás de aletas espectaculares y nado activo sin estrés de acoso ni sobrepoblación.';
+    ratioMessage = 'Acuario exclusivo de machos: Excelente opción si no deseas reproducción. Disfrutarás de aletas vistosas y nado activo sin estrés de acoso reproductivo ni sobrepoblación.';
   } else if (males === 0 && females > 0) {
     ratioStatus = 'all-females';
-    ratioMessage = 'Acuario exclusivo de hembras: Tranquilo y seguro. Advertencia: si provienen de tienda con machos, almacenan esperma y pueden parir 2-4 camadas sucesivas sin macho presente.';
+    ratioMessage = 'Acuario exclusivo de hembras: Entorno tranquilo y seguro. Advertencia: si provienen de tienda con machos, almacenan esperma y pueden parir varias camadas sucesivas sin macho presente.';
   } else if (males >= females) {
     ratioStatus = 'critical';
-    ratioMessage = `Riesgo crítico de agotamiento: ${males} macho(s) acosarán incesantemente a ${females} hembra(s). La persecución continua debilita a las hembras provocando colapso inmunitario y muerte prematura.`;
+    ratioMessage = `Desbalance de cortejo: ${males} macho(s) concentrarán su actividad en solo ${females} hembra(s). La insistencia persistente incrementa el estrés etológico y desgasta energéticamente a las hembras. Se recomienda aumentar el número de hembras o mantener un grupo de un solo sexo.`;
   } else if (females / males < 2) {
     ratioStatus = 'acceptable';
     ratioMessage = 'Ratio justo pero ajustado: Se recomienda al menos 2 a 3 hembras por cada macho para diluir las atenciones reproductivas y evitar persecución focalizada.';
@@ -32,7 +32,7 @@ export function GuppyRatioCalculator() {
   }
 
   // Estimación de Descendencia a 90 Días
-  // Promedio conservador: 25 alevines viables por hembra cada 30 días
+  // Promedio de proyección teórica: 25 alevines potenciales por hembra cada 30 días
   const monthlyFryPerFemale = 25;
   const projectedFry90Days = females * monthlyFryPerFemale * 2.5;
   const minLitersCurrent = Math.max(40, total * 4);
@@ -56,7 +56,7 @@ export function GuppyRatioCalculator() {
               Calculadora de Ratio Sexual y Población de Guppys
             </h2>
             <p className="text-xs sm:text-sm text-indigo-200/80">
-              Previene el acoso letal a hembras y anticipa la sobrepoblación en Poecilia reticulata
+              Previene el acoso continuado a hembras y orienta la planificación demográfica en Poecilia reticulata
             </p>
           </div>
         </div>
@@ -141,7 +141,7 @@ export function GuppyRatioCalculator() {
             )}
             <span>
               {ratioStatus === 'critical'
-                ? 'Estrés Sexual Peligroso'
+                ? 'Desbalance Reproductivo Elevado'
                 : ratioStatus === 'all-males'
                 ? 'Comunidad Masculina Estable'
                 : ratioStatus === 'all-females'
@@ -156,18 +156,21 @@ export function GuppyRatioCalculator() {
         <div className="p-5 rounded-2xl border bg-slate-800/60 border-indigo-500/30 text-slate-200">
           <div className="flex items-center gap-2 mb-2 font-black text-sm text-indigo-300">
             <Baby size={18} className="shrink-0" />
-            <span>Proyección a 90 Días</span>
+            <span>Proyección Teórica a 90 Días</span>
           </div>
           {females > 0 && males > 0 ? (
             <div className="text-xs space-y-1.5 text-slate-300">
               <p>
-                • <strong className="text-white">Alevines estimados:</strong> ~{Math.round(projectedFry90Days)} crías.
+                • <strong className="text-white">Alevines potenciales estimados:</strong> ~{Math.round(projectedFry90Days)} crías.
               </p>
               <p>
                 • <strong className="text-white">Frecuencia de parto:</strong> Cada 28–30 días por hembra.
               </p>
+              <p className="text-[11px] text-slate-400 italic">
+                * Estimación pedagógica en condiciones teóricas óptimas. En acuarios comunitarios la supervivencia efectiva se modera por depredación natural y capacidad de carga.
+              </p>
               <p className="text-amber-300/90 text-[11px] font-medium pt-1">
-                ⚠️ Planifica de antemano la cesión a tiendas o acuarios secundarios antes de que colapsen los nitratos.
+                ⚠️ Planifica con antelación la cesión a tiendas o acuarios secundarios antes de saturar la biofiltración.
               </p>
             </div>
           ) : (
@@ -185,7 +188,7 @@ export function GuppyRatioCalculator() {
           </div>
           <div className="text-xs space-y-1.5 text-slate-300">
             <p>
-              • <strong className="text-white">Litraje inicial mínimo:</strong> {minLitersCurrent} L (ejemplares actuales).
+              • <strong className="text-white">Litraje inicial recomendado:</strong> {minLitersCurrent} L (ejemplares actuales).
             </p>
             {females > 0 && males > 0 && (
               <p>
@@ -193,7 +196,7 @@ export function GuppyRatioCalculator() {
               </p>
             )}
             <p>
-              • <strong className="text-white">Dureza obligatoria:</strong> GH 10–25 dGH (agua dura; se desmineralizan en aguas blandas).
+              • <strong className="text-white">Dureza recomendada:</strong> GH 10–25 dGH (agua moderadamente dura a dura para su correcto equilibrio osmótico).
             </p>
           </div>
         </div>
