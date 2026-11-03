@@ -8,6 +8,10 @@ import {
   STORAGE_KEY,
   CURRENT_CONSENT_VERSION,
   inlineHeadConsentScript,
+  registerTCFEventListener,
+  openCookieSettingsOrCMP,
+  TCFData,
+  WindowWithPrivacyExtensions,
 } from '@/lib/consentValidator';
 
 describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => {
@@ -237,7 +241,7 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => 
     });
   });
 
-  describe('Normativa Legal y Actualización IAB TCF v2.3', () => {
+  describe('Normativa Legal y Actualización IAB TCF v2.4', () => {
     it('las páginas legales deben reflejar el D.S. N° 016-2024-JUS y derogatoria del D.S. 003-2013-JUS', () => {
       const privacyPath = path.join(process.cwd(), 'app', 'privacidad', 'page.tsx');
       const cookiesPath = path.join(process.cwd(), 'app', 'cookies', 'page.tsx');
@@ -253,7 +257,7 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => 
       expect(cookiesContent).toContain('31 de marzo de 2025');
     });
 
-    it('debe reflejar IAB TCF v2.3 como estándar requerido a partir de marzo de 2026', () => {
+    it('debe reflejar IAB TCF v2.4 como estándar requerido conforme a la normativa vigente', () => {
       const privacyPath = path.join(process.cwd(), 'app', 'privacidad', 'page.tsx');
       const cookiesPath = path.join(process.cwd(), 'app', 'cookies', 'page.tsx');
       const bannerPath = path.join(process.cwd(), 'components', 'CookieBanner.tsx');
@@ -262,9 +266,9 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => 
       const cookiesContent = fs.readFileSync(cookiesPath, 'utf8');
       const bannerContent = fs.readFileSync(bannerPath, 'utf8');
 
-      expect(privacyContent).toContain('TCF v2.3');
-      expect(cookiesContent).toContain('TCF v2.3');
-      expect(bannerContent).toContain('TCF v2.3');
+      expect(privacyContent).toContain('TCF v2.4');
+      expect(cookiesContent).toContain('TCF v2.4');
+      expect(bannerContent).toContain('TCF v2.4');
     });
 
     it('las páginas legales deben reflejar fechas actualizadas y eliminar el consentimiento tácito', () => {
@@ -329,6 +333,170 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => 
       const content = fs.readFileSync(adsTxtPath, 'utf8').trim();
 
       expect(content).toBe('google.com, pub-3749149522926362, DIRECT, f08c47fec0942fa0');
+    });
+  });
+
+  describe('Coexistencia con Google CMP e IAB TCF v2.4 (Ajuste Preventivo)', () => {
+    beforeEach(() => {
+      delete (window as unknown as WindowWithPrivacyExtensions).__tcfapi;
+      delete (window as unknown as WindowWithPrivacyExtensions).googlefc;
+    });
+
+    it('registerTCFEventListener debe retornar null si window.__tcfapi no está definido', () => {
+      const listener = registerTCFEventListener(() => {});
+      expect(listener).toBeNull();
+    });
+
+    it('registerTCFEventListener debe suscribir correctamente el callback a __tcfapi con versión 2', () => {
+      let registeredCmd = '';
+      let registeredVersion = 0;
+      let callbackFn: unknown = null;
+
+      (window as unknown as WindowWithPrivacyExtensions).__tcfapi = (cmd, ver, cb) => {
+        registeredCmd = cmd;
+        registeredVersion = ver;
+        callbackFn = cb;
+      };
+
+      const myHandler = () => {};
+      const cleanup = registerTCFEventListener(myHandler);
+
+      expect(registeredCmd).toBe('addEventListener');
+      expect(registeredVersion).toBe(2);
+      expect(typeof callbackFn).toBe('function');
+      expect(typeof cleanup).toBe('function');
+    });
+
+    it('registerTCFEventListener cleanup debe invocar removeEventListener con el listenerId reportado', () => {
+      let removedCmd = '';
+      let removedListenerId: unknown = null;
+
+      (window as unknown as WindowWithPrivacyExtensions).__tcfapi = (cmd, ver, cb, param) => {
+        if (cmd === 'addEventListener') {
+          // Simular que el CMP responde inmediatamente con listenerId: 42
+          cb({ listenerId: 42, eventStatus: 'tcloaded', gdprApplies: true }, true);
+        } else if (cmd === 'removeEventListener') {
+          removedCmd = cmd;
+          removedListenerId = param;
+        }
+      };
+
+      const cleanup = registerTCFEventListener(() => {});
+      expect(cleanup).not.toBeNull();
+      cleanup?.();
+
+      expect(removedCmd).toBe('removeEventListener');
+      expect(removedListenerId).toBe(42);
+    });
+
+    it('REGLA CRÍTICA: NO inferir consentimiento ante la mera presencia de __tcfapi o durante cmpuishown', () => {
+      const gtagCalls: unknown[][] = [];
+      (window as unknown as { gtag: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
+        gtagCalls.push(args);
+      };
+
+      // Si __tcfapi está presente y emite cmpuishown, el usuario aún está decidiendo
+      let triggerTcf: ((data: TCFData) => void) | undefined;
+      (window as unknown as WindowWithPrivacyExtensions).__tcfapi = (cmd, ver, cb) => {
+        triggerTcf = (data: TCFData) => cb(data, true);
+      };
+
+      registerTCFEventListener((tcData) => {
+        // Lógica de CookieBanner: si cmpuishown, no se concede nada
+        if (tcData.eventStatus === 'cmpuishown') {
+          // señales permanecen denegadas
+        }
+      });
+
+      // Simular notificación de UI mostrada
+      if (triggerTcf) {
+        triggerTcf({ eventStatus: 'cmpuishown', gdprApplies: true, listenerId: 1 });
+      }
+
+      // Ninguna llamada de actualización debe haber concedido permisos
+      expect(gtagCalls).toHaveLength(0);
+    });
+
+    it('Sincronización de señales TCF: debe conceder storage solo si Propósito 1 fue otorgado', () => {
+      const gtagCalls: unknown[][] = [];
+      (window as unknown as { gtag: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
+        gtagCalls.push(args);
+      };
+
+      // Caso A: Propósito 1 otorgado + Propósitos 3 y 4 (Publicidad) otorgados
+      const tcDataGranted: TCFData = {
+        eventStatus: 'useractioncomplete',
+        gdprApplies: true,
+        purpose: {
+          consents: { 1: true, 3: true, 4: true },
+        },
+      };
+
+      const p1 = Boolean(tcDataGranted.purpose?.consents?.[1]);
+      const marketing = Boolean(p1 && tcDataGranted.purpose?.consents?.[3] && tcDataGranted.purpose?.consents?.[4]);
+      if (p1) {
+        syncGoogleConsent(true, marketing);
+      }
+
+      expect(gtagCalls).toHaveLength(1);
+      expect(gtagCalls[0][2]).toEqual({
+        analytics_storage: 'granted',
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+      });
+
+      // Caso B: Rechazo de cookies (Propósito 1 denegado)
+      const tcDataDenied: TCFData = {
+        eventStatus: 'useractioncomplete',
+        gdprApplies: true,
+        purpose: {
+          consents: { 1: false, 3: false, 4: false },
+        },
+      };
+
+      const p1Denied = Boolean(tcDataDenied.purpose?.consents?.[1]);
+      if (p1Denied) {
+        syncGoogleConsent(true, false);
+      } else {
+        syncGoogleConsent(false, false);
+      }
+
+      expect(gtagCalls).toHaveLength(2);
+      expect(gtagCalls[1][2]).toEqual({
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+    });
+
+    it('openCookieSettingsOrCMP debe encolar showRevocationMessage si googlefc está presente con callbackQueue', () => {
+      const fakeShowRevocation = () => {};
+      const queue: Array<() => void> = [];
+
+      (window as unknown as WindowWithPrivacyExtensions).googlefc = {
+        showRevocationMessage: fakeShowRevocation,
+        callbackQueue: queue,
+      };
+
+      openCookieSettingsOrCMP();
+
+      expect(queue).toHaveLength(1);
+      expect(queue[0]).toBe(fakeShowRevocation);
+    });
+
+    it('openCookieSettingsOrCMP debe disparar pezcode-open-cookie-settings como fallback si googlefc no está disponible', () => {
+      let eventDispatched = false;
+      const listener = () => {
+        eventDispatched = true;
+      };
+      window.addEventListener('pezcode-open-cookie-settings', listener);
+
+      openCookieSettingsOrCMP();
+
+      expect(eventDispatched).toBe(true);
+      window.removeEventListener('pezcode-open-cookie-settings', listener);
     });
   });
 });

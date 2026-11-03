@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { openCookieSettingsOrCMP } from '@/lib/consentValidator';
 
 interface CookiePreferencesButtonProps {
   className?: string;
@@ -15,9 +16,7 @@ export default function CookiePreferencesButton({
     <button
       type="button"
       onClick={() => {
-        if (typeof window !== 'undefined') {
-          window.dispatchEvent(new CustomEvent('pezcode-open-cookie-settings'));
-        }
+        openCookieSettingsOrCMP();
       }}
       className={className}
       aria-label="Abrir panel de configuración y preferencias de cookies"

@@ -83,9 +83,9 @@ export default function PoliticaPrivacidad() {
             </p>
           </div>
           <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
-            <h3 className="font-bold text-slate-800 mb-1">Usuarios del Espacio Económico Europeo (EEE), Reino Unido y Suiza (RGPD / UK GDPR y TCF v2.3):</h3>
+            <h3 className="font-bold text-slate-800 mb-1">Usuarios del Espacio Económico Europeo (EEE), Reino Unido y Suiza (RGPD / UK GDPR y TCF v2.4):</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Los usuarios tienen derecho a acceder a sus datos, solicitar su rectificación o supresión, limitar u oponerse a su tratamiento y retirar su consentimiento en cualquier momento sin efectos retroactivos. Conforme a las políticas de Google exigibles a partir de marzo de 2026, la entrega de publicidad para estas jurisdicciones requiere una Plataforma de Gestión del Consentimiento (CMP) certificada por Google que implemente el marco <strong>IAB Europe TCF v2.3</strong> (sucesor de TCF v2.2), configurable directamente desde la consola de Google AdSense (sección Privacidad y Mensajes).
+              Los usuarios tienen derecho a acceder a sus datos, solicitar su rectificación o supresión, limitar u oponerse a su tratamiento y retirar su consentimiento en cualquier momento sin efectos retroactivos. Conforme a las políticas de Google exigibles a partir de marzo de 2026, la entrega de publicidad para estas jurisdicciones requiere una Plataforma de Gestión del Consentimiento (CMP) certificada por Google que implemente el marco <strong>IAB Europe TCF v2.4</strong> (sucesor de TCF v2.2 y v2.3), configurable directamente desde la consola de Google AdSense (sección Privacidad y Mensajes).
             </p>
           </div>
         </div>

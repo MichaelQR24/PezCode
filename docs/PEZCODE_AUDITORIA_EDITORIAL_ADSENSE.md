@@ -607,16 +607,16 @@ En todas las páginas de `/aprende/[articleId]` (`app/aprende/[articleId]/page.t
   ```
 - **Estado:** Correcto y coincidente con el `ca-pub-3749149522926362` de `app/layout.tsx`. Al exportarse con `output: 'export'`, se copia a la raíz `out/ads.txt`.
 
-### 4.4. Consentimiento de cookies y compatibilidad con IAB TCF v2.3 / Google EUUCP
+### 4.4. Consentimiento de cookies y compatibilidad con IAB TCF v2.4 / Google EUUCP
 - **Evidencia verificada en `components/CookieBanner.tsx`:**
   1. El banner actual solo guarda `localStorage.setItem("cookie-consent", "true")` al pulsar *"Aceptar todo"* (`L18-21`) o el botón `X` de cierre (`L34`).
   2. No ofrece botón de *"Rechazar"* ni de *"Configurar preferencias"*.
   3. El texto en `L45` afirma: *"Al cerrar este aviso o seguir navegando, aceptas su uso"*, lo cual incumple el requisito de consentimiento libre, específico e informado previo a la carga de rastreadores.
   4. Ni `GoogleAnalyticsScript.tsx` ni `GoogleAdSense.tsx` leen el estado de consentimiento ni implementan **Google Consent Mode v2** (`ad_storage`, `ad_user_data`, `ad_personalization`, `analytics_storage`).
-- **Requisito técnico para IAB TCF v2.3 y Google AdSense:**
-  - Para servir anuncios de Google AdSense a usuarios del EEE, Reino Unido o Suiza, Google exige el uso de una **Plataforma de Gestión del Consentimiento (CMP) certificada por Google** que implemente el marco **IAB Transparency and Consent Framework (TCF v2.2 / v2.3)** y **Google Consent Mode v2**.
+- **Requisito técnico para IAB TCF v2.4 y Google AdSense:**
+  - Para servir anuncios de Google AdSense a usuarios del EEE, Reino Unido o Suiza, Google exige el uso de una **Plataforma de Gestión del Consentimiento (CMP) certificada por Google** que implemente el marco **IAB Transparency and Consent Framework (TCF v2.2 / v2.4)** y **Google Consent Mode v2**.
   - Un banner casero en `localStorage` no genera la cadena `tcString` (`__tcfapi`) requerida por AdSense.
-  - **Solución recomendada sin coste adicional:** Activar la **CMP gratuita integrada en el propio panel de Google AdSense** (*Privacidad y mensajes → Regulaciones europeas → Crear mensaje de RGPD*), que inyecta automáticamente la interfaz certificada TCF v2.3 y gestiona Consent Mode, y retirar `components/CookieBanner.tsx` (o reservarlo solo como aviso informativo si no se usa la CMP de AdSense, añadiendo botones simétricos Aceptar/Rechazar y bloqueo efectivo de scripts).
+  - **Solución recomendada sin coste adicional:** Activar la **CMP gratuita integrada en el propio panel de Google AdSense** (*Privacidad y mensajes → Regulaciones europeas → Crear mensaje de RGPD*), que inyecta automáticamente la interfaz certificada TCF v2.4 y gestiona Consent Mode, y retirar `components/CookieBanner.tsx` (o reservarlo solo como aviso informativo si no se usa la CMP de AdSense, añadiendo botones simétricos Aceptar/Rechazar y bloqueo efectivo de scripts).
 
 ### 4.5. Afirmaciones de credenciales sin evidencia e inconsistencia de autoría
 - **Evidencia verificada:**

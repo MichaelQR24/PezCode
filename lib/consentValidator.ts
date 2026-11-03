@@ -37,6 +37,106 @@ export function isValidConsent(data: unknown): data is CookiePreferences {
 }
 
 /**
+ * IAB Europe Transparency and Consent Framework (TCF v2.2 / v2.4) types
+ */
+export interface TCFData {
+  tcString?: string;
+  listenerId?: number;
+  eventStatus?: 'tcloaded' | 'cmpuishown' | 'useractioncomplete';
+  cmpStatus?: 'stub' | 'loading' | 'loaded' | 'error';
+  gdprApplies?: boolean;
+  purpose?: {
+    consents?: Record<number, boolean>;
+    legitimateInterests?: Record<number, boolean>;
+  };
+  vendor?: {
+    consents?: Record<number, boolean>;
+    legitimateInterests?: Record<number, boolean>;
+  };
+}
+
+export type TCFApiCommand = 'addEventListener' | 'removeEventListener' | 'getTCData' | 'ping';
+export type TCFApiCallback = (tcData: TCFData | null, success: boolean) => void;
+
+export interface WindowWithPrivacyExtensions {
+  __tcfapi?: (
+    command: TCFApiCommand,
+    version: number,
+    cb: TCFApiCallback,
+    param?: unknown
+  ) => void;
+  googlefc?: {
+    callbackQueue?: Array<() => void>;
+    showRevocationMessage?: () => void;
+  };
+}
+
+/**
+ * Register an event listener on IAB TCF API (window.__tcfapi) if present.
+ * Returns a cleanup unsubscribe function if successfully registered, or null if __tcfapi is unavailable.
+ */
+export function registerTCFEventListener(
+  onTCFEvent: (tcData: TCFData) => void
+): (() => void) | null {
+  if (typeof window === 'undefined') return null;
+
+  const w = window as unknown as WindowWithPrivacyExtensions;
+  if (typeof w.__tcfapi !== 'function') return null;
+
+  let registeredListenerId: number | undefined;
+
+  const callback: TCFApiCallback = (tcData, success) => {
+    if (success && tcData) {
+      if (typeof tcData.listenerId === 'number') {
+        registeredListenerId = tcData.listenerId;
+      }
+      onTCFEvent(tcData);
+    }
+  };
+
+  try {
+    w.__tcfapi('addEventListener', 2, callback);
+  } catch {
+    return null;
+  }
+
+  return () => {
+    if (
+      typeof registeredListenerId === 'number' &&
+      typeof w.__tcfapi === 'function'
+    ) {
+      try {
+        w.__tcfapi('removeEventListener', 2, () => {}, registeredListenerId);
+      } catch {
+        // Safe no-op cleanup
+      }
+    }
+  };
+}
+
+/**
+ * Triggers cookie settings or consent revocation UI.
+ * If Google Privacy & Messaging (googlefc) is available (e.g. for EEA visitors managed by Google CMP),
+ * opens the official revocation message; otherwise dispatches the internal PezCode settings event.
+ */
+export function openCookieSettingsOrCMP(): void {
+  if (typeof window === 'undefined') return;
+
+  const w = window as unknown as WindowWithPrivacyExtensions;
+
+  if (w.googlefc && typeof w.googlefc.showRevocationMessage === 'function') {
+    if (Array.isArray(w.googlefc.callbackQueue)) {
+      w.googlefc.callbackQueue.push(w.googlefc.showRevocationMessage);
+    } else {
+      w.googlefc.showRevocationMessage();
+    }
+    return;
+  }
+
+  window.dispatchEvent(new CustomEvent('pezcode-open-cookie-settings'));
+}
+
+/**
  * Synchronize Google Consent Mode v2 signals via window.gtag
  */
 export function syncGoogleConsent(analytics: boolean, marketing: boolean) {

@@ -79,12 +79,12 @@ export default function PoliticaCookies() {
         </p>
 
         <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 mb-6">
-          <h4 className="font-bold text-slate-800 mb-2">Tráfico procedente del Espacio Económico Europeo (EEE), Reino Unido y Suiza (TCF v2.3):</h4>
+          <h4 className="font-bold text-slate-800 mb-2">Tráfico procedente del Espacio Económico Europeo (EEE), Reino Unido y Suiza (TCF v2.4):</h4>
           <p className="text-sm text-slate-600 leading-relaxed mb-3">
-            De acuerdo con la Política de Consentimiento de Usuarios de la UE de Google y las normativas europeas (RGPD / ePrivacy), a partir de marzo de 2026 la difusión de anuncios dirigidos a estas regiones exige la interoperabilidad obligatoria con Plataformas de Gestión del Consentimiento (CMP) certificadas por Google bajo el marco <strong>IAB Europe TCF v2.3</strong> (actualización que reemplaza a TCF v2.2).
+            De acuerdo con la Política de Consentimiento de Usuarios de la UE de Google y las normativas europeas (RGPD / ePrivacy), a partir de marzo de 2026 la difusión de anuncios dirigidos a estas regiones exige la interoperabilidad obligatoria con Plataformas de Gestión del Consentimiento (CMP) certificadas por Google bajo el marco <strong>IAB Europe TCF v2.4</strong> (actualización que rige las especificaciones técnicas y de políticas de IAB Europe, sucediendo a TCF v2.2 y v2.3).
           </p>
           <p className="text-xs text-slate-500 leading-relaxed">
-            <em>Nota sobre interoperabilidad:</em> El banner propio de Pezcode opera gestionando de forma universal las señales técnicas de Google Consent Mode v2. Para usuarios bajo el régimen de la UE/Reino Unido, la plataforma se integra con la CMP nativa y certificada de Google AdSense (sección <em>Privacidad y mensajes</em> / Funding Choices), asegurando que las cadenas de consentimiento TCF v2.3 sean emitidas conforme a las políticas sin duplicar de manera contradictoria las decisiones del visitante.
+            <em>Nota sobre interoperabilidad:</em> El banner propio de Pezcode opera gestionando de forma universal las señales técnicas de Google Consent Mode v2. Para usuarios bajo el régimen de la UE/Reino Unido, la plataforma se integra con la CMP nativa y certificada de Google AdSense (sección <em>Privacidad y mensajes</em> / Funding Choices), asegurando que las cadenas de consentimiento TCF v2.4 sean emitidas conforme a las políticas sin duplicar de manera contradictoria las decisiones del visitante.
           </p>
         </div>
 

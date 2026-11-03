@@ -10,10 +10,12 @@ import {
   CURRENT_CONSENT_VERSION,
   isValidConsent,
   syncGoogleConsent,
+  TCFData,
+  registerTCFEventListener,
 } from '@/lib/consentValidator';
 
-export type { CookiePreferences };
-export { STORAGE_KEY, CURRENT_CONSENT_VERSION, isValidConsent, syncGoogleConsent };
+export type { CookiePreferences, TCFData };
+export { STORAGE_KEY, CURRENT_CONSENT_VERSION, isValidConsent, syncGoogleConsent, registerTCFEventListener };
 
 export default function CookieBanner() {
   const [mounted, setMounted] = useState(false);
@@ -94,9 +96,70 @@ export default function CookieBanner() {
       hasValidConsent = false;
     }
 
-    if (!hasValidConsent) {
-      setShowBanner(true);
-    }
+    // Prevención de doble banner y coexistencia con la CMP certificada (IAB TCF v2.4 / Google Funding Choices)
+    let isCmpHandling = false;
+
+    const handleTCF = (tcData: TCFData) => {
+      // Si el RGPD aplica al visitante (EEE, Reino Unido, Suiza)
+      if (tcData.gdprApplies === true) {
+        isCmpHandling = true;
+
+        // 1. Evitar dos banners simultáneos: si la CMP muestra su UI o está gestionando, ocultar banner propio
+        if (tcData.eventStatus === 'cmpuishown') {
+          setShowBanner(false);
+        } else if (
+          tcData.eventStatus === 'useractioncomplete' ||
+          tcData.eventStatus === 'tcloaded'
+        ) {
+          setShowBanner(false);
+
+          // 2. No inferir consentimiento por la mera presencia de __tcfapi
+          // Solo actualizar señales si el Propósito 1 (Almacenamiento en dispositivo) fue otorgado
+          const purpose1Consent = Boolean(tcData.purpose?.consents?.[1]);
+          const adConsent = Boolean(
+            purpose1Consent &&
+            tcData.purpose?.consents?.[3] &&
+            tcData.purpose?.consents?.[4]
+          );
+
+          if (purpose1Consent) {
+            syncGoogleConsent(true, adConsent);
+            setAnalyticsAllowed(true);
+            setMarketingAllowed(adConsent);
+          } else {
+            // Rechazo o falta de consentimiento: estrictamente denegado
+            syncGoogleConsent(false, false);
+            setAnalyticsAllowed(false);
+            setMarketingAllowed(false);
+          }
+        }
+      } else if (tcData.gdprApplies === false) {
+        // Visitante fuera del ámbito de la CMP europea: PezCode asume la gestión de cookies
+        isCmpHandling = false;
+        if (!hasValidConsent) {
+          setShowBanner(true);
+        }
+      }
+    };
+
+    let cleanupTCF = registerTCFEventListener(handleTCF);
+
+    // Ventana de gracia de hasta 500ms (conforme a wait_for_update: 500 de Google Consent Mode v2)
+    // para permitir que el loader asíncrono de la CMP (__tcfapi) reporte si toma el control
+    let pollCount = 0;
+    const pollInterval = setInterval(() => {
+      pollCount++;
+      if (!cleanupTCF) {
+        cleanupTCF = registerTCFEventListener(handleTCF);
+      }
+      if (cleanupTCF || pollCount >= 10) {
+        clearInterval(pollInterval);
+        // Si tras la ventana de gracia ninguna CMP certificada ha tomado control y no hay consentimiento previo, mostrar aviso propio
+        if (!isCmpHandling && !hasValidConsent) {
+          setShowBanner(true);
+        }
+      }
+    }, 50);
 
     const openListener = () => {
       setShowBanner(true);
@@ -105,6 +168,10 @@ export default function CookieBanner() {
 
     window.addEventListener('pezcode-open-cookie-settings', openListener);
     return () => {
+      clearInterval(pollInterval);
+      if (cleanupTCF) {
+        cleanupTCF();
+      }
       window.removeEventListener('pezcode-open-cookie-settings', openListener);
     };
   }, []);
@@ -203,7 +270,7 @@ export default function CookieBanner() {
               <div className="flex-1">
                 <span className="font-bold text-xs sm:text-sm text-white block">Publicidad (Google AdSense)</span>
                 <p className="text-[11px] sm:text-xs text-slate-400 mt-1">
-                  Facilitan anuncios relevantes y limitan la repetición publicitaria. Para visitantes del Espacio Económico Europeo (EEE) y Reino Unido, la entrega publicitaria se coordina conforme a los estándares de IAB TCF v2.3 y las políticas de consentimiento para usuarios de la UE de Google.
+                  Facilitan anuncios relevantes y limitan la repetición publicitaria. Para visitantes del Espacio Económico Europeo (EEE), Reino Unido y Suiza, la entrega publicitaria se coordina conforme a los estándares de IAB TCF v2.4 y las políticas de consentimiento para usuarios de la UE de Google.
                 </p>
               </div>
               <label className="relative inline-flex items-center cursor-pointer mt-1">
