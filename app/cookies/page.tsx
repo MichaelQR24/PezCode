@@ -48,9 +48,12 @@ export default function PoliticaCookies() {
           />
         </div>
 
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Principio de Consentimiento Expreso</h2>
+        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Principio de Consentimiento Expreso y Modo Avanzado</h2>
+        <p className="mb-4 leading-relaxed">
+          En Pezcode no asumimos que el mero desplazamiento o la continuidad en la navegación constituyan una autorización tácita. Conforme a las directrices de la Ley N° 29733 y su nuevo Reglamento aprobado mediante el <strong>Decreto Supremo N° 016-2024-JUS</strong> (vigente desde el 31 de marzo de 2025), así como las directivas internacionales de privacidad digital, las cookies no esenciales se mantienen bloqueadas por defecto hasta que el usuario manifieste una elección positiva y explícita.
+        </p>
         <p className="mb-6 leading-relaxed">
-          En Pezcode no asumimos que el mero desplazamiento o la continuidad en la navegación constituyan una autorización tácita. Conforme a las mejores prácticas de privacidad y los estándares aplicables, las cookies de análisis y de publicidad personalizada se mantienen desactivadas por defecto (estado <em>denied</em> mediante Google Consent Mode v2) hasta que el usuario decida aceptarlas explícitamente en el banner de consentimiento.
+          Técnicamente, implementamos el <strong>Modo Avanzado de Consentimiento (Google Consent Mode v2)</strong>: antes de que cualquier script externo se ejecute, el navegador establece el estado de almacenamiento analítico y publicitario como denegado (<code className="bg-slate-100 px-1 py-0.5 rounded text-xs">&apos;denied&apos;</code>). En este estado, no se leen ni escriben cookies con fines analíticos o publicitarios personales; únicamente se transmiten pings técnicos sin cookies disociados para modelado agregado. Si el usuario decide aceptar las categorías correspondientes, el estado se actualiza en tiempo real a concedido (<code className="bg-slate-100 px-1 py-0.5 rounded text-xs">&apos;granted&apos;</code>).
         </p>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">¿Qué son las cookies?</h2>
@@ -76,9 +79,12 @@ export default function PoliticaCookies() {
         </p>
 
         <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 mb-6">
-          <h4 className="font-bold text-slate-800 mb-2">Tráfico procedente del Espacio Económico Europeo (EEE), Reino Unido y Suiza:</h4>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            De acuerdo con la Política de Consentimiento de Usuarios de la UE de Google y las normativas europeas (RGPD / Directiva ePrivacy), la entrega de publicidad para visitantes de estas regiones se coordina con una Plataforma de Gestión del Consentimiento (CMP) certificada por Google que cumple con el marco de Transparencia y Consentimiento (TCF v2.2) de IAB Europe.
+          <h4 className="font-bold text-slate-800 mb-2">Tráfico procedente del Espacio Económico Europeo (EEE), Reino Unido y Suiza (TCF v2.3):</h4>
+          <p className="text-sm text-slate-600 leading-relaxed mb-3">
+            De acuerdo con la Política de Consentimiento de Usuarios de la UE de Google y las normativas europeas (RGPD / ePrivacy), a partir de marzo de 2026 la difusión de anuncios dirigidos a estas regiones exige la interoperabilidad obligatoria con Plataformas de Gestión del Consentimiento (CMP) certificadas por Google bajo el marco <strong>IAB Europe TCF v2.3</strong> (actualización que reemplaza a TCF v2.2).
+          </p>
+          <p className="text-xs text-slate-500 leading-relaxed">
+            <em>Nota sobre interoperabilidad:</em> El banner propio de Pezcode opera gestionando de forma universal las señales técnicas de Google Consent Mode v2. Para usuarios bajo el régimen de la UE/Reino Unido, la plataforma se integra con la CMP nativa y certificada de Google AdSense (sección <em>Privacidad y mensajes</em> / Funding Choices), asegurando que las cadenas de consentimiento TCF v2.3 sean emitidas conforme a las políticas sin duplicar de manera contradictoria las decisiones del visitante.
           </p>
         </div>
 

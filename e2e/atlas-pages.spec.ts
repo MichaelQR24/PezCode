@@ -514,4 +514,78 @@ test.describe('Componentes Interactivos V2', () => {
     expect(updatedConsent).toBeTruthy();
   });
 
+  test('Consentimiento v2: Migración segura de almacenamiento legado ("accepted") y no elevación de privilegios', async ({ page }) => {
+    // Inyectar valor legado plano 'accepted'
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => localStorage.setItem('pezcode-cookie-consent', 'accepted'));
+    await page.reload({ waitUntil: 'domcontentloaded' });
+
+    // El banner debe desplegarse obligatoriamente al no ser consentimiento v2 válido
+    const banner = page.locator('aside[aria-label="Gestión de consentimiento de cookies y privacidad"]');
+    await expect(banner).toBeVisible({ timeout: 10000 });
+
+    // El valor legado debe haber sido purgado para evitar fugas de consentimiento tácito
+    const stored = await page.evaluate(() => localStorage.getItem('pezcode-cookie-consent'));
+    expect(stored).not.toBe('accepted');
+  });
+
+  test('Consentimiento v2: Elección granular (solo analítica), persistencia entre navegación y revocación desde /cookies', async ({ page, isMobile }) => {
+    // 1. Iniciar con almacenamiento limpio
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => localStorage.removeItem('pezcode-cookie-consent'));
+    await page.reload({ waitUntil: 'domcontentloaded' });
+
+    const banner = page.locator('aside[aria-label="Gestión de consentimiento de cookies y privacidad"]');
+    await expect(banner).toBeVisible({ timeout: 10000 });
+
+    // 2. Abrir configuración y activar solo analítica
+    const configBtn = banner.locator('button:has-text("Configurar")');
+    await interactWithControl(configBtn, isMobile);
+
+    const analyticsInput = banner.locator('input[aria-label="Permitir cookies analíticas"]');
+    await expect(analyticsInput).not.toBeChecked();
+    // Marcar interruptor analítico mediante clic real en su control interactivo (label)
+    const analyticsToggle = banner.locator('label:has(input[aria-label="Permitir cookies analíticas"])');
+    await interactWithControl(analyticsToggle, isMobile);
+    await expect(analyticsInput).toBeChecked();
+
+    // Confirmar que publicidad permanece desmarcada
+    const marketingInput = banner.locator('input[aria-label="Permitir cookies de publicidad"]');
+    await expect(marketingInput).not.toBeChecked();
+
+    // 3. Guardar preferencias
+    const saveBtn = banner.locator('button:has-text("Guardar mis preferencias")');
+    await interactWithControl(saveBtn, isMobile);
+    await expect(banner).not.toBeVisible();
+
+    const storedChoice = await page.evaluate(() => localStorage.getItem('pezcode-cookie-consent'));
+    expect(storedChoice).toBeTruthy();
+    const parsed = JSON.parse(storedChoice || '{}');
+    expect(parsed.version).toBe(2);
+    expect(parsed.technical).toBe(true);
+    expect(parsed.analytics).toBe(true);
+    expect(parsed.marketing).toBe(false);
+
+    // 4. Navegar a /atlas y comprobar persistencia (el banner no debe reaparecer)
+    await page.goto('/atlas', { waitUntil: 'domcontentloaded' });
+    await expect(banner).not.toBeVisible();
+
+    // 5. Navegar a /cookies y abrir panel interactivo para revocación
+    await page.goto('/cookies', { waitUntil: 'domcontentloaded' });
+    const openFromCookiesBtn = page.locator('button:has-text("Abrir panel de preferencias de cookies")');
+    await interactWithControl(openFromCookiesBtn, isMobile);
+    await expect(banner).toBeVisible();
+
+    // 6. Revocar todas las no esenciales
+    const rejectBtn = banner.locator('button:has-text("Rechazar no esenciales")');
+    await interactWithControl(rejectBtn, isMobile);
+    await expect(banner).not.toBeVisible();
+
+    const finalStored = await page.evaluate(() => localStorage.getItem('pezcode-cookie-consent'));
+    const finalParsed = JSON.parse(finalStored || '{}');
+    expect(finalParsed.version).toBe(2);
+    expect(finalParsed.analytics).toBe(false);
+    expect(finalParsed.marketing).toBe(false);
+  });
+
 });

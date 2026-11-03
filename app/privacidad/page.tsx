@@ -77,15 +77,15 @@ export default function PoliticaPrivacidad() {
         </p>
         <div className="space-y-4 mb-6">
           <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
-            <h3 className="font-bold text-slate-800 mb-1">Normativa Peruana (Ley N° 29733 de Protección de Datos Personales):</h3>
+            <h3 className="font-bold text-slate-800 mb-1">Normativa Peruana (Ley N° 29733 y D.S. N° 016-2024-JUS):</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Los usuarios pueden ejercer en cualquier momento sus derechos de <strong>Acceso, Rectificación, Cancelación y Oposición (ARCO)</strong> enviando una comunicación formal a nuestro correo electrónico de contacto.
+              En cumplimiento de los principios de transparencia y minimización de datos conforme a la Ley N° 29733 (Ley de Protección de Datos Personales) y su nuevo Reglamento aprobado mediante <strong>Decreto Supremo N° 016-2024-JUS</strong> (publicado el 30 de diciembre de 2024 y con entrada en vigor el 31 de marzo de 2025, que derogó el antiguo D.S. 003-2013-JUS), los usuarios pueden ejercer en cualquier momento sus derechos de <strong>Acceso, Rectificación, Cancelación y Oposición (ARCO)</strong> enviando una comunicación formal a nuestro correo electrónico de contacto. Esta declaración refleja nuestras buenas prácticas técnicas de privacidad y compromiso de transparencia, sin perjuicio de auditorías legales formales especializadas.
             </p>
           </div>
           <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
-            <h3 className="font-bold text-slate-800 mb-1">Usuarios del Espacio Económico Europeo (EEE), Reino Unido y Suiza (RGPD / UK GDPR):</h3>
+            <h3 className="font-bold text-slate-800 mb-1">Usuarios del Espacio Económico Europeo (EEE), Reino Unido y Suiza (RGPD / UK GDPR y TCF v2.3):</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Los usuarios tienen derecho a acceder a sus datos, solicitar su rectificación o supresión, limitar u oponerse a su tratamiento y retirar su consentimiento en cualquier momento sin efectos retroactivos. La publicidad para estas jurisdicciones se rige por plataformas de consentimiento certificadas y compatibles con IAB TCF v2.2.
+              Los usuarios tienen derecho a acceder a sus datos, solicitar su rectificación o supresión, limitar u oponerse a su tratamiento y retirar su consentimiento en cualquier momento sin efectos retroactivos. Conforme a las políticas de Google exigibles a partir de marzo de 2026, la entrega de publicidad para estas jurisdicciones requiere una Plataforma de Gestión del Consentimiento (CMP) certificada por Google que implemente el marco <strong>IAB Europe TCF v2.3</strong> (sucesor de TCF v2.2), configurable directamente desde la consola de Google AdSense (sección Privacidad y Mensajes).
             </p>
           </div>
         </div>

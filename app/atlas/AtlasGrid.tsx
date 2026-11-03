@@ -76,7 +76,7 @@ export default function AtlasGrid({ initialFish, categories }: AtlasClientViewPr
                         </span>
                     </h1>
                     <p className="text-slate-500 text-xl md:text-2xl font-normal max-w-2xl mx-auto leading-relaxed tracking-tight mb-12">
-                        Explora la enciclopedia técnica de peces e invertebrados acuáticos más <span className="text-blue-600 font-semibold italic">completa</span> para el acuarista moderno.
+                        Explora la enciclopedia técnica y <span className="text-blue-600 font-semibold italic">guía de consulta</span> de peces e invertebrados acuáticos para el acuarista moderno.
                     </p>
 
                     <div className={`glass rounded-[2rem] border-white/60 shadow-2xl max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-6 duration-1000 overflow-hidden transition-all duration-500`}>

@@ -12,7 +12,19 @@ export interface CookiePreferences {
   marketing: boolean;
 }
 
-const STORAGE_KEY = 'pezcode-cookie-consent';
+export const STORAGE_KEY = 'pezcode-cookie-consent';
+
+export function isValidConsent(data: unknown): data is CookiePreferences {
+  if (!data || typeof data !== 'object') return false;
+  const c = data as Record<string, unknown>;
+  return (
+    c.version === 2 &&
+    typeof c.timestamp === 'number' &&
+    c.technical === true &&
+    typeof c.analytics === 'boolean' &&
+    typeof c.marketing === 'boolean'
+  );
+}
 
 export function syncGoogleConsent(analytics: boolean, marketing: boolean) {
   if (typeof window === 'undefined') return;
@@ -67,21 +79,48 @@ export default function CookieBanner() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         if (saved === 'accepted') {
-          // Migración transparente de versión antigua
-          applyPreferences(true, true);
-          hasValidConsent = true;
+          // Consentimiento legado no granular: invalidar y solicitar elección explícita v2
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch {
+            // ignore
+          }
+          setAnalyticsAllowed(false);
+          setMarketingAllowed(false);
+          syncGoogleConsent(false, false);
+          hasValidConsent = false;
         } else {
-          const parsed = JSON.parse(saved) as Partial<CookiePreferences>;
-          if (parsed && typeof parsed === 'object' && typeof parsed.analytics === 'boolean') {
-            setAnalyticsAllowed(!!parsed.analytics);
-            setMarketingAllowed(!!parsed.marketing);
-            syncGoogleConsent(!!parsed.analytics, !!parsed.marketing);
+          const parsed: unknown = JSON.parse(saved);
+          if (isValidConsent(parsed)) {
+            setAnalyticsAllowed(parsed.analytics);
+            setMarketingAllowed(parsed.marketing);
+            syncGoogleConsent(parsed.analytics, parsed.marketing);
             hasValidConsent = true;
+          } else {
+            // Estructura o versión inválida / manipulada: invalidar y solicitar elección
+            try {
+              localStorage.removeItem(STORAGE_KEY);
+            } catch {
+              // ignore
+            }
+            setAnalyticsAllowed(false);
+            setMarketingAllowed(false);
+            syncGoogleConsent(false, false);
+            hasValidConsent = false;
           }
         }
       }
     } catch {
-      // Storage parsing failure, show banner
+      // Storage parsing failure, invalidar y solicitar elección
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // ignore
+      }
+      setAnalyticsAllowed(false);
+      setMarketingAllowed(false);
+      syncGoogleConsent(false, false);
+      hasValidConsent = false;
     }
 
     if (!hasValidConsent) {
@@ -97,7 +136,7 @@ export default function CookieBanner() {
     return () => {
       window.removeEventListener('pezcode-open-cookie-settings', openListener);
     };
-  }, [applyPreferences]);
+  }, []);
 
   if (!mounted || !showBanner) return null;
 
@@ -106,9 +145,9 @@ export default function CookieBanner() {
       aria-label="Gestión de consentimiento de cookies y privacidad"
       role="dialog"
       aria-modal="true"
-      className="fixed bottom-0 left-0 right-0 z-50 p-2.5 sm:p-4 md:p-6 animate-in slide-in-from-bottom-full duration-500"
+      className="fixed bottom-0 left-0 right-0 z-[60] p-2.5 sm:p-4 md:p-6 animate-in slide-in-from-bottom-full duration-500"
     >
-      <div className="max-w-4xl mx-auto bg-slate-900/98 backdrop-blur-xl text-white rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 border border-slate-700/80">
+      <div className="max-w-4xl mx-auto max-h-[90vh] overflow-y-auto bg-slate-900/98 backdrop-blur-xl text-white rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 border border-slate-700/80 overscroll-contain">
         <div className="flex items-start justify-between gap-4 mb-3 sm:mb-4">
           <div className="flex items-center gap-2.5">
             <span className="text-xl sm:text-2xl" aria-hidden="true">🍪</span>
@@ -193,7 +232,7 @@ export default function CookieBanner() {
               <div className="flex-1">
                 <span className="font-bold text-xs sm:text-sm text-white block">Publicidad (Google AdSense)</span>
                 <p className="text-[11px] sm:text-xs text-slate-400 mt-1">
-                  Facilitan anuncios relevantes y limitan la repetición publicitaria. En la UE/Reino Unido, los anuncios respetan adicionalmente las regulaciones del marco IAB TCF y los mensajes de privacidad de Google.
+                  Facilitan anuncios relevantes y limitan la repetición publicitaria. Para visitantes del Espacio Económico Europeo (EEE) y Reino Unido, la entrega publicitaria se coordina conforme a los estándares de IAB TCF v2.3 y las políticas de consentimiento para usuarios de la UE de Google.
                 </p>
               </div>
               <label className="relative inline-flex items-center cursor-pointer mt-1">

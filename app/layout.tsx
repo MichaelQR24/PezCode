@@ -81,24 +81,15 @@ export default function RootLayout({
               });
               try {
                 var rawConsent = localStorage.getItem('pezcode-cookie-consent');
-                if (rawConsent) {
-                  if (rawConsent === 'accepted') {
+                if (rawConsent && rawConsent !== 'accepted') {
+                  var parsed = JSON.parse(rawConsent);
+                  if (parsed && parsed.version === 2 && typeof parsed.analytics === 'boolean' && typeof parsed.marketing === 'boolean') {
                     gtag('consent', 'update', {
-                      'analytics_storage': 'granted',
-                      'ad_storage': 'granted',
-                      'ad_user_data': 'granted',
-                      'ad_personalization': 'granted'
+                      'analytics_storage': parsed.analytics ? 'granted' : 'denied',
+                      'ad_storage': parsed.marketing ? 'granted' : 'denied',
+                      'ad_user_data': parsed.marketing ? 'granted' : 'denied',
+                      'ad_personalization': parsed.marketing ? 'granted' : 'denied'
                     });
-                  } else {
-                    var parsed = JSON.parse(rawConsent);
-                    if (parsed && typeof parsed === 'object') {
-                      gtag('consent', 'update', {
-                        'analytics_storage': parsed.analytics ? 'granted' : 'denied',
-                        'ad_storage': parsed.marketing ? 'granted' : 'denied',
-                        'ad_user_data': parsed.marketing ? 'granted' : 'denied',
-                        'ad_personalization': parsed.marketing ? 'granted' : 'denied'
-                      });
-                    }
                   }
                 }
               } catch(e) {}
@@ -147,7 +138,7 @@ export default function RootLayout({
                   Pezcode
                 </div>
                 <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-                  La plataforma líder en educación acuariófila. Nuestra misión es fomentar la tenencia responsable de peces a través de la tecnología y la educación accesible.
+                  Plataforma educativa de referencia sobre acuariofilia y cuidado responsable de peces de agua dulce y ecosistemas plantados.
                 </p>
                 <div className="flex gap-4 pt-2 h-[40px]">
                   <a

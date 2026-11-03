@@ -5,7 +5,7 @@ import { ShieldCheck, Target, Heart, Users, BookOpen, Quote } from 'lucide-react
 export const metadata: Metadata = {
     metadataBase: new URL('https://pezcode.me'),
     title: 'Sobre Nosotros - Pezcode',
-    description: 'Conoce la misión de Pezcode: transformar la acuariofilia a través de la educación y la tecnología. Descubre quién está detrás de la plataforma líder de acuariofilia en español.',
+    description: 'Conoce la misión de Pezcode: transformar la acuariofilia a través de la educación y la tecnología. Descubre quién está detrás de la plataforma de divulgación acuariófila en español.',
   alternates: {
     canonical: 'https://pezcode.me/sobre-nosotros',
   },
@@ -33,7 +33,7 @@ const aboutPageSchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "name": "Sobre Pezcode",
-    "description": "Conoce la misión, equipo y valores de Pezcode, la plataforma líder de acuariofilia en español.",
+    "description": "Conoce la misión, equipo y valores de Pezcode, plataforma de divulgación acuariófila en español.",
     "mainEntity": {
         "@type": "Organization",
         "name": "Pezcode",
