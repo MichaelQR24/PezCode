@@ -1,24 +1,25 @@
 import { Metadata } from 'next';
+import CookiePreferencesButton from '@/components/CookiePreferencesButton';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Política de Cookies - Pezcode',
-  description: 'Información sobre cómo utilizamos las cookies y tecnologías similares en nuestro sitio web.',
+  description: 'Información transparente sobre el uso de cookies, herramientas de análisis y gestión de consentimiento en Pezcode.',
   alternates: {
     canonical: 'https://pezcode.me/cookies',
   },
   openGraph: {
     title: 'Política de Cookies - Pezcode',
-    description: 'Información sobre cómo utilizamos las cookies y tecnologías similares en nuestro sitio web.',
+    description: 'Información transparente sobre el uso de cookies, herramientas de análisis y gestión de consentimiento en Pezcode.',
     url: 'https://pezcode.me/cookies',
     siteName: 'Pezcode',
-    locale: 'es',
+    locale: 'es_ES',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Política de Cookies - Pezcode',
-    description: 'Información sobre cómo utilizamos las cookies y tecnologías similares en nuestro sitio web.',
+    description: 'Información transparente sobre el uso de cookies, herramientas de análisis y gestión de consentimiento en Pezcode.',
   },
 };
 
@@ -29,135 +30,86 @@ export default function PoliticaCookies() {
 
       <div className="prose prose-slate max-w-none">
         <p className="text-slate-600 mb-6">
-          <strong>Última actualización:</strong> 28 de enero de 2026
+          <strong>Última actualización:</strong> 2 de noviembre de 2026
         </p>
 
-        <p className="mb-6">
-          En Pezcode, utilizamos cookies y tecnologías similares para mejorar tu
-          experiencia en nuestro sitio web y proporcionarte contenido relevante.
-          Esta Política de Cookies explica qué cookies utilizamos y cómo puedes
-          gestionarlas. Al continuar navegando por este sitio, se entiende que
-          aceptas el uso de cookies conforme a esta Política, salvo que configures
-          tu navegador para rechazarlas.
+        <p className="mb-6 leading-relaxed">
+          En Pezcode estamos comprometidos con la transparencia y el respeto a tu privacidad digital. Esta Política de Cookies explica de manera clara qué son las cookies, cuáles se emplean en nuestro sitio web, para qué finalidades y cómo puedes otorgar, denegar o revocar tu consentimiento en cualquier momento.
+        </p>
+
+        <div className="my-8 p-6 bg-blue-50 border border-blue-200 rounded-2xl not-prose">
+          <h2 className="text-lg font-bold text-blue-900 mb-2">Panel Interactivo de Consentimiento</h2>
+          <p className="text-sm text-blue-800 mb-4 leading-relaxed">
+            Puedes comprobar o modificar tus elecciones de cookies de análisis y publicidad sin necesidad de acceder a los ajustes de tu navegador:
+          </p>
+          <CookiePreferencesButton
+            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-6 rounded-xl text-sm transition-all shadow-md shadow-blue-900/20 cursor-pointer"
+            label="Abrir panel de preferencias de cookies"
+          />
+        </div>
+
+        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Principio de Consentimiento Expreso</h2>
+        <p className="mb-6 leading-relaxed">
+          En Pezcode no asumimos que el mero desplazamiento o la continuidad en la navegación constituyan una autorización tácita. Conforme a las mejores prácticas de privacidad y los estándares aplicables, las cookies de análisis y de publicidad personalizada se mantienen desactivadas por defecto (estado <em>denied</em> mediante Google Consent Mode v2) hasta que el usuario decida aceptarlas explícitamente en el banner de consentimiento.
         </p>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">¿Qué son las cookies?</h2>
-
-        <p className="mb-6">
-          Una cookie es un pequeño archivo de texto que un sitio web coloca en tu
-          navegador o disco duro. Las cookies son esenciales para facilitar la
-          navegación y permitir que ciertas funciones del sitio web funcionen
-          correctamente.
+        <p className="mb-6 leading-relaxed">
+          Una cookie es un pequeño archivo de texto que un sitio web descarga en tu navegador al acceder a determinadas páginas. Permite almacenar y recuperar información técnica para garantizar la estabilidad del servicio, recordar opciones de navegación y, con tu autorización previa, generar estadísticas o presentar anuncios pertinentes.
         </p>
 
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Tipos de cookies que utilizamos</h2>
+        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Categorías de Cookies Utilizadas</h2>
 
-        <h3 className="text-xl font-bold text-slate-700 mt-6 mb-3">Cookies esenciales</h3>
-        <p className="mb-4">
-          Estas cookies son necesarias para que nuestro sitio web funcione correctamente.
-          Permiten funciones básicas como la navegación y el acceso a áreas seguras del sitio.
-          No puedes deshabilitar estas cookies en nuestro sitio web.
+        <h3 className="text-xl font-bold text-slate-700 mt-6 mb-3">1. Cookies Técnicas y Esenciales (Obligatorias)</h3>
+        <p className="mb-4 leading-relaxed">
+          Son indispensables para la navegación y la provisión de las funciones solicitadas por el usuario. Permiten recordar si has aceptado o rechazado las cookies (clave local <code className="bg-slate-100 px-1 py-0.5 rounded text-xs">pezcode-cookie-consent</code>) y mantener la seguridad e integridad del servidor. No recaban datos de identificación personal y no requieren consentimiento previo para su funcionamiento.
         </p>
 
-        <h3 className="text-xl font-bold text-slate-700 mt-6 mb-3">Cookies de análisis</h3>
-        <p className="mb-4">
-          Utilizamos herramientas de análisis como Google Analytics para comprender
-          cómo los visitantes interactúan con nuestro sitio web. Estas cookies recopilan
-          información como las páginas que visitas, el tiempo que pasas en el sitio
-          y los enlaces en los que haces clic.
+        <h3 className="text-xl font-bold text-slate-700 mt-6 mb-3">2. Cookies de Análisis Estadístico (Opcionales)</h3>
+        <p className="mb-4 leading-relaxed">
+          Utilizamos <strong>Google Analytics 4 (GA4)</strong> para comprender cómo se utiliza Pezcode, identificar qué calculadoras o fichas técnicas resultan más útiles y resolver posibles errores de carga. GA4 anonimiza las direcciones IP por defecto. Estas cookies solo se activan si seleccionas &quot;Aceptar todo&quot; o habilitas la casilla &quot;Analíticas&quot; en nuestro panel de configuración.
         </p>
 
-        <h3 className="text-xl font-bold text-slate-700 mt-6 mb-3">Cookies de publicidad</h3>
-        <p className="mb-4">
-          Si implementamos anuncios en nuestro sitio web, es posible que utilicemos
-          cookies de terceros para mostrar anuncios relevantes para ti. Estas cookies
-          también pueden utilizarse para limitar el número de veces que ves un anuncio
-          y ayudar a medir la efectividad de las campañas publicitarias.
+        <h3 className="text-xl font-bold text-slate-700 mt-6 mb-3">3. Cookies de Publicidad (Opcionales)</h3>
+        <p className="mb-4 leading-relaxed">
+          Para financiar el desarrollo y mantener el acceso abierto y gratuito a nuestra enciclopedia acuariófila, integramos <strong>Google AdSense</strong>. Si otorgas tu consentimiento, Google y sus proveedores certificados pueden emplear cookies para mostrar anuncios contextuales o personalizados y limitar la frecuencia con la que se repite un mismo anuncio.
         </p>
 
-        <h3 className="text-xl font-bold text-slate-700 mt-6 mb-3">Cookies de redes sociales</h3>
-        <p className="mb-6">
-          Nuestro sitio puede incluir botones de redes sociales que te permiten compartir
-          contenido. Estas redes sociales pueden colocar cookies en tu dispositivo
-          cuando las utilizas o visitas.
+        <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 mb-6">
+          <h4 className="font-bold text-slate-800 mb-2">Tráfico procedente del Espacio Económico Europeo (EEE), Reino Unido y Suiza:</h4>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            De acuerdo con la Política de Consentimiento de Usuarios de la UE de Google y las normativas europeas (RGPD / Directiva ePrivacy), la entrega de publicidad para visitantes de estas regiones se coordina con una Plataforma de Gestión del Consentimiento (CMP) certificada por Google que cumple con el marco de Transparencia y Consentimiento (TCF v2.2) de IAB Europe.
+          </p>
+        </div>
+
+        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Gestión y Revocación del Consentimiento</h2>
+        <p className="mb-4 leading-relaxed">
+          Puedes revocar o modificar tu consentimiento en cualquier momento mediante los siguientes canales:
         </p>
-
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Cookies de terceros</h2>
-
-        <p className="mb-4">
-          Además de nuestras cookies propias, utilizamos servicios de terceros que
-          también colocan cookies en nuestro sitio web. Estos incluyen:
-        </p>
-
-        <ul className="list-disc pl-6 mb-6 space-y-2">
+        <ul className="list-disc pl-6 mb-6 space-y-2 text-slate-700">
           <li>
-            <strong>Google Analytics</strong>: Para analizar el tráfico y mejorar la
-            experiencia del usuario
+            <strong>Panel interno de Pezcode:</strong> Haciendo clic en el botón interactivo de esta página o en el enlace permanente &quot;Preferencias de Cookies&quot; situado al pie de todas nuestras páginas.
           </li>
           <li>
-            <strong>Google AdSense</strong>: Para mostrar anuncios relevantes
+            <strong>Configuración de tu navegador:</strong> Puedes configurar tu navegador (Chrome, Firefox, Safari, Edge) para bloquear o eliminar las cookies instaladas. Consulta la sección de ayuda de tu navegador para conocer el procedimiento.
           </li>
           <li>
-            <strong>Redes sociales</strong>: Para compartir contenido y funcionalidades
+            <strong>Herramientas de exclusión publicitaria de la industria:</strong>
+            <ul className="list-circle pl-6 mt-2 space-y-1">
+              <li>Configuración de anuncios de Google: <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">adssettings.google.com</a></li>
+              <li>Alianza Europea de Publicidad Digital Interactiva (EDAA): <a href="https://www.youronlinechoices.com" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">youronlinechoices.com</a></li>
+              <li>Network Advertising Initiative (NAI): <a href="https://optout.networkadvertising.org" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">optout.networkadvertising.org</a></li>
+            </ul>
           </li>
         </ul>
-
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Cómo gestionar las cookies</h2>
-
-        <p className="mb-4">
-          Puedes controlar y gestionar las cookies de varias maneras:
-        </p>
-
-        <ul className="list-disc pl-6 mb-6 space-y-2">
-          <li>
-            <strong>Configuración del navegador</strong>: La mayoría de los navegadores
-            te permiten aceptar o rechazar cookies, o indicarte cuándo se está enviando
-            una cookie.
-          </li>
-          <li>
-            <strong>Herramientas de terceros</strong>: Puedes optar por no participar
-            en servicios de análisis como Google Analytics.
-          </li>
-          <li>
-            <strong>Configuración de publicidad</strong>: Puedes gestionar tus preferencias
-            de publicidad en sitios como youradchoices.com o www.youronlinechoices.com
-          </li>
-        </ul>
-
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Actualización de preferencias</h2>
-
-        <p className="mb-6">
-          Puedes revocar tu consentimiento para el uso de cookies en cualquier momento
-          modificando la configuración de tu navegador. Ten en cuenta que deshabilitar
-          ciertas cookies puede afectar la funcionalidad de nuestro sitio web.
-        </p>
-
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Duración de las cookies</h2>
-
-        <p className="mb-6">
-          Las cookies que utilizamos pueden ser de sesión (se eliminan cuando cierras
-          tu navegador) o persistentes (permanecen en tu dispositivo durante un período
-          de tiempo determinado). La duración específica de cada cookie varía según
-          su propósito.
-        </p>
-
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Cambios a esta Política</h2>
-
-        <p className="mb-6">
-          Podemos actualizar esta Política de Cookies periódicamente para reflejar
-          cambios en las tecnologías que utilizamos o por razones legales o regulatorias.
-          Te notificaremos cualquier cambio significativo en esta política.
-        </p>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Contacto</h2>
-
-        <p>
-          Si tienes preguntas sobre esta Política de Cookies, puedes contactarnos en:
+        <p className="mb-2">
+          Si tienes dudas o inquietudes sobre cómo gestionamos las cookies o la privacidad en Pezcode, puedes escribirnos a:
         </p>
-
-        <p className="mt-2">
+        <p className="mb-6 text-slate-700">
           <strong>Email:</strong> pezcodeall@gmail.com<br />
-          <strong>Web:</strong> pezcode.me
+          <strong>Sitio web:</strong> https://pezcode.me
         </p>
       </div>
     </div>

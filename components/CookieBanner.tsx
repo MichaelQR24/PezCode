@@ -1,46 +1,261 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { Settings, ShieldCheck, Check, X } from 'lucide-react';
+
+export interface CookiePreferences {
+  version: number;
+  timestamp: number;
+  technical: boolean;
+  analytics: boolean;
+  marketing: boolean;
+}
+
+const STORAGE_KEY = 'pezcode-cookie-consent';
+
+export function syncGoogleConsent(analytics: boolean, marketing: boolean) {
+  if (typeof window === 'undefined') return;
+
+  const w = window as unknown as {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  };
+
+  if (typeof w.gtag === 'function') {
+    w.gtag('consent', 'update', {
+      analytics_storage: analytics ? 'granted' : 'denied',
+      ad_storage: marketing ? 'granted' : 'denied',
+      ad_user_data: marketing ? 'granted' : 'denied',
+      ad_personalization: marketing ? 'granted' : 'denied',
+    });
+  }
+}
 
 export default function CookieBanner() {
-    const [showBanner, setShowBanner] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [showBanner, setShowBanner] = useState(false);
+  const [isConfiguring, setIsConfiguring] = useState(false);
+  const [analyticsAllowed, setAnalyticsAllowed] = useState(false);
+  const [marketingAllowed, setMarketingAllowed] = useState(false);
 
-    useEffect(() => {
-        const consent = localStorage.getItem('pezcode-cookie-consent');
-        if (!consent) {
-            setShowBanner(true);
+  const applyPreferences = useCallback((analytics: boolean, marketing: boolean) => {
+    const prefs: CookiePreferences = {
+      version: 2,
+      timestamp: Date.now(),
+      technical: true,
+      analytics,
+      marketing,
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+    } catch {
+      // ignore storage write errors (e.g. incognito quota)
+    }
+    syncGoogleConsent(analytics, marketing);
+    setAnalyticsAllowed(analytics);
+    setMarketingAllowed(marketing);
+    setShowBanner(false);
+    setIsConfiguring(false);
+  }, []);
+
+  useEffect(() => {
+    setMounted(true);
+    let hasValidConsent = false;
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        if (saved === 'accepted') {
+          // Migración transparente de versión antigua
+          applyPreferences(true, true);
+          hasValidConsent = true;
+        } else {
+          const parsed = JSON.parse(saved) as Partial<CookiePreferences>;
+          if (parsed && typeof parsed === 'object' && typeof parsed.analytics === 'boolean') {
+            setAnalyticsAllowed(!!parsed.analytics);
+            setMarketingAllowed(!!parsed.marketing);
+            syncGoogleConsent(!!parsed.analytics, !!parsed.marketing);
+            hasValidConsent = true;
+          }
         }
-    }, []);
+      }
+    } catch {
+      // Storage parsing failure, show banner
+    }
 
-    const acceptCookies = () => {
-        localStorage.setItem('pezcode-cookie-consent', 'accepted');
-        setShowBanner(false);
+    if (!hasValidConsent) {
+      setShowBanner(true);
+    }
+
+    const openListener = () => {
+      setShowBanner(true);
+      setIsConfiguring(true);
     };
 
-    if (!showBanner) return null;
+    window.addEventListener('pezcode-open-cookie-settings', openListener);
+    return () => {
+      window.removeEventListener('pezcode-open-cookie-settings', openListener);
+    };
+  }, [applyPreferences]);
 
-    return (
-        <div className="fixed bottom-0 left-0 right-0 z-50 p-2.5 sm:p-4 animate-in slide-in-from-bottom-full duration-500">
-            <div className="max-w-4xl mx-auto bg-slate-900 text-white rounded-xl sm:rounded-2xl shadow-2xl p-3.5 sm:p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center gap-3 sm:gap-6 border border-slate-700">
-                <div className="flex-1">
-                    <h3 className="text-sm sm:text-lg font-bold mb-1 sm:mb-2 flex items-center gap-2">
-                        <span className="text-base sm:text-xl">🍪</span> Tu privacidad importa
-                    </h3>
-                    <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                        Para que Pezcode funcione correctamente y podamos ofrecerte contenido personalizado, utilizamos cookies de análisis y servicios de terceros. Al cerrar este aviso o seguir navegando, aceptas su uso. Más información en nuestra{' '}
-                        <Link href="/privacidad" className="text-blue-400 hover:underline">Política de Privacidad</Link>.
-                    </p>
-                </div>
-                <div className="flex gap-3 shrink-0 w-full sm:w-auto justify-end">
-                    <button
-                        onClick={acceptCookies}
-                        className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 sm:py-3 px-5 sm:px-8 rounded-full transition-all shadow-lg shadow-blue-900/40 text-xs sm:text-sm cursor-pointer touch-manipulation"
-                    >
-                        Aceptar todo
-                    </button>
-                </div>
-            </div>
+  if (!mounted || !showBanner) return null;
+
+  return (
+    <aside
+      aria-label="Gestión de consentimiento de cookies y privacidad"
+      role="dialog"
+      aria-modal="true"
+      className="fixed bottom-0 left-0 right-0 z-50 p-2.5 sm:p-4 md:p-6 animate-in slide-in-from-bottom-full duration-500"
+    >
+      <div className="max-w-4xl mx-auto bg-slate-900/98 backdrop-blur-xl text-white rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 border border-slate-700/80">
+        <div className="flex items-start justify-between gap-4 mb-3 sm:mb-4">
+          <div className="flex items-center gap-2.5">
+            <span className="text-xl sm:text-2xl" aria-hidden="true">🍪</span>
+            <h2 className="text-base sm:text-lg md:text-xl font-bold tracking-tight text-white">
+              Tu privacidad y elección de cookies
+            </h2>
+          </div>
+          {isConfiguring && (
+            <button
+              type="button"
+              onClick={() => setIsConfiguring(false)}
+              className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors"
+              aria-label="Cerrar panel de configuración"
+            >
+              <X size={20} />
+            </button>
+          )}
         </div>
-    );
+
+        <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
+          En Pezcode respetamos tu autonomía digital. Empleamos cookies técnicas esenciales para el funcionamiento seguro de la plataforma y, con tu autorización expresa, cookies de análisis (Google Analytics 4) y de publicidad (Google AdSense) para evaluar el uso del sitio y mantener el acceso libre a nuestras calculadoras y atlas. Puedes aceptar todas, rechazarlas o configurar tus preferencias. Conoce más en nuestra{' '}
+          <Link href="/cookies" className="text-cyan-400 hover:underline font-medium">
+            Política de Cookies
+          </Link>{' '}
+          y nuestra{' '}
+          <Link href="/privacidad" className="text-cyan-400 hover:underline font-medium">
+            Política de Privacidad
+          </Link>.
+        </p>
+
+        {isConfiguring && (
+          <div className="my-4 p-3.5 sm:p-5 bg-slate-800/80 rounded-xl sm:rounded-2xl border border-slate-700 space-y-3 sm:space-y-4">
+            <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-2">
+              <Settings size={16} /> Configuración granular de cookies
+            </h3>
+
+            {/* Cookie técnica */}
+            <div className="flex items-start justify-between gap-3 p-2.5 sm:p-3 bg-slate-900/60 rounded-xl border border-slate-800">
+              <div className="flex-1">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck size={16} className="text-emerald-400 shrink-0" />
+                  <span className="font-bold text-xs sm:text-sm text-white">Técnicas y Esenciales</span>
+                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-700 text-slate-300">
+                    Obligatorias
+                  </span>
+                </div>
+                <p className="text-[11px] sm:text-xs text-slate-400 mt-1">
+                  Imprescindibles para navegar, prevenir fallos de seguridad y recordar tus preferencias de privacidad. No almacenan datos de identificación personal.
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                checked={true}
+                disabled
+                className="mt-1 h-5 w-5 accent-blue-500 rounded cursor-not-allowed opacity-70"
+                aria-label="Cookies técnicas obligatorias"
+              />
+            </div>
+
+            {/* Cookie analítica */}
+            <div className="flex items-start justify-between gap-3 p-2.5 sm:p-3 bg-slate-900/60 rounded-xl border border-slate-800">
+              <div className="flex-1">
+                <span className="font-bold text-xs sm:text-sm text-white block">Analíticas (Google Analytics 4)</span>
+                <p className="text-[11px] sm:text-xs text-slate-400 mt-1">
+                  Permiten medir métricas agregadas de visitas, tiempo en página y navegación técnica para corregir errores y optimizar la velocidad del sitio.
+                </p>
+              </div>
+              <label className="relative inline-flex items-center cursor-pointer mt-1">
+                <input
+                  type="checkbox"
+                  checked={analyticsAllowed}
+                  onChange={(e) => setAnalyticsAllowed(e.target.checked)}
+                  className="sr-only peer"
+                  aria-label="Permitir cookies analíticas"
+                />
+                <div className="w-11 h-6 bg-slate-700 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              </label>
+            </div>
+
+            {/* Cookie publicidad */}
+            <div className="flex items-start justify-between gap-3 p-2.5 sm:p-3 bg-slate-900/60 rounded-xl border border-slate-800">
+              <div className="flex-1">
+                <span className="font-bold text-xs sm:text-sm text-white block">Publicidad (Google AdSense)</span>
+                <p className="text-[11px] sm:text-xs text-slate-400 mt-1">
+                  Facilitan anuncios relevantes y limitan la repetición publicitaria. En la UE/Reino Unido, los anuncios respetan adicionalmente las regulaciones del marco IAB TCF y los mensajes de privacidad de Google.
+                </p>
+              </div>
+              <label className="relative inline-flex items-center cursor-pointer mt-1">
+                <input
+                  type="checkbox"
+                  checked={marketingAllowed}
+                  onChange={(e) => setMarketingAllowed(e.target.checked)}
+                  className="sr-only peer"
+                  aria-label="Permitir cookies de publicidad"
+                />
+                <div className="w-11 h-6 bg-slate-700 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              </label>
+            </div>
+          </div>
+        )}
+
+        {/* Botones de acción */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3 pt-2">
+          {isConfiguring ? (
+            <>
+              <button
+                type="button"
+                onClick={() => applyPreferences(analyticsAllowed, marketingAllowed)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 sm:py-3 px-5 sm:px-6 rounded-xl transition-all shadow-lg shadow-blue-900/40 text-xs sm:text-sm min-h-[44px] cursor-pointer"
+              >
+                <Check size={16} /> Guardar mis preferencias
+              </button>
+              <button
+                type="button"
+                onClick={() => applyPreferences(false, false)}
+                className="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-semibold py-2.5 sm:py-3 px-4 sm:px-5 rounded-xl transition-all border border-slate-700 text-xs sm:text-sm min-h-[44px] cursor-pointer"
+              >
+                Rechazar no esenciales
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => setIsConfiguring(true)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-semibold py-2.5 sm:py-3 px-4 sm:px-5 rounded-xl transition-all border border-slate-700 text-xs sm:text-sm min-h-[44px] cursor-pointer order-3 sm:order-1"
+              >
+                <Settings size={14} /> Configurar
+              </button>
+              <button
+                type="button"
+                onClick={() => applyPreferences(false, false)}
+                className="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-semibold py-2.5 sm:py-3 px-4 sm:px-5 rounded-xl transition-all border border-slate-700 text-xs sm:text-sm min-h-[44px] cursor-pointer order-2 sm:order-2"
+              >
+                Rechazar no esenciales
+              </button>
+              <button
+                type="button"
+                onClick={() => applyPreferences(true, true)}
+                className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 sm:py-3 px-6 sm:px-8 rounded-xl transition-all shadow-lg shadow-blue-900/40 text-xs sm:text-sm min-h-[44px] cursor-pointer order-1 sm:order-3"
+              >
+                Aceptar todo
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    </aside>
+  );
 }

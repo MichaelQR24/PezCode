@@ -722,8 +722,8 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
     const html = container.innerHTML;
 
     // Invitación al Atlas destacada en el Hero
-    expect(text).toContain('¿Quieres conocer todos los peces de nuestro Atlas?');
-    expect(text).toContain('Explora nuestras 66 especies de peces');
+    expect(text).toContain('¿Quieres conocer las especies de nuestro Atlas?');
+    expect(text).toContain('Explora nuestras 66 especies de peces e invertebrados acuáticos');
     expect(html).toContain('href="/atlas"');
     expect(text).toContain('Explorar Atlas completo');
 

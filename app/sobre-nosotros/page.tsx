@@ -118,7 +118,7 @@ export default function SobreNosotrosPage() {
                         </p>
                     </div>
                     <div className="bg-white p-8 rounded-2xl shadow-md border border-slate-100 hover:border-blue-200 transition-colors">
-                        <h3 className="font-bold text-xl text-slate-900 mb-4 tracking-tight">Autor idad</h3>
+                        <h3 className="font-bold text-xl text-slate-900 mb-4 tracking-tight">Autoridad</h3>
                         <p className="text-slate-500 text-sm leading-relaxed">
                             Nos basamos en literatura científica actualizada y fuentes de confianza para proporcionar parámetros y consejos de cuidados.
                         </p>

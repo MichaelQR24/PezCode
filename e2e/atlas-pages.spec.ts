@@ -11,13 +11,18 @@ const TARGET_ROUTES = [
 
 async function acceptCookiesIfVisible(page: Page, isMobile?: boolean): Promise<void> {
   const acceptBtn = page.locator('button:has-text("Aceptar todo")');
-  if (await acceptBtn.isVisible()) {
-    if (isMobile) {
-      await acceptBtn.tap();
-    } else {
-      await acceptBtn.click();
+  try {
+    const isVisible = await acceptBtn.waitFor({ state: 'visible', timeout: 1500 }).then(() => true).catch(() => false);
+    if (isVisible) {
+      if (isMobile) {
+        await acceptBtn.tap();
+      } else {
+        await acceptBtn.click();
+      }
+      await expect(acceptBtn).not.toBeVisible({ timeout: 5000 });
     }
-    await expect(acceptBtn).not.toBeVisible();
+  } catch {
+    // Ya aceptado o no presente
   }
 }
 
@@ -394,10 +399,10 @@ test.describe('Componentes Interactivos V2', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await acceptCookiesIfVisible(page, isMobile);
 
-    const atlasInvitationHeading = page.locator('h2:has-text("¿Quieres conocer todos los peces de nuestro Atlas?")');
+    const atlasInvitationHeading = page.locator('h2:has-text("¿Quieres conocer las especies de nuestro Atlas?")');
     await expect(atlasInvitationHeading).toBeVisible({ timeout: 10000 });
 
-    const atlasDescription = page.locator('text=Explora nuestras 66 especies de peces');
+    const atlasDescription = page.locator('text=Explora nuestras 66 especies de peces e invertebrados acuáticos');
     await expect(atlasDescription).toBeVisible();
 
     const atlasCta = page.locator('a[href="/atlas"]:has-text("Explorar Atlas completo")');
@@ -452,4 +457,61 @@ test.describe('Componentes Interactivos V2', () => {
       `El número de tarjetas en /atlas (${atlasCardCount}) debe coincidir exactamente con el número anunciado en portada (${homeSpeciesCount})`
     ).toBe(homeSpeciesCount);
   });
+
+  test('Banner de Cookies y Consent Mode: Configuración granular, persistencia y reapertura desde el footer', async ({ page, isMobile }) => {
+    // 1. Limpiar localStorage previo para asegurar banner visible
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => localStorage.removeItem('pezcode-cookie-consent'));
+    await page.reload({ waitUntil: 'domcontentloaded' });
+
+    const banner = page.locator('aside[aria-label="Gestión de consentimiento de cookies y privacidad"]');
+    await expect(banner).toBeVisible({ timeout: 10000 });
+
+    const configBtn = banner.locator('button:has-text("Configurar")');
+    const rejectBtn = banner.locator('button:has-text("Rechazar no esenciales")');
+    const acceptBtn = banner.locator('button:has-text("Aceptar todo")');
+
+    await expect(configBtn).toBeVisible();
+    await expect(rejectBtn).toBeVisible();
+    await expect(acceptBtn).toBeVisible();
+
+    // 2. Abrir configuración granular
+    await interactWithControl(configBtn, isMobile);
+    const granularSection = banner.locator('text=Configuración granular de cookies');
+    await expect(granularSection).toBeVisible();
+
+    const technicalCheckbox = banner.locator('input[aria-label="Cookies técnicas obligatorias"]');
+    await expect(technicalCheckbox).toBeDisabled();
+    await expect(technicalCheckbox).toBeChecked();
+
+    // 3. Rechazar no esenciales
+    await interactWithControl(rejectBtn, isMobile);
+    await expect(banner).not.toBeVisible();
+
+    const savedConsent = await page.evaluate(() => localStorage.getItem('pezcode-cookie-consent'));
+    expect(savedConsent).toBeTruthy();
+    const parsed = JSON.parse(savedConsent || '{}');
+    expect(parsed.technical).toBe(true);
+    expect(parsed.analytics).toBe(false);
+    expect(parsed.marketing).toBe(false);
+
+    // 4. Reapertura desde el botón del footer
+    const footerPreferencesBtn = page.locator('footer button:has-text("Preferencias de Cookies")');
+    await interactWithControl(footerPreferencesBtn, isMobile);
+    await expect(banner).toBeVisible();
+
+    // 5. Aceptar todo y confirmar actualización
+    const acceptFromConfig = banner.locator('button:has-text("Aceptar todo")');
+    if (await acceptFromConfig.isVisible()) {
+      await interactWithControl(acceptFromConfig, isMobile);
+    } else {
+      const saveBtn = banner.locator('button:has-text("Guardar mis preferencias")');
+      await interactWithControl(saveBtn, isMobile);
+    }
+    await expect(banner).not.toBeVisible();
+
+    const updatedConsent = await page.evaluate(() => localStorage.getItem('pezcode-cookie-consent'));
+    expect(updatedConsent).toBeTruthy();
+  });
+
 });

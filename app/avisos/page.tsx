@@ -29,7 +29,7 @@ export default function AvisosLegales() {
 
       <div className="prose prose-slate max-w-none">
         <p className="text-slate-600 mb-6">
-          <strong>Última actualización:</strong> 28 de enero de 2026
+          <strong>Última actualización:</strong> 2 de noviembre de 2026
         </p>
 
         <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Derechos de Autor</h2>

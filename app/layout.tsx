@@ -6,6 +6,7 @@ import GoogleAnalyticsScript from "@/components/GoogleAnalyticsScript";
 import OrganizationSchema from "@/components/OrganizationSchema";
 import WebSiteSchema from "@/components/WebSiteSchema";
 import CookieBanner from "@/components/CookieBanner";
+import CookiePreferencesButton from "@/components/CookiePreferencesButton";
 import Link from "next/link";
 import { Facebook } from "lucide-react";
 import "./globals.css";
@@ -23,7 +24,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: "Pezcode - Acuariofilia Inteligente",
-  description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
+  description: "Atlas de peces e invertebrados, calculadoras de acuario y guías de cuidado experto.",
   keywords: ["acuariofilia", "peces de agua dulce", "atlas de peces", "calculadoras de acuario", "cuidados de peces", "pezcode", "acuarios"],
   authors: [{ name: "M.M" }],
   icons: {
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Pezcode - Acuariofilia Inteligente",
-    description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
+    description: "Atlas de peces e invertebrados, calculadoras de acuario y guías de cuidado experto.",
     url: 'https://pezcode.me',
     siteName: 'Pezcode',
     images: [
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "Pezcode - Acuariofilia Inteligente",
-    description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
+    description: "Atlas de peces e invertebrados, calculadoras de acuario y guías de cuidado experto.",
   },
   other: {
     "google-adsense-account": "ca-pub-3749149522926362",
@@ -64,6 +65,46 @@ export default function RootLayout({
   return (
     <html lang="es">
       <head>
+        {/* Google Consent Mode v2: Estado inicial por defecto (denegado) antes de cargar cualquier SDK */}
+        <script
+          id="google-consent-mode-init"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('consent', 'default', {
+                'analytics_storage': 'denied',
+                'ad_storage': 'denied',
+                'ad_user_data': 'denied',
+                'ad_personalization': 'denied',
+                'wait_for_update': 500
+              });
+              try {
+                var rawConsent = localStorage.getItem('pezcode-cookie-consent');
+                if (rawConsent) {
+                  if (rawConsent === 'accepted') {
+                    gtag('consent', 'update', {
+                      'analytics_storage': 'granted',
+                      'ad_storage': 'granted',
+                      'ad_user_data': 'granted',
+                      'ad_personalization': 'granted'
+                    });
+                  } else {
+                    var parsed = JSON.parse(rawConsent);
+                    if (parsed && typeof parsed === 'object') {
+                      gtag('consent', 'update', {
+                        'analytics_storage': parsed.analytics ? 'granted' : 'denied',
+                        'ad_storage': parsed.marketing ? 'granted' : 'denied',
+                        'ad_user_data': parsed.marketing ? 'granted' : 'denied',
+                        'ad_personalization': parsed.marketing ? 'granted' : 'denied'
+                      });
+                    }
+                  }
+                }
+              } catch(e) {}
+            `,
+          }}
+        />
         {/* Verificación de cuenta AdSense — visible en HTML estático */}
         <meta name="google-adsense-account" content="ca-pub-3749149522926362" />
         {/* Script AdSense directo en el head — detectado por bots de revisión */}
@@ -93,8 +134,6 @@ export default function RootLayout({
           <main className="grow min-h-[85vh]">
             {children}
           </main>
-
-
 
           <footer className="bg-[#0f172a] text-slate-300 pt-16 pb-8 mt-auto border-t border-slate-800">
             <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
@@ -132,9 +171,9 @@ export default function RootLayout({
               <div>
                 <h4 className="text-white font-bold text-lg mb-6">Explorar</h4>
                 <ul className="space-y-4 text-sm">
-                  <li><Link href="/atlas" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Atlas de Peces</Link></li>
+                  <li><Link href="/atlas" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Atlas de Especies</Link></li>
                   <li><Link href="/calculadoras" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Calculadoras</Link></li>
-                  <li><Link href="/diagnostico" className="hover:text-rose-400 transition-colors flex items-center gap-2 font-bold">→ Diagnóstico Pro</Link></li>
+                  <li><Link href="/diagnostico" className="hover:text-rose-400 transition-colors flex items-center gap-2 font-bold">→ Diagnóstico Educativo</Link></li>
                   <li><Link href="/compatibilidad" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Compatibilidad</Link></li>
                   <li><Link href="/trucos-y-ahorro" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Trucos & Ahorro</Link></li>
                 </ul>
@@ -150,6 +189,7 @@ export default function RootLayout({
                   <li><Link href="/avisos" className="hover:text-blue-400 transition-colors">Avisos Legales</Link></li>
                   <li><Link href="/contacto" className="hover:text-blue-400 transition-colors">Contacto</Link></li>
                   <li><Link href="/sobre-nosotros" className="hover:text-blue-400 transition-colors font-bold text-white">Sobre Nosotros</Link></li>
+                  <li><CookiePreferencesButton className="hover:text-blue-400 transition-colors cursor-pointer text-left text-slate-300 text-sm" /></li>
                 </ul>
               </div>
 

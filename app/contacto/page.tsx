@@ -66,8 +66,9 @@ export default function Contacto() {
             <div>
               <h3 className="font-bold text-slate-800">¿La información es precisa y actualizada?</h3>
               <p className="text-slate-600 mt-1">
-                Sí, toda nuestra información está basada en fuentes científicas confiables
-                y es revisada regularmente por expertos en acuariofilia.
+                Sí, nuestra información se fundamenta en bases de datos zoológicas reconocidas,
+                literatura científica y estándares técnicos de acuariofilia responsable,
+                con un proceso de revisión y actualización permanente.
               </p>
             </div>
             <div>

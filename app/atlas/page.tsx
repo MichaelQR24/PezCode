@@ -3,14 +3,14 @@ import { getAllFish, getFishCategories } from '@/lib/fishService';
 import AtlasGrid from '@/app/atlas/AtlasGrid';
 
 export const metadata: Metadata = {
-  title: 'Atlas de Peces - Enciclopedia Técnica de Especies | Pezcode',
-  description: 'Explora el catálogo taxonómico más completo de peces tropicales y especies de agua dulce para el acuarista moderno.',
+  title: 'Atlas de Peces e Invertebrados - Enciclopedia Técnica de Especies | Pezcode',
+  description: 'Explora el catálogo taxonómico de 66 especies de peces e invertebrados acuáticos de agua dulce para el acuarista moderno.',
   alternates: {
     canonical: 'https://pezcode.me/atlas',
   },
   openGraph: {
-    title: 'Atlas de Peces - Enciclopedia Técnica | Pezcode',
-    description: 'Explora el catálogo taxonómico más completo de peces tropicales y especies de agua dulce para el acuarista moderno.',
+    title: 'Atlas de Peces e Invertebrados - Enciclopedia Técnica | Pezcode',
+    description: 'Explora el catálogo taxonómico de 66 especies de peces e invertebrados acuáticos de agua dulce para el acuarista moderno.',
     url: 'https://pezcode.me/atlas',
     siteName: 'Pezcode',
     locale: 'es_ES',
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Atlas de Peces - Enciclopedia Técnica | Pezcode',
-    description: 'Explora el catálogo taxonómico más completo de peces tropicales y especies de agua dulce para el acuarista moderno.',
+    title: 'Atlas de Peces e Invertebrados - Enciclopedia Técnica | Pezcode',
+    description: 'Explora el catálogo taxonómico de 66 especies de peces e invertebrados acuáticos de agua dulce para el acuarista moderno.',
   },
 };
 

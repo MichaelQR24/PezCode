@@ -101,10 +101,10 @@ export default async function HomePage() {
                 Enciclopedia de Especies
               </span>
               <h2 className="text-sm sm:text-lg md:text-2xl lg:text-3xl font-extrabold text-white tracking-tight mb-1 sm:mb-1.5 text-center">
-                ¿Quieres conocer todos los peces de nuestro Atlas?
+                ¿Quieres conocer las especies de nuestro Atlas?
               </h2>
               <p className="text-[11px] sm:text-xs md:text-sm text-blue-100/80 max-w-xl mx-auto mb-2 sm:mb-3 leading-normal sm:leading-relaxed text-center">
-                Explora nuestras {speciesCount} especies de peces, descubre sus características, cuidados, alimentación, parámetros del agua y compatibilidad para aprender a mantener un acuario saludable.
+                Explora nuestras {speciesCount} especies de peces e invertebrados acuáticos, descubre sus características, cuidados, alimentación, parámetros del agua y compatibilidad para aprender a mantener un acuario saludable.
               </p>
               <Link href="/atlas" className="group/btn relative inline-flex items-center justify-center gap-2 sm:gap-3 bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 font-black min-h-[44px] sm:min-h-[48px] py-2.5 sm:py-3 px-5 sm:px-7 md:px-8 rounded-xl sm:rounded-2xl shadow-[0_12px_30px_-5px_rgba(34,211,238,0.4)] transition-all hover:scale-105 active:scale-95 text-xs sm:text-sm md:text-base">
                 <span>Explorar Atlas completo</span>

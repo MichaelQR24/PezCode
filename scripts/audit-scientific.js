@@ -158,7 +158,7 @@ check('Honestidad Institucional y Rigor Editorial en app/page.tsx', () => {
   if (homeCode.includes('Algoritmo predictivo diseñado para asegurar la')) {
     return 'Se detectó claim pseudocientífico de algoritmo predictivo garantizado en app/page.tsx.';
   }
-  if (!homeCode.includes('¿Quieres conocer todos los peces de nuestro Atlas?')) {
+  if (!homeCode.includes('¿Quieres conocer todos los peces de nuestro Atlas?') && !homeCode.includes('¿Quieres conocer las especies de nuestro Atlas?')) {
     return 'Falta la tarjeta de invitación destacada al Atlas en el Hero de app/page.tsx.';
   }
   return null;
