@@ -4,45 +4,16 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { Settings, ShieldCheck, Check, X } from 'lucide-react';
 
-export interface CookiePreferences {
-  version: number;
-  timestamp: number;
-  technical: boolean;
-  analytics: boolean;
-  marketing: boolean;
-}
+import {
+  CookiePreferences,
+  STORAGE_KEY,
+  CURRENT_CONSENT_VERSION,
+  isValidConsent,
+  syncGoogleConsent,
+} from '@/lib/consentValidator';
 
-export const STORAGE_KEY = 'pezcode-cookie-consent';
-
-export function isValidConsent(data: unknown): data is CookiePreferences {
-  if (!data || typeof data !== 'object') return false;
-  const c = data as Record<string, unknown>;
-  return (
-    c.version === 2 &&
-    typeof c.timestamp === 'number' &&
-    c.technical === true &&
-    typeof c.analytics === 'boolean' &&
-    typeof c.marketing === 'boolean'
-  );
-}
-
-export function syncGoogleConsent(analytics: boolean, marketing: boolean) {
-  if (typeof window === 'undefined') return;
-
-  const w = window as unknown as {
-    dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
-  };
-
-  if (typeof w.gtag === 'function') {
-    w.gtag('consent', 'update', {
-      analytics_storage: analytics ? 'granted' : 'denied',
-      ad_storage: marketing ? 'granted' : 'denied',
-      ad_user_data: marketing ? 'granted' : 'denied',
-      ad_personalization: marketing ? 'granted' : 'denied',
-    });
-  }
-}
+export type { CookiePreferences };
+export { STORAGE_KEY, CURRENT_CONSENT_VERSION, isValidConsent, syncGoogleConsent };
 
 export default function CookieBanner() {
   const [mounted, setMounted] = useState(false);

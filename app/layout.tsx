@@ -7,6 +7,7 @@ import OrganizationSchema from "@/components/OrganizationSchema";
 import WebSiteSchema from "@/components/WebSiteSchema";
 import CookieBanner from "@/components/CookieBanner";
 import CookiePreferencesButton from "@/components/CookiePreferencesButton";
+import { inlineHeadConsentScript } from "@/lib/consentValidator";
 import Link from "next/link";
 import { Facebook } from "lucide-react";
 import "./globals.css";
@@ -69,31 +70,7 @@ export default function RootLayout({
         <script
           id="google-consent-mode-init"
           dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('consent', 'default', {
-                'analytics_storage': 'denied',
-                'ad_storage': 'denied',
-                'ad_user_data': 'denied',
-                'ad_personalization': 'denied',
-                'wait_for_update': 500
-              });
-              try {
-                var rawConsent = localStorage.getItem('pezcode-cookie-consent');
-                if (rawConsent && rawConsent !== 'accepted') {
-                  var parsed = JSON.parse(rawConsent);
-                  if (parsed && parsed.version === 2 && typeof parsed.analytics === 'boolean' && typeof parsed.marketing === 'boolean') {
-                    gtag('consent', 'update', {
-                      'analytics_storage': parsed.analytics ? 'granted' : 'denied',
-                      'ad_storage': parsed.marketing ? 'granted' : 'denied',
-                      'ad_user_data': parsed.marketing ? 'granted' : 'denied',
-                      'ad_personalization': parsed.marketing ? 'granted' : 'denied'
-                    });
-                  }
-                }
-              } catch(e) {}
-            `,
+            __html: inlineHeadConsentScript,
           }}
         />
         {/* Verificación de cuenta AdSense — visible en HTML estático */}

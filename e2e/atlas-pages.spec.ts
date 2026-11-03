@@ -588,4 +588,85 @@ test.describe('Componentes Interactivos V2', () => {
     expect(finalParsed.marketing).toBe(false);
   });
 
+  test('Consentimiento v2 y dataLayer: Inyección de registros parcialmente válidos, transiciones de estado y verificación de dataLayer', async ({ page, isMobile }) => {
+    // 1. Inyectar registro parcialmente válido (falta technical y timestamp) antes de la carga
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => {
+      localStorage.setItem('pezcode-cookie-consent', JSON.stringify({ version: 2, analytics: true }));
+    });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+
+    // 2. Verificar que el script de <head> NO emitió ninguna actualización 'granted' no autorizada
+    const initialDataLayer = await page.evaluate(() => {
+      const w = window as unknown as { dataLayer?: unknown[] };
+      return (w.dataLayer || []).map(entry => Array.from(entry as ArrayLike<unknown>));
+    });
+
+    const hasUnauthorizedGrant = initialDataLayer.some(entry => {
+      if (entry[0] === 'consent' && entry[1] === 'update') {
+        const payload = entry[2] as Record<string, string> | undefined;
+        return payload?.analytics_storage === 'granted' || payload?.ad_storage === 'granted';
+      }
+      return false;
+    });
+    expect(hasUnauthorizedGrant, 'No debe existir ninguna llamada granted no autorizada por registro parcial').toBe(false);
+
+    // 3. El banner debe desplegarse y purgar el registro incompleto
+    const banner = page.locator('aside[aria-label="Gestión de consentimiento de cookies y privacidad"]');
+    await expect(banner).toBeVisible({ timeout: 10000 });
+
+    const purgedStorage = await page.evaluate(() => localStorage.getItem('pezcode-cookie-consent'));
+    expect(purgedStorage).toBeNull();
+
+    // 4. Aceptar todo y verificar emisión de consent update en dataLayer
+    const acceptBtn = banner.locator('button:has-text("Aceptar todo")');
+    await interactWithControl(acceptBtn, isMobile);
+    await expect(banner).not.toBeVisible();
+
+    const dataLayerAfterAccept = await page.evaluate(() => {
+      const w = window as unknown as { dataLayer?: unknown[] };
+      return (w.dataLayer || []).map(entry => Array.from(entry as ArrayLike<unknown>));
+    });
+
+    const updateEvents = dataLayerAfterAccept.filter(
+      entry => entry[0] === 'consent' && entry[1] === 'update'
+    );
+    expect(updateEvents.length).toBeGreaterThanOrEqual(1);
+    const lastUpdatePayload = updateEvents[updateEvents.length - 1][2] as Record<string, string>;
+    expect(lastUpdatePayload.analytics_storage).toBe('granted');
+    expect(lastUpdatePayload.ad_storage).toBe('granted');
+
+    // 5. Recarga y navegación entre múltiples rutas comprobando ausencia de parpadeo del banner
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(banner).not.toBeVisible();
+
+    await page.goto('/aprende', { waitUntil: 'domcontentloaded' });
+    await expect(banner).not.toBeVisible();
+
+    await page.goto('/calculadoras', { waitUntil: 'domcontentloaded' });
+    await expect(banner).not.toBeVisible();
+
+    // 6. Revocación desde /privacidad
+    await page.goto('/privacidad', { waitUntil: 'domcontentloaded' });
+    const manageBtn = page.locator('button:has-text("Gestionar preferencias de privacidad")');
+    await interactWithControl(manageBtn, isMobile);
+    await expect(banner).toBeVisible();
+
+    const rejectBtn = banner.locator('button:has-text("Rechazar no esenciales")');
+    await interactWithControl(rejectBtn, isMobile);
+    await expect(banner).not.toBeVisible();
+
+    // 7. Comprobar que en dataLayer la última actualización refleja denegado para analítica y marketing
+    const dataLayerAfterRevoke = await page.evaluate(() => {
+      const w = window as unknown as { dataLayer?: unknown[] };
+      return (w.dataLayer || []).map(entry => Array.from(entry as ArrayLike<unknown>));
+    });
+    const revokeUpdates = dataLayerAfterRevoke.filter(
+      entry => entry[0] === 'consent' && entry[1] === 'update'
+    );
+    const lastRevokePayload = revokeUpdates[revokeUpdates.length - 1][2] as Record<string, string>;
+    expect(lastRevokePayload.analytics_storage).toBe('denied');
+    expect(lastRevokePayload.ad_storage).toBe('denied');
+  });
+
 });

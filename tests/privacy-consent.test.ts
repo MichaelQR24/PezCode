@@ -1,9 +1,16 @@
 import fs from 'fs';
 import path from 'path';
 import { describe, it, expect, beforeEach } from 'vitest';
-import { syncGoogleConsent, isValidConsent, CookiePreferences } from '@/components/CookieBanner';
+import {
+  syncGoogleConsent,
+  isValidConsent,
+  CookiePreferences,
+  STORAGE_KEY,
+  CURRENT_CONSENT_VERSION,
+  inlineHeadConsentScript,
+} from '@/lib/consentValidator';
 
-describe('Privacidad, Consentimiento y Google Consent Mode v2', () => {
+describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => {
   beforeEach(() => {
     // Reset window mock
     delete (window as unknown as { dataLayer?: unknown[] }).dataLayer;
@@ -11,9 +18,9 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2', () => {
   });
 
   describe('Función isValidConsent (Validación estricta de esquema v2)', () => {
-    it('debe aceptar objetos con esquema v2 estrictamente correcto', () => {
+    it('debe aceptar objetos con esquema v2 estrictamente correcto y timestamp positivo', () => {
       const validPrefs: CookiePreferences = {
-        version: 2,
+        version: CURRENT_CONSENT_VERSION,
         timestamp: Date.now(),
         technical: true,
         analytics: true,
@@ -22,7 +29,7 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2', () => {
       expect(isValidConsent(validPrefs)).toBe(true);
 
       const validDeniedAll: CookiePreferences = {
-        version: 2,
+        version: CURRENT_CONSENT_VERSION,
         timestamp: Date.now(),
         technical: true,
         analytics: false,
@@ -58,15 +65,116 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2', () => {
       expect(isValidConsent(noVersion)).toBe(false);
     });
 
-    it('debe rechazar estructuras manipuladas o con campos de tipo incorrecto', () => {
-      // technical falso o ausente
+    it('debe rechazar estructuras manipuladas, incompletas o parcialmente válidas', () => {
+      // Falta technical
+      expect(isValidConsent({ version: 2, timestamp: Date.now(), analytics: true, marketing: false })).toBe(false);
+      // technical es falso
       expect(isValidConsent({ version: 2, timestamp: Date.now(), technical: false, analytics: true, marketing: false })).toBe(false);
+      // Falta timestamp
+      expect(isValidConsent({ version: 2, technical: true, analytics: true, marketing: false })).toBe(false);
+      // timestamp no numérico o inválido
+      expect(isValidConsent({ version: 2, timestamp: '12345', technical: true, analytics: true, marketing: false })).toBe(false);
+      expect(isValidConsent({ version: 2, timestamp: NaN, technical: true, analytics: true, marketing: false })).toBe(false);
+      expect(isValidConsent({ version: 2, timestamp: -50, technical: true, analytics: true, marketing: false })).toBe(false);
+      expect(isValidConsent({ version: 2, timestamp: Infinity, technical: true, analytics: true, marketing: false })).toBe(false);
       // analytics no booleano
       expect(isValidConsent({ version: 2, timestamp: Date.now(), technical: true, analytics: 'true', marketing: false })).toBe(false);
       // marketing no booleano
       expect(isValidConsent({ version: 2, timestamp: Date.now(), technical: true, analytics: true, marketing: null })).toBe(false);
-      // timestamp no numérico
-      expect(isValidConsent({ version: 2, timestamp: '12345', technical: true, analytics: true, marketing: false })).toBe(false);
+      // Solo versión y analytics (registro incompleto detectado en Fase 14)
+      expect(isValidConsent({ version: 2, analytics: true })).toBe(false);
+    });
+  });
+
+  describe('Ejecución e interoperabilidad del script inline de <head> (inlineHeadConsentScript)', () => {
+    function runInlineScript(storedValue: string | null): { dataLayer: unknown[][] } {
+      const simulatedWindow: {
+        dataLayer: unknown[][];
+        gtag?: (...args: unknown[]) => void;
+      } = { dataLayer: [] };
+
+      const simulatedLocalStorage: Record<string, string> = {};
+      if (storedValue !== null) {
+        simulatedLocalStorage[STORAGE_KEY] = storedValue;
+      }
+
+      const mockStorage = {
+        getItem: (key: string) => simulatedLocalStorage[key] || null,
+      };
+
+      // Ejecutar el script inline en el entorno simulado
+      const scriptFn = new Function('window', 'localStorage', inlineHeadConsentScript);
+      scriptFn(simulatedWindow, mockStorage);
+
+      return simulatedWindow;
+    }
+
+    it('debe establecer siempre consent default: denied para todas las categorías', () => {
+      const res = runInlineScript(null);
+      expect(res.dataLayer.length).toBeGreaterThanOrEqual(1);
+      const defaultCall = res.dataLayer[0];
+      expect(defaultCall[0]).toBe('consent');
+      expect(defaultCall[1]).toBe('default');
+      expect(defaultCall[2]).toEqual({
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500,
+      });
+    });
+
+    it('NO debe emitir consent update cuando no existe registro en storage', () => {
+      const res = runInlineScript(null);
+      const updateCalls = res.dataLayer.filter(c => c[0] === 'consent' && c[1] === 'update');
+      expect(updateCalls).toHaveLength(0);
+    });
+
+    it('NO debe emitir consent update ante valor legado "accepted"', () => {
+      const res = runInlineScript('accepted');
+      const updateCalls = res.dataLayer.filter(c => c[0] === 'consent' && c[1] === 'update');
+      expect(updateCalls).toHaveLength(0);
+    });
+
+    it('NO debe emitir consent update ante registros parcialmente válidos o incompletos', () => {
+      // Falta technical y timestamp
+      const res1 = runInlineScript(JSON.stringify({ version: 2, analytics: true, marketing: false }));
+      expect(res1.dataLayer.filter(c => c[0] === 'consent' && c[1] === 'update')).toHaveLength(0);
+
+      // technical: false
+      const res2 = runInlineScript(JSON.stringify({ version: 2, technical: false, timestamp: 12345, analytics: true, marketing: false }));
+      expect(res2.dataLayer.filter(c => c[0] === 'consent' && c[1] === 'update')).toHaveLength(0);
+
+      // timestamp string
+      const res3 = runInlineScript(JSON.stringify({ version: 2, technical: true, timestamp: '12345', analytics: true, marketing: false }));
+      expect(res3.dataLayer.filter(c => c[0] === 'consent' && c[1] === 'update')).toHaveLength(0);
+
+      // timestamp <= 0
+      const res4 = runInlineScript(JSON.stringify({ version: 2, technical: true, timestamp: -1, analytics: true, marketing: false }));
+      expect(res4.dataLayer.filter(c => c[0] === 'consent' && c[1] === 'update')).toHaveLength(0);
+
+      // JSON corrupto
+      const res5 = runInlineScript('{ malformed json');
+      expect(res5.dataLayer.filter(c => c[0] === 'consent' && c[1] === 'update')).toHaveLength(0);
+    });
+
+    it('SÍ debe emitir consent update únicamente ante un registro v2 estrictamente válido', () => {
+      const validPayload = {
+        version: 2,
+        technical: true,
+        timestamp: 1730000000000,
+        analytics: true,
+        marketing: false,
+      };
+      const res = runInlineScript(JSON.stringify(validPayload));
+      const updateCalls = res.dataLayer.filter(c => c[0] === 'consent' && c[1] === 'update');
+      expect(updateCalls).toHaveLength(1);
+      expect(updateCalls[0][2]).toEqual({
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
     });
   });
 
@@ -112,26 +220,20 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2', () => {
   });
 
   describe('Auditoría estática de layout.tsx y script inline de Consent Mode en head', () => {
-    it('layout.tsx debe incluir el script de inicialización por defecto y denegar por defecto', () => {
+    it('layout.tsx debe utilizar inlineHeadConsentScript y definir id="google-consent-mode-init"', () => {
       const layoutPath = path.join(process.cwd(), 'app', 'layout.tsx');
       const content = fs.readFileSync(layoutPath, 'utf8');
 
       expect(content).toContain('id="google-consent-mode-init"');
-      expect(content).toContain("'analytics_storage': 'denied'");
-      expect(content).toContain("'ad_storage': 'denied'");
-      expect(content).toContain("'ad_user_data': 'denied'");
-      expect(content).toContain("'ad_personalization': 'denied'");
-      expect(content).toContain('pezcode-cookie-consent');
+      expect(content).toContain('inlineHeadConsentScript');
     });
 
-    it('layout.tsx NO debe transformar automáticamente rawConsent === "accepted" en permisos concedidos', () => {
+    it('layout.tsx NO debe contener scripts huérfanos con lógica divergente', () => {
       const layoutPath = path.join(process.cwd(), 'app', 'layout.tsx');
       const content = fs.readFileSync(layoutPath, 'utf8');
 
-      // No debe contener la asignación de granted ante 'accepted'
-      expect(content).not.toMatch(/if\s*\(\s*rawConsent\s*===\s*['"]accepted['"]\s*\)\s*\{\s*gtag\(\s*['"]consent['"],\s*['"]update['"],\s*\{\s*['"]analytics_storage['"]:\s*['"]granted['"]/);
-      expect(content).toContain("rawConsent !== 'accepted'");
-      expect(content).toContain('parsed.version === 2');
+      // No debe contener lógica escrita a mano que difiera de inlineHeadConsentScript
+      expect(content).not.toMatch(/gtag\(\s*['"]consent['"],\s*['"]default['"]/);
     });
   });
 
