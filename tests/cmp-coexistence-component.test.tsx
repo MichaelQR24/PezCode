@@ -245,4 +245,38 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
     expect(queue).toHaveLength(1);
     expect(queue[0]).toBe(fakeShowRevocation);
   });
+
+  it('Caso 8: Defensa en profundidad: cuando la CMP está a cargo, openListener prioriza la CMP oficial', () => {
+    const fakeShowRevocation = vi.fn();
+    const queue: Array<() => void> = [];
+
+    (window as unknown as WindowWithPrivacyExtensions).googlefc = {
+      showRevocationMessage: fakeShowRevocation,
+      callbackQueue: queue,
+    };
+
+    let tcfCallback: TCFApiCallback | null = null;
+    (window as unknown as WindowWithPrivacyExtensions).__tcfapi = (cmd, ver, cb) => {
+      if (cmd === 'addEventListener') {
+        tcfCallback = cb;
+      }
+    };
+
+    render(<CookieBanner />);
+
+    // Simular que el usuario es del EEE
+    act(() => {
+      tcfCallback?.({ eventStatus: 'cmpuishown', gdprApplies: true, listenerId: 105 }, true);
+    });
+
+    // Disparar evento de apertura de preferencias
+    act(() => {
+      window.dispatchEvent(new CustomEvent('pezcode-open-cookie-settings'));
+    });
+
+    // Se debe haber encolado la revocación oficial de Google CMP y NO mostrarse el modal local
+    expect(queue).toHaveLength(1);
+    expect(queue[0]).toBe(fakeShowRevocation);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
 });

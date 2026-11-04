@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { Settings, ShieldCheck, Check, X } from 'lucide-react';
 
@@ -12,6 +12,8 @@ import {
   syncGoogleConsent,
   TCFData,
   registerTCFEventListener,
+  openCookieSettingsOrCMP,
+  WindowWithPrivacyExtensions,
 } from '@/lib/consentValidator';
 
 export type { CookiePreferences, TCFData };
@@ -23,23 +25,27 @@ export default function CookieBanner() {
   const [isConfiguring, setIsConfiguring] = useState(false);
   const [analyticsAllowed, setAnalyticsAllowed] = useState(false);
   const [marketingAllowed, setMarketingAllowed] = useState(false);
+  const isCmpHandlingRef = useRef(false);
 
   const applyPreferences = useCallback((analytics: boolean, marketing: boolean) => {
+    // Si la CMP certificada está gestionando el tráfico europeo, la decisión publicitaria
+    // es soberana de la CMP; PezCode no emite señales de marketing contradictorias.
+    const effectiveMarketing = isCmpHandlingRef.current ? false : marketing;
     const prefs: CookiePreferences = {
       version: 2,
       timestamp: Date.now(),
       technical: true,
       analytics,
-      marketing,
+      marketing: effectiveMarketing,
     };
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     } catch {
       // ignore storage write errors (e.g. incognito quota)
     }
-    syncGoogleConsent(analytics, marketing);
+    syncGoogleConsent(analytics, effectiveMarketing);
     setAnalyticsAllowed(analytics);
-    setMarketingAllowed(marketing);
+    setMarketingAllowed(effectiveMarketing);
     setShowBanner(false);
     setIsConfiguring(false);
   }, []);
@@ -103,6 +109,7 @@ export default function CookieBanner() {
       // Si el RGPD aplica al visitante (EEE, Reino Unido, Suiza)
       if (tcData.gdprApplies === true) {
         isCmpHandling = true;
+        isCmpHandlingRef.current = true;
 
         // 1. Evitar dos banners simultáneos: si la CMP muestra su UI o está gestionando, ocultar banner propio
         if (tcData.eventStatus === 'cmpuishown') {
@@ -136,6 +143,7 @@ export default function CookieBanner() {
       } else if (tcData.gdprApplies === false) {
         // Visitante fuera del ámbito de la CMP europea: PezCode asume la gestión de cookies
         isCmpHandling = false;
+        isCmpHandlingRef.current = false;
         if (!hasValidConsent) {
           setShowBanner(true);
         }
@@ -162,6 +170,13 @@ export default function CookieBanner() {
     }, 50);
 
     const openListener = () => {
+      if (isCmpHandlingRef.current) {
+        openCookieSettingsOrCMP();
+        const w = window as unknown as WindowWithPrivacyExtensions;
+        if (w.googlefc && typeof w.googlefc.showRevocationMessage === 'function') {
+          return;
+        }
+      }
       setShowBanner(true);
       setIsConfiguring(true);
     };
