@@ -251,11 +251,27 @@ export function syncGoogleConsent(analytics: boolean, marketing: boolean): void 
 
 /**
  * Canonical inline script for <head> to initialize Google Consent Mode v2 and IAB TCF support.
- * Adheres strictly to the FAIL-CLOSED security principle:
- * - Declares window['gtag_enable_tcf_support'] = true before any tag initialization to ensure
- *   Google tags natively recognize IAB TCF signals.
- * - Establishes default 'denied' for all non-essential storage and data signals.
- * - NEVER emits premature 'granted' updates from localStorage before the governing authority is determined.
+ * Adheres strictly to the FAIL-CLOSED security principle and single authority architecture:
+ *
+ * 1. Single Effective Authority Architecture:
+ *    - For EEA, UK, and Swiss visitors (gdprApplies: true), Google's native TCF support
+ *      (window['gtag_enable_tcf_support'] = true) and the certified IAB TCF CMP (via __tcfapi)
+ *      are the SOLE effective authority for advertising signals. PezCode's internal banner
+ *      yields immediately to the certified CMP and never emits manual updates from localStorage.
+ *    - For visitors confirmed outside the European scope (gdprApplies: false), PezCode's internal
+ *      banner acts as the sovereign authority, applying user preferences cleanly.
+ *
+ * 2. Conservative Undetermined Jurisdiction Handling & Limitations:
+ *    - Absence of window.__tcfapi or network delays in CMP injection DO NOT prove that a visitor
+ *      is outside the EEA (e.g. adblockers or latency could delay/block __tcfapi).
+ *    - Therefore, while jurisdiction remains undetermined, advertising signals ('ad_storage',
+ *      'ad_user_data', 'ad_personalization') remain strictly 'denied'.
+ *    - Local banner interactions before CMP registration do not grant advertising permissions
+ *      incompatibly with TCF.
+ *
+ * 3. Default Fail-Closed Signals:
+ *    - Establishes default 'denied' for all non-essential storage and data signals.
+ *    - NEVER emits premature 'granted' updates from localStorage before the governing authority is determined.
  */
 export const inlineHeadConsentScript = `
   window['gtag_enable_tcf_support'] = true;

@@ -38,12 +38,15 @@ export default function CookieBanner() {
   const [marketingAllowed, setMarketingAllowed] = useState(false);
   const isCmpHandlingRef = useRef(false);
   const hasUserAnsweredRef = useRef(false);
+  const jurisdictionRef = useRef<'undetermined' | 'eea' | 'non_eea' | 'unavailable'>('undetermined');
+  const pendingPrefsRef = useRef<CookiePreferences | null>(null);
 
   const applyPreferences = useCallback((analytics: boolean, marketing: boolean) => {
     hasUserAnsweredRef.current = true;
-    // Si la CMP certificada está gestionando el tráfico europeo, la decisión publicitaria
-    // y de cookies es soberana de la CMP; PezCode no emite señales contradictorias ni persiste en localStorage.
-    if (isCmpHandlingRef.current) {
+    // Si la CMP certificada está gestionando el tráfico europeo (o ya se confirmó EEE),
+    // la decisión publicitaria es soberana de la CMP vía TCF; PezCode no emite señales contradictorias
+    // ni persiste consentimientos publicitarios incompatibles.
+    if (isCmpHandlingRef.current || jurisdictionRef.current === 'eea') {
       setShowBanner(false);
       setIsConfiguring(false);
       return;
@@ -56,16 +59,21 @@ export default function CookieBanner() {
       analytics,
       marketing,
     };
+    pendingPrefsRef.current = prefs;
+
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     } catch {
       // ignore storage write errors (e.g. incognito quota)
     }
-    syncGoogleConsent(analytics, marketing);
+
     setAnalyticsAllowed(analytics);
     setMarketingAllowed(marketing);
     setShowBanner(false);
     setIsConfiguring(false);
+
+    // Aplicar las preferencias elegidas por el usuario en el banner propio
+    syncGoogleConsent(analytics, marketing);
   }, []);
 
   useEffect(() => {
@@ -90,10 +98,11 @@ export default function CookieBanner() {
             setAnalyticsAllowed(parsed.analytics);
             setMarketingAllowed(parsed.marketing);
             savedPrefs = parsed;
+            pendingPrefsRef.current = parsed;
             hasUserAnsweredRef.current = true;
             // IMPORTANTE (Fail-Closed): NO emitir syncGoogleConsent() inmediatamente en el montaje.
             // Los valores no esenciales permanecen en 'denied' (fijados por <head>)
-            // hasta validar si la sesión está gobernada por la CMP europea.
+            // hasta confirmar la jurisdicción o que la CMP determine su estado.
           } else {
             // Estructura o versión inválida / manipulada: invalidar y solicitar elección
             try {
@@ -121,6 +130,7 @@ export default function CookieBanner() {
     const handleTCF = (tcData: TCFData) => {
       // Si el RGPD aplica al visitante (EEE, Reino Unido, Suiza)
       if (tcData.gdprApplies === true) {
+        jurisdictionRef.current = 'eea';
         isCmpHandlingRef.current = true;
 
         // 1. Evitar dos banners simultáneos: cerrar de inmediato cualquier aviso propio
@@ -128,7 +138,7 @@ export default function CookieBanner() {
         setIsConfiguring(false);
 
         // 2. La CMP certificada es la autoridad soberana; las preferencias de localStorage
-        // NUNCA gobiernan ni anticipan tráfico del EEE.
+        // NUNCA conceden permisos publicitarios en el EEE.
         if (
           tcData.eventStatus === 'useractioncomplete' ||
           tcData.eventStatus === 'tcloaded'
@@ -138,12 +148,26 @@ export default function CookieBanner() {
           syncGoogleConsentGranular(signals);
           setAnalyticsAllowed(signals.analytics_storage === 'granted');
           setMarketingAllowed(signals.ad_storage === 'granted');
+        } else {
+          // Si la CMP está mostrando su interfaz (cmpuishown) o en estado intermedio:
+          // Subordinar inmediatamente cualquier señal previa para que el marco TCF gobierne
+          // de forma exclusiva y limpia en el EEE mientras el usuario decide.
+          syncGoogleConsentGranular({
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+          });
         }
       } else if (tcData.gdprApplies === false) {
-        // Visitante fuera del ámbito de la CMP europea: PezCode asume la gestión soberana
+        // Confirmado fuera de la CMP europea (visitante fuera del EEE):
+        // PezCode asume la gestión soberana del consentimiento
+        jurisdictionRef.current = 'non_eea';
         isCmpHandlingRef.current = false;
-        if (savedPrefs) {
-          syncGoogleConsent(savedPrefs.analytics, savedPrefs.marketing);
+
+        const effectivePrefs = pendingPrefsRef.current || savedPrefs;
+        if (effectivePrefs) {
+          syncGoogleConsent(effectivePrefs.analytics, effectivePrefs.marketing);
           setShowBanner(false);
         } else {
           setShowBanner(true);
@@ -155,13 +179,10 @@ export default function CookieBanner() {
 
     // Ventana de gracia de 500ms exclusivamente para la presentación visual del banner propio
     // si ninguna CMP ha tomado el control y no hay consentimiento previo.
-    // Esta acción es puramente de interfaz (UI); NO emite señales 'granted' manteniendo fail-closed.
+    // Esta acción es puramente de interfaz (UI); NUNCA emite señales 'granted' manteniendo fail-closed.
     const fallbackTimeout = setTimeout(() => {
-      if (!isCmpHandlingRef.current && !hasUserAnsweredRef.current) {
+      if (!isCmpHandlingRef.current && jurisdictionRef.current !== 'eea' && !hasUserAnsweredRef.current) {
         setShowBanner(true);
-      } else if (!isCmpHandlingRef.current && savedPrefs && !cleanupTCF) {
-        // Confirmado fuera de CMP europea en entorno sin TCF: restaurar preferencias locales
-        syncGoogleConsent(savedPrefs.analytics, savedPrefs.marketing);
       }
     }, 500);
 
@@ -174,11 +195,14 @@ export default function CookieBanner() {
       }
       if (cleanupTCF || pollCount >= 100) {
         clearInterval(pollInterval);
+        if (!cleanupTCF && jurisdictionRef.current === 'undetermined') {
+          jurisdictionRef.current = 'unavailable';
+        }
       }
     }, 50);
 
     const openListener = () => {
-      if (isCmpHandlingRef.current) {
+      if (isCmpHandlingRef.current || jurisdictionRef.current === 'eea') {
         openCookieSettingsOrCMP();
         const w = window as unknown as WindowWithPrivacyExtensions;
         if (w.googlefc && typeof w.googlefc.showRevocationMessage === 'function') {

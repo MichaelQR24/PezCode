@@ -660,4 +660,235 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
       ad_personalization: 'denied',
     });
   });
+
+  it('Caso 14: Prueba temporal detallada (t=0 a t=900ms) -> Jamás existe actualización granted basada en consentimiento local antiguo', () => {
+    // t=0: preferencias locales antiguas con marketing y analítica permitidos
+    mockStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 2,
+        timestamp: Date.now() - 86400000,
+        technical: true,
+        analytics: true,
+        marketing: true,
+      })
+    );
+
+    const gtagCalls: unknown[][] = [];
+    (window as unknown as { gtag: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
+      gtagCalls.push(args);
+    };
+
+    let lateTcfCallback: TCFApiCallback | null = null;
+
+    render(<CookieBanner />);
+
+    // t=0: Al montar, no debe existir ningún update a granted
+    const grantedAtT0 = gtagCalls.filter(c => {
+      if (c[0] === 'consent' && c[1] === 'update' && typeof c[2] === 'object' && c[2] !== null) {
+        const p = c[2] as Record<string, string>;
+        return p.analytics_storage === 'granted' || p.ad_storage === 'granted';
+      }
+      return false;
+    });
+    expect(grantedAtT0).toHaveLength(0);
+
+    // t=500ms: CMP no disponible aún. Avanzar hasta t=550ms.
+    // REGLA CRÍTICA: La expiración de la ventana de gracia de UI NO debe restaurar permisos granted.
+    act(() => {
+      vi.advanceTimersByTime(550);
+    });
+
+    const grantedAtT500 = gtagCalls.filter(c => {
+      if (c[0] === 'consent' && c[1] === 'update' && typeof c[2] === 'object' && c[2] !== null) {
+        const p = c[2] as Record<string, string>;
+        return (
+          p.analytics_storage === 'granted' ||
+          p.ad_storage === 'granted' ||
+          p.ad_user_data === 'granted' ||
+          p.ad_personalization === 'granted'
+        );
+      }
+      return false;
+    });
+    expect(grantedAtT500).toHaveLength(0);
+
+    // t=800ms: CMP europea se inyecta en window e inicializa su listener con gdprApplies: true
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+
+    (window as unknown as WindowWithPrivacyExtensions).__tcfapi = (cmd, ver, cb) => {
+      if (cmd === 'addEventListener') {
+        lateTcfCallback = cb;
+      }
+    };
+
+    // Dar un ciclo de sondeo (50ms) para que CookieBanner capture el __tcfapi tardío
+    act(() => {
+      vi.advanceTimersByTime(50);
+    });
+    expect(lateTcfCallback).not.toBeNull();
+
+    // La CMP europea emite cmpuishown
+    act(() => {
+      lateTcfCallback?.({ eventStatus: 'cmpuishown', gdprApplies: true, listenerId: 114 }, true);
+    });
+
+    // t=900ms: El usuario rechaza la publicidad en la CMP europea
+    act(() => {
+      vi.advanceTimersByTime(50);
+      lateTcfCallback?.(
+        {
+          eventStatus: 'useractioncomplete',
+          gdprApplies: true,
+          purpose: {
+            consents: { 1: false, 3: false, 4: false, 7: false },
+          },
+          listenerId: 114,
+        },
+        true
+      );
+    });
+
+    // Verificación final del ciclo de vida completo:
+    // JAMÁS debe haber existido una actualización ad_storage, ad_user_data o ad_personalization
+    // a 'granted' basada únicamente en el consentimiento local antiguo.
+    const allAdGrantedUpdates = gtagCalls.filter(c => {
+      if (c[0] === 'consent' && c[1] === 'update' && typeof c[2] === 'object' && c[2] !== null) {
+        const p = c[2] as Record<string, string>;
+        return (
+          p.ad_storage === 'granted' ||
+          p.ad_user_data === 'granted' ||
+          p.ad_personalization === 'granted'
+        );
+      }
+      return false;
+    });
+    expect(allAdGrantedUpdates).toHaveLength(0);
+  });
+
+  it('Caso 15: Usuario pulsa «Aceptar todo» en banner local antes de que aparezca la CMP europea -> No concede permisos incompatibles con TCF', () => {
+    const gtagCalls: unknown[][] = [];
+    (window as unknown as { gtag: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
+      gtagCalls.push(args);
+    };
+
+    render(<CookieBanner />);
+
+    // A los 550ms, como no hay CMP, el banner local se muestra provisionalmente
+    act(() => {
+      vi.advanceTimersByTime(550);
+    });
+    expect(screen.getByRole('dialog')).toBeDefined();
+
+    // A los 600ms, el usuario pulsa «Aceptar todo» en el banner local
+    act(() => {
+      vi.advanceTimersByTime(50);
+    });
+    const acceptBtn = screen.getByRole('button', { name: /Aceptar todo/i });
+    act(() => {
+      fireEvent.click(acceptBtn);
+    });
+
+    // El banner local se cierra
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    // A los 800ms, la CMP europea se inyecta con gdprApplies: true
+    let lateTcfCallback: TCFApiCallback | null = null;
+    (window as unknown as WindowWithPrivacyExtensions).__tcfapi = (cmd, ver, cb) => {
+      if (cmd === 'addEventListener') {
+        lateTcfCallback = cb;
+      }
+    };
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    expect(lateTcfCallback).not.toBeNull();
+
+    // Al aparecer la CMP europea (cmpuishown), la CMP toma soberanía total
+    // y resetea de inmediato cualquier permiso a fail-closed 'denied' para no colisionar con TCF
+    act(() => {
+      lateTcfCallback?.({ eventStatus: 'cmpuishown', gdprApplies: true, listenerId: 115 }, true);
+    });
+
+    const resetAfterCmpArrival = [...gtagCalls].reverse().find(c => c[0] === 'consent' && c[1] === 'update');
+    expect(resetAfterCmpArrival).toBeDefined();
+    expect(resetAfterCmpArrival?.[2]).toEqual({
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+
+    // A los 900ms, el usuario rechaza publicidad en la CMP europea
+    act(() => {
+      vi.advanceTimersByTime(100);
+      lateTcfCallback?.(
+        {
+          eventStatus: 'useractioncomplete',
+          gdprApplies: true,
+          purpose: { consents: { 1: false, 3: false, 4: false, 7: false } },
+          listenerId: 115,
+        },
+        true
+      );
+    });
+
+    // El estado final de la sesión en el EEE refleja estrictamente el rechazo de la CMP
+    const finalUpdate = [...gtagCalls].reverse().find(c => c[0] === 'consent' && c[1] === 'update');
+    expect(finalUpdate).toBeDefined();
+    expect(finalUpdate?.[2]).toEqual({
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+  });
+
+  it('Caso 16: Usuario pulsa «Aceptar todo» en banner local y luego se confirma tráfico fuera del EEE (gdprApplies: false) -> Se aplican preferencias sin colisión', () => {
+    const gtagCalls: unknown[][] = [];
+    (window as unknown as { gtag: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
+      gtagCalls.push(args);
+    };
+
+    render(<CookieBanner />);
+
+    // Mostrar banner a los 550ms
+    act(() => {
+      vi.advanceTimersByTime(550);
+    });
+
+    // Usuario pulsa Aceptar todo a los 600ms
+    const acceptBtn = screen.getByRole('button', { name: /Aceptar todo/i });
+    act(() => {
+      fireEvent.click(acceptBtn);
+    });
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    // A los 800ms, la API TCF confirma que el usuario está fuera de Europa (gdprApplies: false)
+    let lateTcfCallback: TCFApiCallback | null = null;
+    (window as unknown as WindowWithPrivacyExtensions).__tcfapi = (cmd, ver, cb) => {
+      if (cmd === 'addEventListener') {
+        lateTcfCallback = cb;
+      }
+    };
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+
+    act(() => {
+      lateTcfCallback?.({ eventStatus: 'tcloaded', gdprApplies: false, listenerId: 116 }, true);
+    });
+
+    // Ahora que la jurisdicción fuera del EEE fue confirmada, se conceden los permisos locales elegidos
+    const lastUpdate = [...gtagCalls].reverse().find(c => c[0] === 'consent' && c[1] === 'update');
+    expect(lastUpdate).toBeDefined();
+    expect(lastUpdate?.[2]).toEqual({
+      analytics_storage: 'granted',
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+    });
+  });
 });
