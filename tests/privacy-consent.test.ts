@@ -173,22 +173,28 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => 
       expect(res5.dataLayer.filter(c => c[0] === 'consent' && c[1] === 'update')).toHaveLength(0);
     });
 
-    it('SÍ debe emitir consent update únicamente ante un registro v2 estrictamente válido', () => {
+    it('inlineHeadConsentScript NUNCA debe emitir consent update desde localStorage (permanecen denegados hasta validar fuente autorizada)', () => {
       const validPayload = {
         version: 2,
         technical: true,
         timestamp: 1730000000000,
         analytics: true,
-        marketing: false,
+        marketing: true,
       };
       const res = runInlineScript(JSON.stringify(validPayload));
       const updateCalls = res.dataLayer.filter(c => c[0] === 'consent' && c[1] === 'update');
-      expect(updateCalls).toHaveLength(1);
-      expect(updateCalls[0][2]).toEqual({
-        analytics_storage: 'granted',
+      // Debe haber CERO llamadas a update en <head> para evitar transiciones granted prematuras
+      expect(updateCalls).toHaveLength(0);
+      // Solo debe existir la llamada a default con todos los flags en denied
+      expect(res.dataLayer).toHaveLength(1);
+      expect(res.dataLayer[0][0]).toBe('consent');
+      expect(res.dataLayer[0][1]).toBe('default');
+      expect(res.dataLayer[0][2]).toEqual({
+        analytics_storage: 'denied',
         ad_storage: 'denied',
         ad_user_data: 'denied',
         ad_personalization: 'denied',
+        wait_for_update: 500,
       });
     });
   });
@@ -428,30 +434,57 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => 
       expect(gtagCalls).toHaveLength(0);
     });
 
-    it('Hallazgo 1: Propósito 1 otorgado solo NO debe conceder ad_personalization ni ad_user_data', () => {
-      const tcDataPurpose1Only: TCFData = {
+    it('Obligatoria 1: Propósito 1 aceptado con proveedor Google ausente debe denegar todo (Fail-Closed)', () => {
+      const tcDataNoGoogle: TCFData = {
         eventStatus: 'useractioncomplete',
         gdprApplies: true,
         purpose: {
-          consents: { 1: true, 3: false, 4: false, 7: false },
+          consents: { 1: true, 3: true, 4: true, 7: true },
+        },
+        vendor: {
+          consents: { 1: true }, // Proveedor Google 755 ausente
         },
       };
 
-      const signals = mapTCFToConsentSignals(tcDataPurpose1Only);
+      const signals = mapTCFToConsentSignals(tcDataNoGoogle);
       expect(signals).toEqual({
-        analytics_storage: 'granted',
-        ad_storage: 'granted',
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
         ad_user_data: 'denied',
         ad_personalization: 'denied',
       });
     });
 
-    it('Hallazgo 2A: Propósito 1 + Propósito 7 concede ad_user_data pero mantiene ad_personalization denegado', () => {
+    it('Obligatoria 2: Proveedor Google rechazado (consents[755] = false) debe denegar todas las señales', () => {
       const tcData: TCFData = {
         eventStatus: 'useractioncomplete',
         gdprApplies: true,
         purpose: {
-          consents: { 1: true, 7: true },
+          consents: { 1: true, 3: true, 4: true, 7: true },
+        },
+        vendor: {
+          consents: { 755: false },
+        },
+      };
+
+      const signals = mapTCFToConsentSignals(tcData);
+      expect(signals).toEqual({
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+    });
+
+    it('Obligatoria 3: Propósitos 3 y 4 rechazados deben denegar ad_personalization', () => {
+      const tcData: TCFData = {
+        eventStatus: 'useractioncomplete',
+        gdprApplies: true,
+        purpose: {
+          consents: { 1: true, 7: true, 3: false, 4: false },
+        },
+        vendor: {
+          consents: { 755: true },
         },
       };
 
@@ -464,12 +497,49 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => 
       });
     });
 
-    it('Hallazgo 2B: Propósito 1 + Propósitos 3 y 4 concede ad_personalization pero mantiene ad_user_data denegado', () => {
+    it('Obligatoria 4: Datos TCF incompletos o inválidos deben retornar denegado estricto (Fail-Closed)', () => {
+      expect(mapTCFToConsentSignals(null)).toEqual({
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+      expect(mapTCFToConsentSignals(undefined)).toEqual({
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+      expect(mapTCFToConsentSignals({})).toEqual({
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+      // Solo propósito 1 sin vendor
+      expect(mapTCFToConsentSignals({ purpose: { consents: { 1: true } } })).toEqual({
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+      // Interés legítimo para Propósito 7 sin consentimiento no debe conceder ad_user_data
+      const liOnlyTcData: TCFData = {
+        purpose: { consents: { 1: true }, legitimateInterests: { 7: true } },
+        vendor: { consents: { 755: true } },
+      };
+      expect(mapTCFToConsentSignals(liOnlyTcData).ad_user_data).toBe('denied');
+    });
+
+    it('Propósito 1 y Proveedor 755 otorgados solo conceden storage básico, no personalización ni datos de usuario', () => {
       const tcData: TCFData = {
         eventStatus: 'useractioncomplete',
         gdprApplies: true,
         purpose: {
-          consents: { 1: true, 3: true, 4: true },
+          consents: { 1: true, 3: false, 4: false, 7: false },
+        },
+        vendor: {
+          consents: { 755: true },
         },
       };
 
@@ -478,11 +548,11 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => 
         analytics_storage: 'granted',
         ad_storage: 'granted',
         ad_user_data: 'denied',
-        ad_personalization: 'granted',
+        ad_personalization: 'denied',
       });
     });
 
-    it('Hallazgo 2C: Propósitos 1, 3, 4 y 7 con Proveedor Google (755) concede todas las señales', () => {
+    it('Propósitos 1, 3, 4 y 7 con Proveedor Google (755) concede todas las señales', () => {
       const tcData: TCFData = {
         eventStatus: 'useractioncomplete',
         gdprApplies: true,
@@ -503,33 +573,15 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => 
       });
     });
 
-    it('Hallazgo 2D: Proveedor Google (755) no consentido deniega ad_storage, ad_user_data y ad_personalization', () => {
-      const tcData: TCFData = {
-        eventStatus: 'useractioncomplete',
-        gdprApplies: true,
-        purpose: {
-          consents: { 1: true, 3: true, 4: true, 7: true },
-        },
-        vendor: {
-          consents: { 755: false },
-        },
-      };
-
-      const signals = mapTCFToConsentSignals(tcData);
-      expect(signals).toEqual({
-        analytics_storage: 'granted',
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-      });
-    });
-
-    it('Hallazgo 2E: Rechazo de Propósito 1 deniega estrictamente todas las señales', () => {
+    it('Rechazo de Propósito 1 deniega estrictamente todas las señales', () => {
       const tcData: TCFData = {
         eventStatus: 'useractioncomplete',
         gdprApplies: true,
         purpose: {
           consents: { 1: false, 3: true, 4: true, 7: true },
+        },
+        vendor: {
+          consents: { 755: true },
         },
       };
 
@@ -540,20 +592,6 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => 
         ad_user_data: 'denied',
         ad_personalization: 'denied',
       });
-    });
-
-    it('Hallazgo 2F: Interés legítimo para Propósito 7 satisface ad_user_data', () => {
-      const tcData: TCFData = {
-        eventStatus: 'useractioncomplete',
-        gdprApplies: true,
-        purpose: {
-          consents: { 1: true },
-          legitimateInterests: { 7: true },
-        },
-      };
-
-      const signals = mapTCFToConsentSignals(tcData);
-      expect(signals.ad_user_data).toBe('granted');
     });
 
     it('syncGoogleConsentGranular emite exactamente las señales granulares a window.gtag', () => {
