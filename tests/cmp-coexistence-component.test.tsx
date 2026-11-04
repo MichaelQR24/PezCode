@@ -90,7 +90,7 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('Caso 3: Carga tardía de la CMP -> Si __tcfapi emite cmpuishown tarde, el banner propio se oculta de inmediato', () => {
+  it('Caso 3A: Carga tardía de la CMP -> Si __tcfapi emite cmpuishown tarde, el banner propio se oculta de inmediato', () => {
     let tcfCallback: TCFApiCallback | null = null;
     (window as unknown as WindowWithPrivacyExtensions).__tcfapi = (cmd, ver, cb) => {
       if (cmd === 'addEventListener') {
@@ -115,7 +115,40 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('Caso 4: Decisión de consentimiento en CMP (useractioncomplete) con Propósito 1 otorgado -> Sincroniza Consent Mode', () => {
+  it('Caso 3B: CMP que tarda más de 500ms en inyectar __tcfapi -> Sondeo continuo (>500ms) registra listener y evita doble UI', () => {
+    // Al renderizar, __tcfapi no existe aún en window
+    render(<CookieBanner />);
+
+    // A los 550ms, como no hay CMP, el banner local se muestra provisionalmente
+    act(() => {
+      vi.advanceTimersByTime(550);
+    });
+    expect(screen.getByRole('dialog')).toBeDefined();
+
+    // A los 1000ms, el script de la CMP se inyecta en window
+    let lateTcfCallback: TCFApiCallback | null = null;
+    (window as unknown as WindowWithPrivacyExtensions).__tcfapi = (cmd, ver, cb) => {
+      if (cmd === 'addEventListener') {
+        lateTcfCallback = cb;
+      }
+    };
+
+    // Avanzar 100ms para permitir que el siguiente tick del sondeo registre el listener
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
+    expect(lateTcfCallback).not.toBeNull();
+
+    // La CMP emite tcloaded con gdprApplies: true
+    act(() => {
+      lateTcfCallback?.({ eventStatus: 'tcloaded', gdprApplies: true, listenerId: 1022 }, true);
+    });
+
+    // El banner de PezCode se disipa inmediatamente evitando la doble interfaz
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('Caso 4A: Decisión en CMP con Propósitos 1, 3 y 4 (sin 7) -> ad_personalization concedido, pero ad_user_data denegado', () => {
     const gtagCalls: unknown[][] = [];
     (window as unknown as { gtag: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
       gtagCalls.push(args);
@@ -130,7 +163,7 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
 
     render(<CookieBanner />);
 
-    // El usuario interactúa en la CMP y acepta Propósito 1 (Storage) y Propósitos 3 y 4 (Publicidad)
+    // El usuario interactúa en la CMP y acepta Propósito 1, 3 y 4 (omitiendo Propósito 7)
     act(() => {
       tcfCallback?.(
         {
@@ -145,10 +178,52 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
       );
     });
 
-    // Banner propio debe permanecer oculto
     expect(screen.queryByRole('dialog')).toBeNull();
 
-    // Debe haberse emitido syncGoogleConsent con granted
+    const consentUpdate = gtagCalls.find(call => call[0] === 'consent' && call[1] === 'update');
+    expect(consentUpdate).toBeDefined();
+    expect(consentUpdate?.[2]).toEqual({
+      analytics_storage: 'granted',
+      ad_storage: 'granted',
+      ad_user_data: 'denied', // Falta Propósito 7
+      ad_personalization: 'granted',
+    });
+  });
+
+  it('Caso 4B: Decisión en CMP con Propósitos 1, 3, 4 y 7 -> Todas las señales concedidas', () => {
+    const gtagCalls: unknown[][] = [];
+    (window as unknown as { gtag: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
+      gtagCalls.push(args);
+    };
+
+    let tcfCallback: TCFApiCallback | null = null;
+    (window as unknown as WindowWithPrivacyExtensions).__tcfapi = (cmd, ver, cb) => {
+      if (cmd === 'addEventListener') {
+        tcfCallback = cb;
+      }
+    };
+
+    render(<CookieBanner />);
+
+    act(() => {
+      tcfCallback?.(
+        {
+          eventStatus: 'useractioncomplete',
+          gdprApplies: true,
+          purpose: {
+            consents: { 1: true, 3: true, 4: true, 7: true },
+          },
+          vendor: {
+            consents: { 755: true },
+          },
+          listenerId: 1032,
+        },
+        true
+      );
+    });
+
+    expect(screen.queryByRole('dialog')).toBeNull();
+
     const consentUpdate = gtagCalls.find(call => call[0] === 'consent' && call[1] === 'update');
     expect(consentUpdate).toBeDefined();
     expect(consentUpdate?.[2]).toEqual({
@@ -156,6 +231,47 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
       ad_storage: 'granted',
       ad_user_data: 'granted',
       ad_personalization: 'granted',
+    });
+  });
+
+  it('Caso 4C: Decisión en CMP con Propósito 1 únicamente -> NO otorga ad_user_data ni ad_personalization', () => {
+    const gtagCalls: unknown[][] = [];
+    (window as unknown as { gtag: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
+      gtagCalls.push(args);
+    };
+
+    let tcfCallback: TCFApiCallback | null = null;
+    (window as unknown as WindowWithPrivacyExtensions).__tcfapi = (cmd, ver, cb) => {
+      if (cmd === 'addEventListener') {
+        tcfCallback = cb;
+      }
+    };
+
+    render(<CookieBanner />);
+
+    act(() => {
+      tcfCallback?.(
+        {
+          eventStatus: 'useractioncomplete',
+          gdprApplies: true,
+          purpose: {
+            consents: { 1: true },
+          },
+          listenerId: 1033,
+        },
+        true
+      );
+    });
+
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    const consentUpdate = gtagCalls.find(call => call[0] === 'consent' && call[1] === 'update');
+    expect(consentUpdate).toBeDefined();
+    expect(consentUpdate?.[2]).toEqual({
+      analytics_storage: 'granted',
+      ad_storage: 'granted',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
     });
   });
 
@@ -278,5 +394,62 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
     expect(queue).toHaveLength(1);
     expect(queue[0]).toBe(fakeShowRevocation);
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('Caso 9: Preferencias antiguas en localStorage NO sobrescriben la decisión de Google CMP para visitantes del EEE', () => {
+    // 1. Simular que el usuario tenía una decisión anterior guardada localmente (e.g. aceptó todo en el pasado)
+    mockStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 2,
+        timestamp: Date.now() - 10000,
+        technical: true,
+        analytics: true,
+        marketing: true,
+      })
+    );
+
+    const gtagCalls: unknown[][] = [];
+    (window as unknown as { gtag: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
+      gtagCalls.push(args);
+    };
+
+    let tcfCallback: TCFApiCallback | null = null;
+    (window as unknown as WindowWithPrivacyExtensions).__tcfapi = (cmd, ver, cb) => {
+      if (cmd === 'addEventListener') {
+        tcfCallback = cb;
+      }
+    };
+
+    render(<CookieBanner />);
+
+    // 2. Google CMP toma control para este visitante europeo (gdprApplies: true) y el usuario rechaza cookies en la CMP
+    act(() => {
+      tcfCallback?.(
+        {
+          eventStatus: 'useractioncomplete',
+          gdprApplies: true,
+          purpose: {
+            consents: { 1: false, 3: false, 4: false, 7: false },
+          },
+          listenerId: 109,
+        },
+        true
+      );
+    });
+
+    // 3. El banner local NO se muestra
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    // 4. Consent Mode v2 debe reflejar la decisión soberana de la CMP (estrictamente denegado),
+    // sin que el localStorage antiguo pueda sobrescribirla
+    const lastUpdate = [...gtagCalls].reverse().find(c => c[0] === 'consent' && c[1] === 'update');
+    expect(lastUpdate).toBeDefined();
+    expect(lastUpdate?.[2]).toEqual({
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
   });
 });

@@ -55,6 +55,73 @@ export interface TCFData {
   };
 }
 
+export type ConsentSignalValue = 'granted' | 'denied';
+
+export interface GranularConsentSignals {
+  analytics_storage: ConsentSignalValue;
+  ad_storage: ConsentSignalValue;
+  ad_user_data: ConsentSignalValue;
+  ad_personalization: ConsentSignalValue;
+}
+
+/**
+ * Maps IAB TCF v2.4 tcData into Google Consent Mode v2 granular signals
+ * strictly per Google's official documentation ("Integrating with the IAB TCF v2"):
+ *
+ * 1. analytics_storage:
+ *    - Requires Purpose 1 (Device storage) consent.
+ * 2. ad_storage:
+ *    - Requires Purpose 1 consent.
+ *    - Requires Google Vendor (ID 755) consent (when vendor consents are present).
+ * 3. ad_user_data:
+ *    - Requires Purpose 1 consent.
+ *    - Requires Purpose 7 (Measure ad performance) consent or legitimate interest.
+ *    - Requires Google Vendor (ID 755) consent or legitimate interest.
+ * 4. ad_personalization:
+ *    - Requires Purpose 1 consent.
+ *    - Requires Purpose 3 (Create personalised ads profile) consent.
+ *    - Requires Purpose 4 (Select personalised ads) consent.
+ *    - Requires Google Vendor (ID 755) consent.
+ *
+ * CRITICAL RULE: Purpose 1 alone NEVER grants ad_user_data or ad_personalization.
+ */
+export function mapTCFToConsentSignals(tcData: TCFData): GranularConsentSignals {
+  const p1 = Boolean(tcData.purpose?.consents?.[1]);
+
+  // Si no se otorga Propósito 1 (Almacenamiento y acceso en el dispositivo),
+  // ninguna señal de almacenamiento, analítica o publicidad puede concederse.
+  if (!p1) {
+    return {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    };
+  }
+
+  // Verificación del Proveedor Google (ID 755 en Global Vendor List de IAB)
+  const hasVendorConsents = Boolean(tcData.vendor && typeof tcData.vendor.consents === 'object');
+  const hasVendorLI = Boolean(tcData.vendor && typeof tcData.vendor.legitimateInterests === 'object');
+
+  const googleVendorConsent = hasVendorConsents ? Boolean(tcData.vendor?.consents?.[755]) : true;
+  const googleVendorLI = hasVendorLI ? Boolean(tcData.vendor?.legitimateInterests?.[755]) : false;
+  const googleVendorAllowedForUserData = hasVendorConsents ? (googleVendorConsent || googleVendorLI) : true;
+
+  // Propósitos de Publicidad y Medición
+  const p3 = Boolean(tcData.purpose?.consents?.[3]);
+  const p4 = Boolean(tcData.purpose?.consents?.[4]);
+  const p7Consent = Boolean(tcData.purpose?.consents?.[7]);
+  const p7LI = Boolean(tcData.purpose?.legitimateInterests?.[7]);
+  const p7 = p7Consent || p7LI;
+
+  return {
+    analytics_storage: 'granted',
+    ad_storage: googleVendorConsent ? 'granted' : 'denied',
+    ad_user_data: (googleVendorAllowedForUserData && p7) ? 'granted' : 'denied',
+    ad_personalization: (googleVendorConsent && p3 && p4) ? 'granted' : 'denied',
+  };
+}
+
 export type TCFApiCommand = 'addEventListener' | 'removeEventListener' | 'getTCData' | 'ping';
 export type TCFApiCallback = (tcData: TCFData | null, success: boolean) => void;
 
@@ -137,9 +204,9 @@ export function openCookieSettingsOrCMP(): void {
 }
 
 /**
- * Synchronize Google Consent Mode v2 signals via window.gtag
+ * Synchronize Google Consent Mode v2 granular signals via window.gtag
  */
-export function syncGoogleConsent(analytics: boolean, marketing: boolean) {
+export function syncGoogleConsentGranular(signals: GranularConsentSignals): void {
   if (typeof window === 'undefined') return;
 
   const w = window as unknown as {
@@ -156,6 +223,18 @@ export function syncGoogleConsent(analytics: boolean, marketing: boolean) {
   }
 
   w.gtag('consent', 'update', {
+    analytics_storage: signals.analytics_storage,
+    ad_storage: signals.ad_storage,
+    ad_user_data: signals.ad_user_data,
+    ad_personalization: signals.ad_personalization,
+  });
+}
+
+/**
+ * Synchronize Google Consent Mode v2 signals via window.gtag (binary analytics/marketing convenience helper)
+ */
+export function syncGoogleConsent(analytics: boolean, marketing: boolean): void {
+  syncGoogleConsentGranular({
     analytics_storage: analytics ? 'granted' : 'denied',
     ad_storage: marketing ? 'granted' : 'denied',
     ad_user_data: marketing ? 'granted' : 'denied',
@@ -164,10 +243,13 @@ export function syncGoogleConsent(analytics: boolean, marketing: boolean) {
 }
 
 /**
- * Canonical inline script for <head> to initialize Google Consent Mode v2.
+ * Canonical inline script for <head> to initialize Google Consent Mode v2 and IAB TCF support.
  * Mirrors exactly the validation rules of isValidConsent to guarantee zero divergence.
+ * Declares window['gtag_enable_tcf_support'] = true before any tag initialization to ensure
+ * Google tags natively recognize IAB TCF signals.
  */
 export const inlineHeadConsentScript = `
+  window['gtag_enable_tcf_support'] = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
   var gtag = window.gtag;

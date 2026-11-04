@@ -10,14 +10,25 @@ import {
   CURRENT_CONSENT_VERSION,
   isValidConsent,
   syncGoogleConsent,
+  syncGoogleConsentGranular,
+  mapTCFToConsentSignals,
   TCFData,
   registerTCFEventListener,
   openCookieSettingsOrCMP,
   WindowWithPrivacyExtensions,
+  GranularConsentSignals,
 } from '@/lib/consentValidator';
 
-export type { CookiePreferences, TCFData };
-export { STORAGE_KEY, CURRENT_CONSENT_VERSION, isValidConsent, syncGoogleConsent, registerTCFEventListener };
+export type { CookiePreferences, TCFData, GranularConsentSignals };
+export {
+  STORAGE_KEY,
+  CURRENT_CONSENT_VERSION,
+  isValidConsent,
+  syncGoogleConsent,
+  syncGoogleConsentGranular,
+  mapTCFToConsentSignals,
+  registerTCFEventListener,
+};
 
 export default function CookieBanner() {
   const [mounted, setMounted] = useState(false);
@@ -29,23 +40,28 @@ export default function CookieBanner() {
 
   const applyPreferences = useCallback((analytics: boolean, marketing: boolean) => {
     // Si la CMP certificada está gestionando el tráfico europeo, la decisión publicitaria
-    // es soberana de la CMP; PezCode no emite señales de marketing contradictorias.
-    const effectiveMarketing = isCmpHandlingRef.current ? false : marketing;
+    // y de cookies es soberana de la CMP; PezCode no emite señales contradictorias ni persiste en localStorage.
+    if (isCmpHandlingRef.current) {
+      setShowBanner(false);
+      setIsConfiguring(false);
+      return;
+    }
+
     const prefs: CookiePreferences = {
       version: 2,
       timestamp: Date.now(),
       technical: true,
       analytics,
-      marketing: effectiveMarketing,
+      marketing,
     };
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     } catch {
       // ignore storage write errors (e.g. incognito quota)
     }
-    syncGoogleConsent(analytics, effectiveMarketing);
+    syncGoogleConsent(analytics, marketing);
     setAnalyticsAllowed(analytics);
-    setMarketingAllowed(effectiveMarketing);
+    setMarketingAllowed(marketing);
     setShowBanner(false);
     setIsConfiguring(false);
   }, []);
@@ -103,46 +119,28 @@ export default function CookieBanner() {
     }
 
     // Prevención de doble banner y coexistencia con la CMP certificada (IAB TCF v2.4 / Google Funding Choices)
-    let isCmpHandling = false;
-
     const handleTCF = (tcData: TCFData) => {
       // Si el RGPD aplica al visitante (EEE, Reino Unido, Suiza)
       if (tcData.gdprApplies === true) {
-        isCmpHandling = true;
         isCmpHandlingRef.current = true;
 
-        // 1. Evitar dos banners simultáneos: si la CMP muestra su UI o está gestionando, ocultar banner propio
-        if (tcData.eventStatus === 'cmpuishown') {
-          setShowBanner(false);
-        } else if (
+        // 1. Evitar dos banners simultáneos: cerrar de inmediato cualquier aviso propio
+        setShowBanner(false);
+        setIsConfiguring(false);
+
+        if (
           tcData.eventStatus === 'useractioncomplete' ||
           tcData.eventStatus === 'tcloaded'
         ) {
-          setShowBanner(false);
-
-          // 2. No inferir consentimiento por la mera presencia de __tcfapi
-          // Solo actualizar señales si el Propósito 1 (Almacenamiento en dispositivo) fue otorgado
-          const purpose1Consent = Boolean(tcData.purpose?.consents?.[1]);
-          const adConsent = Boolean(
-            purpose1Consent &&
-            tcData.purpose?.consents?.[3] &&
-            tcData.purpose?.consents?.[4]
-          );
-
-          if (purpose1Consent) {
-            syncGoogleConsent(true, adConsent);
-            setAnalyticsAllowed(true);
-            setMarketingAllowed(adConsent);
-          } else {
-            // Rechazo o falta de consentimiento: estrictamente denegado
-            syncGoogleConsent(false, false);
-            setAnalyticsAllowed(false);
-            setMarketingAllowed(false);
-          }
+          // 2. Mapeo granular oficial según especificación de Google e IAB TCF:
+          // Propósitos 1, 3, 4, 7 y Proveedor Google 755
+          const signals = mapTCFToConsentSignals(tcData);
+          syncGoogleConsentGranular(signals);
+          setAnalyticsAllowed(signals.analytics_storage === 'granted');
+          setMarketingAllowed(signals.ad_storage === 'granted');
         }
       } else if (tcData.gdprApplies === false) {
         // Visitante fuera del ámbito de la CMP europea: PezCode asume la gestión de cookies
-        isCmpHandling = false;
         isCmpHandlingRef.current = false;
         if (!hasValidConsent) {
           setShowBanner(true);
@@ -152,20 +150,24 @@ export default function CookieBanner() {
 
     let cleanupTCF = registerTCFEventListener(handleTCF);
 
-    // Ventana de gracia de hasta 500ms (conforme a wait_for_update: 500 de Google Consent Mode v2)
-    // para permitir que el loader asíncrono de la CMP (__tcfapi) reporte si toma el control
+    // Ventana de gracia de 500ms (conforme a wait_for_update: 500 de Google Consent Mode v2)
+    // Si tras 500ms ninguna CMP certificada ha tomado el control (isCmpHandlingRef.current === false)
+    // y no hay consentimiento previo, mostrar el aviso propio de PezCode de forma provisional.
+    const fallbackTimeout = setTimeout(() => {
+      if (!isCmpHandlingRef.current && !hasValidConsent) {
+        setShowBanner(true);
+      }
+    }, 500);
+
+    // Sondeo de hasta 5000ms para registrar el listener de __tcfapi si la CMP se carga de manera asíncrona o tardía.
     let pollCount = 0;
     const pollInterval = setInterval(() => {
       pollCount++;
       if (!cleanupTCF) {
         cleanupTCF = registerTCFEventListener(handleTCF);
       }
-      if (cleanupTCF || pollCount >= 10) {
+      if (cleanupTCF || pollCount >= 100) {
         clearInterval(pollInterval);
-        // Si tras la ventana de gracia ninguna CMP certificada ha tomado control y no hay consentimiento previo, mostrar aviso propio
-        if (!isCmpHandling && !hasValidConsent) {
-          setShowBanner(true);
-        }
       }
     }, 50);
 
@@ -183,6 +185,7 @@ export default function CookieBanner() {
 
     window.addEventListener('pezcode-open-cookie-settings', openListener);
     return () => {
+      clearTimeout(fallbackTimeout);
       clearInterval(pollInterval);
       if (cleanupTCF) {
         cleanupTCF();
