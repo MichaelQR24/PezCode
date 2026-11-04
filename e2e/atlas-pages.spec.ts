@@ -589,6 +589,19 @@ test.describe('Componentes Interactivos V2', () => {
   });
 
   test('Consentimiento v2 y dataLayer: Inyección de registros parcialmente válidos, transiciones de estado y verificación de dataLayer', async ({ page, isMobile }) => {
+    // Simular visitante confirmado fuera del EEE (gdprApplies: false) donde las elecciones del banner local aplican a dataLayer
+    await page.addInitScript(() => {
+      (window as unknown as { __tcfapi?: unknown }).__tcfapi = (
+        cmd: string,
+        ver: number,
+        cb: (data: unknown, success: boolean) => void
+      ) => {
+        if (cmd === 'addEventListener') {
+          cb({ eventStatus: 'tcloaded', gdprApplies: false, listenerId: 1 }, true);
+        }
+      };
+    });
+
     // 1. Inyectar registro parcialmente válido (falta technical y timestamp) antes de la carga
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => {

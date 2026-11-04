@@ -768,7 +768,7 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
     expect(allAdGrantedUpdates).toHaveLength(0);
   });
 
-  it('Caso 15: Usuario pulsa «Aceptar todo» en banner local antes de que aparezca la CMP europea -> No concede permisos incompatibles con TCF', () => {
+  it('Caso 15: Usuario pulsa «Aceptar todo» en banner local antes de CMP europea -> CERO granted publicitarios en todo el historial', () => {
     const gtagCalls: unknown[][] = [];
     (window as unknown as { gtag: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
       gtagCalls.push(args);
@@ -776,13 +776,31 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
 
     render(<CookieBanner />);
 
-    // A los 550ms, como no hay CMP, el banner local se muestra provisionalmente
+    // t=0: Al montar, verificar que no existe ninguna llamada con granted publicitario
+    const checkNoAdGranted = () => {
+      return gtagCalls.filter(c => {
+        if (c[0] === 'consent' && c[1] === 'update' && typeof c[2] === 'object' && c[2] !== null) {
+          const p = c[2] as Record<string, string>;
+          return (
+            p.ad_storage === 'granted' ||
+            p.ad_user_data === 'granted' ||
+            p.ad_personalization === 'granted'
+          );
+        }
+        return false;
+      });
+    };
+
+    expect(checkNoAdGranted()).toHaveLength(0);
+
+    // t=500ms: CMP no disponible, aparece el banner local provisionalmente
     act(() => {
       vi.advanceTimersByTime(550);
     });
     expect(screen.getByRole('dialog')).toBeDefined();
+    expect(checkNoAdGranted()).toHaveLength(0);
 
-    // A los 600ms, el usuario pulsa «Aceptar todo» en el banner local
+    // t=600ms: Usuario pulsa «Aceptar todo» en el banner local
     act(() => {
       vi.advanceTimersByTime(50);
     });
@@ -791,10 +809,14 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
       fireEvent.click(acceptBtn);
     });
 
-    // El banner local se cierra
+    // El banner local se cierra de inmediato
     expect(screen.queryByRole('dialog')).toBeNull();
 
-    // A los 800ms, la CMP europea se inyecta con gdprApplies: true
+    // REQUISITO ESTRICTO: En t=600ms, la jurisdicción es 'undetermined'.
+    // En cada instante, y en el historial completo de gtag, JAMÁS debe emitirse 'granted' publicitario
+    expect(checkNoAdGranted()).toHaveLength(0);
+
+    // t=800ms: La CMP europea aparece e inyecta __tcfapi con gdprApplies: true
     let lateTcfCallback: TCFApiCallback | null = null;
     (window as unknown as WindowWithPrivacyExtensions).__tcfapi = (cmd, ver, cb) => {
       if (cmd === 'addEventListener') {
@@ -806,22 +828,15 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
     });
     expect(lateTcfCallback).not.toBeNull();
 
-    // Al aparecer la CMP europea (cmpuishown), la CMP toma soberanía total
-    // y resetea de inmediato cualquier permiso a fail-closed 'denied' para no colisionar con TCF
+    // La CMP europea emite cmpuishown
     act(() => {
       lateTcfCallback?.({ eventStatus: 'cmpuishown', gdprApplies: true, listenerId: 115 }, true);
     });
 
-    const resetAfterCmpArrival = [...gtagCalls].reverse().find(c => c[0] === 'consent' && c[1] === 'update');
-    expect(resetAfterCmpArrival).toBeDefined();
-    expect(resetAfterCmpArrival?.[2]).toEqual({
-      analytics_storage: 'denied',
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-    });
+    // En t=800ms tras la aparición de la CMP: continúa habiendo 0 granted publicitarios
+    expect(checkNoAdGranted()).toHaveLength(0);
 
-    // A los 900ms, el usuario rechaza publicidad en la CMP europea
+    // t=900ms: El usuario rechaza la publicidad en la CMP europea
     act(() => {
       vi.advanceTimersByTime(100);
       lateTcfCallback?.(
@@ -835,7 +850,11 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
       );
     });
 
-    // El estado final de la sesión en el EEE refleja estrictamente el rechazo de la CMP
+    // VERIFICACIÓN DEL HISTORIAL COMPLETO:
+    // En ningún instante del flujo completo de llamadas a gtag existió jamás ningún granted publicitario
+    expect(checkNoAdGranted()).toHaveLength(0);
+
+    // Y el estado final de la sesión refleja estrictamente el rechazo de la CMP
     const finalUpdate = [...gtagCalls].reverse().find(c => c[0] === 'consent' && c[1] === 'update');
     expect(finalUpdate).toBeDefined();
     expect(finalUpdate?.[2]).toEqual({
@@ -859,12 +878,22 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
       vi.advanceTimersByTime(550);
     });
 
-    // Usuario pulsa Aceptar todo a los 600ms
+    // Usuario pulsa Aceptar todo a los 600ms (jurisdicción indeterminada)
     const acceptBtn = screen.getByRole('button', { name: /Aceptar todo/i });
     act(() => {
       fireEvent.click(acceptBtn);
     });
     expect(screen.queryByRole('dialog')).toBeNull();
+
+    // A los 600ms, no debe haberse emitido granted todavía
+    const adGrantedAt600 = gtagCalls.filter(c => {
+      if (c[0] === 'consent' && c[1] === 'update' && typeof c[2] === 'object' && c[2] !== null) {
+        const p = c[2] as Record<string, string>;
+        return p.ad_storage === 'granted';
+      }
+      return false;
+    });
+    expect(adGrantedAt600).toHaveLength(0);
 
     // A los 800ms, la API TCF confirma que el usuario está fuera de Europa (gdprApplies: false)
     let lateTcfCallback: TCFApiCallback | null = null;
@@ -881,7 +910,7 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
       lateTcfCallback?.({ eventStatus: 'tcloaded', gdprApplies: false, listenerId: 116 }, true);
     });
 
-    // Ahora que la jurisdicción fuera del EEE fue confirmada, se conceden los permisos locales elegidos
+    // Ahora que la jurisdicción fuera del EEE fue confirmada legítimamente por la CMP, se aplican las preferencias
     const lastUpdate = [...gtagCalls].reverse().find(c => c[0] === 'consent' && c[1] === 'update');
     expect(lastUpdate).toBeDefined();
     expect(lastUpdate?.[2]).toEqual({
@@ -890,5 +919,47 @@ describe('Pruebas de Componente: CookieBanner y Coexistencia Preventiva con CMP'
       ad_user_data: 'granted',
       ad_personalization: 'granted',
     });
+  });
+
+  it('Caso 17: CMP indefinidamente no disponible -> El estado pasa a unavailable sin convertirse en non_eea y mantiene fail-closed', () => {
+    const gtagCalls: unknown[][] = [];
+    (window as unknown as { gtag: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
+      gtagCalls.push(args);
+    };
+
+    render(<CookieBanner />);
+
+    // t=550ms: Aparece el banner local
+    act(() => {
+      vi.advanceTimersByTime(550);
+    });
+    expect(screen.getByRole('dialog')).toBeDefined();
+
+    // t=600ms: El usuario pulsa Aceptar todo
+    const acceptBtn = screen.getByRole('button', { name: /Aceptar todo/i });
+    act(() => {
+      fireEvent.click(acceptBtn);
+    });
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    // Avanzar más allá de la ventana completa de sondeo (5000ms)
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+
+    // REGLA CRÍTICA: La ausencia de CMP NO convierte automáticamente el estado en non_eea.
+    // En ningún momento se debe haber emitido 'granted' para permisos publicitarios
+    const adGrantedCalls = gtagCalls.filter(c => {
+      if (c[0] === 'consent' && c[1] === 'update' && typeof c[2] === 'object' && c[2] !== null) {
+        const p = c[2] as Record<string, string>;
+        return (
+          p.ad_storage === 'granted' ||
+          p.ad_user_data === 'granted' ||
+          p.ad_personalization === 'granted'
+        );
+      }
+      return false;
+    });
+    expect(adGrantedCalls).toHaveLength(0);
   });
 });

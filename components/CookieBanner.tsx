@@ -72,8 +72,14 @@ export default function CookieBanner() {
     setShowBanner(false);
     setIsConfiguring(false);
 
-    // Aplicar las preferencias elegidas por el usuario en el banner propio
-    syncGoogleConsent(analytics, marketing);
+    // REGLA CRÍTICA FAIL-CLOSED:
+    // Solo cuando la jurisdicción está CONFIRMADA fuera del EEE (gdprApplies: false)
+    // el banner propio tiene potestad de conceder permisos ('ad_storage', etc.).
+    // Si la jurisdicción es 'undetermined' o 'unavailable', se guardan las preferencias provisionalmente
+    // pero JAMÁS se emite 'granted' publicitario a Google Consent Mode v2.
+    if (jurisdictionRef.current === 'non_eea') {
+      syncGoogleConsent(analytics, marketing);
+    }
   }, []);
 
   useEffect(() => {
