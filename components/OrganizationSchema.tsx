@@ -11,7 +11,7 @@ export default function OrganizationSchema() {
             '@type': 'ImageObject',
             'url': 'https://pezcode.me/images/iconopezcodeicon.ico'
         },
-        'description': 'Plataforma líder en educación acuariófila y cuidado responsable de especies acuáticas.',
+        'description': 'Plataforma educativa de referencia sobre acuariofilia y cuidado responsable de especies acuáticas.',
         'founder': {
             '@type': 'Person',
             'name': 'Michael Querevalu Ramos',

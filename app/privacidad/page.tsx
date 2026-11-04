@@ -1,21 +1,25 @@
 import { Metadata } from 'next';
+import CookiePreferencesButton from '@/components/CookiePreferencesButton';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Política de Privacidad - Pezcode',
-  description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode.',
+  description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode con total transparencia.',
+  alternates: {
+    canonical: 'https://pezcode.me/privacidad',
+  },
   openGraph: {
     title: 'Política de Privacidad - Pezcode',
-    description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode.',
+    description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode con total transparencia.',
     url: 'https://pezcode.me/privacidad',
     siteName: 'Pezcode',
-    locale: 'es',
+    locale: 'es_ES',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Política de Privacidad - Pezcode',
-    description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode.',
+    description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode con total transparencia.',
   },
 };
 
@@ -26,77 +30,78 @@ export default function PoliticaPrivacidad() {
 
       <div className="prose prose-slate max-w-none">
         <p className="text-slate-600 mb-6">
-          <strong>Última actualización:</strong> 28 de enero de 2026
+          <strong>Última actualización:</strong> 2 de noviembre de 2026
         </p>
 
-        <p className="mb-6">
-          En Pezcode, la privacidad de nuestros visitantes es de extrema importancia para nosotros.
-          Este documento de política de privacidad describe los tipos de información personal que recibe
-          y recopila Pezcode y cómo se utiliza.
+        <p className="mb-6 leading-relaxed">
+          En Pezcode (<a href="https://pezcode.me" className="text-blue-600 hover:underline">pezcode.me</a>), la protección de los datos personales y la privacidad de nuestros usuarios constituyen un compromiso fundamental. Esta Política de Privacidad describe qué información técnica recibimos, con qué propósitos legítimos se utiliza y qué mecanismos tienes a tu disposición para ejercer tus derechos de autodeterminación informativa.
         </p>
 
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Archivos de Log</h2>
-        <p className="mb-6">
-          Al igual que muchos otros sitios web, Pezcode hace uso de archivos de log.
-          La información dentro de los archivos de log incluye direcciones de protocolo de Internet (IP),
-          tipo de navegador, proveedor de servicios de Internet (ISP), sello de fecha/hora,
-          páginas de referencia/salida y número de clics para analizar tendencias, administrar el sitio,
-          rastrear el movimiento del usuario alrededor del sitio y recopilar información demográfica.
-          Las direcciones IP y otra información similar no están vinculadas a ninguna información que sea personalmente identificable.
-        </p>
-
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Cookies y Web Beacons</h2>
-        <p className="mb-4">
-          Actualmente, Pezcode es una plataforma exclusivamente informativa y educativa; no utiliza formularios de registro ni de comentarios públicos, y no solicita nombres, apodos ni correos electrónicos directamente en sus páginas.
-          Sin embargo, utilizamos cookies para almacenar información sobre las preferencias de los visitantes,
-          registrar información específica del usuario sobre qué páginas accede o visita,
-          y personalizar el contenido de nuestra página web en función del tipo de navegador de los visitantes
-          u otra información que el visitante envía a través de su navegador.
-        </p>
-
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Cookie de DoubleClick DART</h2>
-        <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 mb-6">
-          <ul className="list-disc pl-6 space-y-2 text-slate-700">
-            <li>Google, como proveedor externo, utiliza cookies para servir anuncios en Pezcode.</li>
-            <li>El uso de la cookie DART por parte de Google le permite servir anuncios a los usuarios basados en su visita a Pezcode y otros sitios en Internet.</li>
-            <li>Los usuarios pueden inhabilitar el uso de la cookie DART visitando la política de privacidad de la red de contenido y anuncios de Google en la siguiente URL: <a href="https://policies.google.com/technologies/ads" className="text-blue-600 hover:underline">https://policies.google.com/technologies/ads</a></li>
-          </ul>
+        <div className="my-8 p-6 bg-blue-50 border border-blue-200 rounded-2xl not-prose">
+          <h2 className="text-lg font-bold text-blue-900 mb-2">Control de Privacidad y Cookies</h2>
+          <p className="text-sm text-blue-800 mb-4 leading-relaxed">
+            Puedes configurar o revocar tus preferencias sobre cookies analíticas y publicitarias en cualquier momento:
+          </p>
+          <CookiePreferencesButton
+            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-6 rounded-xl text-sm transition-all shadow-md shadow-blue-900/20 cursor-pointer"
+            label="Gestionar preferencias de privacidad"
+          />
         </div>
 
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Nuestros Socios Publicitarios</h2>
-        <p className="mb-4">
-          Algunos de nuestros socios publicitarios pueden utilizar cookies y web beacons en nuestro sitio. Nuestros socios publicitarios incluyen:
+        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">1. Naturaleza del Sitio y Datos Recopilados</h2>
+        <p className="mb-4 leading-relaxed">
+          Pezcode es una plataforma educativa y divulgativa de acceso libre. No disponemos de registros de usuario obligatorios, perfiles privados, foros abiertos ni pasarelas de pago. En consecuencia, <strong>no solicitamos ni almacenamos contraseñas, documentos de identidad ni información financiera</strong>.
         </p>
-        <ul className="list-disc pl-6 mb-6 space-y-2">
-          <li><strong>Google AdSense:</strong> Estos servidores de anuncios de terceros o redes de anuncios utilizan tecnología para que los anuncios y enlaces que aparecen en Pezcode se envíen directamente a su navegador. Reciben automáticamente su dirección IP cuando esto ocurre.</li>
+        <p className="mb-6 leading-relaxed">
+          Los únicos datos que pueden procesarse corresponden a:
+        </p>
+        <ul className="list-disc pl-6 mb-6 space-y-2 text-slate-700">
+          <li><strong>Datos de navegación técnica y registros de servidor:</strong> Direcciones IP anonimizadas, tipo de navegador, sistema operativo, páginas de referencia y tiempos de acceso, utilizados para la seguridad del servidor y la prevención de ataques informáticos.</li>
+          <li><strong>Métricas de uso agregadas (Google Analytics 4):</strong> Si el usuario lo autoriza, estadísticas disociadas de visita sin identificar individualmente a ninguna persona.</li>
+          <li><strong>Comunicaciones directas:</strong> Si decides escribirnos un correo electrónico a nuestro buzón de contacto, utilizaremos tu dirección exclusivamente para responder a tu consulta.</li>
         </ul>
 
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Google Analytics</h2>
-        <p className="mb-6">
-          Utilizamos Google Analytics para comprender cómo interactúan los visitantes con el sitio.
-          Google Analytics recopila información de forma anónima y reporta tendencias del sitio sin identificar a visitantes individuales.
-          Puedes obtener más información sobre cómo Google utiliza los datos en <a href="https://policies.google.com/technologies/partner-sites" className="text-blue-600 hover:underline">Cómo utiliza Google la información de sitios web o aplicaciones que utilizan nuestros servicios</a>.
+        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">2. Publicidad Digital y Google AdSense</h2>
+        <p className="mb-4 leading-relaxed">
+          Pezcode se asocia con <strong>Google AdSense</strong> para mostrar anuncios que permiten sostener el mantenimiento técnico de la plataforma.
+        </p>
+        <ul className="list-disc pl-6 mb-6 space-y-2 text-slate-700">
+          <li>Google y sus redes asociadas utilizan cookies y tecnologías identificadoras para publicar anuncios basados en visitas previas a este u otros sitios web.</li>
+          <li>El usuario puede desactivar la personalización de anuncios accediendo directamente a la <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Configuración de Anuncios de Google</a> o a través de <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">www.aboutads.info</a>.</li>
+          <li>Para más información sobre cómo Google procesa la información de sitios asociados, consulta <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Cómo utiliza Google la información de sitios web o aplicaciones que utilizan sus servicios</a>.</li>
+        </ul>
+
+        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">3. Marco Legal y Derechos del Usuario</h2>
+        <p className="mb-4 leading-relaxed">
+          Reconocemos y respetamos los derechos de los usuarios conforme a la normativa de protección de datos aplicable:
+        </p>
+        <div className="space-y-4 mb-6">
+          <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <h3 className="font-bold text-slate-800 mb-1">Normativa Peruana (Ley N° 29733 y D.S. N° 016-2024-JUS):</h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              En cumplimiento de los principios de transparencia y minimización de datos conforme a la Ley N° 29733 (Ley de Protección de Datos Personales) y su nuevo Reglamento aprobado mediante <strong>Decreto Supremo N° 016-2024-JUS</strong> (publicado el 30 de diciembre de 2024 y con entrada en vigor el 31 de marzo de 2025, que derogó el antiguo D.S. 003-2013-JUS), los usuarios pueden ejercer en cualquier momento sus derechos de <strong>Acceso, Rectificación, Cancelación y Oposición (ARCO)</strong> enviando una comunicación formal a nuestro correo electrónico de contacto. Esta declaración refleja nuestras buenas prácticas técnicas de privacidad y compromiso de transparencia, sin perjuicio de auditorías legales formales especializadas.
+            </p>
+          </div>
+          <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <h3 className="font-bold text-slate-800 mb-1">Usuarios del Espacio Económico Europeo (EEE), Reino Unido y Suiza (RGPD / UK GDPR y TCF v2.4):</h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Los usuarios tienen derecho a acceder a sus datos, solicitar su rectificación o supresión, limitar u oponerse a su tratamiento y retirar su consentimiento en cualquier momento sin efectos retroactivos. Conforme a las políticas de Google exigibles a partir de marzo de 2026, la entrega de publicidad para estas jurisdicciones requiere una Plataforma de Gestión del Consentimiento (CMP) certificada por Google que implemente el marco <strong>IAB Europe TCF v2.4</strong> (sucesor de TCF v2.2 y v2.3), configurable directamente desde la consola de Google AdSense (sección Privacidad y Mensajes).
+            </p>
+          </div>
+        </div>
+
+        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">4. Seguridad de la Información</h2>
+        <p className="mb-6 leading-relaxed">
+          Adoptamos medidas técnicas y organizativas para salvaguardar la integridad de nuestros sistemas, incluyendo cifrado HTTPS (TLS) en todas las conexiones y políticas de solo lectura en las bases de datos públicas.
         </p>
 
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Control de Privacidad</h2>
-        <p className="mb-6">
-          Usted puede optar por inhabilitar las cookies a través de las opciones de su navegador individual.
-          Información más detallada sobre la gestión de cookies con navegadores web específicos se puede encontrar en los sitios web respectivos de los navegadores.
-          Asimismo, puede inhabilitar el uso de cookies para la publicidad personalizada visitando <a href="https://www.aboutads.info/choices/" className="text-blue-600 hover:underline">www.aboutads.info</a>.
+        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">5. Contacto</h2>
+        <p className="mb-2">
+          Para formular preguntas, sugerencias o ejercer cualquiera de tus derechos de privacidad, puedes comunicarte directamente con nuestro equipo:
         </p>
-
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Consentimiento</h2>
-        <p className="mb-6">
-          Al utilizar nuestro sitio web, usted acepta nuestra Política de Privacidad y está de acuerdo con sus términos.
-        </p>
-
-        <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">Contacto</h2>
-        <p className="mb-6">
-          Si necesita más información o tiene alguna pregunta sobre nuestra política de privacidad, no dude en ponerse en contacto con nosotros por correo electrónico en:
-        </p>
-        <p className="mb-6">
+        <p className="mb-6 text-slate-700">
           <strong>Email:</strong> pezcodeall@gmail.com<br />
-          <strong>Web:</strong> pezcode.me
+          <strong>Sitio web:</strong> https://pezcode.me
         </p>
       </div>
     </div>

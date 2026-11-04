@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Términos de Servicio - Pezcode',
   description: 'Condiciones de uso del sitio web Pezcode y términos legales para los usuarios.',
+  alternates: {
+    canonical: 'https://pezcode.me/terminos',
+  },
   openGraph: {
     title: 'Términos de Servicio - Pezcode',
     description: 'Condiciones de uso del sitio web Pezcode y términos legales para los usuarios.',
@@ -26,7 +29,7 @@ export default function TerminosServicio() {
 
       <div className="prose prose-slate max-w-none">
         <p className="text-slate-600 mb-6">
-          <strong>Última actualización:</strong> 28 de enero de 2026
+          <strong>Última actualización:</strong> 2 de noviembre de 2026
         </p>
 
         <p className="mb-6">

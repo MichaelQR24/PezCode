@@ -67,7 +67,7 @@
       "temp": "20-26°C"
     },
     "aquarium": "Mínimo 80 Litros.",
-    "behavior": "Activo y juguetón.",
+    "behavior": "Activo, juguetón y gregario. Requiere cardumen de al menos 8 a 10 ejemplares.",
     "compatibility": "Comunitarios robustos.",
     "engineerTip": "Fotofobia: Al ser albino, es ligeramente más sensible a la luz muy intensa. Usa plantas flotantes para tamizar la iluminación.",
     "citation": null,
@@ -90,7 +90,7 @@
       "temp": "20-26°C"
     },
     "aquarium": "Mínimo 80 Litros.",
-    "behavior": "Muy activo y enérgico.",
+    "behavior": "Muy activo, enérgico y gregario. Requiere cardumen de al menos 8 a 10 ejemplares.",
     "compatibility": "Peces rápidos de nado igual.",
     "engineerTip": "Legalidad: Verifica la normativa de tu país, ya que los peces transgénicos están prohibidos en algunas regiones de Europa.",
     "citation": null,
@@ -113,7 +113,7 @@
       "temp": "20-26°C"
     },
     "aquarium": "Mínimo 80 Litros. Requiere acuarios largos para nadar.",
-    "behavior": "Activo y con mucha energía. Mantiene el carácter del original.",
+    "behavior": "Activo, enérgico y gregario. Requiere cardumen de al menos 8 a 10 ejemplares.",
     "compatibility": "Danio cebra, Bocias, Cíclidos robustos. Evitar peces de aletas largas.",
     "engineerTip": "Jerarquía: Las variedades de color mantienen el comportamiento de cardumen; mézclalos con el común para un efecto visual increíble.",
     "citation": null,
@@ -404,7 +404,7 @@
       "temp": "18-24°C"
     },
     "aquarium": "Mínimo 60 Litros.",
-    "behavior": "Muy sociable.",
+    "behavior": "Muy sociable y gregario. Requiere cardumen de al menos 6 ejemplares sobre arena fina.",
     "compatibility": "Peces de agua fresca.",
     "engineerTip": "Clima: Prefiere temperaturas más moderadas que sus parientes amazónicos. Es el pez de fondo ideal para acompañar a los Danio Cebra.",
     "citation": null,
@@ -427,7 +427,7 @@
       "temp": "24-30°C"
     },
     "aquarium": "Mínimo 80 Litros.",
-    "behavior": "Sociable de fondo.",
+    "behavior": "Sociable y gregario de fondo. Requiere cardumen de al menos 6 ejemplares sobre arena fina.",
     "compatibility": "Ideal para acuarios de Peces Disco por su tolerancia al calor.",
     "engineerTip": "Temperatura: Es una de las pocas corydoras que prospera a 28-30°C sin problemas respiratorios.",
     "citation": null,
@@ -983,7 +983,7 @@
       "temp": "18-24°C"
     },
     "aquarium": "Mínimo 60 Litros.",
-    "behavior": "Hiperactivo.",
+    "behavior": "Hiperactivo y gregario. Requiere cardumen de al menos 6 a 8 ejemplares en acuario alargado.",
     "compatibility": "Peces de nado rápido.",
     "engineerTip": "Luz: Para ver su verdadero potencial, usa iluminación LED con espectro azul ('Blue Moon'). El pez parecerá brillar en la oscuridad.",
     "citation": null,
@@ -1580,7 +1580,7 @@
       "temp": "20-25°C"
     },
     "aquarium": "Mínimo 60 Litros.",
-    "behavior": "Gregario.",
+    "behavior": "Gregario y pacífico. Requiere cardumen de al menos 8 a 10 ejemplares.",
     "compatibility": "Compañeros pacíficos.",
     "engineerTip": "Reflejo: Bajo luces blancas intensas, la cabeza del Neón Diamante refleja la luz como una gema, de ahí su nombre.",
     "citation": null,
@@ -1603,7 +1603,7 @@
       "temp": "24-28°C"
     },
     "aquarium": "Mínimo 60 Litros.",
-    "behavior": "Muy gregario.",
+    "behavior": "Muy gregario y tímido. Requiere cardumen de al menos 10 a 12 ejemplares.",
     "compatibility": "Compañeros de agua muy ácida.",
     "engineerTip": "Especie: No es una variedad de color, sino una especie distinta que requiere aguas mucho más ácidas que el neón común.",
     "citation": null,
@@ -1613,9 +1613,6 @@
     "difficulty": "Intermedio",
     "category": "Tetras",
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414618/pez_Tetra_Ne%C3%B3n_Verde_u2o7uv.jpg"
-  },
-  {
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766707508/pez_Zorro_Volador_Siam%C3%A9s_bsrsla.png"
   },
   {
     "id": "sae",

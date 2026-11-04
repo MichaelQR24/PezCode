@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Buscador del Atlas - Pezcode',
   description: 'Busca especies de peces, parámetros y fichas técnicas en segundos.',
+  alternates: {
+    canonical: 'https://pezcode.me/buscador',
+  },
   openGraph: {
     title: 'Buscador del Atlas - Pezcode',
     description: 'Busca especies de peces, parámetros y fichas técnicas en segundos.',

@@ -9,6 +9,7 @@ import Image from 'next/image';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { Fish } from './fishData';
+import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
 
 interface AtlasClientViewProps {
     initialFish: Fish[];
@@ -16,7 +17,7 @@ interface AtlasClientViewProps {
 }
 
 const getBaseSpecies = (title: string) => {
-    let name = title.replace(/^(Pez|Tetra|Gamba|Cíclido)\s+/i, '');
+    const name = title.replace(/^(Pez|Tetra|Gamba|Cíclido)\s+/i, '');
     const lowerName = name.toLowerCase();
 
     if (lowerName.includes('barbo tigre')) return 'Barbo Tigre';
@@ -75,59 +76,69 @@ export default function AtlasGrid({ initialFish, categories }: AtlasClientViewPr
                         </span>
                     </h1>
                     <p className="text-slate-500 text-xl md:text-2xl font-normal max-w-2xl mx-auto leading-relaxed tracking-tight mb-12">
-                        Explora la enciclopedia técnica más <span className="text-blue-600 font-semibold italic">completa</span> para el acuarista moderno.
+                        Explora la enciclopedia técnica y <span className="text-blue-600 font-semibold italic">guía de consulta</span> de peces e invertebrados acuáticos para el acuarista moderno.
                     </p>
 
                     <div className={`glass rounded-[2rem] border-white/60 shadow-2xl max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-6 duration-1000 overflow-hidden transition-all duration-500`}>
-                        {/* Header Compacto / Toggle */}
-                        <div
-                            onClick={() => setIsExpanded(!isExpanded)}
-                            className="flex items-center justify-between p-6 cursor-pointer hover:bg-white/10 transition-colors group"
-                        >
-                            <div className="flex items-center gap-6">
-                                <div className="flex items-center gap-3 text-slate-400 font-black text-[10px] uppercase tracking-[0.2em]">
-                                    <Filter size={16} className={`transition-transform duration-500 ${isExpanded ? 'text-cyan-500 scale-110' : 'text-slate-400 group-hover:text-cyan-400'}`} />
-                                    Filtrar Catálogo
-                                </div>
-
-                                {!isExpanded && (selectedDifficulty !== 'all' || selectedCategory !== 'all' || selectedSpecies !== 'all') && (
-                                    <div className="flex items-center gap-2 animate-in fade-in zoom-in duration-300">
-                                        {selectedDifficulty !== 'all' && (
-                                            <span className="px-3 py-1 bg-slate-900 text-white rounded-full text-[9px] font-bold">
-                                                {selectedDifficulty}
-                                            </span>
-                                        )}
-                                        {selectedCategory !== 'all' && (
-                                            <span className="px-3 py-1 bg-cyan-600 text-white rounded-full text-[9px] font-bold">
-                                                {selectedCategory}
-                                            </span>
-                                        )}
-                                        {selectedSpecies !== 'all' && (
-                                            <span className="px-3 py-1 bg-amber-500 text-white rounded-full text-[9px] font-bold">
-                                                {selectedSpecies}
-                                            </span>
-                                        )}
+                        {/* Header Compacto / Toggle Accesible */}
+                        <div className="flex items-center justify-between p-4 sm:p-6 hover:bg-white/10 transition-colors group">
+                            <button
+                                type="button"
+                                id="catalog-filters-toggle"
+                                onClick={() => setIsExpanded(!isExpanded)}
+                                aria-expanded={isExpanded}
+                                aria-controls="catalog-filters-content"
+                                className="flex-1 flex items-center justify-between text-left focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-xl py-1 pr-3 -ml-1 pl-1 cursor-pointer"
+                            >
+                                <div className="flex items-center gap-4 sm:gap-6">
+                                    <div className="flex items-center gap-2.5 sm:gap-3 text-slate-400 font-black text-[10px] uppercase tracking-[0.2em]">
+                                        <Filter size={16} className={`transition-transform duration-500 ${isExpanded ? 'text-cyan-500 scale-110' : 'text-slate-400 group-hover:text-cyan-400'}`} />
+                                        Filtrar Catálogo
                                     </div>
-                                )}
-                            </div>
 
-                            <div className="flex items-center gap-4">
-                                {(selectedDifficulty !== 'all' || selectedCategory !== 'all' || selectedSpecies !== 'all') && (
-                                    <button
-                                        onClick={(e) => { e.stopPropagation(); setSelectedDifficulty('all'); setSelectedCategory('all'); setSelectedSpecies('all'); }}
-                                        className="flex items-center gap-2 text-rose-500 font-bold text-[10px] uppercase tracking-widest hover:bg-rose-50 px-3 py-1.5 rounded-full transition-all border border-rose-100"
-                                    >
-                                        <X size={12} /> Limpiar
-                                    </button>
-                                )}
-                                <div className={`transition-transform duration-500 ${isExpanded ? 'rotate-180' : ''}`}>
-                                    <ChevronDown size={20} className="text-slate-400" />
+                                    {!isExpanded && (selectedDifficulty !== 'all' || selectedCategory !== 'all' || selectedSpecies !== 'all') && (
+                                        <div className="hidden sm:flex items-center gap-2 animate-in fade-in zoom-in duration-300">
+                                            {selectedDifficulty !== 'all' && (
+                                                <span className="px-3 py-1 bg-slate-900 text-white rounded-full text-[9px] font-bold">
+                                                    {selectedDifficulty}
+                                                </span>
+                                            )}
+                                            {selectedCategory !== 'all' && (
+                                                <span className="px-3 py-1 bg-cyan-600 text-white rounded-full text-[9px] font-bold">
+                                                    {selectedCategory}
+                                                </span>
+                                            )}
+                                            {selectedSpecies !== 'all' && (
+                                                <span className="px-3 py-1 bg-amber-500 text-white rounded-full text-[9px] font-bold">
+                                                    {selectedSpecies}
+                                                </span>
+                                            )}
+                                        </div>
+                                    )}
                                 </div>
-                            </div>
+
+                                <div className={`transition-transform duration-500 text-slate-400 group-hover:text-cyan-400 ${isExpanded ? 'rotate-180 text-cyan-500' : ''}`}>
+                                    <ChevronDown size={20} />
+                                </div>
+                            </button>
+
+                            {(selectedDifficulty !== 'all' || selectedCategory !== 'all' || selectedSpecies !== 'all') && (
+                                <button
+                                    type="button"
+                                    onClick={() => { setSelectedDifficulty('all'); setSelectedCategory('all'); setSelectedSpecies('all'); }}
+                                    className="ml-3 flex items-center gap-1.5 text-rose-500 font-bold text-[10px] uppercase tracking-widest hover:bg-rose-50 px-3 py-1.5 rounded-full transition-all border border-rose-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-400 shrink-0"
+                                >
+                                    <X size={12} /> Limpiar
+                                </button>
+                            )}
                         </div>
 
                         {/* Contenido Expandible */}
-                        <div className={`transition-all duration-500 ease-in-out ${isExpanded ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'}`}>
+                        <div
+                            id="catalog-filters-content"
+                            role="region"
+                            aria-label="Opciones de filtrado del catálogo"
+                            className={`transition-all duration-500 ease-in-out ${isExpanded ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'}`}>
                             <div className="p-6 md:p-8 pt-0 space-y-6 border-t border-slate-100/30">
                                 <div className="flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-12 pt-6">
                                     <div className="flex items-center gap-4">
@@ -231,10 +242,12 @@ export default function AtlasGrid({ initialFish, categories }: AtlasClientViewPr
                             {fish.image ? (
                                 <div className="relative h-56 overflow-hidden">
                                     <Image
-                                        src={fish.image}
-                                        alt={fish.title}
+                                        src={getOptimizedCloudinaryUrl(fish.image, { width: 600 })}
+                                        alt={`Fotografía de ${fish.title} (${fish.scientific})`}
                                         fill
+                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                                         className="object-cover group-hover:scale-110 transition-transform duration-1000 ease-out"
+                                        loading="lazy"
                                     />
                                     <div className="absolute inset-0 bg-linear-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
                                     <div className="absolute bottom-6 left-8 right-8">

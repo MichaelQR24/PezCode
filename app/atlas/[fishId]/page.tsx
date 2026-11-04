@@ -1,5 +1,7 @@
 import { getAllFish, getFishById } from '@/lib/fishService';
 import { fishUniqueContent } from '../fishUniqueContent';
+import { v2SpeciesMap } from './v2/data';
+import { FishDetailV2 } from './v2/components/FishDetailV2';
 import {
   Thermometer,
   Droplet,
@@ -20,9 +22,16 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import MoreArticles from '@/components/MoreArticles';
+
+function ensureCleanSentence(text: string): string {
+  const trimmed = text.trim();
+  if (!trimmed) return '';
+  return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+}
 
 export async function generateStaticParams() {
   const fishList = await getAllFish();
@@ -33,13 +42,59 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ fishId: string }> }) {
   const { fishId } = await params;
-  const fish = await getFishById(fishId);
+  const rawFish = await getFishById(fishId);
+
+  if (!rawFish) {
+    notFound();
+  }
+
+  const v2Data = v2SpeciesMap[fishId];
+  if (v2Data) {
+    return {
+      title: v2Data.seoTitle,
+      description: v2Data.seoDescription,
+      keywords: [rawFish.title, rawFish.scientific, 'cuidados de peces', 'acuariofilia', rawFish.category, 'ficha técnica peces', 'pezcode'],
+      alternates: {
+        canonical: `https://pezcode.me/atlas/${rawFish.id}`,
+      },
+      openGraph: {
+        title: `${rawFish.title} - Guía Especializada de Cuidados`,
+        description: v2Data.seoDescription,
+        images: [
+          {
+            url: rawFish.image || "https://pezcode.me/pezcode_banner.png",
+            width: 1200,
+            height: 630,
+            alt: `Pez ${rawFish.title}`,
+          },
+        ],
+      },
+    };
+  }
+
+  const fish = rawFish.id === 'ancistrus'
+    ? {
+      ...rawFish,
+      aquarium: rawFish.aquarium.replace(
+        /Necesitan troncos de madera natural para la digestión \(celulosa\)\./i,
+        'Se recomienda incluir troncos de madera natural como refugio y superficie de pastoreo de biofilm.'
+      ),
+      feeding: rawFish.feeding.replace(
+        /Necesitan celulosa de la madera para digerir, por lo que el tronco en el acuario no es opcional\./i,
+        'Aprovechan los troncos de madera natural como refugio y superficie de pastoreo de biofilm y perifiton.'
+      ),
+      longDescription: rawFish.longDescription.replace(
+        /Poseen un sistema digestivo único que requiere celulosa para funcionar correctamente; por ello, la presencia de madera natural \(como troncos de Manglar o Mopani\) no es una opción estética, sino un requisito fisiológico vital\. Sin madera para "raspar", el Ancistrus sufrirá de malnutrición a largo plazo\./i,
+        'Utilizan la madera natural (como troncos de Manglar o Mopani) como refugio diurno y como superficie de pastoreo donde raspan biofilm, perifiton y microorganismos asociados al sustrato.'
+      ),
+    }
+    : rawFish;
 
   if (!fish) return { title: 'Pez no encontrado - Pezcode' };
 
   return {
     title: `${fish.title} (${fish.scientific}) - Guía de Cuidados y Ficha Técnica | Pezcode`,
-    description: `Descubre todo lo necesario para cuidar el ${fish.title}. Parámetros técnicos: pH ${fish.params.ph}, Temp ${fish.params.temp}. Guía experta sobre alimentación, comportamiento y compatibilidad.`,
+    description: `Descubre todo lo necesario para cuidar a ${fish.title}. Parámetros técnicos: pH ${fish.params.ph}, Temp ${fish.params.temp}. Guía sobre alimentación, comportamiento y compatibilidad.`,
     keywords: [fish.title, fish.scientific, 'cuidados de peces', 'acuariofilia', fish.category, 'ficha técnica peces', 'pezcode'],
     alternates: {
       canonical: `https://pezcode.me/atlas/${fish.id}`,
@@ -52,7 +107,7 @@ export async function generateMetadata({ params }: { params: Promise<{ fishId: s
           url: fish.image || "https://pezcode.me/pezcode_banner.png",
           width: 1200,
           height: 630,
-          alt: `Pez ${fish.title}`,
+          alt: fish.category === 'Invertebrados' ? fish.title : `Pez ${fish.title}`,
         },
       ],
     },
@@ -61,26 +116,56 @@ export async function generateMetadata({ params }: { params: Promise<{ fishId: s
 
 export default async function FishDetailPage({ params }: { params: Promise<{ fishId: string }> }) {
   const { fishId } = await params;
-  const fish = await getFishById(fishId);
+  const rawFish = await getFishById(fishId);
 
-  if (!fish) {
+  if (!rawFish) {
     notFound();
   }
+
+  const fish = rawFish.id === 'ancistrus'
+    ? {
+      ...rawFish,
+      aquarium: rawFish.aquarium.replace(
+        /Necesitan troncos de madera natural para la digestión \(celulosa\)\./i,
+        'Se recomienda incluir troncos de madera natural como refugio y superficie de pastoreo de biofilm.'
+      ),
+      feeding: rawFish.feeding.replace(
+        /Necesitan celulosa de la madera para digerir, por lo que el tronco en el acuario no es opcional\./i,
+        'Aprovechan los troncos de madera natural como refugio y superficie de pastoreo de biofilm y perifiton.'
+      ),
+      longDescription: rawFish.longDescription.replace(
+        /Poseen un sistema digestivo único que requiere celulosa para funcionar correctamente; por ello, la presencia de madera natural \(como troncos de Manglar o Mopani\) no es una opción estética, sino un requisito fisiológico vital\. Sin madera para "raspar", el Ancistrus sufrirá de malnutrición a largo plazo\./i,
+        'Utilizan la madera natural (como troncos de Manglar o Mopani) como refugio diurno y como superficie de pastoreo donde raspan biofilm, perifiton y microorganismos asociados al sustrato.'
+      ),
+    }
+    : rawFish;
+
+  const v2Data = v2SpeciesMap[fishId];
+  if (v2Data) {
+    return <FishDetailV2 fish={fish} v2={v2Data} />;
+  }
+
+  const isInvertebrate = fish.category === 'Invertebrados';
+  const isCorydoras = fish.id === 'cory' || fish.id.startsWith('corydoras-') || fish.scientific.toLowerCase().includes('corydoras');
+  const isColdWater = fish.category === 'Agua Fría' || fish.category === 'Goldfish';
+  const isCichlid = fish.category === 'Cíclidos' || fish.category === 'Cíclidos Enanos';
+  const isKillifish = fish.category === 'Killis' || fish.category === 'Killifish';
+  const isLoach = fish.category === 'Lochas';
 
   // Schema de Datos Estructurados (JSON-LD)
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "BiologicalEntity",
-    "name": fish.title,
-    "scientificName": fish.scientific,
+    "@type": "WebPage",
+    "name": `${fish.title} - Ficha Técnica y Cuidados`,
     "description": fish.longDescription,
-    "image": fish.image || "https://pezcode.me/pezcode_banner.png",
-    "origin": fish.origin,
-    "diet": fish.feeding,
-    "waterParameters": {
-      "ph": fish.params.ph,
-      "temperature": fish.params.temp,
-      "hardness": fish.params.gh
+    "url": `https://pezcode.me/atlas/${fish.id}`,
+    "about": {
+      "@type": "Taxon",
+      "name": fish.scientific,
+      "alternateName": fish.title,
+      "description": fish.longDescription,
+      "image": fish.image || "https://pezcode.me/pezcode_banner.png",
+      ...(fish.citation?.link ? { "sameAs": fish.citation.link } : {})
     }
   };
 
@@ -107,36 +192,39 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
             Volver al Atlas
           </Link>
 
-          <div className="flex flex-col lg:flex-row gap-12 items-start">
-            <div className="lg:w-1/2 relative">
-              {fish.image ? (
-                <div className="relative h-[400px] w-full rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/60">
-                  <Image
-                    src={fish.image}
-                    alt={fish.title}
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-linear-to-t from-slate-950/40 to-transparent"></div>
-                </div>
-              ) : (
-                <div className="h-[400px] w-full rounded-[2.5rem] bg-linear-to-br from-blue-600 to-slate-900 flex items-center justify-center shadow-2xl border-4 border-white/60">
-                  <Activity size={120} className="text-white/20" />
-                </div>
-              )}
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+            <div className="w-full lg:w-1/2 relative mb-4 lg:mb-0">
+              <div className="relative w-full aspect-4/3 sm:aspect-16/10 lg:aspect-4/3 lg:h-[400px] rounded-3xl sm:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/60 bg-gradient-to-br from-slate-900/10 via-blue-950/20 to-slate-900/30">
+                {fish.image ? (
+                  <>
+                    <Image
+                      src={getOptimizedCloudinaryUrl(fish.image, { width: 1000 })}
+                      alt={fish.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
+                      className="object-cover object-center"
+                      priority
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent pointer-events-none"></div>
+                  </>
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-blue-600 to-slate-900 flex items-center justify-center shadow-2xl border-4 border-white/60">
+                    <Activity size={100} className="text-white/20" />
+                  </div>
+                )}
 
-              {/* Badge de Dificultad */}
-              <div className={`absolute -bottom-4 -right-4 px-8 py-4 rounded-3xl shadow-2xl backdrop-blur-xl border-4 border-white font-black text-sm uppercase tracking-widest ${fish.difficulty === 'Fácil' ? 'bg-emerald-500/90 text-white' :
-                fish.difficulty === 'Intermedio' ? 'bg-blue-500/90 text-white' :
-                  'bg-rose-500/90 text-white'
-                }`}>
-                {fish.difficulty}
+                {/* Badge de Dificultad integrado sin desbordamiento */}
+                <div className={`absolute bottom-3 sm:bottom-4 right-3 sm:right-6 px-4 sm:px-6 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl shadow-xl backdrop-blur-xl border border-white/80 font-black text-xs uppercase tracking-widest ${fish.difficulty === 'Fácil' ? 'bg-emerald-500/90 text-white' :
+                  fish.difficulty === 'Intermedio' ? 'bg-blue-500/90 text-white' :
+                    'bg-rose-500/90 text-white'
+                  }`}>
+                  {fish.difficulty}
+                </div>
               </div>
             </div>
 
-            <div className="lg:w-1/2 space-y-6">
-              <h1 className="text-6xl md:text-7xl font-black text-slate-900 tracking-tighter leading-none">
+            <div className="w-full lg:w-1/2 space-y-4 sm:space-y-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight break-words">
                 {fish.title}
               </h1>
               <p className="text-2xl text-blue-600 font-medium italic mb-4">{fish.scientific}</p>
@@ -214,7 +302,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
               <p className="text-xs font-black uppercase tracking-[0.3em] text-blue-200 mb-2">🎣 ¿Sabías que...?</p>
               <p className="text-lg md:text-xl font-bold leading-relaxed">
                 {fishUniqueContent[fish.id]?.hook
-                  ?? `El ${fish.title} (${fish.scientific}) es una especie fascinante originaria de ${fish.origin}. En su hábitat natural, estos peces han evolucionado durante millones de años para adaptarse perfectamente a las condiciones específicas de su ecosistema, desarrollando comportamientos y características que los hacen únicos en el mundo de la acuariofilia.`
+                  ?? `${fish.title} (${fish.scientific}) destaca en la acuariofilia por sus rasgos morfológicos y de comportamiento particulares. Su mantenimiento exitoso depende de respetar sus parámetros de agua (${fish.params.temp}, pH ${fish.params.ph}) y proporcionar un entorno acorde a sus necesidades biológicas.`
                 }
               </p>
             </div>
@@ -224,13 +312,17 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
         {/* Banner de Enlace a Guía Maestra por Categoría */}
         {(() => {
           const guideMap: Record<string, { id: string; label: string }> = {
-            'Tetra':        { id: 'guia-tetras',                 label: 'Guía Maestra de Tetras' },
-            'Loricárido':   { id: 'guia-loricariidos',            label: 'Guía Maestra de Loricáridos' },
-            'Vivíparo':     { id: 'guia-viviparios',             label: 'Guía Maestra de Vivíparos' },
-            'Cíclido':      { id: 'guia-ciclidos-sudamericanos', label: 'Guía Maestra de Cíclidos' },
+            'Tetras':           { id: 'guia-tetras',                 label: 'Guía Maestra de Tetras' },
+            'Loricáridos':      { id: 'guia-loricariidos',            label: 'Guía Maestra de Loricáridos' },
+            'Vivíparos':        { id: 'guia-viviparios',             label: 'Guía Maestra de Vivíparos' },
+            'Cíclidos':         { id: 'guia-ciclidos-sudamericanos', label: 'Guía Maestra de Cíclidos' },
+            'Cíclidos Enanos':  { id: 'guia-ciclidos-sudamericanos', label: 'Guía Maestra de Cíclidos' },
+            'Invertebrados':    { id: 'gambas-neocaridinas',         label: 'Guía de Gambas Neocaridinas' },
             'Corydoras':    { id: 'guia-corydoras',              label: 'Guía Maestra de Corydoras' },
           };
-          const guide = guideMap[fish.category];
+          const guide = isCorydoras
+            ? { id: 'guia-corydoras', label: 'Guía Maestra de Corydoras' }
+            : guideMap[fish.category];
           if (!guide) return null;
           return (
             <div className="mb-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -241,7 +333,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                 </div>
                 <div className="flex-1">
                   <p className="text-[10px] font-black uppercase tracking-widest text-blue-500 mb-0.5">
-                    ¿Eres nuevo con el {fish.title}?
+                    ¿Buscas profundizar en {fish.title}?
                   </p>
                   <p className="font-black text-slate-800 group-hover:text-blue-600 transition-colors">
                     Lee nuestra {guide.label} →
@@ -252,17 +344,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
           );
         })()}
 
-        {/* Slot de Anuncio AdSense */}
-        <div className="mb-8">
-          <ins
-            className="adsbygoogle"
-            style={{ display: 'block', textAlign: 'center' }}
-            data-ad-client="ca-pub-3749149522926362"
-            data-ad-slot="auto"
-            data-ad-format="auto"
-            data-full-width-responsive="true"
-          />
-        </div>
+
 
         {/* Contenido Principal */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start mb-16">
@@ -369,16 +451,16 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
               <div className="relative z-10">
                 <h3 className="text-xl font-black text-rose-900 mb-4 flex items-center gap-3">
                   <Activity size={24} className="text-rose-600 animate-pulse" />
-                  ¿Tu pez está enfermo?
+                  {isInvertebrate ? '¿Dudas con tus gambas?' : '¿Tu pez está enfermo?'}
                 </h3>
                 <p className="text-rose-800 text-sm font-medium mb-6 leading-relaxed">
-                  Si notas comportamientos extraños, manchas o falta de apetito en tu <strong>{fish.title}</strong>, usa nuestro sistema de diagnóstico avanzado.
+                  {isInvertebrate ? <>Consulta nuestra guía especializada sobre parámetros, muda y cuidados para <strong>{fish.title}</strong>.</> : <>Si notas comportamientos extraños, manchas o falta de apetito en <strong>{fish.title}</strong>, usa nuestro sistema de diagnóstico avanzado.</>}
                 </p>
                 <Link
-                  href="/diagnostico"
+                  href={isInvertebrate ? '/aprende/gambas-neocaridinas' : '/diagnostico'}
                   className="w-full py-4 bg-rose-600 text-white rounded-2xl font-black text-xs uppercase tracking-widest text-center block hover:bg-rose-700 transition-colors shadow-lg shadow-rose-200"
                 >
-                  Iniciar Diagnóstico Pro
+                  {isInvertebrate ? 'Ver Guía de Gambas' : 'Iniciar Diagnóstico Pro'}
                 </Link>
               </div>
             </div>
@@ -399,8 +481,8 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
               {/* Config del Acuario */}
               <h3 className="text-2xl font-bold text-slate-900 mt-0 mb-4">🏠 Configuración Ideal del Acuario</h3>
               <p className="text-slate-600 leading-relaxed mb-4">
-                Para mantener un <strong>{fish.title}</strong> (<i>{fish.scientific}</i>) en condiciones óptimas, es fundamental replicar su
-                hábitat natural lo más fielmente posible. Esta especie proviene de <strong>{fish.origin}</strong>, donde habita en {fish.habitat.toLowerCase()}.
+                Para mantener a <strong>{fish.title}</strong> (<i>{fish.scientific}</i>) en condiciones óptimas, es fundamental adecuar el acuario a sus requerimientos biológicos.
+                Procedencia registrada: <strong>{ensureCleanSentence(fish.origin)}</strong> Entorno de referencia: {ensureCleanSentence(fish.habitat)}
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 not-prose">
                 <div className="bg-blue-50 p-5 rounded-2xl border border-blue-100">
@@ -423,15 +505,15 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
               {/* Biotopo */}
               <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4">🌿 Cómo Replicar su Hábitat Natural</h3>
               <p className="text-slate-600 leading-relaxed mb-4">
-                El secreto para tener un <strong>{fish.title}</strong> saludable y con colores vibrantes es simular las condiciones de {fish.origin}.
+                El bienestar y la coloración de <strong>{fish.title}</strong> dependen de proporcionar un entorno estable y acorde a sus requerimientos.
                 {fishUniqueContent[fish.id]?.habitatDetail
                   ? ` ${fishUniqueContent[fish.id].habitatDetail}`
-                  : ' Investiga las condiciones específicas de su biotopo natural. En general, combina sustrato adecuado (arena para peces de fondo, grava para otros), decoración natural (rocas, madera, hojas secas) y plantas vivas que ayuden a mantener la calidad del agua.'
+                  : ` Combina un sustrato acorde a sus hábitos, refugios naturales y vegetación compatible con sus parámetros (${fish.params.temp}, pH ${fish.params.ph}).`
                 }
               </p>
               <div className="bg-green-50 p-6 rounded-2xl border border-green-100 mb-8 not-prose">
                 <h4 className="font-bold text-green-900 mb-3 text-sm uppercase tracking-widest">
-                  🌱 Plantas Ideales para {fish.category === 'Laberíntidos' ? 'Acuarios de Agua Blanda' : fish.category === 'Vivíparos' ? 'Acuarios de Agua Dura' : fish.category === 'Cíclidos' ? 'Acuarios con Cíclidos' : fish.category === 'Tetras' ? 'Acuarios Amazónicos' : fish.category === 'Corydoras' ? 'Fondos Arenosos' : fish.category === 'Loricáridos' ? 'Acuarios con Loricáridos' : fish.category === 'Ciprínidos' ? 'Biotopo del Sudeste Asiático' : fish.category === 'Goldfish' ? 'Acuarios de Agua Fría' : fish.category === 'Killifish' ? 'Nano Acuarios Biotopo' : 'este Acuario'}
+                  🌱 Plantas Ideales para {isInvertebrate ? 'Gambarios y Nano Acuarios' : fish.category === 'Laberíntidos' ? 'Acuarios de Agua Blanda' : fish.category === 'Vivíparos' ? 'Acuarios de Agua Dura' : isCichlid ? 'Acuarios con Cíclidos' : fish.category === 'Tetras' ? 'Acuarios Amazónicos' : (isCorydoras || isLoach) ? 'Fondos Arenosos' : fish.category === 'Loricáridos' ? 'Acuarios con Loricáridos' : fish.category === 'Ciprínidos' ? 'Biotopo del Sudeste Asiático' : isColdWater ? 'Acuarios de Agua Fría' : isKillifish ? 'Nano Acuarios Biotopo' : 'este Acuario'}
                 </h4>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm text-green-800">
                   {fish.category === 'Laberíntidos' ? (<>
@@ -448,11 +530,11 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Sagittaria subulata</p><p className="text-xs">Tapiza fondos, alevines se refugian</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Cabomba caroliniana</p><p className="text-xs">Refugio denso para crías</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Ceratophyllum</p><p className="text-xs">Flotante libre, sin raíces</p></div>
-                  </>) : fish.category === 'Cíclidos' ? (<>
-                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Anubias barteri</p><p className="text-xs">Hojas resistentes a excavaciones</p></div>
+                  </>) : isCichlid ? (<>
+                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Anubias barteri</p><p className="text-xs">Hojas firmes sobre roca o madera</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Echinodorus bleheri</p><p className="text-xs">Raíces firmes difíciles de arrancar</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Helecho de Java</p><p className="text-xs">Atado a madera, invulnerable</p></div>
-                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Bolbitis heudelotii</p><p className="text-xs">Acuática resistente a mordisqueos</p></div>
+                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Bolbitis heudelotii</p><p className="text-xs">Helecho epífito de hojas firmes</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Microsorum pteropus</p><p className="text-xs">Sobre roca o madera, robusto</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Ceratophyllum</p><p className="text-xs">Flotante libre, añade oxígeno</p></div>
                   </>) : fish.category === 'Tetras' ? (<>
@@ -462,7 +544,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Musgo de Java</p><p className="text-xs">Tapiza raíces y decoración</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Cryptocoryne wendtii</p><p className="text-xs">Fondo, agua blanda amazónica</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Hojas de Catappa</p><p className="text-xs">Taninos naturales del Amazonas</p></div>
-                  </>) : fish.category === 'Corydoras' ? (<>
+                  </>) : (isCorydoras || isLoach) ? (<>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Anubias nana</p><p className="text-xs">Compatible con arena fina</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Helecho de Java</p><p className="text-xs">Atado a madera, sin sustrato</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Echinodorus bleheri</p><p className="text-xs">Espada amazónica en arena</p></div>
@@ -470,9 +552,9 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Bacopa compact</p><p className="text-xs">Tallo bajo y fácil</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Musgo de Java</p><p className="text-xs">Tapiza rocas y madera</p></div>
                   </>) : fish.category === 'Loricáridos' ? (<>
-                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Anubias barteri</p><p className="text-xs">Resistente a la raspa constante</p></div>
-                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Helecho de Java</p><p className="text-xs">Hojas duras, no la comen</p></div>
-                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Madera de Mopani</p><p className="text-xs">Fuente de lignina esencial</p></div>
+                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Anubias barteri</p><p className="text-xs">Hojas firmes para pastoreo de biofilm</p></div>
+                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Helecho de Java</p><p className="text-xs">Epífita resistente en troncos</p></div>
+                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Madera natural</p><p className="text-xs">Refugio y superficie de pastoreo de biofilm</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Musgo de Java</p><p className="text-xs">Proporciona biofilm y algas</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Echinodorus</p><p className="text-xs">Hojas anchas para descanso</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Vallisneria</p><p className="text-xs">Fondo, no la consumen</p></div>
@@ -483,20 +565,27 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Helecho de Java</p><p className="text-xs">Microsorum nativo de Asia</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Limnophila sessiflora</p><p className="text-xs">Tallo asiático vistoso</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Nymphaea lotus</p><p className="text-xs">Nenúfar tigre asiático</p></div>
-                  </>) : fish.category === 'Goldfish' ? (<>
+                  </>) : isColdWater ? (<>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Anubias</p><p className="text-xs">Hojas duras, difícil de devorar</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Egeria densa</p><p className="text-xs">Comestible, consume nitratos</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Helecho de Java</p><p className="text-xs">Sabor amargo que los repele</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Hornwort</p><p className="text-xs">Resistente al mordisqueo</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Frogbit flotante</p><p className="text-xs">Crecimiento rápido, filtra luz</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Vallisneria</p><p className="text-xs">Para variantes más pequeñas</p></div>
-                  </>) : fish.category === 'Killifish' ? (<>
+                  </>) : isKillifish ? (<>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Musgo de Java</p><p className="text-xs">Sustrato de puesta ideal</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Riccia fluitans</p><p className="text-xs">Flotante, puesta de huevos</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Ceratophyllum</p><p className="text-xs">Flotante libre, sombra natural</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Pistia stratiotes</p><p className="text-xs">Raíces como refugio y puesta</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Anubias nana</p><p className="text-xs">Resistente a pH variable</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Cryptocoryne</p><p className="text-xs">Fondo, agua blanda africana</p></div>
+                  </>) : isInvertebrate ? (<>
+                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Musgo de Java</p><p className="text-xs">Acumula biofilm y protege crías juveniles</p></div>
+                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Anubias nana</p><p className="text-xs">Superficie ideal para pastoreo</p></div>
+                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Helecho de Java</p><p className="text-xs">Resistente y sin abono agresivo</p></div>
+                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Salvinia natans</p><p className="text-xs">Consume nitratos y da refugio</p></div>
+                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Cryptocoryne</p><p className="text-xs">Raíz firme y hojas de descanso</p></div>
+                    <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Hojas de Catappa</p><p className="text-xs">Aportan biofilm y taninos suaves</p></div>
                   </>) : (<>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Anubias</p><p className="text-xs">Fácil, baja luz</p></div>
                     <div className="bg-white/60 p-3 rounded-xl text-center"><p className="font-bold">Helecho de Java</p><p className="text-xs">Resistente, sin sustrato</p></div>
@@ -509,182 +598,205 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
               </div>
 
               {/* Mantenimiento */}
-              <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4">🔧 Protocolo de Mantenimiento para el {fish.title}</h3>
+              <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4">🔧 Protocolo de Mantenimiento para {fish.title}</h3>
               <p className="text-slate-600 leading-relaxed mb-4">
-                El {fish.title} tiene dificultad <strong>{fish.difficulty}</strong>, lo que determina la intensidad del mantenimiento requerido.
+                {fish.title} presenta un nivel de mantenimiento <strong>{fish.difficulty}</strong>.
                 Sus parámetros objetivo son pH {fish.params.ph} y temperatura {fish.params.temp} — la consistencia importa más que la perfección puntual.
               </p>
               <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 mb-8 not-prose">
                 <ul className="space-y-3 text-sm text-slate-700">
                   <li className="flex items-start gap-3"><span className="text-emerald-500 font-bold">✓</span>
-                    <span><strong>Cambios de agua:</strong> {fish.difficulty === 'Experto' ? '30-50% cada 2-3 días — los nitratos deben mantenerse bajo 10 ppm para esta especie sensible.' : fish.difficulty === 'Intermedio' ? '25-30% dos veces por semana con agua acondicionada a la temperatura exacta del acuario.' : '20-25% semanal con agua tratada con acondicionador a la misma temperatura del acuario.'}</span>
+                    <span><strong>Cambios de agua:</strong> {isInvertebrate ? '10-15% semanal con agua declorada a igual temperatura y dureza para evitar choques osmóticos o mudas prematuras.' : fish.difficulty === 'Experto' ? 'Cambios parciales frecuentes con agua acondicionada a igual temperatura, manteniendo los nitratos en niveles bajos.' : fish.difficulty === 'Intermedio' ? 'Cambios parciales regulares (20-30% semanal) con agua acondicionada a la temperatura del acuario.' : 'Cambios parciales semanales (20-25%) con agua tratada con acondicionador a la misma temperatura del acuario.'}</span>
                   </li>
                   <li className="flex items-start gap-3"><span className="text-emerald-500 font-bold">✓</span>
-                    <span><strong>Dureza objetivo ({fish.params.gh}):</strong> {fish.difficulty === 'Experto' ? 'Mide la conductividad con un TDS-metro regularmente. Variaciones bruscas de GH pueden estresar esta especie exigente.' : fish.difficulty === 'Intermedio' ? 'Verifica el GH cada dos semanas con reactivos líquidos. Ajusta con agua osmotizada o mineralizante según necesidad.' : 'Comprueba el GH mensualmente. La mayoría de aguas del grifo son adecuadas con un simple acondicionador.'}</span>
+                    <span><strong>Dureza objetivo ({fish.params.gh}):</strong> {isInvertebrate ? 'El aporte mineral (calcio y magnesio) dentro de este rango es indispensable para la formación del nuevo exoesqueleto tras cada muda.' : fish.difficulty === 'Experto' ? 'Mide la conductividad y dureza regularmente. Variaciones bruscas de GH pueden generar estrés osmótico.' : fish.difficulty === 'Intermedio' ? 'Verifica el GH periódicamente con reactivos líquidos. Ajusta con agua de ósmosis o sales minerales según necesidad.' : 'Comprueba el GH periódicamente para confirmar que el agua de red se mantiene dentro del rango recomendado.'}</span>
                   </li>
                   <li className="flex items-start gap-3"><span className="text-emerald-500 font-bold">✓</span>
-                    <span><strong>Test de parámetros:</strong> Amoniaco y nitritos SIEMPRE en 0 ppm. {fish.difficulty === 'Experto' ? 'Test cada 2 días con reactivos líquidos — las tiras comerciales tienen un margen de error inaceptable para esta especie.' : 'Usa el API Master Kit semanalmente. Las tiras de pH tienen hasta un 30% de error.'}</span>
+                    <span><strong>Test de parámetros:</strong> Amoniaco y nitritos SIEMPRE en 0 ppm. Prioriza el uso de test de gotas frente a tiras reactivas para obtener lecturas más precisas de pH, KH y nitratos.</span>
                   </li>
                   <li className="flex items-start gap-3"><span className="text-emerald-500 font-bold">✓</span>
-                    <span><strong>Filtración y sustrato:</strong> {fish.category === 'Corydoras' || fish.category === 'Loricáridos' ? 'Arena fina es obligatoria para proteger los barbillones y el vientre. Aplica sifón suave durante cada cambio — estos peces revuelven el fondo constantemente.' : fish.category === 'Cíclidos' && fish.difficulty === 'Experto' ? 'Filtración biológica masiva (2-3× el volumen/hora). Nunca cambies los medios biológicos — solo enjuágalos con agua del acuario.' : 'Limpia el prefiltro mensualmente. Enjuaga los medios biológicos con agua del acuario, nunca con agua del grifo (mata las bacterias nitrificantes).'}</span>
+                    <span><strong>Filtración y sustrato:</strong> {isInvertebrate ? 'Utiliza filtro de esponja o coloca una esponja prefiltro en la entrada del filtro para evitar succionar a las gambitas recién nacidas. Evita medicamentos antiparasitarios o alguicidas con cobre disuelto en el agua.' : (isCorydoras || isLoach) ? 'Se recomienda sustrato de arena fina o grava redondeada suave para proteger sus barbillones sensoriales y zona ventral. Realiza sifonados regulares del fondo.' : fish.category === 'Loricáridos' ? 'Requiere buena oxigenación, filtración eficiente ante su carga orgánica y superficies limpias con refugios o troncos naturales.' : isCichlid && fish.difficulty === 'Experto' ? 'Filtración biológica dimensionada con amplio material poroso. Enjuaga los medios biológicos únicamente con agua extraída del acuario.' : 'Limpia el prefiltro periódicamente y enjuaga el material biológico siempre con agua del propio acuario, nunca con agua clorada del grifo.'}</span>
                   </li>
                   <li className="flex items-start gap-3"><span className="text-emerald-500 font-bold">✓</span>
-                    <span><strong>Observación diaria:</strong> Un {fish.title} sano muestra colores vivos, apetito inmediato y natación activa. Inapetencia repentina, opacidad de color o nado errático son señales de alerta que requieren test de parámetros inmediato.</span>
+                    <span><strong>Observación diaria:</strong> {isInvertebrate ? `Ejemplares sanos de ${fish.title} pastorean constantemente sobre plantas y sustrato. La inmovilidad prolongada o una separación persistente del caparazón acompañada de letargia pueden asociarse a dificultades de muda o estrés ambiental, por lo que conviene revisar la estabilidad general del acuario.` : `Ejemplares sanos de ${fish.title} muestran coloración definida, respuesta activa al alimento y nado normal. La inapetencia repentina, las aletas plegadas o el aislamiento requieren revisar parámetros de inmediato.`}</span>
                   </li>
                 </ul>
               </div>
 
               {/* Alimentación Detallada */}
-              <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4">🍽️ Nutrición Específica del {fish.title}</h3>
+              <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4">🍽️ Nutrición Específica de {fish.title}</h3>
               <p className="text-slate-600 leading-relaxed mb-4">
-                {fish.feeding}{' '}
-                {fish.category === 'Loricáridos' ? `Como loricárido, el ${fish.title} raspa algas y biofilm constantemente — subestimar esta necesidad causa deficiencias nutricionales graves.` : fish.category === 'Goldfish' ? `Los Goldfish producen desechos excepcionales por su metabolismo rápido: no sobrealimentes jamás. Máximo lo que consuman en 2 minutos.` : fish.category === 'Corydoras' ? `El ${fish.title} busca alimento en el fondo y necesita que la comida llegue abajo. Aliméntalo al apagar la luz cuando es más activo.` : `La regla de oro: alimenta 2-3 veces al día en porciones que consuman en 2-3 minutos. El sobrealimento es la causa #1 de amoniaco elevado.`}
+                {ensureCleanSentence(fish.feeding)}{' '}
+                {isInvertebrate ? `Como crustáceo detritívoro, ${fish.title} se alimenta de manera continua pastoreando biofilm y restos vegetales; ofrece pequeñas porciones específicas y retira cualquier sobrante a las pocas horas para no degradar el agua.` : fish.category === 'Loricáridos' ? `Dentro de los loricáridos, los requerimientos tróficos varían según el género (desde consumidores de biofilm y microalgas como Otocinclus hasta raspadores omnívoros de perifiton como Ancistrus); ofrece obleas de fondo y vegetales acordes a la dieta de ${fish.title}, empleando troncos naturales como refugio y superficie de pastoreo.` : isColdWater ? `Los ciprínidos de agua fría carecen de estómago diferenciado y producen abundante carga orgánica: ofrece porciones moderadas y prioriza alimentos de fácil digestión.` : isCorydoras ? `Como calíctido bentónico, ${fish.title} localiza su alimento en el sustrato mediante sus barbillones sensoriales y requiere comida hundible que llegue al fondo.` : isLoach ? `Como especie bentónica, ${fish.title} explora el sustrato y los refugios del fondo en busca de alimento hundible e invertebrados.` : `Ofrece raciones pequeñas que puedan ser consumidas en pocos minutos para evitar que el alimento sobrante se descomponga y eleve el amoniaco.`}
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 not-prose">
-                {fish.category === 'Loricáridos' ? (<>
+                {isInvertebrate ? (<>
                   <div className="bg-amber-50 p-5 rounded-2xl border border-amber-100 text-center">
-                    <p className="text-2xl mb-2">🪵</p>
-                    <h4 className="font-bold text-amber-900 text-sm mb-1">Madera (siempre disponible)</h4>
-                    <p className="text-xs text-amber-800">Un trozo de madera de mopani o catappa en el acuario permanentemente. Raspa lignina y celulosa del biofilm.</p>
-                  </div>
-                  <div className="bg-green-50 p-5 rounded-2xl border border-green-100 text-center">
-                    <p className="text-2xl mb-2">🥦</p>
-                    <h4 className="font-bold text-green-900 text-sm mb-1">Vegetales blanqueados (3×/semana)</h4>
-                    <p className="text-xs text-green-800">Calabacín o pepino 30 segundos en microondas, enfriar y sumergir. Retirar a las 24 h.</p>
-                  </div>
-                  <div className="bg-orange-50 p-5 rounded-2xl border border-orange-100 text-center">
-                    <p className="text-2xl mb-2">💊</p>
-                    <h4 className="font-bold text-orange-900 text-sm mb-1">Pastillas de fondo (al anochecer)</h4>
-                    <p className="text-xs text-orange-800">Hikari Algae Wafers o Spirulina. Administrar al apagar la luz — activo nocturno y evita competencia de día.</p>
-                  </div>
-                </>) : fish.category === 'Corydoras' ? (<>
-                  <div className="bg-amber-50 p-5 rounded-2xl border border-amber-100 text-center">
-                    <p className="text-2xl mb-2">💊</p>
-                    <h4 className="font-bold text-amber-900 text-sm mb-1">Pastillas de fondo (60%)</h4>
-                    <p className="text-xs text-amber-800">Hikari Sinking Wafers o Catfish Pellets. Administrar al apagar la luz para máxima ingesta.</p>
-                  </div>
-                  <div className="bg-orange-50 p-5 rounded-2xl border border-orange-100 text-center">
-                    <p className="text-2xl mb-2">🦐</p>
-                    <h4 className="font-bold text-orange-900 text-sm mb-1">Artemia congelada (30%)</h4>
-                    <p className="text-xs text-orange-800">Proteína premium 3-4 veces por semana. Aliméntala antes de apagar la luz para que compita activamente.</p>
-                  </div>
-                  <div className="bg-red-50 p-5 rounded-2xl border border-red-100 text-center">
-                    <p className="text-2xl mb-2">🥦</p>
-                    <h4 className="font-bold text-red-900 text-sm mb-1">Verduras (10%)</h4>
-                    <p className="text-xs text-red-800">Calabacín o espinaca blanqueada una vez por semana. Alimento fibroso preventivo.</p>
-                  </div>
-                </>) : fish.category === 'Goldfish' ? (<>
-                  <div className="bg-amber-50 p-5 rounded-2xl border border-amber-100 text-center">
-                    <p className="text-2xl mb-2">🍃</p>
-                    <h4 className="font-bold text-amber-900 text-sm mb-1">Pellets de Goldfish (50%)</h4>
-                    <p className="text-xs text-amber-800">Fórmula baja en proteína (30-35%) y alta en fibra. Nunca uses escamas tropicales — causan problemas digestivos.</p>
+                    <p className="text-2xl mb-2">🍂</p>
+                    <h4 className="font-bold text-amber-900 text-sm mb-1">Biofilm y Hojas Botánicas</h4>
+                    <p className="text-xs text-amber-800">Hojas de Catappa, morera u ortiga seca proporcionan pastoreo continuo de microorganismos esenciales.</p>
                   </div>
                   <div className="bg-green-50 p-5 rounded-2xl border border-green-100 text-center">
                     <p className="text-2xl mb-2">🥬</p>
-                    <h4 className="font-bold text-green-900 text-sm mb-1">Vegetales frescos (35%)</h4>
-                    <p className="text-xs text-green-800">Lechuga romana, espinaca, guisantes pelados sin sal. La fibra previene estreñimiento y vejiga natatoria.</p>
+                    <h4 className="font-bold text-green-900 text-sm mb-1">Pellets para Gambas y Vegetales</h4>
+                    <p className="text-xs text-green-800">Gránulos formulados para gambas (con oligoelementos equilibrados en trazas), espirulina y calabacín o espinaca blanqueada en porciones pequeñas.</p>
+                  </div>
+                  <div className="bg-orange-50 p-5 rounded-2xl border border-orange-100 text-center">
+                    <p className="text-2xl mb-2">🦴</p>
+                    <h4 className="font-bold text-orange-900 text-sm mb-1">Aporte Mineral para la Muda</h4>
+                    <p className="text-xs text-orange-800">Calcio y minerales para el exoesqueleto, junto a trazas mínimas de cobre nutricional en la dieta para su hemocianina (distinto del cobre libre tóxico en medicamentos).</p>
+                  </div>
+                </>) : fish.category === 'Loricáridos' ? (<>
+                  <div className="bg-amber-50 p-5 rounded-2xl border border-amber-100 text-center">
+                    <p className="text-2xl mb-2">🪵</p>
+                    <h4 className="font-bold text-amber-900 text-sm mb-1">Madera y Superficies con Biofilm</h4>
+                    <p className="text-xs text-amber-800">Los troncos naturales ofrecen refugio diurno y una superficie de pastoreo donde proliferan el biofilm y las microalgas que raspan especies como Ancistrus.</p>
+                  </div>
+                  <div className="bg-green-50 p-5 rounded-2xl border border-green-100 text-center">
+                    <p className="text-2xl mb-2">🥦</p>
+                    <h4 className="font-bold text-green-900 text-sm mb-1">Vegetales Blanqueados y Algas</h4>
+                    <p className="text-xs text-green-800">Calabacín, pepino o espinaca escaldada (retirar restos antes de 12-24 h) junto con biofilm y microalgas naturales.</p>
+                  </div>
+                  <div className="bg-orange-50 p-5 rounded-2xl border border-orange-100 text-center">
+                    <p className="text-2xl mb-2">💊</p>
+                    <h4 className="font-bold text-orange-900 text-sm mb-1">Obleas y Pastillas de Fondo</h4>
+                    <p className="text-xs text-orange-800">Pastillas hundibles vegetales o mixtas según el gremio trófico de la especie, ofrecidas preferentemente con luz tenue.</p>
+                  </div>
+                </>) : (isCorydoras || isLoach) ? (<>
+                  <div className="bg-amber-50 p-5 rounded-2xl border border-amber-100 text-center">
+                    <p className="text-2xl mb-2">💊</p>
+                    <h4 className="font-bold text-amber-900 text-sm mb-1">Pastillas de fondo (base)</h4>
+                    <p className="text-xs text-amber-800">Gránulos o pastillas de hundimiento rápido que lleguen al sustrato sin deshacerse, adaptados al tamaño bucal de la especie.</p>
                   </div>
                   <div className="bg-orange-50 p-5 rounded-2xl border border-orange-100 text-center">
                     <p className="text-2xl mb-2">🦐</p>
-                    <h4 className="font-bold text-orange-900 text-sm mb-1">Proteína (15%)</h4>
-                    <p className="text-xs text-orange-800">Artemia o gusano de sangre congelado 1-2× semana máximo. El exceso de proteína daña los riñones.</p>
+                    <h4 className="font-bold text-orange-900 text-sm mb-1">Alimento congelado o vivo</h4>
+                    <p className="text-xs text-orange-800">Artemia, dafnia o larvas descongeladas como complemento proteico regular en raciones que consuman en pocos minutos.</p>
+                  </div>
+                  <div className="bg-red-50 p-5 rounded-2xl border border-red-100 text-center">
+                    <p className="text-2xl mb-2">🥦</p>
+                    <h4 className="font-bold text-red-900 text-sm mb-1">Aporte vegetal</h4>
+                    <p className="text-xs text-red-800">Obleas con espirulina o vegetales escaldados ocasionales para diversificar la dieta según las preferencias del género.</p>
+                  </div>
+                </>) : isColdWater ? (<>
+                  <div className="bg-amber-50 p-5 rounded-2xl border border-amber-100 text-center">
+                    <p className="text-2xl mb-2">🍃</p>
+                    <h4 className="font-bold text-amber-900 text-sm mb-1">Pellets específicos hundibles</h4>
+                    <p className="text-xs text-amber-800">Fórmula rica en fibra y de hundimiento rápido para evitar que traguen aire en la superficie.</p>
+                  </div>
+                  <div className="bg-green-50 p-5 rounded-2xl border border-green-100 text-center">
+                    <p className="text-2xl mb-2">🥬</p>
+                    <h4 className="font-bold text-green-900 text-sm mb-1">Vegetales frescos blanqueados</h4>
+                    <p className="text-xs text-green-800">Lechuga romana, espinaca o guisantes pelados cocidos sin sal como aporte regular de fibra y variedad digestiva.</p>
+                  </div>
+                  <div className="bg-orange-50 p-5 rounded-2xl border border-orange-100 text-center">
+                    <p className="text-2xl mb-2">🦐</p>
+                    <h4 className="font-bold text-orange-900 text-sm mb-1">Suplemento proteico</h4>
+                    <p className="text-xs text-orange-800">Artemia o dafnia descongelada de forma moderada (1-2 veces por semana), ajustando la ración a la temperatura del agua.</p>
                   </div>
                 </>) : fish.category === 'Vivíparos' ? (<>
                   <div className="bg-amber-50 p-5 rounded-2xl border border-amber-100 text-center">
                     <p className="text-2xl mb-2">🥣</p>
-                    <h4 className="font-bold text-amber-900 text-sm mb-1">Escamas y pellets (60%)</h4>
-                    <p className="text-xs text-amber-800">Tetra Pro Color o Hikari Micro Pellets. Proteína 38-42%. Base diaria que cubre necesidades completas.</p>
+                    <h4 className="font-bold text-amber-900 text-sm mb-1">Escamas y micro-pellets</h4>
+                    <p className="text-xs text-amber-800">Escamas finas o micro-gránulos de calidad como base diaria en tomas pequeñas.</p>
                   </div>
                   <div className="bg-green-50 p-5 rounded-2xl border border-green-100 text-center">
                     <p className="text-2xl mb-2">🌿</p>
-                    <h4 className="font-bold text-green-900 text-sm mb-1">Spirulina y vegetales (25%)</h4>
-                    <p className="text-xs text-green-800">Los vivíparos son omnívoros con marcada preferencia vegetal. Pastillas de spirulina o lechuga blanqueada 3× semana.</p>
+                    <h4 className="font-bold text-green-900 text-sm mb-1">Spirulina y vegetales</h4>
+                    <p className="text-xs text-green-800">Muchos poecílidos aprovechan algas y materia vegetal; complementa con espirulina o vegetales blanqueados varias veces por semana.</p>
                   </div>
                   <div className="bg-orange-50 p-5 rounded-2xl border border-orange-100 text-center">
                     <p className="text-2xl mb-2">🦐</p>
-                    <h4 className="font-bold text-orange-900 text-sm mb-1">Proteína viva/congelada (15%)</h4>
-                    <p className="text-xs text-orange-800">Artemia o dafnia 2-3× semana. Estimula la reproducción activa y potencia los colores.</p>
+                    <h4 className="font-bold text-orange-900 text-sm mb-1">Proteína viva o congelada</h4>
+                    <p className="text-xs text-orange-800">Artemia o dafnia descongelada 1-2 veces por semana para aportar variedad nutricional a la dieta.</p>
                   </div>
-                </>) : fish.category === 'Cíclidos' ? (<>
+                </>) : isCichlid ? (<>
                   <div className="bg-amber-50 p-5 rounded-2xl border border-amber-100 text-center">
                     <p className="text-2xl mb-2">🥣</p>
-                    <h4 className="font-bold text-amber-900 text-sm mb-1">Pellets de cíclido (65%)</h4>
-                    <p className="text-xs text-amber-800">Proteína 40-45%: Northfin Cichlid o Hikari Cichlid Bio-Gold. Adapta el tamaño del pellet al pez.</p>
+                    <h4 className="font-bold text-amber-900 text-sm mb-1">Pellets específicos para cíclidos</h4>
+                    <p className="text-xs text-amber-800">Gránulos o pellets de hundimiento lento adaptados al tamaño bucal y al gremio trófico indicado en la ficha.</p>
                   </div>
                   <div className="bg-orange-50 p-5 rounded-2xl border border-orange-100 text-center">
                     <p className="text-2xl mb-2">🦐</p>
-                    <h4 className="font-bold text-orange-900 text-sm mb-1">Proteína viva/congelada (30%)</h4>
-                    <p className="text-xs text-orange-800">Artemia, gusano de sangre, calamar picado. Los cíclidos exigen proteína de calidad para colores y salud máximos.</p>
+                    <h4 className="font-bold text-orange-900 text-sm mb-1">Proteína viva o congelada</h4>
+                    <p className="text-xs text-orange-800">Artemia, dafnia o mysis descongelados para especies omnívoras y carnívoras, evitando excesos en cíclidos herbívoros.</p>
                   </div>
                   <div className="bg-red-50 p-5 rounded-2xl border border-red-100 text-center">
                     <p className="text-2xl mb-2">🥦</p>
-                    <h4 className="font-bold text-red-900 text-sm mb-1">Suplemento vegetal (5%)</h4>
-                    <p className="text-xs text-red-800">Spirulina para cíclidos africanos (Mbuna). Los sudamericanos prefieren dieta carnívora con mínimo vegetal.</p>
+                    <h4 className="font-bold text-red-900 text-sm mb-1">Suplemento vegetal</h4>
+                    <p className="text-xs text-red-800">Indispensable como base en cíclidos herbívoros (como muchos Mbuna) y como aporte digestivo en especies omnívoras.</p>
                   </div>
                 </>) : fish.category === 'Tetras' ? (<>
                   <div className="bg-amber-50 p-5 rounded-2xl border border-amber-100 text-center">
                     <p className="text-2xl mb-2">🫧</p>
-                    <h4 className="font-bold text-amber-900 text-sm mb-1">Micro pellets (65%)</h4>
-                    <p className="text-xs text-amber-800">Tamaño máximo 0.5mm. Tetra Micro Crisps o JBL MicroPellets. Los tetras tienen bocas pequeñas — las escamas grandes no las tragan.</p>
+                    <h4 className="font-bold text-amber-900 text-sm mb-1">Micro-pellets de hundimiento lento</h4>
+                    <p className="text-xs text-amber-800">Gránulos finos o escamas trituradas acordes al tamaño bucal de la especie para su consumo en la columna media de agua.</p>
                   </div>
                   <div className="bg-orange-50 p-5 rounded-2xl border border-orange-100 text-center">
                     <p className="text-2xl mb-2">🦠</p>
-                    <h4 className="font-bold text-orange-900 text-sm mb-1">Artemia nauplii (25%)</h4>
-                    <p className="text-xs text-orange-800">Artemia recién eclosionada o congelada micro-sized. Máxima intensidad de color e inmunidad.</p>
+                    <h4 className="font-bold text-orange-900 text-sm mb-1">Artemia y alimento congelado</h4>
+                    <p className="text-xs text-orange-800">Artemia o dafnia descongelada de pequeño calibre como complemento nutricional variado dentro de su dieta omnívora.</p>
                   </div>
                   <div className="bg-red-50 p-5 rounded-2xl border border-red-100 text-center">
                     <p className="text-2xl mb-2">🪱</p>
-                    <h4 className="font-bold text-red-900 text-sm mb-1">Dafnia y micro-gusanos (10%)</h4>
-                    <p className="text-xs text-red-800">Dafnia congelada o micro-gusanos 2× semana. Estimula el comportamiento de caza natural del cardumen.</p>
+                    <h4 className="font-bold text-red-900 text-sm mb-1">Dafnia y micro-presas</h4>
+                    <p className="text-xs text-red-800">Micro-presas descongeladas o liofilizadas 1-2 veces por semana para diversificar el aporte nutricional del cardumen.</p>
                   </div>
                 </>) : (<>
                   <div className="bg-amber-50 p-5 rounded-2xl border border-amber-100 text-center">
                     <p className="text-2xl mb-2">🥣</p>
-                    <h4 className="font-bold text-amber-900 text-sm mb-1">Base Diaria (70%)</h4>
-                    <p className="text-xs text-amber-800">Pellets o escamas de calidad premium. Busca proteína &gt;40% en la etiqueta.</p>
+                    <h4 className="font-bold text-amber-900 text-sm mb-1">Alimento Base Diario</h4>
+                    <p className="text-xs text-amber-800">Pellets o escamas de calidad formulados para la categoría trófica de la especie.</p>
                   </div>
                   <div className="bg-orange-50 p-5 rounded-2xl border border-orange-100 text-center">
                     <p className="text-2xl mb-2">🦐</p>
-                    <h4 className="font-bold text-orange-900 text-sm mb-1">Suplemento (25%)</h4>
+                    <h4 className="font-bold text-orange-900 text-sm mb-1">Suplemento Congelado o Vivo</h4>
                     <p className="text-xs text-orange-800">Artemia, dafnia o larva de mosquito congelada. 2-3 veces por semana.</p>
                   </div>
                   <div className="bg-red-50 p-5 rounded-2xl border border-red-100 text-center">
                     <p className="text-2xl mb-2">🪱</p>
-                    <h4 className="font-bold text-red-900 text-sm mb-1">Especial (5%)</h4>
+                    <h4 className="font-bold text-red-900 text-sm mb-1">Aporte Vegetal y Variedad</h4>
                     <p className="text-xs text-red-800">Alimento vivo, vegetales blanqueados o spirulina para variedad nutricional.</p>
                   </div>
                 </>)}
               </div>
 
               {/* Reproducción */}
-              <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4">🥚 Reproducción del {fish.title}</h3>
+              <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4">🥚 Reproducción de {fish.title}</h3>
               <p className="text-slate-600 leading-relaxed mb-4">
                 {fishUniqueContent[fish.id]?.reproductionTip
-                  ?? `La reproducción del ${fish.title} en cautividad requiere condiciones específicas según la especie. En general, necesitarás un tanque de cría separado con parámetros de agua optimizados, buena alimentación con alimento vivo previo al desove, y mucha paciencia. Investiga los requisitos específicos de tu especie para maximizar las posibilidades de éxito.`
+                  ?? `La reproducción de ${fish.title} en acuario requiere estabilidad en los parámetros del agua (${fish.params.temp}, pH ${fish.params.ph}), acondicionamiento nutricional previo y refugios adecuados para proteger la puesta o las crías.`
                 }
               </p>
 
               {/* Comportamiento Social */}
               <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4">🐠 Comportamiento Social y Compatibilidad</h3>
               <p className="text-slate-600 leading-relaxed mb-4">
-                El <strong>{fish.title}</strong> tiene un comportamiento <strong>{fish.behavior.toLowerCase()}</strong>.
-                En cuanto a compatibilidad: {fish.compatibility.toLowerCase()}.
-                Observar el comportamiento de tus peces es la herramienta más importante para detectar problemas
-                de salud tempranamente – un pez que cambia sus hábitos (deja de comer, se aísla o nada erráticamente) envía una señal de alerta.
+                Comportamiento registrado para <strong>{fish.title}</strong>: <strong>{ensureCleanSentence(fish.behavior)}</strong>
+                Compatibilidad en acuario: {ensureCleanSentence(fish.compatibility)}
+                Observar la conducta diaria de los ejemplares permite detectar a tiempo signos de estrés o incompatibilidad
+                como falta de apetito, aislamiento o persecuciones constantes.
               </p>
               <div className="bg-indigo-50 p-6 rounded-2xl border border-indigo-100 mb-4 not-prose">
-                <h4 className="font-bold text-indigo-900 mb-3 text-sm uppercase tracking-widest">Mejores Compañeros de Tanque</h4>
+                <h4 className="font-bold text-indigo-900 mb-3 text-sm uppercase tracking-widest">Pautas y Compañeros de Convivencia</h4>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-                  {fish.category === 'Cíclidos' ? (
+                  {isInvertebrate ? (
                     <>
-                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Otros cíclidos</p><p className="text-xs">De tamaño similar</p></div>
-                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Plecostomus</p><p className="text-xs">Limpiador de fondo</p></div>
-                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Peces gato</p><p className="text-xs">Synodontis spp.</p></div>
-                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Loricáridos</p><p className="text-xs">Resistentes</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Gambario específico</p><p className="text-xs">Opción segura para proteger crías</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Caracoles pacíficos</p><p className="text-xs">Neritina y Planorbis</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Otocinclus</p><p className="text-xs">Herbívoro pacífico con adultos</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Precaución con peces</p><p className="text-xs">Incluso peces pequeños pacíficos pueden depredar crías recién nacidas</p></div>
+                    </>
+                  ) : isCichlid ? (
+                    <>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Mismo biotopo</p><p className="text-xs">Coincidencia en pH, GH y T°</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Porte compatible</p><p className="text-xs">Evitar diferencias extremas de talla</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Otro estrato de nado</p><p className="text-xs">Cardúmenes o fondo según volumen</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Gestión territorial</p><p className="text-xs">Refugios y barreras visuales</p></div>
                     </>
                   ) : fish.category === 'Tetras' ? (
                     <>
-                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Corydoras</p><p className="text-xs">Fondo pacífico</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Mismo rango de agua</p><p className="text-xs">Igual pH, dureza y temperatura</p></div>
                       <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Otros tetras</p><p className="text-xs">Cardumen mixto</p></div>
                       <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Rasboras</p><p className="text-xs">Pacíficos</p></div>
                       <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Otocinclus</p><p className="text-xs">Come-algas</p></div>
@@ -692,16 +804,16 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                   ) : fish.category === 'Vivíparos' ? (
                     <>
                       <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Otros vivíparos</p><p className="text-xs">Guppys, Platys</p></div>
-                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Corydoras</p><p className="text-xs">Fondo pacífico</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Mismo rango de agua</p><p className="text-xs">Igual pH, dureza y temperatura</p></div>
                       <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Neritinas</p><p className="text-xs">Caracoles limpiadores</p></div>
-                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Tetras pacíficos</p><p className="text-xs">Neones, Cardenales</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Peces de fondo</p><p className="text-xs">Compatibles con pH neutro-alcalino</p></div>
                     </>
                   ) : (
                     <>
-                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Corydoras</p><p className="text-xs">Fondo pacífico</p></div>
-                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Caracoles</p><p className="text-xs">Neritinas</p></div>
-                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Rasboras</p><p className="text-xs">Pequeños y pacíficos</p></div>
-                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Otocinclus</p><p className="text-xs">Come-algas tímido</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Mismo rango de agua</p><p className="text-xs">Igual pH, dureza y temperatura</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Temperamento afín</p><p className="text-xs">Evitar mezclar lentos con hiperactivos</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Zonas de nado</p><p className="text-xs">Repartir superficie, medio y fondo</p></div>
+                      <div className="bg-white/60 p-3 rounded-xl text-center text-indigo-800"><p className="font-bold">Talla compatible</p><p className="text-xs">Prevenir depredación o estrés</p></div>
                     </>
                   )}
                 </div>
@@ -717,36 +829,36 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
               <div className="w-12 h-12 bg-rose-600 rounded-2xl flex items-center justify-center text-white shadow-xl">
                 <Activity size={24} />
               </div>
-              <h2 className="text-3xl font-black text-slate-900 tracking-tight">Enfermedades Comunes del {fish.title}</h2>
+              <h2 className="text-3xl font-black text-slate-900 tracking-tight">Salud y Prevención en {fish.title}</h2>
             </div>
             <p className="text-slate-600 leading-relaxed mb-6">
-              Como todas las especies de acuario, el <strong>{fish.title}</strong> es susceptible a ciertas enfermedades, especialmente cuando
-              los parámetros del agua no son los óptimos o el pez está estresado. La prevención siempre es mejor que el tratamiento.
+              El bienestar de <strong>{fish.title}</strong> depende directamente de la estabilidad química y térmica del acuario.
+              {isInvertebrate ? 'Como invertebrado, presenta sensibilidades fisiológicas distintas a las de los peces, especialmente frente a metales pesados, medicamentos antiparasitarios y desequilibrios minerales durante la muda.' : 'Cuando los parámetros se desvían de su rango óptimo o existen factores de estrés, aumenta la susceptibilidad a patógenos oportunistas. Cualquier tratamiento debe ajustarse a la tolerancia térmica y química propia de la especie.'}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
               <div className="bg-rose-50 p-5 rounded-2xl border border-rose-100">
-                <h4 className="font-bold text-rose-900 mb-2">🔴 Ich (Punto Blanco)</h4>
-                <p className="text-sm text-rose-800">Puntos blancos como granos de sal. Causado por Ichthyophthirius. Se trata con termoterapia (30°C) + medicamento específico.</p>
-                <Link href="/aprende/ich" className="text-xs text-rose-600 font-bold hover:underline mt-2 block">Ver tratamiento completo →</Link>
+                <h4 className="font-bold text-rose-900 mb-2">{isInvertebrate ? '🔴 Problemas de Muda (Disecdisis)' : '🔴 Ich (Punto Blanco)'}</h4>
+                <p className="text-sm text-rose-800">{isInvertebrate ? `Una línea visible entre cefalotórax y abdomen puede aparecer antes de una muda normal y no es diagnóstico definitivo de un fallo de GH/KH; solo indica disecdisis cuando el ejemplar no logra mudar, proceso multifactorial asociado a choques osmóticos, estrés, edad, nutrición o desequilibrios minerales (${fish.params.gh}).` : `Quistes blancos similares a granos de sal causados por Ichthyophthirius multifiliis. Requiere cuarentena y tratamiento específico respetando el rango térmico de la especie (${fish.params.temp}).`}</p>
+                <Link href={isInvertebrate ? '/aprende/gambas-neocaridinas' : '/aprende/ich'} className="text-xs text-rose-600 font-bold hover:underline mt-2 block">{isInvertebrate ? 'Ver guía de gambas →' : 'Ver guía sobre punto blanco →'}</Link>
               </div>
               <div className="bg-rose-50 p-5 rounded-2xl border border-rose-100">
-                <h4 className="font-bold text-rose-900 mb-2">🟡 Podredumbre de Aletas</h4>
-                <p className="text-sm text-rose-800">Aletas deshilachadas con bordes blancos/rojos. Causado por bacterias oportunistas por mala calidad del agua.</p>
-                <Link href="/aprende/enfermedades" className="text-xs text-rose-600 font-bold hover:underline mt-2 block">Ver guía de enfermedades →</Link>
+                <h4 className="font-bold text-rose-900 mb-2">{isInvertebrate ? '🟡 Toxicidad por Cobre Disuelto y Fármacos' : '🟡 Podredumbre de Aletas'}</h4>
+                <p className="text-sm text-rose-800">{isInvertebrate ? 'Letargia o mortalidad aguda por exposición a medicamentos antiparasitarios para peces o alguicidas con cobre libre disuelto en el agua (distinto del cobre como oligoelemento nutricional en trazas de su dieta).' : 'Aletas deshilachadas con bordes blanquecinos o enrojecidos, asociadas a bacterias oportunistas cuando se acumulan compuestos nitrogenados.'}</p>
+                <Link href={isInvertebrate ? '/aprende/quimica' : '/aprende/enfermedades'} className="text-xs text-rose-600 font-bold hover:underline mt-2 block">{isInvertebrate ? 'Revisar química del agua →' : 'Ver guía de enfermedades →'}</Link>
               </div>
               <div className="bg-rose-50 p-5 rounded-2xl border border-rose-100">
-                <h4 className="font-bold text-rose-900 mb-2">⚪ Hongo (Saprolegnia)</h4>
-                <p className="text-sm text-rose-800">Parches blancos algodonosos sobre heridas. Se previene manteniendo agua limpia y evitando lesiones en los peces.</p>
-                <Link href="/aprende/enfermedades" className="text-xs text-rose-600 font-bold hover:underline mt-2 block">Ver tratamiento →</Link>
+                <h4 className="font-bold text-rose-900 mb-2">{isInvertebrate ? '⚪ Epibiontes, Parásitos e Infecciones Bacterianas' : '⚪ Infecciones Fúngicas (Saprolegnia)'}</h4>
+                <p className="text-sm text-rose-800">{isInvertebrate ? 'Conviene separar los epibiontes y parásitos eucariotas —como Scutariella japonica (platelminto temnocéfalo) o Vorticella (protozoo ciliado), que forman penachos en el rostro— de las infecciones bacterianas internas (que causan opacidad muscular).' : 'Crecimientos algodonosos blanquecinos sobre heridas previas o mucosa debilitada. Se previene manteniendo el agua limpia y evitando lesiones físicas.'}</p>
+                <Link href={isInvertebrate ? '/aprende/filtracion' : '/aprende/enfermedades'} className="text-xs text-rose-600 font-bold hover:underline mt-2 block">{isInvertebrate ? 'Ver guía de filtración →' : 'Ver guía de prevención →'}</Link>
               </div>
               <div className="bg-rose-50 p-5 rounded-2xl border border-rose-100">
-                <h4 className="font-bold text-rose-900 mb-2">🟤 Estrés Crónico</h4>
-                <p className="text-sm text-rose-800">Colores pálidos, inapetencia, nado errático. Causado por parámetros incorrectos, hacinamiento o compañeros agresivos.</p>
+                <h4 className="font-bold text-rose-900 mb-2">{isInvertebrate ? '🟤 Estrés Osmótico y Ambiental' : '🟤 Estrés Crónico'}</h4>
+                <p className="text-sm text-rose-800">{isInvertebrate ? 'Pérdida de coloración u ocultamiento constante debido a cambios de agua bruscos sin aclimatación por goteo o presencia de peces depredadores.' : 'Coloración pálida, inapetencia o nado errático provocados por parámetros fuera de rango, falta de refugios o compañeros de tanque incompatibles.'}</p>
                 <Link href="/aprende/quimica" className="text-xs text-rose-600 font-bold hover:underline mt-2 block">Revisar parámetros →</Link>
               </div>
             </div>
             <div className="bg-emerald-50 p-5 rounded-2xl border border-emerald-100">
-              <p className="text-sm text-emerald-800"><strong>💡 Prevención:</strong> El 90% de las enfermedades se previene con: agua limpia (cambios semanales del 25%), buena alimentación variada, y evitar el estrés (no sobrepoblar, compañeros compatibles, escondites adecuados). <Link href="/diagnostico" className="text-emerald-600 font-bold hover:underline">Usar Diagnóstico Pro →</Link></p>
+              <p className="text-sm text-emerald-800"><strong>💡 Prevención:</strong> Un mantenimiento adecuado —cambios parciales regulares, dieta equilibrada sin sobrealimentar, cuarentena y ausencia de sobrepoblación— ayuda a reducir riesgos sanitarios, aunque no elimina todas las enfermedades. {!isInvertebrate && <Link href="/diagnostico" className="text-emerald-600 font-bold hover:underline">Usar Diagnóstico Pro →</Link>}</p>
             </div>
           </section>
         </div>
@@ -756,12 +868,12 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
           <div className="bg-amber-50 p-8 md:p-10 rounded-[2.5rem] border border-amber-200">
             <h3 className="text-2xl font-black text-amber-900 mb-6 flex items-center gap-3">
               <span className="text-3xl">⚠️</span>
-              Los 6 Errores Más Graves al Cuidar un {fish.title}
+              Los 6 Errores Más Graves al Mantener {fish.title}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div className="bg-white/60 p-5 rounded-2xl">
                 <h4 className="font-bold text-amber-900 mb-2 text-sm">❌ #1 No ciclar el acuario</h4>
-                <p className="text-sm text-amber-800">Agregar peces sin ciclar causa el 60% de las muertes en principiantes. Se necesitan 4-6 semanas de ciclado. <Link href="/aprende/ciclado" className="text-amber-600 font-bold hover:underline">Guía de ciclado →</Link></p>
+                <p className="text-sm text-amber-800">Introducir habitantes sin completar el ciclado biológico provoca picos tóxicos de amoníaco y nitritos. Completa el ciclado antes de poblar el acuario. <Link href="/aprende/ciclado" className="text-amber-600 font-bold hover:underline">Guía de ciclado →</Link></p>
               </div>
               <div className="bg-white/60 p-5 rounded-2xl">
                 <h4 className="font-bold text-amber-900 mb-2 text-sm">❌ #2 Parámetros incorrectos</h4>
@@ -776,8 +888,8 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                 <p className="text-sm text-amber-800">La comida no consumida genera amoníaco en horas. Máximo: lo que coman en 2-3 minutos. <Link href="/aprende/nutricion" className="text-amber-600 font-bold hover:underline">Guía de nutrición →</Link></p>
               </div>
               <div className="bg-white/60 p-5 rounded-2xl">
-                <h4 className="font-bold text-amber-900 mb-2 text-sm">❌ #5 Compañeros incorrectos</h4>
-                <p className="text-sm text-amber-800">{fish.compatibility}. Mezclar peces incompatibles causa estrés, peleas y muertes graduales.</p>
+                <h4 className="font-bold text-amber-900 mb-2 text-sm">❌ #5 Ignorar las pautas de convivencia</h4>
+                <p className="text-sm text-amber-800">Pauta recomendada: {ensureCleanSentence(fish.compatibility)} Ignorar la compatibilidad de temperamento o tamaño genera estrés crónico y agresiones.</p>
               </div>
               <div className="bg-white/60 p-5 rounded-2xl">
                 <h4 className="font-bold text-amber-900 mb-2 text-sm">❌ #6 No hacer cambios de agua</h4>
@@ -792,36 +904,36 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
           <div className="bg-gradient-to-br from-violet-50 to-indigo-50 p-8 md:p-10 rounded-[2.5rem] border border-violet-200">
             <h3 className="text-2xl font-black text-violet-900 mb-6 flex items-center gap-3">
               <span className="text-3xl">🧠</span>
-              Curiosidades Increíbles sobre el {fish.title}
+              Datos Clave y Curiosidades sobre {fish.title}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-white/70 p-5 rounded-2xl border border-violet-100">
                 <p className="text-sm text-violet-800 leading-relaxed">
                   <strong>🔬 Ciencia:</strong> {fishUniqueContent[fish.id]?.curiosities?.[0]
-                    ?? `La mayoría de peces ornamentales pueden percibir colores que los humanos no vemos, incluyendo luz ultravioleta. Esto les permite reconocer patrones en otros peces que son invisibles para nosotros.`
+                    ?? `La fisiología de ${fish.title} (${fish.scientific}) está estrechamente adaptada a un rango de pH ${fish.params.ph} y dureza ${fish.params.gh}; mantener su estabilidad osmótica previene el agotamiento metabólico.`
                   }
                 </p>
               </div>
               <div className="bg-white/70 p-5 rounded-2xl border border-violet-100">
                 <p className="text-sm text-violet-800 leading-relaxed">
-                  <strong>🌍 En la Naturaleza:</strong> {fishUniqueContent[fish.id]?.curiosities?.[1]
-                    ?? `El ${fish.title} habita en ${fish.habitat.toLowerCase()}. Los ecosistemas acuáticos de ${fish.origin} son algunos de los más biodiversos del mundo, con miles de especies aún sin describir científicamente.`
+                  <strong>🌍 Entorno y Biología:</strong> {fishUniqueContent[fish.id]?.curiosities?.[1]
+                    ?? `Procedencia: ${ensureCleanSentence(fish.origin)} Entorno de referencia: ${ensureCleanSentence(fish.habitat)}`
                   }
                 </p>
               </div>
               <div className="bg-white/70 p-5 rounded-2xl border border-violet-100">
                 <p className="text-sm text-violet-800 leading-relaxed">
                   <strong>💡 Dato Pro:</strong> {fishUniqueContent[fish.id]?.curiosities?.[2]
-                    ?? (fishUniqueContent[fish.id]?.careTip
-                      ?? `El ${fish.title} requiere atención específica según su nivel de dificultad (${fish.difficulty}). Un mantenimiento constante y parámetros estables son la clave del éxito con esta especie.`)
+                    ?? `${fish.title} requiere atención específica acorde a su nivel de dificultad (${fish.difficulty}) y estabilidad continua en la calidad del agua.`
+
                   }
                 </p>
               </div>
               <div className="bg-white/70 p-5 rounded-2xl border border-violet-100">
                 <p className="text-sm text-violet-800 leading-relaxed">
-                  <strong>📊 En Acuariofilia:</strong> La categoría <strong>{fish.category}</strong> es una de las más populares del hobby a nivel mundial.
-                  Se estima que hay más de 300 millones de peces ornamentales en acuarios domésticos en todo el mundo, y los {fish.category.toLowerCase()} representan
-                  una proporción significativa. El hobby de la acuariofilia mueve más de 15 mil millones de dólares anuales globalmente.
+                  <strong>🎯 Consejo de Cuidado:</strong> {fishUniqueContent[fish.id]?.careTip
+                    ?? ensureCleanSentence(fish.engineerTip)
+                  }
                 </p>
               </div>
             </div>
@@ -835,12 +947,12 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
               <div className="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-xl">
                 <HelpCircle size={24} />
               </div>
-              <h2 className="text-3xl font-black text-slate-900 tracking-tight">Preguntas Frecuentes sobre el {fish.title}</h2>
+              <h2 className="text-3xl font-black text-slate-900 tracking-tight">Preguntas Frecuentes sobre {fish.title}</h2>
             </div>
 
             <div className="space-y-6">
               <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                <h4 className="font-bold text-slate-900 mb-2">¿Qué tan difícil es cuidar un {fish.title}?</h4>
+                <h4 className="font-bold text-slate-900 mb-2">¿Qué nivel de dificultad presenta {fish.title}?</h4>
                 <p className="text-sm text-slate-700 leading-relaxed">
                   El nivel de dificultad es &quot;<strong>{fish.difficulty}</strong>&quot;.
                   {fish.difficulty === 'Fácil'
@@ -852,55 +964,55 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
               </div>
 
               <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                <h4 className="font-bold text-slate-900 mb-2">¿Qué come un {fish.title} y cuántas veces al día?</h4>
+                <h4 className="font-bold text-slate-900 mb-2">¿Cómo se alimenta a {fish.title} y con qué frecuencia?</h4>
                 <p className="text-sm text-slate-700 leading-relaxed">
-                  {fish.feeding} Alimenta 2-3 veces al día en porciones que se consuman en 2-3 minutos. Varía la dieta entre escamas/pellets de calidad (base),
-                  alimento congelado (artemia, dafnia), y ocasionalmente alimento vivo. Un día de ayuno a la semana es beneficioso para su sistema digestivo.
+                  {ensureCleanSentence(fish.feeding)} {isInvertebrate ? 'Pastorea biofilm de forma continua; complementa 3 a 4 veces por semana con alimento específico para gambas o vegetales blanqueados,' : 'Ofrece de 1 a 2 tomas diarias en cantidades que se consuman en pocos minutos, alternando alimento seco de calidad'}
+                  {isInvertebrate ? 'retirando los restos no consumidos tras unas horas para preservar la calidad del agua.' : 'con alimento congelado o vegetal según los requerimientos tróficos de la especie.'}
                 </p>
               </div>
 
               <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                <h4 className="font-bold text-slate-900 mb-2">¿Es compatible el {fish.title} con otros peces?</h4>
+                <h4 className="font-bold text-slate-900 mb-2">¿Puede convivir {fish.title} con otras especies?</h4>
                 <p className="text-sm text-slate-700 leading-relaxed">
-                  {fish.compatibility} La compatibilidad depende del tamaño del acuario, la cantidad de escondites y si los compañeros comparten requisitos similares de
+                  {ensureCleanSentence(fish.compatibility)} La convivencia depende del volumen del acuario, la disponibilidad de refugios y la coincidencia en parámetros de
                   temperatura ({fish.params.temp}) y pH ({fish.params.ph}). Siempre investiga antes de añadir nuevas especies.
                 </p>
               </div>
 
               <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                <h4 className="font-bold text-slate-900 mb-2">¿De dónde es originario y cómo es su hábitat?</h4>
+                <h4 className="font-bold text-slate-900 mb-2">¿Cuál es su procedencia y qué entorno necesita?</h4>
                 <p className="text-sm text-slate-700 leading-relaxed">
-                  Originario de <strong>{fish.origin}</strong>. En su hábitat natural vive en {fish.habitat.toLowerCase()}.
-                  Replicar estas condiciones – temperatura, pH, dureza, decoración – es clave para mantener peces saludables, con colores vivos y comportamiento natural.
+                  Procedencia: <strong>{ensureCleanSentence(fish.origin)}</strong> Entorno de referencia: {ensureCleanSentence(fish.habitat)}
+                  Mantener estables la temperatura ({fish.params.temp}), el pH ({fish.params.ph}) y la dureza ({fish.params.gh}) resulta esencial para su salud a largo plazo.
                 </p>
               </div>
 
               <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                <h4 className="font-bold text-slate-900 mb-2">¿Cuánto vive un {fish.title} en cautividad?</h4>
+                <h4 className="font-bold text-slate-900 mb-2">¿Cuál es la longevidad de {fish.title} en acuario?</h4>
                 <p className="text-sm text-slate-700 leading-relaxed">
                   {fish.category === 'Vivíparos'
-                    ? `La mayoría de vivíparos como el ${fish.title} viven entre 2 y 4 años en cautividad con buen cuidado. Algunos ejemplares excepcionales alcanzan los 5 años. La calidad del agua y la genética son los principales factores.`
-                    : fish.category === 'Cíclidos'
-                      ? `Los cíclidos como el ${fish.title} pueden vivir entre 5 y 15 años dependiendo de la especie. Los cíclidos enanos suelen vivir 3-5 años, mientras que los grandes (Oscars, Escalares) pueden superar los 10 años fácilmente.`
+                    ? `Los poecílidos vivíparos suelen vivir entre 2 y 4 años en acuario con cuidados adecuados, dependiendo de la estabilidad del agua y la línea genética.` : isInvertebrate ? `Las gambas ornamentales como ${fish.title} suelen vivir entre 1 y 2 años en acuario, dependiendo de la temperatura y la estabilidad mineral.`
+                    : isCichlid
+                      ? `La longevidad en cíclidos varía según el porte: los cíclidos enanos suelen vivir de 3 a 5 años, mientras que las especies medianas y grandes pueden alcanzar entre 8 y más de 10 años.`
                       : fish.category === 'Tetras'
-                        ? `Los tetras como el ${fish.title} viven típicamente entre 3 y 8 años en cautividad. Un cardumen bien mantenido con parámetros estables y buena alimentación puede alcanzar la parte alta de este rango.`
+                        ? `Los carácidos y tetras viven habitualmente entre 3 y 6 años en acuarios maduros con parámetros estables.`
                         : fish.category === 'Laberíntidos'
-                          ? `Los laberíntidos como el ${fish.title} viven entre 2 y 5 años. Los Bettas suelen vivir 2-3 años, mientras que los Gouramis más grandes pueden alcanzar los 5-8 años con cuidados óptimos.`
-                          : `Con cuidados óptimos, el ${fish.title} puede vivir varios años en cautividad. La longevidad depende de la calidad del agua, la alimentación, el estrés ambiental y la genética del ejemplar.`
+                          ? `Los laberíntidos suelen vivir entre 2 y 5 años según la especie (2-3 años en Betta splendens de selección; 4-6 años en gouramis medianos).`
+                          : `Con cuidados adecuados, ${fish.title} puede vivir varios años en acuario; su longevidad depende directamente de la calidad del agua, la nutrición y la ausencia de estrés crónico.`
                   }
                 </p>
               </div>
 
               <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                <h4 className="font-bold text-slate-900 mb-2">¿Puedo reproducir el {fish.title} en casa?</h4>
+                <h4 className="font-bold text-slate-900 mb-2">¿Es posible reproducir a {fish.title} en casa?</h4>
                 <p className="text-sm text-slate-700 leading-relaxed">
                   {fish.category === 'Vivíparos'
-                    ? `¡Sí, es una de las especies más fáciles de reproducir! De hecho, el desafío suele ser controlar la sobrepoblación. Si tienes machos y hembras juntos, las crías son casi inevitables.`
-                    : fish.difficulty === 'Fácil'
+                    ? (fishUniqueContent[fish.id]?.reproductionTip ?? `En especies vivíparas, la reproducción en acuario es frecuente cuando conviven machos y hembras en agua estable y con abundantes refugios vegetales.`)
+                    : fishUniqueContent[fish.id]?.reproductionTip ? fishUniqueContent[fish.id].reproductionTip : fish.difficulty === 'Fácil'
                       ? `Es posible con las condiciones adecuadas. Necesitarás un tanque de cría separado y alimentación de alta calidad previo al desove. No es el pez más difícil de criar, pero requiere preparación.`
                       : `Es posible pero requiere experiencia y condiciones específicas. Investiga los requisitos exactos de tu especie antes de intentarlo – un tanque de cría dedicado es casi obligatorio.`
                   }
-                  {' '}Para más información, consulta nuestra <Link href="/aprende/guppys" className="text-indigo-600 font-bold hover:underline">guía de reproducción</Link>.
+                  {fish.category === 'Vivíparos' ? <> Para más información, consulta nuestra <Link href="/aprende/guia-viviparios" className="text-indigo-600 font-bold hover:underline">guía de vivíparos</Link> y el artículo sobre <Link href="/aprende/guppys" className="text-indigo-600 font-bold hover:underline">cría de poecílidos</Link>.</> : isCichlid ? <> Para más información, consulta nuestra <Link href="/aprende/reproduccion-ciclidos" className="text-indigo-600 font-bold hover:underline">guía de reproducción de cíclidos</Link>.</> : isInvertebrate ? <> Para más información, consulta nuestra <Link href="/aprende/gambas-neocaridinas" className="text-indigo-600 font-bold hover:underline">guía de gambas neocaridinas</Link>.</> : isCorydoras ? <> Para más información, consulta nuestra <Link href="/aprende/guia-corydoras" className="text-indigo-600 font-bold hover:underline">guía maestra de Corydoras</Link>.</> : fish.category === 'Loricáridos' ? <> Para más información, consulta nuestra <Link href="/aprende/guia-loricariidos" className="text-indigo-600 font-bold hover:underline">guía de loricáridos</Link>.</> : fish.category === 'Tetras' ? <> Para más información, consulta nuestra <Link href="/aprende/guia-tetras" className="text-indigo-600 font-bold hover:underline">guía maestra de tetras</Link>.</> : null}
                 </p>
               </div>
             </div>

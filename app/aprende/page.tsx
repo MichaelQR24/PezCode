@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Biblioteca de Acuariofilia - Aprende | Pezcode',
   description: 'Explora nuestra colección completa de guías técnicas sobre acuariofilia, desde el ciclado hasta la filtración avanzada.',
+  alternates: {
+    canonical: 'https://pezcode.me/aprende',
+  },
   openGraph: {
     title: 'Biblioteca de Acuariofilia - Pezcode',
     description: 'Recursos gratuitos y guías técnicas para acuaristas de todos los niveles.',

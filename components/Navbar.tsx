@@ -58,7 +58,7 @@ const Navbar = () => {
           </Link>
 
           {/* MENU ESCRITORIO */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1">
 
             {/* 1. INICIO */}
             <Link className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 border transition-all ${pathname === '/'
@@ -153,7 +153,7 @@ const Navbar = () => {
           {/* BOTON MENU MOVIL */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+            className="xl:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
             aria-label={mobileMenuOpen ? "Cerrar menú principal" : "Abrir menú principal"}
@@ -165,7 +165,7 @@ const Navbar = () => {
           {mobileMenuOpen && (
             <div
               id="mobile-menu"
-              className="lg:hidden absolute top-20 left-0 right-0 bg-white border-b border-slate-200 py-4 px-4 shadow-lg z-50 max-h-[80vh] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200"
+              className="xl:hidden absolute top-20 left-0 right-0 bg-white border-b border-slate-200 py-4 px-4 shadow-lg z-50 max-h-[80vh] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200"
               role="navigation"
               aria-label="Menú de navegación móvil"
             >

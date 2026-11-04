@@ -53,3 +53,8 @@ Thumbs.db
 
 # Turbopack
 .turbo/
+
+# Playwright & QA artifacts
+/.qa/
+/playwright-report/
+/test-results/

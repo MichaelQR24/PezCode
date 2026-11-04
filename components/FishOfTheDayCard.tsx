@@ -14,11 +14,24 @@ export default function FishOfTheDayCard() {
         getFishOfTheDay().then(setFish);
     }, []);
 
-    if (!fish) return <div className="glass rounded-[3rem] h-[600px] animate-pulse bg-white/10 mb-20"></div>;
+    if (!fish) {
+        return (
+            <div className="glass rounded-[3rem] shadow-2xl overflow-hidden flex flex-col md:flex-row items-stretch min-h-[600px] mb-20 bg-white/10 animate-pulse border border-white/20">
+                <div className="w-full md:w-1/2 p-8 md:p-16 flex flex-col justify-center items-start">
+                    <div className="w-48 h-6 bg-cyan-500/20 rounded-full mb-5"></div>
+                    <div className="w-3/4 h-12 bg-slate-200/40 rounded-2xl mb-4"></div>
+                    <div className="w-1/2 h-6 bg-cyan-400/20 rounded-xl mb-6"></div>
+                    <div className="w-full h-16 bg-slate-100/30 rounded-xl mb-8"></div>
+                    <div className="w-44 h-12 bg-slate-900/30 rounded-2xl"></div>
+                </div>
+                <div className="w-full md:w-1/2 min-h-[350px] md:min-h-[600px] bg-slate-900/10"></div>
+            </div>
+        );
+    }
 
     return (
-        <div className="glass rounded-[3rem] shadow-2xl overflow-hidden flex flex-col md:flex-row items-stretch min-h-120 mb-20 transition-all hover:shadow-cyan-200/20 group">
-            <div className="w-full md:w-1/2 p-10 md:p-16 flex flex-col justify-center items-start text-left">
+        <div className="glass rounded-[3rem] shadow-2xl overflow-hidden flex flex-col md:flex-row items-stretch min-h-[600px] mb-20 transition-all hover:shadow-cyan-200/20 group">
+            <div className="w-full md:w-1/2 p-8 md:p-16 flex flex-col justify-center items-start text-left">
                 <div className="flex items-center gap-2 text-cyan-600 font-bold mb-5 tracking-wider text-xs md:text-sm uppercase bg-cyan-50 px-3 py-1 rounded-full">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 fill-current" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -50,7 +63,7 @@ export default function FishOfTheDayCard() {
                 </div>
             </div>
 
-            <div className="w-full md:w-1/2 bg-linear-to-br from-slate-900/5 to-cyan-900/5 flex items-center justify-center relative min-h-[450px] md:min-h-[600px] overflow-hidden rounded-3xl md:rounded-r-3xl border-l border-white/20">
+            <div className="w-full md:w-1/2 bg-linear-to-br from-slate-900/5 to-cyan-900/5 flex items-center justify-center relative min-h-[350px] md:min-h-[600px] overflow-hidden rounded-3xl md:rounded-r-3xl border-l border-white/20">
                 <DynamicFishHero fish={fish} />
 
                 <div className="absolute top-6 right-6 glass px-6 py-3 rounded-2xl text-slate-800 text-sm font-black shadow-2xl flex items-center gap-3 z-20 backdrop-blur-3xl border-white/40">

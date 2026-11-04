@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Trucos y Ahorro - Pezcode',
   description: 'Guía práctica para construir tus filtros y evitar errores costosos.',
+  alternates: {
+    canonical: 'https://pezcode.me/trucos-y-ahorro',
+  },
   openGraph: {
     title: 'Trucos y Ahorro - Pezcode',
     description: 'Guía práctica para construir tus filtros y evitar errores costosos.',

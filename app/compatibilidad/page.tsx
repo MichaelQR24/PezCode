@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Laboratorio de Compatibilidad - Pezcode',
   description: 'Análisis educativo e interactivo para evaluar la compatibilidad entre especies de peces de acuario y prevenir problemas de convivencia.',
+  alternates: {
+    canonical: 'https://pezcode.me/compatibilidad',
+  },
   openGraph: {
     title: 'Laboratorio de Compatibilidad - Pezcode',
     description: 'Análisis educativo e interactivo para evaluar la compatibilidad entre especies de peces de acuario y prevenir problemas de convivencia.',

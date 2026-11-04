@@ -2,11 +2,12 @@ import React from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
-import GoogleAdSense from "@/components/GoogleAdSense";
 import GoogleAnalyticsScript from "@/components/GoogleAnalyticsScript";
 import OrganizationSchema from "@/components/OrganizationSchema";
 import WebSiteSchema from "@/components/WebSiteSchema";
 import CookieBanner from "@/components/CookieBanner";
+import CookiePreferencesButton from "@/components/CookiePreferencesButton";
+import { inlineHeadConsentScript } from "@/lib/consentValidator";
 import Link from "next/link";
 import { Facebook } from "lucide-react";
 import "./globals.css";
@@ -24,19 +25,16 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: "Pezcode - Acuariofilia Inteligente",
-  description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
+  description: "Atlas de peces e invertebrados, calculadoras de acuario y guías de cuidado experto.",
   keywords: ["acuariofilia", "peces de agua dulce", "atlas de peces", "calculadoras de acuario", "cuidados de peces", "pezcode", "acuarios"],
   authors: [{ name: "M.M" }],
-  alternates: {
-    canonical: 'https://pezcode.me',
-  },
   icons: {
     icon: '/images/iconopezcodeicon.ico',
     shortcut: '/images/iconopezcodeicon.ico',
   },
   openGraph: {
     title: "Pezcode - Acuariofilia Inteligente",
-    description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
+    description: "Atlas de peces e invertebrados, calculadoras de acuario y guías de cuidado experto.",
     url: 'https://pezcode.me',
     siteName: 'Pezcode',
     images: [
@@ -53,7 +51,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "Pezcode - Acuariofilia Inteligente",
-    description: "Atlas de peces, calculadoras de acuario y guías de cuidado experto.",
+    description: "Atlas de peces e invertebrados, calculadoras de acuario y guías de cuidado experto.",
   },
   other: {
     "google-adsense-account": "ca-pub-3749149522926362",
@@ -68,6 +66,13 @@ export default function RootLayout({
   return (
     <html lang="es">
       <head>
+        {/* Google Consent Mode v2: Estado inicial por defecto (denegado) antes de cargar cualquier SDK */}
+        <script
+          id="google-consent-mode-init"
+          dangerouslySetInnerHTML={{
+            __html: inlineHeadConsentScript,
+          }}
+        />
         {/* Verificación de cuenta AdSense — visible en HTML estático */}
         <meta name="google-adsense-account" content="ca-pub-3749149522926362" />
         {/* Script AdSense directo en el head — detectado por bots de revisión */}
@@ -85,7 +90,6 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900`}
       >
-        <GoogleAdSense />
         <GoogleAnalyticsScript />
         <OrganizationSchema />
         <WebSiteSchema />
@@ -99,8 +103,6 @@ export default function RootLayout({
             {children}
           </main>
 
-
-
           <footer className="bg-[#0f172a] text-slate-300 pt-16 pb-8 mt-auto border-t border-slate-800">
             <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
 
@@ -113,7 +115,7 @@ export default function RootLayout({
                   Pezcode
                 </div>
                 <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-                  La plataforma líder en educación acuariófila. Nuestra misión es fomentar la tenencia responsable de peces a través de la tecnología y la educación accesible.
+                  Plataforma educativa de referencia sobre acuariofilia y cuidado responsable de peces de agua dulce y ecosistemas plantados.
                 </p>
                 <div className="flex gap-4 pt-2 h-[40px]">
                   <a
@@ -137,9 +139,9 @@ export default function RootLayout({
               <div>
                 <h4 className="text-white font-bold text-lg mb-6">Explorar</h4>
                 <ul className="space-y-4 text-sm">
-                  <li><Link href="/atlas" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Atlas de Peces</Link></li>
+                  <li><Link href="/atlas" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Atlas de Especies</Link></li>
                   <li><Link href="/calculadoras" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Calculadoras</Link></li>
-                  <li><Link href="/diagnostico" className="hover:text-rose-400 transition-colors flex items-center gap-2 font-bold">→ Diagnóstico Pro</Link></li>
+                  <li><Link href="/diagnostico" className="hover:text-rose-400 transition-colors flex items-center gap-2 font-bold">→ Diagnóstico Educativo</Link></li>
                   <li><Link href="/compatibilidad" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Compatibilidad</Link></li>
                   <li><Link href="/trucos-y-ahorro" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Trucos & Ahorro</Link></li>
                 </ul>
@@ -155,6 +157,7 @@ export default function RootLayout({
                   <li><Link href="/avisos" className="hover:text-blue-400 transition-colors">Avisos Legales</Link></li>
                   <li><Link href="/contacto" className="hover:text-blue-400 transition-colors">Contacto</Link></li>
                   <li><Link href="/sobre-nosotros" className="hover:text-blue-400 transition-colors font-bold text-white">Sobre Nosotros</Link></li>
+                  <li><CookiePreferencesButton className="hover:text-blue-400 transition-colors cursor-pointer text-left text-slate-300 text-sm" /></li>
                 </ul>
               </div>
 

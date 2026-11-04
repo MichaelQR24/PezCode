@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Preguntas Frecuentes - Pezcode',
   description: 'Respuestas a las preguntas más comunes sobre acuariofilia, cuidado de peces y mantenimiento de acuarios.',
+  alternates: {
+    canonical: 'https://pezcode.me/faq',
+  },
   openGraph: {
     title: 'Preguntas Frecuentes - Pezcode',
     description: 'Respuestas a las preguntas más comunes sobre acuariofilia, cuidado de peces y mantenimiento de acuarios.',

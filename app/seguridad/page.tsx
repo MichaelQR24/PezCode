@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
   title: 'Seguridad y Calidad - Pezcode',
   description: 'Nuestro compromiso con la seguridad, calidad y bienestar animal en la acuariofilia.',
+  alternates: {
+    canonical: 'https://pezcode.me/seguridad',
+  },
   openGraph: {
     title: 'Seguridad y Calidad - Pezcode',
     description: 'Nuestro compromiso con la seguridad, calidad y bienestar animal en la acuariofilia.',

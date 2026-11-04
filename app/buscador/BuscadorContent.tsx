@@ -34,7 +34,7 @@ export default function BuscadorContent() {
                     </div>
                     <h1 className="text-5xl md:text-7xl font-black text-slate-900 mb-6 tracking-tight">Buscar en el Atlas</h1>
                     <p className="text-xl text-slate-600 font-light max-w-xl mx-auto leading-relaxed">
-                        Accede a la base de datos técnica más completa con solo una palabra.
+                        Accede a la base de datos técnica de especies y parámetros con solo una palabra.
                     </p>
                 </div>
 
