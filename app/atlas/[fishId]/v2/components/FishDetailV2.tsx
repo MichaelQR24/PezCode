@@ -1,3 +1,4 @@
+import { FishStorySection } from '../../../stories/FishStorySection';
 import React from 'react';
 import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
 import Link from 'next/link';
@@ -511,6 +512,8 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
             </div>
           </div>
         </section>
+
+        <FishStorySection fishId={fish.id} />
 
         {/* Artículos Relacionados */}
         <div className="mt-14 border-t border-slate-200 pt-16">
