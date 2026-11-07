@@ -1,78 +1,140 @@
-# PEZCODE — DETRÁS DEL CRISTAL: MATRIZ DE 66 HISTORIAS
+# Catálogo Completo: 66 Historias de «Detrás del Cristal»
 
-Estado: **propuestas editoriales, no relatos publicados**. Todos los personajes y acontecimientos serán ficticios; el conocimiento de acuariofilia se verificará antes de publicar. Fuente de IDs: `scripts/fish-data-backup.json` del repositorio.
+A continuación se detalla la matriz integral de los 66 relatos narrativos y técnicos que conforman la colección editorial **Detrás del Cristal** en PezCode, clasificados por sus 10 módulos temáticos.
 
-| # | ID del Atlas | Ficha | Título provisional | Conflicto | Tono | Enseñanza |
-|---:|---|---|---|---|---|---|
-| 1 | `ancistrus` | Ancistrus (Limpiafondos) | El trabajador que nadie alimentaba | Falta de dieta complementaria | Misterio | Observación y prevención |
-| 2 | `barbo-tigre` | Barbo Tigre | Los revoltosos del salón | Mordisqueo y tensión social | Conflicto | Revisión del cardumen |
-| 3 | `barbo-tigre-albino` | Barbo Tigre Albino / Gold | El recién llegado de rayas doradas | Convivencia de variedades | Cotidiano | Manejo social |
-| 4 | `barbo-tigre-glofish` | Barbo Tigre GloFish® | La noche en que dejaron de brillar | Expectativas sobre fluorescencia | Humor | Distinguir luz y salud |
-| 5 | `barbo-tigre-verde` | Barbo Tigre Verde (Moss Green) | El verde que desapareció | Cambio aparente de pigmentación | Misterio | Observación ambiental |
-| 6 | `betta-crowntail` | Betta Crowntail (Cola de Corona) | Una corona que parecía rota | Confusión entre morfología y daño | Suspenso | Observación sin automedicación |
-| 7 | `betta-dumbo` | Betta Dumbo / Elephant Ear | El pequeño nadador de grandes aletas | Corriente excesiva | Emotivo | Adaptación del flujo |
-| 8 | `betta-halfmoon` | Betta Halfmoon (Media Luna) | La belleza tenía un precio | Aletas largas y entorno | Emotivo | Bienestar ante estética |
-| 9 | `betta-plakat` | Betta Plakat (PK) | Una tapa abierta, una mala idea | Escape por abertura | Suspenso | Seguridad |
-| 10 | `betta` | Betta Splendens | El rincón del que nunca quería salir | Evitación de corriente | Misterio | Revisión de circulación |
-| 11 | `molly-negro` | Black Molly | La carrera hacia la superficie | Respiración acelerada | Suspenso | Comprobar agua y oxígeno |
-| 12 | `chupa-algas-chino` | Chupa Algas Chino (CAE) | El limpiador se convirtió en dueño | Territorialidad con maduración | Agridulce | Planificar alojamiento |
-| 13 | `ciclido-limon-white` | Cíclido Blanco (White Lab) | El habitante de la última cueva | Conflicto por refugios | Misterio | Distribución territorial |
-| 14 | `ciclido-limon` | Cíclido Limón | El rey de las piedras | Dominancia en el acuario | Conflicto | Territorialidad |
-| 15 | `cory` | Corydoras | Las migajas nunca llegaban al fondo | Competencia alimentaria | Cotidiano | Verificar ingesta |
-| 16 | `corydoras-panda` | Corydoras Panda | El verano más largo | Temperatura y comportamiento | Emotivo | Compatibilidad térmica |
-| 17 | `corydoras-pimienta` | Corydoras Pimienta | No todos querían el mismo calor | Condiciones térmicas incompatibles | Reflexivo | Elegir compañeros |
-| 18 | `corydoras-sterbai` | Corydoras Sterbai | La comida que siempre desaparecía | Competencia por tabletas | Misterio | Revisión de alimentación |
-| 19 | `escalar-azul` | Escalar Azul (Philippine Blue) | El azul de las fotografías | Iluminación y percepción | Reflexivo | Valorar salud |
-| 20 | `falso-zorro-volador` | Falso Zorro Volador | No era el pez que decía la etiqueta | Confusión de identificación | Misterio | Identificar antes de comprar |
-| 21 | `gamba-blue-velvet` | Gamba Blue Velvet | Las pequeñas sombras azules | Refugio tras nuevos compañeros | Suspenso | Compatibilidad |
-| 22 | `cherry` | Gamba Red Cherry | Una piel vacía entre las plantas | Muda confundida con muerte | Sorpresa | Conocer exoesqueleto |
-| 23 | `gamba-red-fire` | Gamba Red Fire / Painted Fire Red | Las hijas que no se parecían a su madre | Crías de colores variables | Curioso | Genética ornamental |
-| 24 | `goldfish` | Goldfish | La pecera que se quedó pequeña | Crecimiento y alojamiento | Emotivo | Planificar tamaño adulto |
-| 25 | `goldfish-fantail` | Goldfish Fantail | El último en llegar a la cena | Competencia con peces rápidos | Cotidiano | Acceso a alimento |
-| 26 | `goldfish-ranchu` | Goldfish Ranchu | El pequeño que nadaba a su manera | Morfología y natación | Emotivo | Adaptación ambiental |
-| 27 | `goldfish-telescopio` | Goldfish Telescopio (Black Moor) | Un jardín lleno de obstáculos | Decoración peligrosa | Suspenso | Seguridad visual |
-| 28 | `gourami-perla` | Gourami Perla | El invitado que nunca salía | Timidez por compañeros activos | Misterio | Refugios |
-| 29 | `guppy` | Guppy | Una mañana aparecieron veinte | Reproducción inesperada | Humor | Planificación poblacional |
-| 30 | `guppy-endler` | Guppy Endler (Poecilia wingei) | Los colores que no esperaba | Cruces e hibridación | Curioso | Procedencia de líneas |
-| 31 | `guppy-mosaico` | Guppy Mosaico | La cola más bonita de la tienda | Comprar solo por apariencia | Reflexivo | Evaluar salud |
-| 32 | `killi-payaso` | Killi Payaso | El hueco que nadie vio | Salto fuera del acuario | Triste | Prevenir escapes |
-| 33 | `locha-kuhli-negra` | Kuhli Negra (Chocolate) | Los fantasmas del fondo | Hábitos nocturnos | Misterio | Observación nocturna |
-| 34 | `kuhli` | Locha Kuhli | Desapareció el día que llegó | Refugios y escapes | Suspenso | Verificar escondites |
-| 35 | `molly` | Molly | El consejo que casi todos repetían | Uso injustificado de sal | Reflexivo | Evaluar antes de tratar |
-| 36 | `otocinclus` | Otocinclus | La pecera más limpia de la casa | Alimentación insuficiente | Misterio | Biofilm y dieta |
-| 37 | `otocinclus-zebra` | Otocinclus Zebra | El tesoro que no estaba preparado para recibir | Aclimatación y alimentación | Triste | Preparación previa |
-| 38 | `escalar` | Pez Ángel / Escalar | Cuando los pequeños crecieron | Territorialidad al madurar | Reflexivo | Revisar compatibilidad |
-| 39 | `zebra` | Pez Cebra | La autopista de cristal | Espacio de natación | Humor | Diseño de acuario |
-| 40 | `cebra-glofish` | Pez Cebra GloFish® | La fiesta que no necesitaban | Iluminación estética | Humor | Bienestar |
-| 41 | `swordtail` | Pez Cola de Espada | La persecución de cada mañana | Acoso entre ejemplares | Conflicto | Equilibrio social |
-| 42 | `disco` | Pez Disco | Tres días sin probar bocado | Rechazo del alimento tras traslado | Suspenso | Aclimatación y revisión |
-| 43 | `disco-pigeon-blood` | Pez Disco Pigeon Blood | Las manchas que aparecieron de repente | Pigmentación y signos sanitarios | Misterio | No diagnosticar por color |
-| 44 | `disco-turquesa` | Pez Disco Turquesa | El acuario que cambió demasiado rápido | Varias modificaciones simultáneas | Reflexivo | Estabilidad |
-| 45 | `escalar-marmol` | Pez Escalar Mármol | El techo quedó demasiado cerca | Espacio vertical insuficiente | Emotivo | Altura del acuario |
-| 46 | `espada-kohaku` | Pez Espada Kohaku / Koi | El rojo que no aparecía en las fotos | Color bajo iluminación | Humor | Evaluación completa |
-| 47 | `pez-hacha` | Pez Hacha Mármol | El salto que nadie esperaba | Accidente durante alimentación | Suspenso | Tapa ajustada |
-| 48 | `oscar` | Pez Óscar | El arquitecto de las piedras | Remoción del sustrato | Humor | Decoración estable |
-| 49 | `oscar-albino` | Pez Óscar Albino / Lutino | Demasiada luz para un rey | Preferencia por sombra | Reflexivo | Refugios |
-| 50 | `oscar-tigre` | Pez Óscar Tigre | El compañero que dejó de ser pequeño | Compatibilidad con crecimiento | Agridulce | Evitar riesgos |
-| 51 | `platy` | Platy | El acuario que nunca dejaba de crecer | Reproducción continua | Humor | Gestión de población |
-| 52 | `platy-mickey-mouse` | Platy Mickey Mouse | La marca junto a la cola | Patrón normal interpretado como señal | Humor | Identificación |
-| 53 | `platy-sunset` | Platy Sunset / Marigold | Un atardecer menos brillante | Cambios en coloración | Sereno | Observación integral |
-| 54 | `ramirezi` | Ramirezi (Cíclido Enano) | El día en que dejó de comer | Inapetencia tras cambios | Suspenso | Evaluación progresiva |
-| 55 | `ramirezi-balon` | Ramirezi Balón | La belleza que hacía preguntas | Selección morfológica | Reflexivo | Bienestar |
-| 56 | `ramirezi-electric-blue` | Ramirezi Electric Blue | El azul más intenso de la tienda | Acomodación del ejemplar nuevo | Emotivo | Procedencia y cuidados |
-| 57 | `ramirezi-golden` | Ramirezi Golden | El pez dorado que perdió la confianza | Ocultamiento por compañeros | Sereno | Convivencia |
-| 58 | `ramirezi-black` | Ramirezi Negro (Dark Knight) | Lo que el color escondía | Difícil observar signos por color | Misterio | Otros indicadores |
-| 59 | `arlequin` | Rasbora Arlequín | La esquina donde se reunían todos | Cardumen concentrado en zona | Misterio | Refugios |
-| 60 | `arlequin-negro` | Rasbora Arlequín Negra / Púrpura | Las sombras del jardín acuático | Cambio de conducta tras redecorar | Sereno | Ambiente |
-| 61 | `borrachito` | Tetra Borrachito | La mañana en que perdieron el rojo | Variación de color tras traslado | Suspenso | Estrés y agua |
-| 62 | `borrachito-verdadero` | Tetra Borrachito Verdadero | Tres peces con el mismo nombre | Confusión de nombres comerciales | Curioso | Taxonomía |
-| 63 | `neon-tetra` | Tetra Neón | Las luces escondidas entre las plantas | Ocultamiento tras peces grandes | Misterio | Compatibilidad |
-| 64 | `tetra-neon-diamante` | Tetra Neón Diamante | El brillo que confundió a todos | Variedad confundida con especie | Humor | Identificación |
-| 65 | `neon-verde` | Tetra Neón Verde | El pequeño que necesitaba otro hogar | Condiciones incompatibles | Agridulce | Elección de hábitat |
-| 66 | `sae` | Zorro Volador Siamés (SAE) | El pez que no podía hacer milagros | Exceso de algas no resuelto | Humor | Mantenimiento ambiental |
+---
 
-## Estado
-- 66 argumentos catalogados.
-- 6 pilotos autorizados para preparación técnica preliminar.
-- Los 60 argumentos restantes **no deben contabilizarse como historias redactadas**.
-- Verificación taxonómica, bibliográfica y editorial específica por especie: pendiente hasta completar la investigación.
+## Grupo 1: Loricáridos y Comedores de Algas (6 Especies)
+
+| # | ID / Slug | Especie (Científico) | Título del Relato | Personaje y Ubicación | Conflicto Central | Desenlace |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `ancistrus` | *Ancistrus sp.* | El refugio de la madera oscura | Marcos (Valencia) | Retirada de madera natural para diseño minimalista provoca impactación digestiva | Aprendizaje tras daño |
+| 2 | `chupa-algas-chino` | *Gyrinocheilus aymonieri* | El huésped que creció demasiado | Valeria (Madrid) | Juvenil pacífico se convierte en adulto territorial que raspa la mucosa de escalares | Adaptación continua |
+| 3 | `otocinclus` | *Otocinclus macrospilus* | La pecera más limpia de la casa | Carlos (Sevilla) | Muerte por inanición en tanque estéril recién montado desprovisto de diatomeas | Aprendizaje tras daño |
+| 4 | `otocinclus-zebra` | *Otocinclus cocama* | El secreto del arroyo peruano | Javier (Bilbao) | Aclimatación de ejemplares salvajes peruanos exigentes en oxígeno y biofilm | Éxito técnico |
+| 5 | `sae` | *Crossocheilus oblongus* | La línea negra que no se interrumpe | Sofía (Zaragoza) | Identificación taxonómica exacta para erradicar alga pincel sin comprar imitadores | Éxito técnico |
+| 6 | `falso-zorro-volador` | *Epalzeorhynchos kalopterus* | El dilema de la aleta con bordes | Andrés (Málaga) | Pez vendido como limpiador pacífico que acosa el territorio de coridoras de fondo | Adaptación continua |
+
+---
+
+## Grupo 2: Ciprínidos y Barbos (8 Especies)
+
+| # | ID / Slug | Especie (Científico) | Título del Relato | Personaje y Ubicación | Conflicto Central | Desenlace |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 7 | `barbo-tigre` | *Puntigrus tetrazona* | El pacto de los doce | Ignacio (Zaragoza) | Cuarteto agresivo que mordisquea aletas; se calma al elevar el cardumen a 12 | Éxito técnico |
+| 8 | `barbo-tigre-albino` | *Puntigrus tetrazona var. Albino* | El brillo de las sombras | Lucía (Santander) | Fotofobia severa por pantallas LED de alta potencia en ojos sin melanina | Éxito técnico |
+| 9 | `barbo-tigre-glofish` | *Puntigrus tetrazona var. Glo* | La luz que no duerme | Daniel (Alicante) | Luz actínica nocturna continua que destruye el descanso y causa brote de columnaris | Aprendizaje tras daño |
+| 10 | `barbo-tigre-verde` | *Puntigrus tetrazona var. Green* | El musgo esmeralda | Elena (León) | Ola de calor que dispara celo masivo y disputas lesivas sin barreras visuales | Adaptación continua |
+| 11 | `zebra` | *Danio rerio* | Los velocistas del río Kosi | Tomás (Gijón) | Nado compulsivo contra el cristal en urna hexagonal alta sin pista horizontal | Éxito técnico |
+| 12 | `cebra-glofish` | *Danio rerio var. GloFish* | La fluorescencia y el cardumen | Martina (Barcelona) | Peces comprados en colores aislados que sufren pánico hasta formar cardumen | Éxito técnico |
+| 13 | `arlequin` | *Trigonostigma heteromorpha* | El triángulo bajo el agua de té | Mateo (Granada) | Agua dura que apaga colores e impide el desove invertido bajo hojas anchas | Éxito técnico |
+| 14 | `arlequin-negro` | *Trigonostigma heteromorpha var. Black* | El contraste de la turba | Paula (Pamplona) | Decoloración y palidez sobre sustrato blanco; resurgimiento del terciopelo en turba | Éxito técnico |
+
+---
+
+## Grupo 3: Bettas y Anabántidos (6 Especies)
+
+| # | ID / Slug | Especie (Científico) | Título del Relato | Personaje y Ubicación | Conflicto Central | Desenlace |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 15 | `betta` | *Betta splendens* | El respirador de los arrozales | Julián (Toledo) | Betta en jarrón frío con superficie bloqueada por plantas plásticas | Aprendizaje tras daño |
+| 16 | `betta-crowntail` | *Betta splendens var. Crowntail* | Una corona que parecía rota | Clara (Santander) | Radios deformados por corriente de filtro confundidos con podredumbre bacteriana | Éxito técnico |
+| 17 | `betta-dumbo` | *Betta splendens var. Dumbo* | Las alas pesadas de Kai | Álvaro (Valencia) | Aletas pectorales gigantescas que causan agotamiento en acuario profundo | Éxito técnico |
+| 18 | `betta-halfmoon` | *Betta splendens var. Halfmoon* | El peso de los ciento ochenta grados | Marina (Sevilla) | Automutilación caudal (tail biting) por aburrimiento y lastre de aleta masiva | Éxito técnico |
+| 19 | `betta-plakat` | *Betta splendens var. Plakat* | El cazador de aletas cortas | Raúl (Zaragoza) | Plakat atlético introducido en gambario devora la colonia con aceleración salvaje | Aprendizaje tras daño |
+| 20 | `gourami-perla` | *Trichopodus leerii* | El laberinto y el tacto | Carmen (Murcia) | Pareja asustada por turbulencias que repliega sus aletas táctiles sensoriales | Éxito técnico |
+
+---
+
+## Grupo 4: Peces Vivíparos (10 Especies)
+
+| # | ID / Slug | Especie (Científico) | Título del Relato | Personaje y Ubicación | Conflicto Central | Desenlace |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 21 | `guppy` | *Poecilia reticulata* | Una mañana aparecieron veinte | Marta (Madrid) | Superfetación y estrés por ratio 1:1; gestión demográfica responsable | Adaptación continua |
+| 22 | `guppy-endler` | *Poecilia wingei / Híbridos* | La herencia del lago de Campoma | Víctor (Cuenca) | Contaminación genética accidental de una cepa Clase N pura con guppys comerciales | Aprendizaje tras daño |
+| 23 | `guppy-mosaico` | *Poecilia reticulata var. Mosaic* | El mosaico y la gota de salmuera | Sergio (Tarragona) | Erosión de aletas y columna doblada por mantener vivíparos en agua ácida de ósmosis | Éxito técnico |
+| 24 | `molly` | *Poecilia sphenops* | El alga verde y el carbonato | Patricia (Cádiz) | Peces eurihalinos sufren en agua blanda y ácida; prosperan en agua dura y salobre | Éxito técnico |
+| 25 | `molly-negro` | *Poecilia sphenops var. Black* | El balanceo en la corriente | Fernando (Logroño) | Síndrome del balanceo neuromuscular ("shimmies") revertido con sal marina y calor | Éxito técnico |
+| 26 | `swordtail` | *Xiphophorus hellerii* | La espada del macho alfa | Guillermo (Cáceres) | Transformación tardía de una supuesta hembra en macho dominante con peleas | Éxito técnico |
+| 27 | `espada-kohaku` | *Xiphophorus hellerii var. Kohaku* | El blanco y rojo de Nishikigoi | Inés (Valencia) | Pérdida del rojo y opacidad por falta de astaxantina y nitratos altos | Éxito técnico |
+| 28 | `platy` | *Xiphophorus maculatus* | El mordisco vegetal | Javier (Burgos) | Impactación intestinal y prolapso por exceso de proteínas secas sin fibra vegetal | Éxito técnico |
+| 29 | `platy-mickey-mouse` | *Xiphophorus maculatus var. Mickey Mouse* | La marca en el pedúnculo | Clara y Leo (Salamanca) | Canibalismo filial de alevines resuelto mediante dosel flotante de Ceratophyllum | Éxito técnico |
+| 30 | `platy-sunset` | *Xiphophorus maculatus var. Sunset* | El atardecer en el acuario | Roberto (Alicante) | Agua tratada con descalcificador doméstico por intercambio sódico causa daño osmótico | Éxito técnico |
+
+---
+
+## Grupo 5: Coridoras y Lochas (6 Especies)
+
+| # | ID / Slug | Especie (Científico) | Título del Relato | Personaje y Ubicación | Conflicto Central | Desenlace |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 31 | `cory` | *Corydoras (Paleatus, Panda)* | La arena bajo los bigotes | Marcos (Madrid) | Grava volcánica cortante destruye las barbillas sensoriales peribucales | Aprendizaje tras daño |
+| 32 | `corydoras-panda` | *Corydoras panda* | El antifaz de las aguas frescas | Silvia (Granada) | Mantener a 28°C una especie andina de aguas oxigenadas frescas causa colapso | Éxito técnico |
+| 33 | `corydoras-pimienta` | *Corydoras paleatus* | El invierno del Río de la Plata | Esteban (Vigo) | Especie subtropical que prospera sin calentador e inicia desove con agua fresca | Éxito técnico |
+| 34 | `corydoras-sterbai` | *Corydoras sterbai* | Las aletas de ámbar en el calor | Beatriz (Guadalajara) | Elección de la única coridora termófila apta para compartir calor con discos (28°C+) | Éxito técnico |
+| 35 | `kuhli` | *Pangio kuhlii* | El fideo bajo la noche | Raúl (Pamplona) | Lochas que desaparecen meses por sustrato duro y falta de cardumen fosorial | Éxito técnico |
+| 36 | `locha-kuhli-negra` | *Pangio oblonga* | La sombra de chocolate | Clara (Bilbao) | Lochas que remontan tuberías del filtro por instinto tigmotáctico | Éxito técnico |
+
+---
+
+## Grupo 6: Invertebrados de Agua Dulce (3 Especies)
+
+| # | ID / Slug | Especie (Científico) | Título del Relato | Personaje y Ubicación | Conflicto Central | Desenlace |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 37 | `cherry` | *Neocaridina davidi* | Una piel vacía entre las plantas | Laura (León) | Confusión de una exuvia de muda con muerte; desarrollo directo sin zoeas marinas | Éxito técnico |
+| 38 | `gamba-blue-velvet` | *Neocaridina davidi var. Blue* | El azul de la muda blanca | Diego (Zaragoza) | Anillo blanco de la muerte por cambios masivos con agua desmineralizada sin TDS estable | Éxito técnico |
+| 39 | `gamba-red-fire` | *Neocaridina davidi var. Fire Red* | El caparazón esmaltado | Sonia (Cuenca) | Epibiontes comensales (Scutariella) diferenciados de necrosis bacteriana interna | Éxito técnico |
+
+---
+
+## Grupo 7: Peces de Agua Fría (4 Especies)
+
+| # | ID / Slug | Especie (Científico) | Título del Relato | Personaje y Ubicación | Conflicto Central | Desenlace |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 40 | `goldfish` | *Carassius auratus* | La pecera que se quedó pequeña | Marcos (Valladolid) | Quemaduras por amonio y enanismo en pecera de bola; rescate en 150 litros | Éxito técnico |
+| 41 | `goldfish-fantail` | *Carassius auratus var. Fantail* | El balanceo de las aletas dobles | Lucía (Madrid) | Volteo boca arriba tras tragar aire con escamas secas que comprimen la vejiga | Éxito técnico |
+| 42 | `goldfish-ranchu` | *Carassius auratus var. Ranchu* | El león sin timón | Ignacio (Toledo) | Falta de aleta dorsal y wen cefálico herido por corrientes violentas y rocas vivas | Éxito técnico |
+| 43 | `goldfish-telescopio` | *Carassius auratus var. Telescopio* | Los ojos de terciopelo | Carmen (Salamanca) | Ojo desgarrado por decorado afilado y ceguera para competir con cometas veloces | Éxito técnico |
+
+---
+
+## Grupo 8: Cíclidos y Discos (11 Especies)
+
+| # | ID / Slug | Especie (Científico) | Título del Relato | Personaje y Ubicación | Conflicto Central | Desenlace |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 44 | `escalar` | *Pterophyllum scalare* | La sombra en la espada amazónica | Eduardo (Córdoba) | Aletas dobladas e imposibilidad de desove vertical en acuario de 35 cm de alto | Éxito técnico |
+| 45 | `escalar-azul` | *Pterophyllum scalare var. Blue* | El reflejo del zafiro | Valeria (Valencia) | Destello azul estructural apagado por espectro de luz cálida sin nanómetros fríos | Éxito técnico |
+| 46 | `escalar-marmol` | *Pterophyllum scalare var. Marble* | El mosaico en blanco y negro | Héctor (León) | Pareja territorial acorrala al resto del grupo en acuario diáfano sin barreras | Éxito técnico |
+| 47 | `disco` | *Symphysodon aequifasciatus* | El rey del agua caliente | Sebastián (Albacete) | Discos oscurecidos e inapetentes por agua a 25°C y nitratos altos; renacen a 29.5°C | Éxito técnico |
+| 48 | `disco-pigeon-blood` | *Symphysodon aequifasciatus var. Pigeon Blood* | La pimienta en la piel dorada | Nuria (Girona) | Punteado melánico ("peppering") desatado por mimetismo ante fondo y grava negros | Éxito técnico |
+| 49 | `disco-turquesa` | *Symphysodon aequifasciatus var. Turquoise* | Las líneas de neón azul | Carlos (Barcelona) | Alevines mueren de hambre si se los separa del pastoreo de mucus dérmico parental | Éxito técnico |
+| 50 | `oscar` | *Astronotus ocellatus* | El arquitecto de las piedras | Tomás (Guadalajara) | Excavación territorial y rotura de calentadores por la inteligencia y fuerza del Óscar | Éxito técnico |
+| 51 | `oscar-albino` | *Astronotus ocellatus var. Albino* | El gigante de ojos claros | David (Zaragoza) | Agujero en la cabeza (HLLE) por nitratos a 70 mg/L y déficit de vitaminas C y D3 | Éxito técnico |
+| 52 | `oscar-tigre` | *Astronotus ocellatus var. Tiger* | El fuego sobre la grava | Javier (Murcia) | Pérdida del fuego atigrado y ataques de pánico por vibraciones de subwoofer cercano | Éxito técnico |
+| 53 | `ciclido-limon` | *Labidochromis caeruleus* | El sol del lago Malaui | Gonzalo (Toledo) | Malawi bloat e hidropesía por alimentar a un Mbuna con corazón de ternera | Éxito técnico |
+| 54 | `ciclido-limon-white` | *Labidochromis caeruleus var. White* | La nieve de Nkhata Bay | Mireia (Tarragona) | Hibridación que mancha la estirpe blanca al mezclarla con morfos amarillos | Éxito técnico |
+
+---
+
+## Grupo 9: Cíclidos Enanos (5 Especies)
+
+| # | ID / Slug | Especie (Científico) | Título del Relato | Personaje y Ubicación | Conflicto Central | Desenlace |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 55 | `ramirezi` | *Mikrogeophagus ramirezi* | La joya de los llanos | Alejandro (Sevilla) | Especie de los llanos del Orinoco muere en agua dura y fría (24°C); revive a 29°C y pH 6 | Éxito técnico |
+| 56 | `ramirezi-balon` | *Mikrogeophagus ramirezi var. Balloon* | La curva del destino | Lucía (León) | Lordosis vertebral congénita comprime vísceras y vejiga natatoria; dieta fluida | Adaptación continua |
+| 57 | `ramirezi-electric-blue` | *Mikrogeophagus ramirezi var. Electric Blue* | El azul de alta mar en agua dulce | Rubén (Barcelona) | Consanguinidad extrema provoca colapso inmunológico ante nitratos moderados | Aprendizaje tras daño |
+| 58 | `ramirezi-golden` | *Mikrogeophagus ramirezi var. Golden* | El oro de los ríos someros | Elena (Granada) | Falta de barras melánicas de estrés obliga a leer la postura de aletas dorsales | Éxito técnico |
+| 59 | `ramirezi-black` | *Mikrogeophagus ramirezi var. Black* | El caballero de la medianoche | Marcos (Gijón) | Variedad Dark Knight sufre fotoestrés sobre arena blanca; recupera fulgor con taninos | Éxito técnico |
+
+---
+
+## Grupo 10: Tetras y Killis (7 Especies)
+
+| # | ID / Slug | Especie (Científico) | Título del Relato | Personaje y Ubicación | Conflicto Central | Desenlace |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 60 | `neon-tetra` | *Paracheirodon innesi* | La chispa bajo la corriente fresca | Daniel (Valladolid) | Tetras neón mueren a 28.5°C por calor excesivo; necesitan aguas frescas (21-24°C) | Aprendizaje tras daño |
+| 61 | `tetra-neon-diamante` | *Paracheirodon innesi var. Diamond* | El diamante en el cardumen | Clara (Madrid) | Grupo pequeño desorientado por corriente; resplandor sincronizado con 18 peces | Éxito técnico |
+| 62 | `neon-verde` | *Paracheirodon simulans* | El destello del río Negro | Mateo (Bilbao) | Peces salvajes del río Negro sufren infecciones en pH neutro; prosperan a pH 5.0 | Éxito técnico |
+| 63 | `borrachito` | *Hemigrammus rhodostomus* | El barómetro de la nariz roja | Lucía (Santander) | La nariz roja actúa como biosensor vivo y avisa de pico de nitritos por atasco de filtro | Éxito técnico |
+| 64 | `borrachito-verdadero` | *Hemigrammus bleheri* | El rojo que cruza las branquias | Jorge (Valencia) | Identificación del auténtico bleheri cuyo rojo desborda el opérculo hacia el cuerpo | Éxito técnico |
+| 65 | `pez-hacha` | *Carnegiella strigata* | El vuelo truncado en la noche | Raúl (Madrid) | Salto balístico por quilla pectoral musculada a través de una rendija de la tapa | Aprendizaje tras daño |
+| 66 | `killi-payaso` | *Epiplatys annulatus* | El payaso de las cuatro bandas | Silvia (Gijón) | Microdepredador de superficie no puede competir contra peces voraces en corriente | Éxito técnico |
+

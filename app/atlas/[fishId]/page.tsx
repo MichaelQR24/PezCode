@@ -1,4 +1,3 @@
-import { FishStorySection } from '../stories/FishStorySection';
 import { getAllFish, getFishById } from '@/lib/fishService';
 import { fishUniqueContent } from '../fishUniqueContent';
 import { v2SpeciesMap } from './v2/data';
@@ -27,6 +26,8 @@ import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import MoreArticles from '@/components/MoreArticles';
+import { getStoryByFishId } from '../stories';
+import { BehindTheGlass } from '@/components/BehindTheGlass';
 
 function ensureCleanSentence(text: string): string {
   const trimmed = text.trim();
@@ -152,6 +153,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
   const isCichlid = fish.category === 'Cíclidos' || fish.category === 'Cíclidos Enanos';
   const isKillifish = fish.category === 'Killis' || fish.category === 'Killifish';
   const isLoach = fish.category === 'Lochas';
+  const behindStory = getStoryByFishId(fish.id);
 
   // Schema de Datos Estructurados (JSON-LD)
   const structuredData = {
@@ -941,6 +943,9 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
           </div>
         </div>
 
+        {/* Detrás del Cristal - Crónica de Acuariofilia */}
+        {behindStory && <BehindTheGlass story={behindStory} />}
+
         {/* FAQ Expandido - 6 preguntas */}
         <div className="mb-16">
           <section className="glass p-10 md:p-12 rounded-[3rem] border-white/80 shadow-xl">
@@ -1019,8 +1024,6 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
             </div>
           </section>
         </div>
-
-        <FishStorySection fishId={fish.id} />
 
         <div className="mt-8 border-t border-slate-200 pt-16">
           <MoreArticles currentFishCategory={fish.category} />

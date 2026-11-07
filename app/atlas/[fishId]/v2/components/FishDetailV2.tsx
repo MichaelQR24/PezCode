@@ -1,5 +1,3 @@
-import { FishStorySection } from '../../../stories/FishStorySection';
-import { fishStories } from '../../../stories/data';
 import React from 'react';
 import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
 import Link from 'next/link';
@@ -34,6 +32,8 @@ import { NeonSchoolSimulator } from './NeonSchoolSimulator';
 import { GuppyRatioCalculator } from './GuppyRatioCalculator';
 import { CorydorasSubstrateGuide } from './CorydorasSubstrateGuide';
 import { RelatedVarietiesNav } from './RelatedVarietiesNav';
+import { getStoryByFishId } from '@/app/atlas/stories';
+import { BehindTheGlass } from '@/components/BehindTheGlass';
 
 interface FishDetailV2Props {
   fish: Fish;
@@ -41,6 +41,7 @@ interface FishDetailV2Props {
 }
 
 export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
+  const behindStory = getStoryByFishId(fish.id);
   // Schema JSON-LD con tipos oficiales de Schema.org: WebPage + Taxon + FAQPage
   const structuredData = {
     '@context': 'https://schema.org',
@@ -94,8 +95,10 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
     ...(v2.varietiesSection
       ? [{ id: 'variedades-catalogo', label: 'Variedades del Catálogo' }]
       : []),
+    ...(behindStory
+      ? [{ id: 'detras-del-cristal', label: 'Detrás del Cristal' }]
+      : []),
     { id: 'preguntas-frecuentes', label: 'Preguntas Frecuentes' },
-    ...(fishStories[fish.id] ? [{ id: 'detras-del-cristal', label: 'Detrás del cristal' }] : []),
     { id: 'referencias-cientificas', label: 'Fuentes Consultadas' },
   ];
 
@@ -426,6 +429,9 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
           />
         )}
 
+        {/* Detrás del Cristal */}
+        {behindStory && <BehindTheGlass story={behindStory} />}
+
         {/* Preguntas Frecuentes Específicas */}
         <section
           id="preguntas-frecuentes"
@@ -514,8 +520,6 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
             </div>
           </div>
         </section>
-
-        <FishStorySection fishId={fish.id} />
 
         {/* Artículos Relacionados */}
         <div className="mt-14 border-t border-slate-200 pt-16">
