@@ -1,3 +1,4 @@
+import { FishStorySection } from '../stories/FishStorySection';
 import { getAllFish, getFishById } from '@/lib/fishService';
 import { fishUniqueContent } from '../fishUniqueContent';
 import { v2SpeciesMap } from './v2/data';
@@ -1018,6 +1019,8 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
             </div>
           </section>
         </div>
+
+        <FishStorySection fishId={fish.id} />
 
         <div className="mt-8 border-t border-slate-200 pt-16">
           <MoreArticles currentFishCategory={fish.category} />
