@@ -1,4 +1,5 @@
 import { FishStorySection } from '../../../stories/FishStorySection';
+import { fishStories } from '../../../stories/data';
 import React from 'react';
 import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
 import Link from 'next/link';
@@ -94,6 +95,7 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
       ? [{ id: 'variedades-catalogo', label: 'Variedades del Catálogo' }]
       : []),
     { id: 'preguntas-frecuentes', label: 'Preguntas Frecuentes' },
+    ...(fishStories[fish.id] ? [{ id: 'detras-del-cristal', label: 'Detrás del cristal' }] : []),
     { id: 'referencias-cientificas', label: 'Fuentes Consultadas' },
   ];
 
