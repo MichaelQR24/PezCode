@@ -206,3 +206,4 @@ run().catch((err) => {
   console.error('Error durante la medición:', err);
   process.exit(1);
 });
+

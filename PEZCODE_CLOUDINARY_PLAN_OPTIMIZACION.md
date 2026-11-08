@@ -136,3 +136,4 @@ Tras aplicar todas las optimizaciones, se ejecutó la suite completa de calidad 
 - Las pruebas Playwright en los 6 viewports obligatorios (**320px, 375px, 390px, 768px, 1024px, 1440px**) confirmaron la ausencia total de scroll horizontal involuntario (`scrollWidth <= innerWidth`).
 - Todas las imágenes cargaron con dimensiones naturales válidas (`naturalWidth > 0`, `naturalHeight > 0`).
 - No se produjeron desajustes de diseño (layout shift), preservando el CLS en 0.
+

@@ -100,3 +100,4 @@ Con la optimización completada en la rama `perf/cloudinary-optimization`:
 #### Fase Estratégica (Hito Futuro cuando el tráfico mensual supere las 300.000 impresiones): Migración Progresiva a Opción B
 - **Gatillo de activación:** Si Google Analytics 4 o Cloudflare Analytics registran un crecimiento de tráfico sostenido que proyecte superar los 20 créditos mensuales de Cloudinary.
 - **Acción:** Implementar un script de pre-procesamiento estático con `sharp` para empaquetar las fotografías optimizadas en `public/images/species/` y servirlas directamente desde la red de Cloudflare Pages con coste cero permanente.
+

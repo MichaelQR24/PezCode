@@ -143,3 +143,4 @@ Se ejecutó una batería de mediciones automatizadas con Playwright (`scripts/me
 2. **Cero optimizaciones en herramientas dinámicas:** Tanto `BuscadorContent` como `CompatibilityTool` carecían por completo de integración con la utilidad de compresión `getOptimizedCloudinaryUrl`.
 3. **Peticiones fantasma en la portada:** La imagen desenfocada en `DynamicFishHero` doblaba las peticiones por visita y forzaba transformaciones automáticas de efectos (`e_blur`) innecesarias.
 4. **Falta de presets estandarizados:** La dispersión de parámetros (`w_600`, `w_800`, `w_1000`, `w_1200`) impedía que la CDN de Cloudinary reutilizara eficazmente su caché perimetral, forzando múltiples transformaciones del mismo original.
+
