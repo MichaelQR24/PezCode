@@ -379,7 +379,7 @@ export const articlesDatabase: Article[] = [
         </div>
         <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
           <h4 class="font-bold text-slate-900 mb-2">¿Puedo tratar el Ich sin medicamentos?</h4>
-          <p class="text-sm text-slate-700 leading-relaxed">Sí, la combinación de termoterapia (30°C) + sal de acuario es efectiva para infecciones leves-moderadas. Sin embargo, para infecciones severas (peces cubiertos de puntos, mucosas visibles, jadeo), es necesario un medicamento específico como Verde de Malaquita o Ich-X.</p>
+          <p class="text-sm text-slate-700 leading-relaxed">Sí, la combinación de termoterapia (30°C) + sal de acuario es efectiva para infecciones leves-moderadas en especies tolerantes (como vivíparos o cíclidos). Sin embargo, nunca debe usarse en Corydoras, peces gato ni peces sin escamas debido a su vulnerabilidad al estrés osmótico y térmico; para infecciones severas es necesario un medicamento específico dosificado adecuadamente en tanque hospital.</p>
         </div>
         <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
           <h4 class="font-bold text-slate-900 mb-2">¿Por qué aparecen más puntos después de empezar el tratamiento?</h4>
