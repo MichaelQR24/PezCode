@@ -113,23 +113,36 @@ console.log('  Distinción metodológica:');
 console.log('    - Enlaces consultados / literatura de base: bases taxonómicas indexadas (FishBase, SeriouslyFish, IUCN).');
 console.log('    - Afirmaciones verificadas: parámetros físico-químicos y etológicos validados contra la biología de la especie.');
 
-// 5. Verificación de Recomendaciones Médicas y de Bienestar Animal
-console.log('\n▶ [5. BIENESTAR ANIMAL Y RECOMENDACIONES MÉDICAS EN APRENDE]');
+// 5. Verificación de Recomendaciones Médicas y de Bienestar Animal (Fase 18.1)
+console.log('\n▶ [5. BIENESTAR ANIMAL Y RECOMENDACIONES MÉDICAS EN APRENDE (FASE 18.1)]');
 const articlesPath = path.join(__dirname, '..', 'app', 'aprende', 'articlesData.ts');
 const articlesRaw = fs.readFileSync(articlesPath, 'utf8');
 
-// A. Ich / Termoterapia
-const hasIchSection = /id:\s*['"]ich['"]/i.test(articlesRaw);
+// A. Ich / Termoterapia y Oxigenación
 const hasDangerousIch = /Preferir termoterapia/i.test(articlesRaw) && /Corydoras.*Preferir termoterapia/i.test(articlesRaw);
-const hasSafeIchHospital = /evitando termoterapia extrema a 30°C/i.test(articlesRaw) &&
-                           /nunca debe usarse en Corydoras, peces gato ni peces sin escamas/i.test(articlesRaw);
+const hasThermalPrecision = /Manejo Térmico y Aceleración del Ciclo/i.test(articlesRaw) &&
+                            /obligatorio reforzar la aireación/i.test(articlesRaw) &&
+                            /disminución de oxígeno disuelto/i.test(articlesRaw);
 
 console.log(`  Guía Ich - Ausencia de termoterapia agresiva a 30°C para Corydoras: ${!hasDangerousIch ? '✔ [APROBADO]' : '✖ [FALLÓ]'}`);
-console.log(`  Guía Ich - Inclusión de manejo seguro y contraindicación explícita: ${hasSafeIchHospital ? '✔ [APROBADO]' : '✖ [FALLÓ]'}`);
+console.log(`  Guía Ich - Explicación fisiológica de O2 y aireación obligatoria: ${hasThermalPrecision ? '✔ [APROBADO]' : '✖ [FALLÓ]'}`);
 
-// B. Sal de Acuario / NaCl
-const hasScalelessSaltWarning = /Nunca debe aplicarse a peces sin escamas, peces gato ni Corydoras/i.test(articlesRaw);
+// B. Eliminación de reducciones de dosis genéricas arbitrarias (1/4 o 1/2)
+const hasGenericHalfDose = /Sensibles\s*–\s*Media dosis/i.test(articlesRaw) ||
+                           /Si tienes peces sin escamas, usa MEDIA dosis/i.test(articlesRaw) ||
+                           /dosificar medicación a 1\/4 o 1\/2 de dosis/i.test(articlesRaw);
 
-console.log(`  Guía Enfermedades - Advertencia explícita contra sal en silúridos/peces sin escamas: ${hasScalelessSaltWarning ? '✔ [APROBADO]' : '✖ [FALLÓ]'}`);
+console.log(`  Guía Ich - Erradicación de subdosificaciones empíricas (1/4 o 1/2): ${!hasGenericHalfDose ? '✔ [APROBADO]' : '✖ [FALLÓ]'}`);
+
+// C. Sal de Acuario / NaCl con diferenciación por grupo y osmorregulación
+const hasNuancedSalt = /recurso coadyuvante documentado/i.test(articlesRaw) &&
+                       /Tolerancia diferencial por especie/i.test(articlesRaw) &&
+                       /tolerancia a la salinidad varía notablemente según el origen biológico/i.test(articlesRaw);
+
+const hasCategoricalProhibition = /Nunca debe aplicarse a peces sin escamas, peces gato ni Corydoras/i.test(articlesRaw) ||
+                                 /nunca debe usarse en Corydoras, peces gato ni peces sin escamas/i.test(articlesRaw);
+
+console.log(`  Guía Enfermedades / Ich - Criterio diferenciado por especie en salinidad: ${hasNuancedSalt ? '✔ [APROBADO]' : '✖ [FALLÓ]'}`);
+console.log(`  Guía Enfermedades / Ich - Ausencia de prohibiciones categóricas simplistas: ${!hasCategoricalProhibition ? '✔ [APROBADO]' : '✖ [FALLÓ]'}`);
 
 console.log('\n======================================================================');
