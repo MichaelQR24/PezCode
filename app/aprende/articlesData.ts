@@ -292,15 +292,15 @@ export const articlesDatabase: Article[] = [
         </ul>
       </div>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">🌡️ Tratamiento de Choque: Termoterapia</h3>
-      <p>Acelerar el ciclo de vida es la clave. Si tus peces lo toleran, sube la temperatura a 30°C gradualmente (no más de 1°C por hora). Esto obliga a los parásitos a abandonar al pez mucho más rápido, exponiéndolos al tratamiento o al agotamiento biológico.</p>
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">🌡️ Manejo Térmico y Aceleración del Ciclo (Termoterapia Controlada)</h3>
+      <p>Acelerar el ciclo biológico del parásito permite acortar la ventana en que los peces están expuestos a re-infecciones. Si las especies del acuario lo toleran fisiológicamente, un incremento térmico gradual (no más de 1°C cada 2-3 horas hasta 28-30°C) acelera la salida de los tomontes y la liberación de terontes, acortando el tratamiento. Sin embargo, no debe aplicarse como receta universal.</p>
       <div class="bg-amber-50 border border-amber-100 rounded-xl p-6 text-sm my-6">
-        <h4 class="font-bold text-amber-900 mb-3">⚠️ Importante sobre la temperatura:</h4>
+        <h4 class="font-bold text-amber-900 mb-3">⚠️ Consideraciones Fisiológicas Críticas:</h4>
         <ul class="list-disc pl-4 space-y-2 text-amber-800">
-          <li>A 30°C, el ciclo del parásito se acelera a 3-4 días (vs 7-14 días a 24°C).</li>
-          <li>El agua más caliente tiene MENOS oxígeno disuelto. Aumenta la aireación al máximo.</li>
-          <li>No todos los peces toleran 30°C: Corydoras, Goldfish y algunas especies de agua fría pueden estresarse.</li>
-          <li>Mantén la temperatura elevada durante un mínimo de 10 días DESPUÉS de que desaparezca el último punto blanco.</li>
+          <li><strong>Disminución de oxígeno disuelto:</strong> A 30°C el agua retiene significativamente menos O₂ mientras que el metabolismo y la demanda respiratoria del pez aumentan. Es <strong>obligatorio reforzar la aireación</strong> con difusores de aire y agitación superficial intensa durante todo el proceso.</li>
+          <li><strong>Especies no tolerantes al calor:</strong> Peces adaptados a aguas frescas o templadas (como <i>Tanichthys albonubes</i>, Goldfish y diversas especies de <i>Corydoras</i> de aguas frescas como <i>C. paleatus</i>) sufren estrés metabólico severo e inmunodepresión por encima de 25-26°C. En estos peces no debe forzarse la termoterapia.</li>
+          <li><strong>Compromiso branquial:</strong> Si los peces presentan infestación branquial severa o boqueo en superficie, la elevación térmica puede precipitar asfixia aguda. Prioriza oxigenación máxima y tratamiento farmacológico dirigido.</li>
+          <li><strong>Duración del monitoreo:</strong> Mantén el régimen térmico y la observación durante al menos 3 a 5 días posteriores a la caída del último punto visible para asegurar la erradicación de terontes emergentes.</li>
         </ul>
       </div>
 
@@ -312,7 +312,7 @@ export const articlesDatabase: Article[] = [
         </div>
         <div>
           <h4 class="font-bold text-blue-900">Día 1-3: Primera Dosis</h4>
-          <p class="text-sm text-slate-700 mt-1">Aplica el medicamento según instrucciones del fabricante. Si usas Verde de Malaquita + formol (como Ich-X o eSHa EXIT), sigue la dosis exacta. Si tienes peces sin escamas, usa MEDIA dosis.</p>
+          <p class="text-sm text-slate-700 mt-1">Aplica el medicamento respetando estrictamente el prospecto y la posología aprobada por el fabricante. En formulaciones comerciales basadas en verde de malaquita y formalina (como Ich-X o eSHa EXIT), revisa las precauciones específicas por especie: no apliques reducciones arbitrarias de dosis (como 1/4 o 1/2) sin indicación técnica del fabricante, ya que concentraciones subterapéuticas resultan ineficaces contra los terontes y prolongan la toxicidad. Proporciona aireación continua vigorosa, pues el formol consume oxígeno disuelto en el agua.</p>
         </div>
         <div>
           <h4 class="font-bold text-blue-900">Día 3-5: Punto Crítico</h4>
@@ -328,30 +328,30 @@ export const articlesDatabase: Article[] = [
         </div>
       </div>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">🧂 Tratamiento Alternativo: Sal de Acuario</h3>
-      <p>Para peces sensibles a medicamentos químicos, la sal de acuario (NaCl sin yodo) puede ser efectiva:</p>
+      <h3 class="text-xl font-bold text-slate-800 mt-6 mb-4">🧂 Tratamiento Coadyuvante: Sal de Acuario (NaCl)</h3>
+      <p>El cloruro de sodio (sal de acuario pura, libre de yodo y antiapelmazantes) es un recurso coadyuvante documentado en la medicina de peces ornamentales, pero su aplicación debe considerar la fisiología de cada especie:</p>
       <div class="bg-green-50 border border-green-100 rounded-xl p-6 text-sm my-6">
         <ul class="list-disc pl-4 space-y-2 text-slate-700">
-          <li><strong>Dosis:</strong> 1-3 cucharaditas por cada 4 litros de agua, añadidas gradualmente en 24 horas.</li>
-          <li><strong>Mecanismo:</strong> La sal deshidrata a los parásitos en fase libre (terontes) y los quistes (tomontes).</li>
-          <li><strong>Precaución:</strong> NO uses sal con plantas vivas – la mayoría no toleran salinidad. NO uses sal con Corydoras o tetras sensibles.</li>
-          <li><strong>Duración:</strong> Mantener la salinidad durante 14 días. Luego remover gradualmente con cambios de agua.</li>
+          <li><strong>Concentración y mecanismo:</strong> En concentraciones terapéuticas moderadas (2 a 3 g/L), la sal altera la osmorregulación de los terontes libres y reduce el estrés osmótico en el pez huésped al compensar la pérdida de iones a través del epitelio dañado por los trofontes. Debe disolverse previamente y añadirse de forma escalonada en un periodo de 24 horas.</li>
+          <li><strong>Tolerancia diferencial por especie:</strong> Especies eurihalinas o adaptadas a aguas duras (como vivíparos y ciertos cíclidos) toleran bien estas concentraciones. Por el contrario, peces originarios de aguas negras muy blandas y ácidas (como tetras amazónicos delicados) y especies bentónicas con barbillones sensoriales expuestos requieren extrema precaución y concentraciones más bajas (1 g/L) o tratamientos alternativos.</li>
+          <li><strong>Incompatibilidad vegetal:</strong> La mayoría de plantas naturales acuáticas sufren plasmólisis y clorosis severa ante salinidades superiores a 1-2 g/L. Si se opta por salinidad terapéutica, es preferible realizarla en acuario hospital sin vegetación delicada.</li>
+          <li><strong>Retirada gradual:</strong> Una vez superado el cuadro clínico, elimina la salinidad progresivamente mediante cambios de agua parciales del 20-25% a lo largo de varios días para evitar choques osmóticos inversos.</li>
         </ul>
       </div>
 
-      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">⚠️ Sensibilidad por Especie</h3>
+      <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">⚠️ Consideraciones de Sensibilidad y Tolerancia por Grupo</h3>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
         <div class="bg-green-50 p-5 rounded-xl border border-green-100">
-          <h4 class="font-bold text-green-900 mb-2 text-sm uppercase tracking-widest">✅ Toleran bien el tratamiento</h4>
-          <p class="text-sm text-green-800">Guppys, Mollys, Platys, Cíclidos africanos, Barbos, Danios. Pueden recibir dosis completa.</p>
+          <h4 class="font-bold text-green-900 mb-2 text-sm uppercase tracking-widest">✅ Buena Tolerancia Farmacológica</h4>
+          <p class="text-sm text-green-800">Poecílidos (Guppys, Mollys, Platys), Ciprínidos resistentes (Barbos, Danios) y la mayoría de cíclidos. Suelen tolerar las pautas estándar de formulaciones comerciales de verde de malaquita/formalina y concentraciones terapéuticas de sal.</p>
         </div>
         <div class="bg-amber-50 p-5 rounded-xl border border-amber-100">
-          <h4 class="font-bold text-amber-900 mb-2 text-sm uppercase tracking-widest">⚠️ Sensibles – Media dosis</h4>
-          <p class="text-sm text-amber-800">Tetras (Neón, Cardenal), Bettas, Gouramis, Rasboras. Usar media dosis y observar reacciones.</p>
+          <h4 class="font-bold text-amber-900 mb-2 text-sm uppercase tracking-widest">⚠️ Especies con Sensibilidad Documentada</h4>
+          <p class="text-sm text-amber-800">Tetras pequeños (Neón, Cardenal), Bettas, Gouramis y Rasboras de talla reducida. Sigue la posología indicada por el fabricante para especies sensibles; evita subdosificaciones no respaldadas que prolonguen la infección. Monitorea estrechamente la frecuencia respiratoria y la flotabilidad durante las primeras 12 horas.</p>
         </div>
         <div class="bg-red-50 p-5 rounded-xl border border-red-100">
-          <h4 class="font-bold text-red-900 mb-2 text-sm uppercase tracking-widest">❌ MUY sensibles</h4>
-          <p class="text-sm text-red-800">Corydoras, Botias/Loaches, Peces Gato, Gambas, Caracoles. Evitar cobre y reducir dosis a 1/4. Preferir termoterapia.</p>
+          <h4 class="font-bold text-red-900 mb-2 text-sm uppercase tracking-widest">❌ Invertebrados y Siluriformes / Cobítidos</h4>
+          <p class="text-sm text-red-800"><strong>Invertebrados (Gambas y Caracoles):</strong> No toleran parasiticidas basados en verde de malaquita, cobre ni formalina; deben retirarse antes de tratar o tratar a los peces en tanque hospital. <strong>Silúridos (Corydoras, Loricáridos) y Botias:</strong> Poseen absorción dérmica y branquial diferenciada; verifica siempre en el prospecto del medicamento si la formulación específica es apta para siluriformes antes de aplicarla. No emplees formulaciones con cobre libre y asegura oxigenación suplementaria vigorosa.</p>
         </div>
       </div>
 
@@ -378,8 +378,8 @@ export const articlesDatabase: Article[] = [
           <p class="text-sm text-slate-700 leading-relaxed">Sí, los peces curados NO desarrollan inmunidad significativa. Si introduces un nuevo pez infectado o una planta contaminada, la infección puede regresar. La prevención mediante cuarentena es la única protección real a largo plazo.</p>
         </div>
         <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
-          <h4 class="font-bold text-slate-900 mb-2">¿Puedo tratar el Ich sin medicamentos?</h4>
-          <p class="text-sm text-slate-700 leading-relaxed">Sí, la combinación de termoterapia (30°C) + sal de acuario es efectiva para infecciones leves-moderadas. Sin embargo, para infecciones severas (peces cubiertos de puntos, mucosas visibles, jadeo), es necesario un medicamento específico como Verde de Malaquita o Ich-X.</p>
+          <h4 class="font-bold text-slate-900 mb-2">¿Puedo tratar el Ich sin medicamentos químicos?</h4>
+          <p class="text-sm text-slate-700 leading-relaxed">El manejo térmico gradual combinado con salinidad controlada (NaCl) puede resultar eficaz como alternativa coadyuvante en fases muy iniciales, exclusivamente en especies con adaptación fisiológica comprobada a temperaturas elevadas y aguas duras (como vivíparos y cíclidos seleccionados). No obstante, en peces de aguas frescas, siluriformes o cuando la infección ya ha producido proliferación visible de trofontes en branquias y aletas, este método resulta insuficiente y conlleva riesgo de estrés osmótico y anoxia. En tales situaciones, el estándar veterinario exige recurrir a un tratamiento antiparasitario homologado en tanque hospital con fuerte oxigenación.</p>
         </div>
         <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
           <h4 class="font-bold text-slate-900 mb-2">¿Por qué aparecen más puntos después de empezar el tratamiento?</h4>
@@ -929,7 +929,7 @@ export const articlesDatabase: Article[] = [
       <div class="space-y-4">
         <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
           <h4 class="font-bold text-blue-600">La Sal de Acuario (NaCl)</h4>
-          <p class="text-sm text-slate-600">Es el medicamento más antiguo y seguro. Ayuda a la osmorregulación del pez, elimina algunos parásitos externos y reduce la toxicidad de los nitritos. (Dosis recomendada: 1g a 3g por litro).</p>
+          <p class="text-sm text-slate-600">Es un recurso tradicional documentado en medicina acuícola que apoya la osmorregulación en especies adaptadas a aguas de dureza media o alta (como vivíparos) y puede utilizarse en concentraciones bajas (1 g/L) para mitigar la toxicidad por nitritos al competir por los mecanismos de absorción branquial. <strong>Precaución de bienestar animal:</strong> La tolerancia a la salinidad varía notablemente según el origen biológico y la anatomía dérmica. Siluriformes (como <i>Corydoras</i> y loricáridos) y peces de aguas muy blandas tienen una capacidad osmorreguladora limitada ante concentraciones salinas prolongadas; dosis elevadas o baños agresivos pueden alterar su mucus protector. En estas especies, su empleo debe limitarse a concentraciones mínimas controladas o sustituirse por mejoras en la calidad del agua y tratamientos específicos.</p>
         </div>
         <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
           <h4 class="font-bold text-red-600">Acondicionadores de Estrés</h4>
@@ -956,7 +956,7 @@ export const articlesDatabase: Article[] = [
       <div class="space-y-4 my-6">
         <div class="bg-white p-5 border border-slate-200 rounded-2xl shadow-sm">
           <h4 class="font-bold text-slate-900 mb-2">Puntos Blancos (como sal)</h4>
-          <p class="text-sm text-slate-600"><strong>Diagnóstico:</strong> Ich (Ichthyophthirius multifiliis). <strong>Tratamiento:</strong> Termoterapia (30°C) + Verde de Malaquita durante 14 días. <a href="/aprende/ich" class="text-blue-600 underline">Ver guía completa →</a></p>
+          <p class="text-sm text-slate-600"><strong>Diagnóstico:</strong> Ich (<i>Ichthyophthirius multifiliis</i>). <strong>Tratamiento:</strong> Tratamiento antiparasitario homologado (formulaciones específicas de verde de malaquita/formalina según indicaciones del fabricante), acompañado de oxigenación forzada suplementaria y ajuste térmico gradual adaptado a la tolerancia de las especies presentes. <a href="/aprende/ich" class="text-blue-600 underline">Ver guía completa →</a></p>
         </div>
         <div class="bg-white p-5 border border-slate-200 rounded-2xl shadow-sm">
           <h4 class="font-bold text-slate-900 mb-2">Aletas deshilachadas o con bordes blancos/rojos</h4>
@@ -1477,12 +1477,12 @@ export const articlesDatabase: Article[] = [
       <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">💀 Causas Comunes de Mortalidad en Gambas</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
         <div class="bg-red-50 p-5 rounded-xl border border-red-100">
-          <h4 class="font-bold text-red-900 mb-2">Anillo Blanco de la Muerte</h4>
-          <p class="text-sm text-red-800">Una línea blanca visible en la unión del caparazón. La gamba no puede completar la muda y muere atrapada. <strong>Causa:</strong> gH muy bajo (falta de calcio/magnesio) o cambios bruscos de parámetros.</p>
+          <h4 class="font-bold text-red-900 mb-2">Fallo de Muda («Anillo Blanco»)</h4>
+          <p class="text-sm text-red-800">Línea visible entre el cefalotórax y el abdomen donde el exoesqueleto antiguo se fractura prematuramente o no logra desprenderse. Es multifactorial: deficiencia o desequilibrio de minerales bioasimilables (calcio y magnesio en el GH), exceso de proteína en la dieta que acelera el crecimiento tisular antes de la ecdisis, o cambios bruscos de conductividad (TDS) y temperatura durante los cambios de agua.</p>
         </div>
         <div class="bg-red-50 p-5 rounded-xl border border-red-100">
-          <h4 class="font-bold text-red-900 mb-2">Cobre en el Agua</h4>
-          <p class="text-sm text-red-800">Las gambas son EXTREMADAMENTE sensibles al cobre. Tubería de cobre nueva, medicamentos con cobre, fertilizantes con cobre – todo es letal. Verifica siempre los ingredientes de cualquier producto.</p>
+          <h4 class="font-bold text-red-900 mb-2">Toxicidad por Cobre Iónico</h4>
+          <p class="text-sm text-red-800">Los crustáceos utilizan hemocianina pero carecen de mecanismos para tolerar concentraciones elevadas de cobre libre (Cu²⁺). Tratamientos antiparasitarios contra el punto blanco, alguicidas o caracolicidas con sales de cobre son letales incluso a concentraciones residuales. Nota: los microquelatos de cobre presentes en fertilizantes específicos para acuarios plantados con gambas se encuentran en trazas no ionizadas seguras si se respeta la dosificación.</p>
         </div>
       </div>
 

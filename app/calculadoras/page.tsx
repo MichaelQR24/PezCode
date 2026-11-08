@@ -70,7 +70,7 @@ export default function CalculadorasPage() {
           Calculadoras
         </h1>
         <p className="text-xl text-slate-600 max-w-xl mx-auto font-light leading-relaxed">
-          Herramientas de precisión para un control <span className="font-bold text-blue-600">profesional</span> de tu ecosistema acuático.
+          Herramientas de cálculo para el manejo <span className="font-bold text-blue-600">responsable</span> de tu acuario.
         </p>
       </div>
 

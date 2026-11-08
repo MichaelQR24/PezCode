@@ -72,7 +72,7 @@ export default function CompatibilityTool() {
     if (!phOverlap) {
       details.ph = { status: 'error', text: `Incompatible: ${f1.title} prefiere pH ${f1.params.ph}, mientras que ${f2.title} requiere ${f2.params.ph}.` };
     } else if ((phOverlap.max - phOverlap.min) < 0.5) {
-      details.ph = { status: 'warning', text: 'Riesgo: Los requisitos de acidez son muy distintos. Requiere control profesional.' };
+      details.ph = { status: 'warning', text: 'Riesgo: Los requisitos de acidez son muy distintos. Requiere monitoreo constante y aclimatación precisa.' };
     } else {
       details.ph = { status: 'success', text: `Óptimo: Ambos toleran un pH en torno a ${((phOverlap.min + phOverlap.max) / 2).toFixed(1)}.` };
     }
@@ -131,7 +131,7 @@ export default function CompatibilityTool() {
             Laboratorio de Compatibilidad
           </h1>
           <p className="text-slate-600 text-xl font-light max-w-2xl mx-auto leading-relaxed">
-            Análisis técnico multivariable para garantizar el bienestar de tu ecosistema acuático.
+            Análisis de parámetros de compatibilidad para apoyar el bienestar de tu acuario.
           </p>
         </div>
 

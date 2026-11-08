@@ -32,6 +32,8 @@ import { NeonSchoolSimulator } from './NeonSchoolSimulator';
 import { GuppyRatioCalculator } from './GuppyRatioCalculator';
 import { CorydorasSubstrateGuide } from './CorydorasSubstrateGuide';
 import { RelatedVarietiesNav } from './RelatedVarietiesNav';
+import { getStoryByFishId } from '@/app/atlas/stories';
+import { BehindTheGlass } from '@/components/BehindTheGlass';
 
 interface FishDetailV2Props {
   fish: Fish;
@@ -39,6 +41,7 @@ interface FishDetailV2Props {
 }
 
 export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
+  const behindStory = getStoryByFishId(fish.id);
   // Schema JSON-LD con tipos oficiales de Schema.org: WebPage + Taxon + FAQPage
   const structuredData = {
     '@context': 'https://schema.org',
@@ -91,6 +94,9 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
     },
     ...(v2.varietiesSection
       ? [{ id: 'variedades-catalogo', label: 'Variedades del Catálogo' }]
+      : []),
+    ...(behindStory
+      ? [{ id: 'detras-del-cristal', label: 'Detrás del Cristal' }]
       : []),
     { id: 'preguntas-frecuentes', label: 'Preguntas Frecuentes' },
     { id: 'referencias-cientificas', label: 'Fuentes Consultadas' },
@@ -422,6 +428,9 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
             items={v2.varietiesSection.items}
           />
         )}
+
+        {/* Detrás del Cristal */}
+        {behindStory && <BehindTheGlass story={behindStory} />}
 
         {/* Preguntas Frecuentes Específicas */}
         <section
