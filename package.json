@@ -18,6 +18,7 @@
     "audit:scientific": "node scripts/audit-scientific.js",
     "audit:seo": "node scripts/audit-seo.js",
     "audit:security": "node scripts/audit-security.js",
+    "audit:rls": "node scripts/verify-supabase-rls.js",
     "audit:release": "node scripts/audit-release.js"
   },
   "dependencies": {

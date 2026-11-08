@@ -1477,12 +1477,12 @@ export const articlesDatabase: Article[] = [
       <h3 class="text-xl font-bold text-slate-800 mt-8 mb-4">💀 Causas Comunes de Mortalidad en Gambas</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
         <div class="bg-red-50 p-5 rounded-xl border border-red-100">
-          <h4 class="font-bold text-red-900 mb-2">Anillo Blanco de la Muerte</h4>
-          <p class="text-sm text-red-800">Una línea blanca visible en la unión del caparazón. La gamba no puede completar la muda y muere atrapada. <strong>Causa:</strong> gH muy bajo (falta de calcio/magnesio) o cambios bruscos de parámetros.</p>
+          <h4 class="font-bold text-red-900 mb-2">Fallo de Muda («Anillo Blanco»)</h4>
+          <p class="text-sm text-red-800">Línea visible entre el cefalotórax y el abdomen donde el exoesqueleto antiguo se fractura prematuramente o no logra desprenderse. Es multifactorial: deficiencia o desequilibrio de minerales bioasimilables (calcio y magnesio en el GH), exceso de proteína en la dieta que acelera el crecimiento tisular antes de la ecdisis, o cambios bruscos de conductividad (TDS) y temperatura durante los cambios de agua.</p>
         </div>
         <div class="bg-red-50 p-5 rounded-xl border border-red-100">
-          <h4 class="font-bold text-red-900 mb-2">Cobre en el Agua</h4>
-          <p class="text-sm text-red-800">Las gambas son EXTREMADAMENTE sensibles al cobre. Tubería de cobre nueva, medicamentos con cobre, fertilizantes con cobre – todo es letal. Verifica siempre los ingredientes de cualquier producto.</p>
+          <h4 class="font-bold text-red-900 mb-2">Toxicidad por Cobre Iónico</h4>
+          <p class="text-sm text-red-800">Los crustáceos utilizan hemocianina pero carecen de mecanismos para tolerar concentraciones elevadas de cobre libre (Cu²⁺). Tratamientos antiparasitarios contra el punto blanco, alguicidas o caracolicidas con sales de cobre son letales incluso a concentraciones residuales. Nota: los microquelatos de cobre presentes en fertilizantes específicos para acuarios plantados con gambas se encuentran en trazas no ionizadas seguras si se respeta la dosificación.</p>
         </div>
       </div>
 
