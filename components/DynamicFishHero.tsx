@@ -5,6 +5,7 @@ import { getFishOfTheDay } from '@/app/atlas/fishUtils';
 import { useEffect, useState } from 'react';
 import { Fish } from '@/app/atlas/fishData';
 import Image from 'next/image';
+import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
 
 interface DynamicFishHeroProps {
     fish?: Fish | null;
@@ -23,44 +24,27 @@ export default function DynamicFishHero({ fish: propFish }: DynamicFishHeroProps
 
     if (!fish) return <div className="w-full h-full animate-pulse bg-slate-200 rounded-[3rem]"></div>;
 
-    // Usamos el ID de imagen de la base de datos
-    const fullImageId = fish.image || "v1766627618/pezguppy_kbotgb.png";
-    const baseUrl = "https://res.cloudinary.com/duzblxx5e/image/upload";
-
-    // Extraer ID si es una URL completa de cloudinary
-    let imageId = fullImageId;
-    if (fullImageId.includes('upload/')) {
-        imageId = fullImageId.split('upload/')[1];
-    }
-
-    const desktopUrl = `${baseUrl}/f_auto,q_auto,w_800/${imageId}`;
-    const mobileUrl = `${baseUrl}/f_auto,q_auto,w_450/${imageId}`;
-    const blurredBgUrl = `${baseUrl}/e_blur:1000,q_1,f_auto,w_50/${imageId}`;
+    const fallbackUrl = "https://res.cloudinary.com/duzblxx5e/image/upload/v1766627618/pezguppy_kbotgb.png";
+    const heroImageUrl = getOptimizedCloudinaryUrl(fish.image || fallbackUrl, 'hero');
 
     return (
         <div className="relative w-full h-[300px] sm:h-[400px] md:h-full flex items-center justify-center p-4">
-            {/* Imagen de fondo desenfocada */}
-            <div className="absolute inset-0 overflow-hidden">
-                <Image
-                    src={blurredBgUrl}
-                    alt=""
-                    fill
-                    className="object-cover scale-150 opacity-20 brightness-110 blur-xl"
-                    aria-hidden="true"
-                    unoptimized={true}
-                />
-            </div>
+            {/* Halo ambiental generado por CSS puro (cero transferencias de red a Cloudinary) */}
+            <div
+                className="absolute inset-0 bg-gradient-to-tr from-cyan-400/25 via-blue-500/15 to-indigo-500/20 blur-3xl rounded-full scale-110 pointer-events-none"
+                aria-hidden="true"
+            />
 
             {/* Imagen principal flotante */}
             <div className="relative z-10 w-full h-full p-4 flex items-center justify-center">
                 <div className="relative w-full max-w-[450px] aspect-square flex items-center justify-center animate-float">
                     <Image
-                        src={desktopUrl}
-                        alt={fish.title}
+                        src={heroImageUrl}
+                        alt={`Especie destacada: ${fish.title} (${fish.scientific})`}
                         fill
+                        sizes="(max-width: 640px) 90vw, 450px"
                         className="object-contain drop-shadow-[0_20px_80px_rgba(34,211,238,0.4)] transition-transform duration-700"
                         priority
-                        unoptimized={true}
                     />
                 </div>
             </div>

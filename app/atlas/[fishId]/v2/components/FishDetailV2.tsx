@@ -131,7 +131,7 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
                 {fish.image ? (
                   <>
                     <Image
-                      src={getOptimizedCloudinaryUrl(fish.image, { width: 1000 })}
+                      src={getOptimizedCloudinaryUrl(fish.image, 'hero')}
                       alt={`Fotografía representativa de ${fish.title} (${fish.scientific})`}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"

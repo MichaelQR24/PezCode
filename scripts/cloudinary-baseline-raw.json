@@ -1,0 +1,2202 @@
+[
+  {
+    "route": "Home",
+    "path": "/",
+    "viewport": "desktop",
+    "scrolled": false,
+    "imageCount": 2,
+    "totalBytes": 25305,
+    "totalKB": "24.7",
+    "totalMB": "0.02",
+    "avgBytesPerImage": 12653,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_800/v1768414570/pez_Kuhli_Negra_Chocolate_Pangio_oblonga_tm5d3m.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 25198
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/e_blur:1000,q_1,f_auto,w_50/v1768414570/pez_Kuhli_Negra_Chocolate_Pangio_oblonga_tm5d3m.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 107
+      }
+    ]
+  },
+  {
+    "route": "Home",
+    "path": "/",
+    "viewport": "mobile",
+    "scrolled": false,
+    "imageCount": 2,
+    "totalBytes": 25305,
+    "totalKB": "24.7",
+    "totalMB": "0.02",
+    "avgBytesPerImage": 12653,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_800/v1768414570/pez_Kuhli_Negra_Chocolate_Pangio_oblonga_tm5d3m.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 25198
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/e_blur:1000,q_1,f_auto,w_50/v1768414570/pez_Kuhli_Negra_Chocolate_Pangio_oblonga_tm5d3m.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 107
+      }
+    ]
+  },
+  {
+    "route": "Atlas Catalog",
+    "path": "/atlas",
+    "viewport": "desktop",
+    "scrolled": false,
+    "imageCount": 18,
+    "totalBytes": 336474,
+    "totalKB": "328.6",
+    "totalMB": "0.32",
+    "avgBytesPerImage": 18693,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706682/pezBarbo_Tigre_nqjq32.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 23076
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414528/pez_Betta_Dumbo_-_Elephant_Ear_gxdmjh.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 15852
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414528/pez_Barbo_Tigre_GloFish_jewsx6.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 15332
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768418961/pez_Barbo_Tigre_Verde_zgqkow.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16566
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414529/pez_Betta_Crowntail_Cola_de_Corona_jgqmor.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18668
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699106/pezancistrus_h9u5pu.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 27215
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414528/pez_Barbo_Tigre_Albino-Gold_ymhxe3.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 13164
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414530/pez_Betta_Halfmoon_Media_Luna_q5gvir.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18755
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414527/pez_Betta_Plakat_PK_fphlau.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18660
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706766/pezbetta_blvsvx.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 24999
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414545/pez_Corydoras_Panda_ticwvz.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 17196
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414546/pez_Chupa_Algas_Chino_CAE_fgiuyp.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 26591
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414546/pez_Black_Molly_jahorn.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 8830
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414546/pez_C%C3%ADclido_Blanco_White_Lab_mizxom.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 14737
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766705993/pez_C%C3%ADclido_Lim%C3%B3n_pp0xjb.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 19371
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766631875/pez_coridora_q9muy7.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 22410
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414545/pez_Corydoras_Pimienta_vwe5tf.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16871
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414545/pez_Corydoras_Sterbai_haq10b.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18181
+      }
+    ]
+  },
+  {
+    "route": "Atlas Catalog",
+    "path": "/atlas",
+    "viewport": "desktop",
+    "scrolled": true,
+    "imageCount": 66,
+    "totalBytes": 1214837,
+    "totalKB": "1186.4",
+    "totalMB": "1.16",
+    "avgBytesPerImage": 18407,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768418961/pez_Barbo_Tigre_Verde_zgqkow.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16566
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414528/pez_Barbo_Tigre_GloFish_jewsx6.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 15332
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706682/pezBarbo_Tigre_nqjq32.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 23076
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699106/pezancistrus_h9u5pu.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 27215
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414528/pez_Barbo_Tigre_Albino-Gold_ymhxe3.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 13164
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414529/pez_Betta_Crowntail_Cola_de_Corona_jgqmor.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18668
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414528/pez_Betta_Dumbo_-_Elephant_Ear_gxdmjh.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 15852
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414530/pez_Betta_Halfmoon_Media_Luna_q5gvir.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18755
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414527/pez_Betta_Plakat_PK_fphlau.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18660
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706766/pezbetta_blvsvx.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 24999
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414546/pez_Black_Molly_jahorn.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 8830
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414546/pez_Chupa_Algas_Chino_CAE_fgiuyp.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 26591
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414546/pez_C%C3%ADclido_Blanco_White_Lab_mizxom.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 14737
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766705993/pez_C%C3%ADclido_Lim%C3%B3n_pp0xjb.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 19371
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766631875/pez_coridora_q9muy7.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 22410
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414545/pez_Corydoras_Pimienta_vwe5tf.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16871
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414545/pez_Corydoras_Panda_ticwvz.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 17196
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414545/pez_Corydoras_Sterbai_haq10b.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18181
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414558/pez_Escalar_Azul_Philippine_Blue_puyc4q.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 17500
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414558/pez_Gamba_Blue_Velvet_cfb64i.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 20293
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414559/pez_Falso_Zorro_Volador_Epalzeorhynchos_kalopterus_qkozqx.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 17831
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699063/pezgoldfish_lem4yf.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18527
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766705987/gamba_red_cherry_d124pp.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 20471
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414562/pez_Gamba_Red_Fire_-_Painted_Fire_Red_Neocaridina_davidi_var._Fire_Red_qylxoa.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16341
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414570/pez_Goldfish_Telescopio_Black_Moor_Carassius_auratus_var._Telescopio_fxr7ji.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 13024
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414558/pez_Goldfish_Fantail_Carassius_auratus_var._Fantail_mprj8v.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 14556
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414558/pez_Goldfish_Ranchu_hgdxnq.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 9568
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766627618/pezguppy_kbotgb.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 25060
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414572/pez_Guppy_Endler_Poecilia_wingei_Poecilia_wingei_H%C3%ADbridos_zhopas.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 17230
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706913/pez_Gourami_Perla_f6qkb7.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 25424
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414570/pez_Kuhli_Negra_Chocolate_Pangio_oblonga_tm5d3m.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16654
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414570/pez_Guppy_Mosaico_Poecilia_reticulata_var._Mosaic_ujb6ta.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 17603
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766705998/pezkilli_payaso_rcu78o.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 21613
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699151/pezLocha_Kuhli_s8kytx.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 20528
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766631475/pezmolly_vj4u02.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 25009
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766707211/pez_otocinclus_nageke.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 24558
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414570/pez_Otocinclus_Zebra_Otocinclus_cocama_z3l4nc.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18944
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706379/pez_%C3%81ngel_-_Escalar_yvoawr.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 23927
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766631549/pezcebra_nqosmf.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 13327
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414599/pez_Pez_Cebra_GloFish_Danio_rerio_var._GloFish_yyytpe.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 12197
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414593/pez_Pez_Escalar_M%C3%A1rmol_Pterophyllum_scalare_var._Marble_cwgiiu.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 20288
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766631867/pez_cola_de_espada_hlbzkv.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 15743
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414594/pez_Pez_Disco_Turquesa_oubffa.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 22117
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699116/pezdisco_nlgttf.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 25219
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414596/pez_Pez_Disco_Pigeon_Blood_dko79r.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 22211
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414595/pez_Pez_Espada_Kohaku_Koi_Xiphophorus_hellerii_var._Kohaku_qz6nur.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 13739
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766705992/pez_hacha_lene9i.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 24759
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414593/pez_Pez_%C3%93scar_Albino_Lutino_nphli7.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 12869
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699111/pezoscar_gic9ye.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 22916
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414571/pez_oscar_tigre_xc9sgw.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 21477
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414608/pez_Platy_Sunset_Marigold_b1clbk.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 12931
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414607/pez_Ramirezi_Electric_Blue_jnsgdv.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16220
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766631467/pezplaty_sohkt7.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18769
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699114/pezciclidoramierez_zurpto.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18991
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414622/pez_Ramirezi_Negro_qenj0m.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16537
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414607/pez_Ramirezi_Bal%C3%B3n_Mikrogeophagus_ramirezi_var._Balloon_hhsjfa.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16101
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414607/pez_Ramirezi_Golden_wlnssi.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16827
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414608/pez_Platy_Mickey_Mouse_ggafkq.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 14433
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706439/pezRasbora_Arlequ%C3%ADn_oor85i.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 22714
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414621/pez_Tetra_Borrachito_Verdadero_Hemigrammus_bleheri_u5sqem.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 14933
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706000/peztetraneon_jzxfv0.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 19592
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414619/pez_Rasbora_Arlequ%C3%ADn_Negra_P%C3%BArpura_uq67xb.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 14693
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414618/pez_Tetra_Ne%C3%B3n_Verde_u2o7uv.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 13307
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414618/pez_Tetra_Ne%C3%B3n_Diamante_gwxxhb.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 15718
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706000/peztetraborrachito_dvhvi0.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 15270
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766707508/pez_Zorro_Volador_Siam%C3%A9s_bsrsla.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 19804
+      }
+    ]
+  },
+  {
+    "route": "Atlas Catalog",
+    "path": "/atlas",
+    "viewport": "mobile",
+    "scrolled": false,
+    "imageCount": 5,
+    "totalBytes": 95353,
+    "totalKB": "93.1",
+    "totalMB": "0.09",
+    "avgBytesPerImage": 19071,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414528/pez_Barbo_Tigre_GloFish_jewsx6.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 15332
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706682/pezBarbo_Tigre_nqjq32.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 23076
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768418961/pez_Barbo_Tigre_Verde_zgqkow.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16566
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699106/pezancistrus_h9u5pu.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 27215
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414528/pez_Barbo_Tigre_Albino-Gold_ymhxe3.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 13164
+      }
+    ]
+  },
+  {
+    "route": "Atlas Catalog",
+    "path": "/atlas",
+    "viewport": "mobile",
+    "scrolled": true,
+    "imageCount": 66,
+    "totalBytes": 1214837,
+    "totalKB": "1186.4",
+    "totalMB": "1.16",
+    "avgBytesPerImage": 18407,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699106/pezancistrus_h9u5pu.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 27215
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706682/pezBarbo_Tigre_nqjq32.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 23076
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768418961/pez_Barbo_Tigre_Verde_zgqkow.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16566
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414528/pez_Barbo_Tigre_Albino-Gold_ymhxe3.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 13164
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414528/pez_Barbo_Tigre_GloFish_jewsx6.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 15332
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414529/pez_Betta_Crowntail_Cola_de_Corona_jgqmor.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18668
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414528/pez_Betta_Dumbo_-_Elephant_Ear_gxdmjh.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 15852
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414530/pez_Betta_Halfmoon_Media_Luna_q5gvir.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18755
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414527/pez_Betta_Plakat_PK_fphlau.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18660
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706766/pezbetta_blvsvx.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 24999
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414546/pez_Black_Molly_jahorn.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 8830
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414546/pez_Chupa_Algas_Chino_CAE_fgiuyp.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 26591
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414546/pez_C%C3%ADclido_Blanco_White_Lab_mizxom.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 14737
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766705993/pez_C%C3%ADclido_Lim%C3%B3n_pp0xjb.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 19371
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766631875/pez_coridora_q9muy7.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 22410
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414545/pez_Corydoras_Panda_ticwvz.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 17196
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414545/pez_Corydoras_Pimienta_vwe5tf.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16871
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414545/pez_Corydoras_Sterbai_haq10b.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18181
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414558/pez_Escalar_Azul_Philippine_Blue_puyc4q.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 17500
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414559/pez_Falso_Zorro_Volador_Epalzeorhynchos_kalopterus_qkozqx.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 17831
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414558/pez_Gamba_Blue_Velvet_cfb64i.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 20293
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766705987/gamba_red_cherry_d124pp.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 20471
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414562/pez_Gamba_Red_Fire_-_Painted_Fire_Red_Neocaridina_davidi_var._Fire_Red_qylxoa.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16341
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699063/pezgoldfish_lem4yf.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18527
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414558/pez_Goldfish_Fantail_Carassius_auratus_var._Fantail_mprj8v.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 14556
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414558/pez_Goldfish_Ranchu_hgdxnq.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 9568
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414570/pez_Goldfish_Telescopio_Black_Moor_Carassius_auratus_var._Telescopio_fxr7ji.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 13024
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706913/pez_Gourami_Perla_f6qkb7.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 25424
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766627618/pezguppy_kbotgb.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 25060
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414572/pez_Guppy_Endler_Poecilia_wingei_Poecilia_wingei_H%C3%ADbridos_zhopas.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 17230
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414570/pez_Guppy_Mosaico_Poecilia_reticulata_var._Mosaic_ujb6ta.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 17603
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766705998/pezkilli_payaso_rcu78o.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 21613
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414570/pez_Kuhli_Negra_Chocolate_Pangio_oblonga_tm5d3m.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16654
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699151/pezLocha_Kuhli_s8kytx.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 20528
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766631475/pezmolly_vj4u02.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 25009
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766707211/pez_otocinclus_nageke.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 24558
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414570/pez_Otocinclus_Zebra_Otocinclus_cocama_z3l4nc.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18944
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706379/pez_%C3%81ngel_-_Escalar_yvoawr.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 23927
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766631549/pezcebra_nqosmf.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 13327
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414599/pez_Pez_Cebra_GloFish_Danio_rerio_var._GloFish_yyytpe.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 12197
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766631867/pez_cola_de_espada_hlbzkv.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 15743
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699116/pezdisco_nlgttf.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 25219
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414596/pez_Pez_Disco_Pigeon_Blood_dko79r.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 22211
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414594/pez_Pez_Disco_Turquesa_oubffa.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 22117
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414593/pez_Pez_Escalar_M%C3%A1rmol_Pterophyllum_scalare_var._Marble_cwgiiu.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 20288
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414595/pez_Pez_Espada_Kohaku_Koi_Xiphophorus_hellerii_var._Kohaku_qz6nur.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 13739
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766705992/pez_hacha_lene9i.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 24759
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699111/pezoscar_gic9ye.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 22916
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414593/pez_Pez_%C3%93scar_Albino_Lutino_nphli7.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 12869
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414571/pez_oscar_tigre_xc9sgw.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 21477
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766631467/pezplaty_sohkt7.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18769
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414608/pez_Platy_Mickey_Mouse_ggafkq.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 14433
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414608/pez_Platy_Sunset_Marigold_b1clbk.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 12931
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766699114/pezciclidoramierez_zurpto.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 18991
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414607/pez_Ramirezi_Bal%C3%B3n_Mikrogeophagus_ramirezi_var._Balloon_hhsjfa.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16101
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414607/pez_Ramirezi_Electric_Blue_jnsgdv.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16220
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414607/pez_Ramirezi_Golden_wlnssi.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16827
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414622/pez_Ramirezi_Negro_qenj0m.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 16537
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706439/pezRasbora_Arlequ%C3%ADn_oor85i.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 22714
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414619/pez_Rasbora_Arlequ%C3%ADn_Negra_P%C3%BArpura_uq67xb.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 14693
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706000/peztetraborrachito_dvhvi0.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 15270
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414621/pez_Tetra_Borrachito_Verdadero_Hemigrammus_bleheri_u5sqem.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 14933
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766706000/peztetraneon_jzxfv0.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 19592
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414618/pez_Tetra_Ne%C3%B3n_Diamante_gwxxhb.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 15718
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1768414618/pez_Tetra_Ne%C3%B3n_Verde_u2o7uv.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 13307
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_600,c_limit/v1766707508/pez_Zorro_Volador_Siam%C3%A9s_bsrsla.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 19804
+      }
+    ]
+  },
+  {
+    "route": "Buscador",
+    "path": "/buscador",
+    "viewport": "desktop",
+    "scrolled": false,
+    "imageCount": 16,
+    "totalBytes": 49196182,
+    "totalKB": "48043.1",
+    "totalMB": "46.92",
+    "avgBytesPerImage": 3074761,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414529/pez_Betta_Crowntail_Cola_de_Corona_jgqmor.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 458394
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Barbo_Tigre_GloFish_jewsx6.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2699164
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699106/pezancistrus_h9u5pu.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 8829349
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Barbo_Tigre_Albino-Gold_ymhxe3.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2727684
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768418961/pez_Barbo_Tigre_Verde_zgqkow.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 623256
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Betta_Dumbo_-_Elephant_Ear_gxdmjh.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 418232
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414527/pez_Betta_Plakat_PK_fphlau.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 558963
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414530/pez_Betta_Halfmoon_Media_Luna_q5gvir.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 508891
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414546/pez_Black_Molly_jahorn.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 336103
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414546/pez_C%C3%ADclido_Blanco_White_Lab_mizxom.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 437504
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706682/pezBarbo_Tigre_nqjq32.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7535658
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706766/pezbetta_blvsvx.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7984662
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414546/pez_Chupa_Algas_Chino_CAE_fgiuyp.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 3138277
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766705993/pez_C%C3%ADclido_Lim%C3%B3n_pp0xjb.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 5635363
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766631875/pez_coridora_q9muy7.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6734789
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414545/pez_Corydoras_Panda_ticwvz.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 569893
+      }
+    ]
+  },
+  {
+    "route": "Buscador",
+    "path": "/buscador",
+    "viewport": "desktop",
+    "scrolled": true,
+    "imageCount": 66,
+    "totalBytes": 227466975,
+    "totalKB": "222135.7",
+    "totalMB": "216.93",
+    "avgBytesPerImage": 3446469,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414529/pez_Betta_Crowntail_Cola_de_Corona_jgqmor.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 458394
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Barbo_Tigre_GloFish_jewsx6.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2699164
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699106/pezancistrus_h9u5pu.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 8829349
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768418961/pez_Barbo_Tigre_Verde_zgqkow.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 623256
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Betta_Dumbo_-_Elephant_Ear_gxdmjh.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 418232
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414530/pez_Betta_Halfmoon_Media_Luna_q5gvir.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 508891
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Barbo_Tigre_Albino-Gold_ymhxe3.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2727684
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706682/pezBarbo_Tigre_nqjq32.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7535658
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414527/pez_Betta_Plakat_PK_fphlau.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 558963
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414546/pez_Black_Molly_jahorn.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 336103
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414546/pez_C%C3%ADclido_Blanco_White_Lab_mizxom.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 437504
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414546/pez_Chupa_Algas_Chino_CAE_fgiuyp.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 3138277
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706766/pezbetta_blvsvx.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7984662
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414545/pez_Corydoras_Panda_ticwvz.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 569893
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766705993/pez_C%C3%ADclido_Lim%C3%B3n_pp0xjb.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 5635363
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414545/pez_Corydoras_Pimienta_vwe5tf.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 559275
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414545/pez_Corydoras_Sterbai_haq10b.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 565877
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766631875/pez_coridora_q9muy7.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6734789
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414558/pez_Escalar_Azul_Philippine_Blue_puyc4q.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 621809
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414559/pez_Falso_Zorro_Volador_Epalzeorhynchos_kalopterus_qkozqx.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 572770
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414558/pez_Gamba_Blue_Velvet_cfb64i.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 636205
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766705987/gamba_red_cherry_d124pp.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 1442512
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414562/pez_Gamba_Red_Fire_-_Painted_Fire_Red_Neocaridina_davidi_var._Fire_Red_qylxoa.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 514252
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414558/pez_Goldfish_Fantail_Carassius_auratus_var._Fantail_mprj8v.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 564853
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699063/pezgoldfish_lem4yf.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6591039
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414558/pez_Goldfish_Ranchu_hgdxnq.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 79247
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414570/pez_Goldfish_Telescopio_Black_Moor_Carassius_auratus_var._Telescopio_fxr7ji.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 348346
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706913/pez_Gourami_Perla_f6qkb7.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7837160
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766627618/pezguppy_kbotgb.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6847597
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414572/pez_Guppy_Endler_Poecilia_wingei_Poecilia_wingei_H%C3%ADbridos_zhopas.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2908782
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414570/pez_Guppy_Mosaico_Poecilia_reticulata_var._Mosaic_ujb6ta.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 651859
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414570/pez_Kuhli_Negra_Chocolate_Pangio_oblonga_tm5d3m.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 540741
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766705998/pezkilli_payaso_rcu78o.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6339861
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699151/pezLocha_Kuhli_s8kytx.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 8597477
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766631475/pezmolly_vj4u02.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6186620
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414570/pez_Otocinclus_Zebra_Otocinclus_cocama_z3l4nc.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 541207
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766707211/pez_otocinclus_nageke.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7483601
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706379/pez_%C3%81ngel_-_Escalar_yvoawr.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7491499
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766631549/pezcebra_nqosmf.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6889382
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414596/pez_Pez_Disco_Pigeon_Blood_dko79r.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 748574
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414593/pez_Pez_Escalar_M%C3%A1rmol_Pterophyllum_scalare_var._Marble_cwgiiu.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 587361
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414594/pez_Pez_Disco_Turquesa_oubffa.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 821381
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414595/pez_Pez_Espada_Kohaku_Koi_Xiphophorus_hellerii_var._Kohaku_qz6nur.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 470468
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699116/pezdisco_nlgttf.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 8592666
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414599/pez_Pez_Cebra_GloFish_Danio_rerio_var._GloFish_yyytpe.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2515038
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699111/pezoscar_gic9ye.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 8501681
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766705992/pez_hacha_lene9i.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6660845
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414593/pez_Pez_%C3%93scar_Albino_Lutino_nphli7.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 468329
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414571/pez_oscar_tigre_xc9sgw.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 710278
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414608/pez_Platy_Mickey_Mouse_ggafkq.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 526161
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414607/pez_Ramirezi_Bal%C3%B3n_Mikrogeophagus_ramirezi_var._Balloon_hhsjfa.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 582046
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414607/pez_Ramirezi_Golden_wlnssi.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 586327
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414607/pez_Ramirezi_Electric_Blue_jnsgdv.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 555919
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766631467/pezplaty_sohkt7.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6656845
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414622/pez_Ramirezi_Negro_qenj0m.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2831699
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699114/pezciclidoramierez_zurpto.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7434397
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766631867/pez_cola_de_espada_hlbzkv.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 5973926
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414619/pez_Rasbora_Arlequ%C3%ADn_Negra_P%C3%BArpura_uq67xb.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2791382
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706439/pezRasbora_Arlequ%C3%ADn_oor85i.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7772484
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414621/pez_Tetra_Borrachito_Verdadero_Hemigrammus_bleheri_u5sqem.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2928135
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414618/pez_Tetra_Ne%C3%B3n_Diamante_gwxxhb.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2959934
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414608/pez_Platy_Sunset_Marigold_b1clbk.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2739147
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706000/peztetraborrachito_dvhvi0.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 9486455
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706000/peztetraneon_jzxfv0.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 9431640
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414618/pez_Tetra_Ne%C3%B3n_Verde_u2o7uv.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2805260
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766707508/pez_Zorro_Volador_Siam%C3%A9s_bsrsla.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7320444
+      }
+    ]
+  },
+  {
+    "route": "Buscador",
+    "path": "/buscador",
+    "viewport": "mobile",
+    "scrolled": false,
+    "imageCount": 11,
+    "totalBytes": 32680356,
+    "totalKB": "31914.4",
+    "totalMB": "31.17",
+    "avgBytesPerImage": 2970941,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Barbo_Tigre_Albino-Gold_ymhxe3.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2727684
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Barbo_Tigre_GloFish_jewsx6.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2699164
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414529/pez_Betta_Crowntail_Cola_de_Corona_jgqmor.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 458394
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768418961/pez_Barbo_Tigre_Verde_zgqkow.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 623256
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Betta_Dumbo_-_Elephant_Ear_gxdmjh.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 418232
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699106/pezancistrus_h9u5pu.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 8829349
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414527/pez_Betta_Plakat_PK_fphlau.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 558963
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706682/pezBarbo_Tigre_nqjq32.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7535658
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414530/pez_Betta_Halfmoon_Media_Luna_q5gvir.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 508891
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414546/pez_Black_Molly_jahorn.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 336103
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706766/pezbetta_blvsvx.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7984662
+      }
+    ]
+  },
+  {
+    "route": "Buscador",
+    "path": "/buscador",
+    "viewport": "mobile",
+    "scrolled": true,
+    "imageCount": 66,
+    "totalBytes": 227466975,
+    "totalKB": "222135.7",
+    "totalMB": "216.93",
+    "avgBytesPerImage": 3446469,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414529/pez_Betta_Crowntail_Cola_de_Corona_jgqmor.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 458394
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Barbo_Tigre_GloFish_jewsx6.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2699164
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706682/pezBarbo_Tigre_nqjq32.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7535658
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768418961/pez_Barbo_Tigre_Verde_zgqkow.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 623256
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Betta_Dumbo_-_Elephant_Ear_gxdmjh.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 418232
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Barbo_Tigre_Albino-Gold_ymhxe3.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2727684
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414527/pez_Betta_Plakat_PK_fphlau.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 558963
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699106/pezancistrus_h9u5pu.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 8829349
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414530/pez_Betta_Halfmoon_Media_Luna_q5gvir.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 508891
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414546/pez_Black_Molly_jahorn.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 336103
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706766/pezbetta_blvsvx.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7984662
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414546/pez_Chupa_Algas_Chino_CAE_fgiuyp.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 3138277
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414546/pez_C%C3%ADclido_Blanco_White_Lab_mizxom.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 437504
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766705993/pez_C%C3%ADclido_Lim%C3%B3n_pp0xjb.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 5635363
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414545/pez_Corydoras_Panda_ticwvz.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 569893
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766631875/pez_coridora_q9muy7.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6734789
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414545/pez_Corydoras_Pimienta_vwe5tf.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 559275
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414545/pez_Corydoras_Sterbai_haq10b.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 565877
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414558/pez_Escalar_Azul_Philippine_Blue_puyc4q.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 621809
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414558/pez_Gamba_Blue_Velvet_cfb64i.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 636205
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414559/pez_Falso_Zorro_Volador_Epalzeorhynchos_kalopterus_qkozqx.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 572770
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766705987/gamba_red_cherry_d124pp.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 1442512
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414562/pez_Gamba_Red_Fire_-_Painted_Fire_Red_Neocaridina_davidi_var._Fire_Red_qylxoa.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 514252
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699063/pezgoldfish_lem4yf.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6591039
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414558/pez_Goldfish_Fantail_Carassius_auratus_var._Fantail_mprj8v.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 564853
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414558/pez_Goldfish_Ranchu_hgdxnq.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 79247
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414570/pez_Goldfish_Telescopio_Black_Moor_Carassius_auratus_var._Telescopio_fxr7ji.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 348346
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706913/pez_Gourami_Perla_f6qkb7.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7837160
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766627618/pezguppy_kbotgb.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6847597
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414572/pez_Guppy_Endler_Poecilia_wingei_Poecilia_wingei_H%C3%ADbridos_zhopas.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2908782
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414570/pez_Guppy_Mosaico_Poecilia_reticulata_var._Mosaic_ujb6ta.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 651859
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766705998/pezkilli_payaso_rcu78o.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6339861
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414570/pez_Kuhli_Negra_Chocolate_Pangio_oblonga_tm5d3m.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 540741
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699151/pezLocha_Kuhli_s8kytx.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 8597477
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766631475/pezmolly_vj4u02.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6186620
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414570/pez_Otocinclus_Zebra_Otocinclus_cocama_z3l4nc.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 541207
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766707211/pez_otocinclus_nageke.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7483601
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706379/pez_%C3%81ngel_-_Escalar_yvoawr.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7491499
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414599/pez_Pez_Cebra_GloFish_Danio_rerio_var._GloFish_yyytpe.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2515038
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766631549/pezcebra_nqosmf.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6889382
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699116/pezdisco_nlgttf.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 8592666
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766631867/pez_cola_de_espada_hlbzkv.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 5973926
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414596/pez_Pez_Disco_Pigeon_Blood_dko79r.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 748574
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414594/pez_Pez_Disco_Turquesa_oubffa.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 821381
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414593/pez_Pez_Escalar_M%C3%A1rmol_Pterophyllum_scalare_var._Marble_cwgiiu.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 587361
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414595/pez_Pez_Espada_Kohaku_Koi_Xiphophorus_hellerii_var._Kohaku_qz6nur.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 470468
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414571/pez_oscar_tigre_xc9sgw.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 710278
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414608/pez_Platy_Mickey_Mouse_ggafkq.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 526161
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766631467/pezplaty_sohkt7.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6656845
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414608/pez_Platy_Sunset_Marigold_b1clbk.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2739147
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414607/pez_Ramirezi_Bal%C3%B3n_Mikrogeophagus_ramirezi_var._Balloon_hhsjfa.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 582046
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414593/pez_Pez_%C3%93scar_Albino_Lutino_nphli7.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 468329
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766705992/pez_hacha_lene9i.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 6660845
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699114/pezciclidoramierez_zurpto.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7434397
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414607/pez_Ramirezi_Golden_wlnssi.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 586327
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414607/pez_Ramirezi_Electric_Blue_jnsgdv.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 555919
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414622/pez_Ramirezi_Negro_qenj0m.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2831699
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706439/pezRasbora_Arlequ%C3%ADn_oor85i.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7772484
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414619/pez_Rasbora_Arlequ%C3%ADn_Negra_P%C3%BArpura_uq67xb.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2791382
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699111/pezoscar_gic9ye.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 8501681
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414621/pez_Tetra_Borrachito_Verdadero_Hemigrammus_bleheri_u5sqem.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2928135
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706000/peztetraborrachito_dvhvi0.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 9486455
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414618/pez_Tetra_Ne%C3%B3n_Diamante_gwxxhb.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2959934
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706000/peztetraneon_jzxfv0.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 9431640
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414618/pez_Tetra_Ne%C3%B3n_Verde_u2o7uv.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 2805260
+      },
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766707508/pez_Zorro_Volador_Siam%C3%A9s_bsrsla.png",
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 7320444
+      }
+    ]
+  },
+  {
+    "route": "Ficha Estandar (Corydoras Panda)",
+    "path": "/atlas/corydoras-panda",
+    "viewport": "desktop",
+    "scrolled": false,
+    "imageCount": 1,
+    "totalBytes": 36358,
+    "totalKB": "35.5",
+    "totalMB": "0.03",
+    "avgBytesPerImage": 36358,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_1000,c_limit/v1768414545/pez_Corydoras_Panda_ticwvz.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 36358
+      }
+    ]
+  },
+  {
+    "route": "Ficha Estandar (Corydoras Panda)",
+    "path": "/atlas/corydoras-panda",
+    "viewport": "mobile",
+    "scrolled": false,
+    "imageCount": 1,
+    "totalBytes": 36358,
+    "totalKB": "35.5",
+    "totalMB": "0.03",
+    "avgBytesPerImage": 36358,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_1000,c_limit/v1768414545/pez_Corydoras_Panda_ticwvz.jpg",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 36358
+      }
+    ]
+  },
+  {
+    "route": "Ficha Editorial V2 (Betta)",
+    "path": "/atlas/betta",
+    "viewport": "desktop",
+    "scrolled": false,
+    "imageCount": 1,
+    "totalBytes": 60490,
+    "totalKB": "59.1",
+    "totalMB": "0.06",
+    "avgBytesPerImage": 60490,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_1000,c_limit/v1766706766/pezbetta_blvsvx.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 60490
+      }
+    ]
+  },
+  {
+    "route": "Ficha Editorial V2 (Betta)",
+    "path": "/atlas/betta",
+    "viewport": "mobile",
+    "scrolled": false,
+    "imageCount": 1,
+    "totalBytes": 60490,
+    "totalKB": "59.1",
+    "totalMB": "0.06",
+    "avgBytesPerImage": 60490,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_1000,c_limit/v1766706766/pezbetta_blvsvx.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 60490
+      }
+    ]
+  },
+  {
+    "route": "Ficha Editorial V2 (Ancistrus)",
+    "path": "/atlas/ancistrus",
+    "viewport": "desktop",
+    "scrolled": false,
+    "imageCount": 1,
+    "totalBytes": 65155,
+    "totalKB": "63.6",
+    "totalMB": "0.06",
+    "avgBytesPerImage": 65155,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_1000,c_limit/v1766699106/pezancistrus_h9u5pu.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 65155
+      }
+    ]
+  },
+  {
+    "route": "Ficha Editorial V2 (Ancistrus)",
+    "path": "/atlas/ancistrus",
+    "viewport": "mobile",
+    "scrolled": false,
+    "imageCount": 1,
+    "totalBytes": 65155,
+    "totalKB": "63.6",
+    "totalMB": "0.06",
+    "avgBytesPerImage": 65155,
+    "requests": [
+      {
+        "url": "https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_1000,c_limit/v1766699106/pezancistrus_h9u5pu.png",
+        "status": 200,
+        "contentType": "image/jxl",
+        "bytes": 65155
+      }
+    ]
+  },
+  {
+    "route": "Compatibilidad",
+    "path": "/compatibilidad",
+    "viewport": "desktop",
+    "scrolled": false,
+    "imageCount": 0,
+    "totalBytes": 0,
+    "totalKB": "0.0",
+    "totalMB": "0.00",
+    "avgBytesPerImage": 0,
+    "requests": []
+  },
+  {
+    "route": "Compatibilidad",
+    "path": "/compatibilidad",
+    "viewport": "mobile",
+    "scrolled": false,
+    "imageCount": 0,
+    "totalBytes": 0,
+    "totalKB": "0.0",
+    "totalMB": "0.00",
+    "avgBytesPerImage": 0,
+    "requests": []
+  },
+  {
+    "route": "Calculadoras",
+    "path": "/calculadoras",
+    "viewport": "desktop",
+    "scrolled": false,
+    "imageCount": 0,
+    "totalBytes": 0,
+    "totalKB": "0.0",
+    "totalMB": "0.00",
+    "avgBytesPerImage": 0,
+    "requests": []
+  },
+  {
+    "route": "Calculadoras",
+    "path": "/calculadoras",
+    "viewport": "mobile",
+    "scrolled": false,
+    "imageCount": 0,
+    "totalBytes": 0,
+    "totalKB": "0.0",
+    "totalMB": "0.00",
+    "avgBytesPerImage": 0,
+    "requests": []
+  }
+]

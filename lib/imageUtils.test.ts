@@ -29,5 +29,20 @@ describe('imageUtils - Cloudinary optimization', () => {
         const alreadyOptimized = 'https://res.cloudinary.com/pezcode/image/upload/f_auto,q_auto,w_400,c_limit/v12345/ancistrus.png';
         expect(getOptimizedCloudinaryUrl(alreadyOptimized)).toBe(alreadyOptimized);
     });
+
+    it('debe aplicar presets tipados correctamente', () => {
+        const rawUrl = 'https://res.cloudinary.com/pezcode/image/upload/v12345/ancistrus.png';
+        expect(getOptimizedCloudinaryUrl(rawUrl, 'thumbnail')).toBe('https://res.cloudinary.com/pezcode/image/upload/f_auto,q_auto,w_360,c_limit/v12345/ancistrus.png');
+        expect(getOptimizedCloudinaryUrl(rawUrl, 'card')).toBe('https://res.cloudinary.com/pezcode/image/upload/f_auto,q_auto,w_440,c_limit/v12345/ancistrus.png');
+        expect(getOptimizedCloudinaryUrl(rawUrl, 'hero')).toBe('https://res.cloudinary.com/pezcode/image/upload/f_auto,q_auto,w_800,c_limit/v12345/ancistrus.png');
+        expect(getOptimizedCloudinaryUrl(rawUrl, 'heroMobile')).toBe('https://res.cloudinary.com/pezcode/image/upload/f_auto,q_auto,w_640,c_limit/v12345/ancistrus.png');
+        expect(getOptimizedCloudinaryUrl(rawUrl, 'mini')).toBe('https://res.cloudinary.com/pezcode/image/upload/f_auto,q_auto,w_160,c_limit/v12345/ancistrus.png');
+    });
+
+    it('debe normalizar una URL existente cuando se solicita un preset diferente', () => {
+        const existingUrl = 'https://res.cloudinary.com/pezcode/image/upload/f_auto,q_auto,w_1200,c_limit/v12345/ancistrus.png';
+        const updated = getOptimizedCloudinaryUrl(existingUrl, 'thumbnail');
+        expect(updated).toBe('https://res.cloudinary.com/pezcode/image/upload/f_auto,q_auto,w_360,c_limit/v12345/ancistrus.png');
+    });
 });
 

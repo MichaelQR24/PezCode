@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Heart, Search, ChevronRight, AlertCircle, CheckCircle2, XCircle, RotateCcw, Fish as FishIcon, Thermometer, Droplets, Info, Swords, Maximize2 } from 'lucide-react';
 import { Fish } from '@/app/atlas/fishData';
 import { getAllFish } from '@/lib/fishService';
 import Image from 'next/image';
+import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
 import WaterBackground from '@/components/WaterBackground';
 
 type AnalysisResult = {
@@ -210,7 +211,14 @@ const FishSelector = ({ label, selectedId, onChange, fishList }: { label: string
         {selectedFish ? (
           <div className="relative w-full h-full group">
             {selectedFish.image ? (
-              <Image src={selectedFish.image} alt={selectedFish.title} fill className="object-cover animate-in fade-in zoom-in duration-700" />
+              <Image
+                src={getOptimizedCloudinaryUrl(selectedFish.image, 'heroMobile')}
+                alt={selectedFish.title}
+                fill
+                sizes="(max-width: 640px) 100vw, 400px"
+                className="object-cover animate-in fade-in zoom-in duration-700"
+                priority
+              />
             ) : (
               <div className="w-full h-full bg-linear-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white">
                 <FishIcon size={80} className="opacity-20 translate-y-4" />
@@ -345,7 +353,16 @@ const AnalysisRow = ({ icon, label, data, colors, statusIcon }: any) => (
 const MiniComparisonCard = ({ fish }: { fish: Fish }) => (
   <div className="p-4 rounded-3xl bg-white border border-slate-100 flex items-center gap-3 shadow-sm hover:shadow-md transition-all group">
     <div className="relative w-14 h-14 rounded-2xl overflow-hidden shrink-0 border border-slate-100 shadow-inner">
-      {fish.image && <Image src={fish.image} alt={fish.title} fill className="object-cover group-hover:scale-110 transition-transform duration-500" />}
+      {fish.image && (
+        <Image
+          src={getOptimizedCloudinaryUrl(fish.image, 'mini')}
+          alt={fish.title}
+          fill
+          sizes="56px"
+          loading="lazy"
+          className="object-cover group-hover:scale-110 transition-transform duration-500"
+        />
+      )}
     </div>
     <div className="min-w-0">
       <p className="text-xs font-black text-slate-900 truncate">{fish.title}</p>
