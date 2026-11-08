@@ -201,7 +201,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                 {fish.image ? (
                   <>
                     <Image
-                      src={getOptimizedCloudinaryUrl(fish.image, { width: 1000 })}
+                      src={getOptimizedCloudinaryUrl(fish.image, 'hero')}
                       alt={fish.title}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"

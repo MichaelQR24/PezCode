@@ -6,6 +6,7 @@ import { getAllFish } from '@/lib/fishService';
 import Link from 'next/link';
 import { Search, Fish as FishIcon, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
+import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
 import WaterBackground from '@/components/WaterBackground';
 
 export default function BuscadorContent() {
@@ -63,7 +64,7 @@ export default function BuscadorContent() {
                 )}
 
                 <div className="grid grid-cols-1 gap-6">
-                    {filteredFish.map((fish) => (
+                    {filteredFish.map((fish, index) => (
                         <Link
                             key={fish.id}
                             href={`/atlas/${fish.id}`}
@@ -72,10 +73,13 @@ export default function BuscadorContent() {
                             <div className="relative h-28 w-28 md:h-32 md:w-32 rounded-3xl overflow-hidden border border-white/50 shadow-inner shrink-0 scale-95 group-hover:scale-100 transition-transform duration-500">
                                 {fish.image ? (
                                     <Image
-                                        src={fish.image}
+                                        src={getOptimizedCloudinaryUrl(fish.image, 'thumbnail')}
                                         alt={fish.title}
                                         fill
+                                        sizes="(max-width: 640px) 112px, 128px"
                                         className="object-cover group-hover:scale-110 transition-transform duration-700"
+                                        priority={index < 3}
+                                        loading={index < 3 ? undefined : 'lazy'}
                                     />
                                 ) : (
                                     <div className="w-full h-full bg-linear-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white">

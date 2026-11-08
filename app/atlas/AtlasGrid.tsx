@@ -228,7 +228,7 @@ export default function AtlasGrid({ initialFish, categories }: AtlasClientViewPr
 
                 {/* Grid de Tarjetas */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {filteredFish.map((fish) => (
+                    {filteredFish.map((fish, index) => (
                         <div key={fish.id} className="group glass rounded-[2.5rem] shadow-xl overflow-hidden hover:shadow-cyan-400/20 hover:-translate-y-2 transition-all duration-700 flex flex-col border border-white/60 relative animate-in zoom-in-95 duration-500">
                             <div className={`absolute top-6 right-6 z-30 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg backdrop-blur-md border ${fish.difficulty === 'Fácil' ? 'bg-emerald-500/80 text-white border-emerald-400/50' :
                                 fish.difficulty === 'Intermedio' ? 'bg-blue-500/80 text-white border-blue-400/50' :
@@ -242,12 +242,13 @@ export default function AtlasGrid({ initialFish, categories }: AtlasClientViewPr
                             {fish.image ? (
                                 <div className="relative h-56 overflow-hidden">
                                     <Image
-                                        src={getOptimizedCloudinaryUrl(fish.image, { width: 600 })}
+                                        src={getOptimizedCloudinaryUrl(fish.image, 'card')}
                                         alt={`Fotografía de ${fish.title} (${fish.scientific})`}
                                         fill
                                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                                         className="object-cover group-hover:scale-110 transition-transform duration-1000 ease-out"
-                                        loading="lazy"
+                                        priority={index < 3}
+                                        loading={index < 3 ? undefined : 'lazy'}
                                     />
                                     <div className="absolute inset-0 bg-linear-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
                                     <div className="absolute bottom-6 left-8 right-8">
