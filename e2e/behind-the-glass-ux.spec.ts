@@ -100,17 +100,35 @@ test.describe('UX y Visual Inspection: Detrás del Cristal', () => {
   }
 
   test('Navegación fluida desde Índice de Contenido (TOC) en Ficha V2 (/atlas/betta)', async ({ page }) => {
+    // 1. Pre-configurar consentimiento válido para evitar que el CookieBanner bloquee la vista
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('pezcode-cookie-consent', JSON.stringify({
+          version: 2,
+          timestamp: Date.now(),
+          technical: true,
+          analytics: false,
+          marketing: false
+        }));
+      } catch {}
+    });
+
     await page.goto('/atlas/betta', { waitUntil: 'domcontentloaded' });
 
-    // Aceptar cookies si están
+    // Aceptar cookies si aún estuvieran visibles
     const cookieBtn = page.locator('button:has-text("Aceptar todo")');
-    if (await cookieBtn.isVisible({ timeout: 1000 }).catch(() => false)) {
-      await cookieBtn.click();
-    }
+    try {
+      const isVisible = await cookieBtn.waitFor({ state: 'visible', timeout: 1500 }).then(() => true).catch(() => false);
+      if (isVisible) {
+        await cookieBtn.click();
+        await expect(cookieBtn).not.toBeVisible({ timeout: 5000 });
+      }
+    } catch {}
 
     // El botón de índice debe incluir "Detrás del Cristal"
     const tocBtn = page.locator('nav[aria-label="Índice de la guía"] button:has-text("Detrás del Cristal")');
     await expect(tocBtn).toBeVisible({ timeout: 5000 });
+    await tocBtn.scrollIntoViewIfNeeded();
 
     // Click en el enlace del índice
     await tocBtn.click();

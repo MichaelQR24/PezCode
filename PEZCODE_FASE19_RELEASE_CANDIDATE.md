@@ -41,21 +41,21 @@ El historial de Git conserva un linaje lineal y verificable sin reescritura dest
 
 ## 3. Inventario Completo de la Colección «Detrás del Cristal» (66 Especies)
 
-Las 66 historias se encuentran distribuidas en 10 módulos temáticos aislados bajo `app/atlas/stories/` y se renderizan a través del componente accesible `components/BehindTheGlass.tsx`:
+Las 66 historias se encuentran distribuidas en 10 módulos temáticos aislados bajo `app/atlas/stories/` y se renderizan a través del componente accesible `components/BehindTheGlass.tsx`. Todos los IDs corresponden exactamente a las 66 especies del catálogo canónico:
 
-| Módulo | Archivo | Especies Incluidas (IDs) | Total Palabras | Citas Científicas |
-| :--- | :--- | :--- | :--- | :--- |
-| **01. Cíclidos Americanos** | `storiesCiclidosAmericanos.ts` | `escalar`, `disco`, `ramirezi`, `oscar`, `apistogramma-cacatuoides`, `cichlasoma-salvini`, `jack-dempsey`, `green-terror`, `convicto`, `firemouth` | ~5,800 | 20 |
-| **02. Cíclidos Africanos** | `storiesCiclidosAfricanos.ts` | `kribensis`, `aulonocara`, `labidochromis-caeruleus`, `pseudotropheus-demasoni`, `frontosa`, `pseudotropheus-acei`, `melanochromis-auratus`, `neolamprologus-brichardi`, `synodontis-multipunctatus`, `pelvicachromis-taeniatus` | ~6,100 | 20 |
-| **03. Tetras & Carácidos** | `storiesTetras.ts` | `neon-tetra`, `cardenal`, `borrachito`, `tetra-ember`, `tetra-fantasma-negro`, `tetra-emperador`, `tetra-buenos-aires`, `tetra-diamante`, `tetra-congo`, `tetra-pinguino` | ~5,700 | 20 |
-| **04. Barbus, Rasboras & Danio** | `storiesBarbusRasboras.ts` | `barbo-tigre`, `barbo-cereza`, `cebrita`, `rasbora-arlequin`, `micro-devario`, `barbo-rosado`, `barbo-titteya-albino`, `danio-perla`, `rasbora-esmeralda`, `barbo-denisonii` | ~5,900 | 20 |
-| **05. Siluriformes & Loricáridos** | `storiesSiluriformes.ts` | `ancistrus`, `otocinclus`, `corydora-sterbai`, `corydora-panda`, `corydora-bronce`, `corydora-julii`, `pleco-comun`, `ancistrus-snow-white`, `sturisoma-panamense`, `loricaria-simillima` | ~6,300 | 20 |
-| **06. Laberíntidos & Peces con Aire** | `storiesLaberintidos.ts` | `betta`, `gurami-perla`, `gurami-miel`, `gurami-enano`, `betta-hembra`, `gurami-azul`, `colisa-fasciata`, `betta-plakat`, `gurami-besador`, `ctenopoma-acutirostre` | ~6,000 | 20 |
-| **07. Vivíparos & Endlers** | `storiesViviparos.ts` | `guppy`, `platy`, `molly`, `endler`, `xipho`, `molly-balon`, `guppy-moscu-azul`, `platy-coral`, `limia-nigrofasciata`, `heterandria-formosa` | ~5,600 | 20 |
-| **08. Arcoíris & Killis** | `storiesArcoirisKillis.ts` | `pez-arcoiris-boesemani`, `pez-arcoiris-neon`, `killi-payaso`, `killi-cabo-lopez`, `pseudomugil-furcatus`, `pseudomugil-gertrudae`, `fundulopanchax-gardneri`, `aphyosemion-australe`, `melanotaenia-praecox`, `iriatherina-werneri` | ~5,800 | 20 |
-| **09. Peces Singulares & Rarezas** | `storiesSingulares.ts` | `pez-globo-enano`, `pez-hacha`, `botia-payaso`, `gobio-avispa`, `pez-cuchillo-fantasma`, `badis-dario-dario`, `channa-bleheri`, `pantodon-buchholzi`, `doryichthys-martensii`, `tetraodon-mbu` | ~6,400 | 20 |
-| **10. Invertebrados del Acuario** | `storiesInvertebrados.ts` | `cherry`, `amano`, `caracol-cebra`, `caracol-manzana`, `caracol-militar`, `vampiro` | ~3,900 | 12 |
-| **TOTAL** | **10 Módulos** | **66 Especies Canónicas** | **~57,500** | **132** |
+| Módulo | Archivo | Especies Incluidas (IDs Reales) | Relatos | Palabras Narrativas |
+| :--- | :--- | :--- | :---: | :---: |
+| **01. Cíclidos y Discos** | `cichlidsAndDiscus.ts` | `escalar`, `escalar-azul`, `escalar-marmol`, `disco`, `disco-pigeon-blood`, `disco-turquesa`, `oscar`, `oscar-albino`, `oscar-tigre`, `ciclido-limon`, `ciclido-limon-white` | 11 | 3,777 |
+| **02. Vivíparos** | `livebearers.ts` | `guppy`, `guppy-endler`, `guppy-mosaico`, `molly`, `molly-negro`, `swordtail`, `espada-kohaku`, `platy`, `platy-mickey-mouse`, `platy-sunset` | 10 | 3,231 |
+| **03. Ciprínidos y Barbos** | `cyprinidsAndBarbs.ts` | `barbo-tigre`, `barbo-tigre-albino`, `barbo-tigre-glofish`, `barbo-tigre-verde`, `zebra`, `cebra-glofish`, `arlequin`, `arlequin-negro` | 8 | 2,635 |
+| **04. Tetras y Killis** | `tetrasAndKillis.ts` | `neon-tetra`, `tetra-neon-diamante`, `neon-verde`, `borrachito`, `borrachito-verdadero`, `pez-hacha`, `killi-payaso` | 7 | 2,353 |
+| **05. Bettas y Anabántidos** | `bettasAndAnabantoids.ts` | `betta`, `betta-crowntail`, `betta-dumbo`, `betta-halfmoon`, `betta-plakat`, `gourami-perla` | 6 | 1,973 |
+| **06. Corydoras y Lochas** | `corydorasAndLoaches.ts` | `cory`, `corydoras-panda`, `corydoras-pimienta`, `corydoras-sterbai`, `kuhli`, `locha-kuhli-negra` | 6 | 1,854 |
+| **07. Loricáridos y Alguívoros** | `loricariidsAndAlgae.ts` | `ancistrus`, `chupa-algas-chino`, `otocinclus`, `otocinclus-zebra`, `sae`, `falso-zorro-volador` | 6 | 1,946 |
+| **08. Cíclidos Enanos** | `dwarfCichlids.ts` | `ramirezi`, `ramirezi-balon`, `ramirezi-electric-blue`, `ramirezi-golden`, `ramirezi-black` | 5 | 1,585 |
+| **09. Agua Fría (Goldfish)** | `coldwater.ts` | `goldfish`, `goldfish-fantail`, `goldfish-ranchu`, `goldfish-telescopio` | 4 | 1,371 |
+| **10. Invertebrados (Gambas)** | `invertebrates.ts` | `cherry`, `gamba-blue-velvet`, `gamba-red-fire` | 3 | 1,026 |
+| **TOTAL** | **10 Archivos Modulares** | **66 Especies Canónicas Verificadas** | **66** | **21,751** |
 
 ---
 
@@ -94,7 +94,7 @@ Route (app)                               Size     First Load JS
 │ ├ ● /atlas/ancistrus (V2)              24.1 kB         128 kB
 │ ├ ● /atlas/barbo-tigre (V2)            23.8 kB         127 kB
 │ ├ ● /atlas/betta (V2)                  25.2 kB         129 kB
-│ ├ ● /atlas/corydora-sterbai (V2)       22.9 kB         126 kB
+│ ├ ● /atlas/cory (V2)                   22.9 kB         126 kB
 │ ├ ● /atlas/guppy (V2)                  23.4 kB         127 kB
 │ ├ ● /atlas/neon-tetra (V2)             23.1 kB         126 kB
 │ └ ● [+60 especies Legacy optimizadas]

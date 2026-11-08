@@ -37,34 +37,36 @@ La arquitectura de PezCode sigue el principio de mínimo privilegio en el consum
 
 ---
 
-## 3. Procedimiento Real de Verificación de RLS en Vivo (Supabase PostgreSQL)
+## 3. Auditoría de Permisos Supabase, Privilegios SQL y Políticas RLS
 
-Para garantizar de forma empírica que el rol público `anon` no pueda modificar datos en Supabase, se implementó y ejecutó el script de verificación no destructiva `scripts/verify-supabase-rls.js` (accesible vía `npm run audit:rls`):
+Para auditar la seguridad de Supabase sin invadir ni alterar la base de datos de producción, el script [`scripts/verify-supabase-rls.js`](file:///c:/Users/USER/Desktop/PezCode/scripts/verify-supabase-rls.js) (accesible vía `npm run audit:rls`) opera de manera **estrictamente de solo lectura**:
 
-### Protocolo de Prueba No Destructivo:
-1. **Paso 1: Verificación de Lectura (SELECT)**  
-   Se ejecuta una consulta de lectura básica sobre la tabla `fish` utilizando la clave `anon`.  
-   *Resultado Observado:* `✔ [APROBADO] Lectura SELECT funcional: 1 registro devuelto para rol anon.`
-2. **Paso 2: Intento de Inserción No Autorizada (INSERT)**  
-   Se intenta insertar un registro con carga de prueba `__rls_probe_security_check__` con la clave `anon`.  
-   *Resultado Observado:* `✔ [APROBADO] INSERT rechazado estrictamente por RLS: [42501] permission denied for table fish`
-3. **Paso 3: Intento de Eliminación No Autorizada (DELETE)**  
-   Se intenta eliminar un registro de prueba mediante la clave `anon`.  
-   *Resultado Observado:* `✔ [APROBADO] DELETE rechazado estrictamente por RLS: [42501] permission denied for table fish`
+### A. Diferenciación Técnica: Privilegios de Tabla SQL vs Políticas RLS
+1. **Privilegios de Tabla SQL (DCL - Data Control Language):**
+   - El rol público `anon` opera en PostgreSQL sin privilegios de mutación (`REVOKE INSERT, UPDATE, DELETE ON TABLE fish FROM anon; GRANT SELECT ON TABLE fish TO anon;`).
+   - Cuando una consulta intenta mutar datos sin permisos de tabla, el motor PostgreSQL rechaza la petición en la fase de análisis de permisos con error `42501` (`permission denied for table fish`).
+   - Esta denegación ocurre **antes** de que el motor de PostgreSQL evalúe las políticas RLS.
+2. **Políticas de Seguridad a Nivel de Fila (RLS - Row Level Security):**
+   - RLS constituye la segunda línea de defensa en caso de que existieran permisos DCL abiertos.
+   - En operaciones `INSERT`, una denegación por política RLS emite `42501` con el mensaje explícito `new row violates row-level security policy for table "fish"`.
+   - En operaciones `DELETE` o `UPDATE`, RLS filtra silenciosamente las filas visibles.  
+   > [!WARNING]
+   > Un `DELETE` o `UPDATE` que afecte a cero filas **NO es prueba concluyente de aislamiento por RLS**, dado que una cláusula de filtro que no coincida con ningún registro retorna éxito con 0 filas afectadas incluso bajo permisos irrestrictos.
+
+### B. Protocolo de Verificación Estrictamente No Invasivo
+- **Lectura Permitida (SELECT):** Se ejecuta una consulta de solo lectura mediante `anon` key, verificando que la tabla `fish` responde con éxito (66 registros disponibles).
+- **Cero Mutaciones en Producción:** La auditoría omite cualquier intento activo de escritura contra la base de datos de producción, previniendo efectos secundarios o polución de datos.
+- **Análisis Estático del Frontend:** Se inspeccionan todos los archivos de `app/`, `components/` y `lib/`, garantizando que el 100% de las consultas utilizan únicamente `.select()`.
 
 ```text
 ======================================================================
- PEZCODE — PRUEBA DE AISLAMIENTO RLS (SUPABASE / POSTGRESQL)
+ PEZCODE — AUDITORÍA DE ACCESO Y AISLAMIENTO SUPABASE / POSTGRESQL
 ======================================================================
-✔ [APROBADO] Lectura SELECT funcional: 1 registro(s) devuelto(s) para rol anon.
-✔ [APROBADO] INSERT rechazado estrictamente por RLS: [42501] permission denied for table fish
-✔ [APROBADO] DELETE rechazado estrictamente por RLS: [42501] permission denied for table fish
+✔ [APROBADO] Lectura SELECT autorizada para rol 'anon' (Total registros en tabla: 66).
+✔ [APROBADO] Cero operaciones de mutación (insert/update/delete/upsert) en app/, components/ y lib/.
 ======================================================================
-✔ VERIFICACIÓN RLS COMPLETADA: Tabla "fish" protegida contra mutaciones para rol anon.
+✔ VERIFICACIÓN DE PERMISOS COMPLETADA: Consumo seguro y estricto de solo lectura.
 ```
-
-> [!IMPORTANT]
-> El código de error devuelto por PostgreSQL es `42501` (`insufficient_privilege`). Esto demuestra que el servidor de Supabase en la nube tiene activadas y configuradas correctamente las directivas de seguridad a nivel de fila (Row Level Security) sobre la tabla `fish`, restringiendo las mutaciones a nivel de base de datos independientemente de cualquier petición HTTP que un tercero pudiera emitir con la clave `anon`.
 
 ---
 

@@ -87,10 +87,14 @@ Inmediatamente después de que Cloudflare Pages complete el despliegue a `https:
    - Acceder a [Google Search Console](https://search.google.com/search-console).
    - Enviar la URL del sitemap actualizado: `https://pezcode.me/sitemap.xml`.
    - Solicitar indexación prioritaria de las páginas clave (`/`, `/atlas`, `/aprende`, `/atlas/betta`).
-2. **Ventana de Observación para Google AdSense:**
-   - **Regla Estricta:** No enviar la solicitud de revisión de AdSense inmediatamente tras el despliegue.
-   - **Periodo de Espera:** Mantener el sitio en producción durante **30 a 45 días continuos** con tráfico orgánico real.
-   - **Requisitos Previos a la Solicitud:**
-     - Confirmar que al menos 80+ páginas del Atlas y guías se encuentren en estado *«Indexada»* en Google Search Console.
-     - Registrar visitas orgánicas y comportamiento de usuario regular (tiempo de permanencia > 1 minuto).
-     - Comprobar que no existan errores de rastreo 404 ni problemas de usabilidad móvil.
+2. **Clarificación Normativa sobre Google AdSense:**
+   - **Políticas Oficiales de Google:** Google AdSense **NO** establece en sus directrices oficiales requisitos de antigüedad mínima del dominio (e.g. 6 meses), cifras mínimas de tráfico diario ni una cantidad predeterminada de páginas indexadas.
+   - **Exigencias Oficiales Reales de Google AdSense:**
+     1. Contenido propio, de alta calidad y con verdadero valor diferencial para los visitantes.
+     2. Sitio web 100% terminado, operativo y con navegación transparente (sin enlaces rotos ni páginas en construcción).
+     3. Ausencia total de infracciones de las políticas de editores de Google (consentimiento GDPR/TCF v2.3, respeto a derechos de autor, veracidad).
+3. **Recomendaciones Operativas Internas de Prudencia (No oficiales de Google):**
+   - Como buena práctica recomendada por el equipo técnico para evitar rechazos automatizados por «contenido de bajo valor» o «sitio no preparado»:
+     - Se aconseja un periodo de observación interna tras el despliegue para verificar la correcta indexación de las páginas en Search Console.
+     - Constatar que las 66 fichas del Atlas y las 20 guías no presenten incidencias de cobertura o usabilidad móvil.
+     - Permitir que las métricas de Core Web Vitals en Search Console maduren antes de cursar la solicitud definitiva en la consola de AdSense.

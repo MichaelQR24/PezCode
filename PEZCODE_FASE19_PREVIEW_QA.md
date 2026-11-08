@@ -93,7 +93,21 @@ Se evaluó la presencia y validez de esquemas enriquecidos en el HTML generado:
 
 ---
 
-## 6. Cabeceras HTTP de Seguridad e Integridad de la Exportación
+## 6. Estado del Despliegue en Cloudflare Pages y Verificación de Red
+
+Se realizaron pruebas de conectividad y cabeceras contra los dominios de Cloudflare Pages:
+- **Dominio Raíz de Cloudflare Pages (`https://pezcode.pages.dev`):**
+  - Código de estado: **HTTP 200 OK**.
+  - Versión activa: Corresponde a la rama `main` tras la fusión del PR #1.
+  - Cabeceras de borde: Gestionadas por Cloudflare (`cf-ray`).
+- **Subdominio de Preview (`https://feat-release-candidate-phase19.pezcode.pages.dev`):**
+  - Código de estado actual: **HTTP 404 Not Found**.
+  - **Diagnóstico Técnico DevOps:** En este proyecto de Cloudflare Pages, los despliegues de vista previa (Preview deployments) no se generan por simple push de ramas arbitrarias, sino que se activan al registrarse un **Pull Request abierto en GitHub** hacia la rama de producción (`main`).
+  - **Directiva de Honestidad Operativa:** Conforme a las reglas de la Fase 19.1, **no se declara el entorno Preview validado en remoto** hasta tanto se aperture formalmente el Pull Request en GitHub y Cloudflare Pages despache la URL de previsualización asociada al commit de release.
+
+---
+
+## 7. Cabeceras HTTP de Seguridad e Integridad de la Exportación
 
 La exportación en `out/` fue validada junto con `scripts/prepare-headers.js`:
 - **Cabeceras Generadas en `out/_headers`:**
@@ -112,14 +126,15 @@ La exportación en `out/` fue validada junto con `scripts/prepare-headers.js`:
 
 ---
 
-## 7. Limpieza de Consola y Ausencia de Errores en Tiempo de Ejecución
+## 8. Limpieza de Consola y Ausencia de Errores en Tiempo de Ejecución
 
-Durante la ejecución completa de los 204 tests de Playwright en Chromium:
+Durante la ejecución completa de los tests de Playwright en Chromium:
 - **Errores de Hidratación:** 0 (`Hydration failed because the server rendered HTML didn't match the client` no se registró en ninguna ocasión).
 - **Advertencias Fatales:** 0 errores de JavaScript en consola.
 - **Auto Ads:** No se detectaron bloques huérfanos `<ins className="adsbygoogle" data-ad-slot="auto">`, eliminando los fallos de hidratación asociados con inyección asíncrona de iframes publicitarios.
+- **Estabilidad de E2E:** Subsanado el timeout en la navegación TOC móvil mediante pre-sembrado determinista del consentimiento y scroll seguro del elemento interactivo.
 
 ---
 
 ## Conclusión de QA
-El Release Candidate Fase 19 cumple con todos los estándares técnicos y de experiencia de usuario definidos en el Engineering OS de PezCode. No existen bloqueadores técnicos ni regresiones funcionales que impidan su validación en Cloudflare Pages Preview.
+El Release Candidate Fase 19 cumple con todos los estándares técnicos y de experiencia de usuario definidos en el Engineering OS de PezCode. Las pruebas de navegador, maquetación en 6 viewports y comportamiento de consentimiento se encuentran aprobadas al 100%. La validación remota en Cloudflare Preview queda sujeta a la apertura del Pull Request en GitHub.
