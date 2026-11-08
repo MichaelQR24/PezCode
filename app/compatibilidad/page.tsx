@@ -31,9 +31,6 @@ export default function CompatibilidadPage() {
       <div className="container mx-auto relative z-10">
         {/* INTRODUCCIÓN EDITORIAL EDUCATIVA */}
         <article className="max-w-4xl mx-auto mb-16">
-          <h1 className="sr-only">
-            Laboratorio de Compatibilidad entre Peces de Acuario
-          </h1>
           <div className="bg-white/80 backdrop-blur-2xl p-8 md:p-14 rounded-[3.5rem] border border-blue-100 shadow-[0_32px_64px_-16px_rgba(59,130,246,0.1)]">
             <div className="flex flex-col items-center text-center mb-10">
               <span className="text-blue-600 font-black text-xs uppercase tracking-[0.3em] mb-4">Metodología Pezcode</span>

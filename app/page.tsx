@@ -75,7 +75,7 @@ export default async function HomePage() {
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
             </span>
             <span className="text-cyan-100/80 font-semibold text-[9px] sm:text-xs md:text-sm tracking-[0.2em] uppercase">
-              The Aquarium Intelligence Platform
+              Plataforma de Divulgación Acuariófila
             </span>
           </div>
 
@@ -86,7 +86,7 @@ export default async function HomePage() {
           </h1>
 
           <p className="text-xs sm:text-sm md:text-base lg:text-lg text-blue-100/70 max-w-2xl mb-2 sm:mb-3 md:mb-4 leading-snug sm:leading-relaxed font-normal tracking-tight">
-            Evoluciona tu pasión. Tecnología de precisión para el cuidado de <span className="text-white font-semibold relative inline-block mx-1">
+            Evoluciona tu pasión. Herramientas y rigor técnico para el cuidado de <span className="text-white font-semibold relative inline-block mx-1">
               especies exóticas
               <span className="absolute bottom-0 left-0 w-full h-[2px] bg-cyan-500/50 blur-[1px]"></span>
             </span> y ecosistemas plantados.

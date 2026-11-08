@@ -351,7 +351,7 @@ export const articlesDatabase: Article[] = [
         </div>
         <div class="bg-red-50 p-5 rounded-xl border border-red-100">
           <h4 class="font-bold text-red-900 mb-2 text-sm uppercase tracking-widest">❌ MUY sensibles</h4>
-          <p class="text-sm text-red-800">Corydoras, Botias/Loaches, Peces Gato, Gambas, Caracoles. Evitar cobre y reducir dosis a 1/4. Preferir termoterapia.</p>
+          <p class="text-sm text-red-800">Corydoras, Botias/Loaches, Peces Gato, Gambas, Caracoles. Evitar cobre y salinidad alta; dosificar medicación a 1/4 o 1/2 de dosis con oxigenación abundante en tanque hospital, evitando termoterapia extrema a 30°C en especies no tolerantes a altas temperaturas.</p>
         </div>
       </div>
 
@@ -929,7 +929,7 @@ export const articlesDatabase: Article[] = [
       <div class="space-y-4">
         <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
           <h4 class="font-bold text-blue-600">La Sal de Acuario (NaCl)</h4>
-          <p class="text-sm text-slate-600">Es el medicamento más antiguo y seguro. Ayuda a la osmorregulación del pez, elimina algunos parásitos externos y reduce la toxicidad de los nitritos. (Dosis recomendada: 1g a 3g por litro).</p>
+          <p class="text-sm text-slate-600">Es un recurso tradicional que apoya la osmorregulación en vivíparos y reduce la toxicidad de nitritos (dosis: 1g a 3g por litro). <strong>Precaución de bienestar animal:</strong> Nunca debe aplicarse a peces sin escamas, peces gato ni Corydoras, cuya piel desnuda es vulnerable a choques osmóticos graves.</p>
         </div>
         <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
           <h4 class="font-bold text-red-600">Acondicionadores de Estrés</h4>

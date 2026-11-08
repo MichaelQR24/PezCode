@@ -14,21 +14,27 @@ test.describe('UX y Visual Inspection: Detrás del Cristal', () => {
   ];
 
   for (const pageInfo of testPages) {
-    test(`Renderizado, sin scroll horizontal e interactividad en /atlas/${pageInfo.slug} (${pageInfo.type})`, async ({ page, viewport }) => {
-      // 1. Navegar a la ficha
-      await page.goto(`/atlas/${pageInfo.slug}`, { waitUntil: 'domcontentloaded' });
+    test(`Renderizado, sin scroll horizontal e interactividad en /atlas/${pageInfo.slug} (${pageInfo.type})`, async ({ page, viewport, isMobile }) => {
+      // 1. Pre-configurar consentimiento válido para que el CookieBanner nunca interfiera
+      await page.addInitScript(() => {
+        try {
+          localStorage.setItem('pezcode-cookie-consent', JSON.stringify({
+            version: 2,
+            timestamp: Date.now(),
+            technical: true,
+            analytics: false,
+            marketing: false
+          }));
+        } catch {}
+      });
 
-      // 2. Aceptar cookies si aparece banner para despejar la vista
-      const cookieBtn = page.locator('button:has-text("Aceptar todo")');
-      if (await cookieBtn.isVisible({ timeout: 1000 }).catch(() => false)) {
-        await cookieBtn.click();
-        await page.waitForTimeout(300);
-      }
+      // 2. Navegar a la ficha
+      await page.goto(`/atlas/${pageInfo.slug}`, { waitUntil: 'domcontentloaded' });
 
       // 3. Localizar la sección Detrás del Cristal
       const section = page.locator('#detras-del-cristal');
       await expect(section).toBeVisible({ timeout: 10000 });
-      await section.scrollIntoViewIfNeeded();
+      await section.evaluate((el) => el.scrollIntoView({ block: 'start', inline: 'nearest' }));
 
       // 4. Verificar encabezado y título de la historia esperada
       const storyTitle = section.locator(`text="${pageInfo.expectedStory}"`);
@@ -53,12 +59,22 @@ test.describe('UX y Visual Inspection: Detrás del Cristal', () => {
         await expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
         await expect(toggleBtn).toContainText('Leer historia completa');
 
-        await toggleBtn.click();
+        await toggleBtn.evaluate((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }));
+        if (isMobile) {
+          await toggleBtn.tap();
+        } else {
+          await toggleBtn.click();
+        }
         await expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
         await expect(toggleBtn).toContainText('Contraer historia');
 
-        // Volver a contraer
-        await toggleBtn.click();
+        // Volver a contraer asegurando centrado en vista
+        await toggleBtn.evaluate((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }));
+        if (isMobile) {
+          await toggleBtn.tap();
+        } else {
+          await toggleBtn.click();
+        }
         await expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
         await expect(toggleBtn).toContainText('Leer historia completa');
       }
