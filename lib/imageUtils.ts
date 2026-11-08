@@ -9,7 +9,7 @@ export interface CloudinaryTransformOptions {
 }
 
 /**
- * Presets estandarizados para maximizar la tasa de aciertos de caché (CDN cache hit ratio)
+ * Presets estandarizados para consolidar el uso de la caché perimetral (CDN cache)
  * y prevenir la proliferación de transformaciones heterogéneas.
  */
 export const CLOUDINARY_PRESETS = {
@@ -28,11 +28,18 @@ export const CLOUDINARY_PRESETS = {
 export type CloudinaryPreset = keyof typeof CLOUDINARY_PRESETS;
 
 /**
- * Optimiza URLs de Cloudinary inyectando transformaciones seguras:
- * - `f_auto`: Conversión automática a formatos modernos (AVIF / WebP) según cabeceras Accept.
- * - `q_auto`: Compresión perceptualmente sin pérdidas calibrada por el motor de Cloudinary.
- * - `w_[width]`: Escala la imagen al ancho visual requerido para evitar descargas desproporcionadas.
+ * Optimiza y normaliza URLs de Cloudinary inyectando transformaciones seguras:
+ * - `f_auto`: Negociación automática de formato moderno (AVIF / WebP) según cabeceras Accept.
+ * - `q_auto`: Compresión perceptualmente calibrada por el motor gráfico de Cloudinary.
+ * - `w_[width]`: Escala la imagen al ancho visual requerido sin descargar resoluciones excesivas.
  * - `c_limit`: Mantiene la proporción de aspecto original sin distorsión ni recorte involuntario.
+ *
+ * Soporta de forma robusta:
+ * - URLs originales sin transformar (con o sin segmento de versión `v\d+/`).
+ * - URLs con transformaciones previas simples o encadenadas en múltiples segmentos.
+ * - URLs con parámetros de efectos (`e_blur`, `e_sharpen`, etc.).
+ * - Múltiples formatos de origen (.png, .jpg, .jpeg, .webp, .avif).
+ * - Conservación intacta de URLs locales y orígenes externos.
  *
  * @param url URL de la imagen en Cloudinary, local o externa.
  * @param optionsOrPreset Opciones numéricas o nombre del preset estandarizado.
@@ -45,8 +52,10 @@ export function getOptimizedCloudinaryUrl(
     return '/pezcode_banner.png';
   }
 
-  // Conservar URLs locales o de orígenes externos no pertenecientes a Cloudinary
-  if (!url.includes('res.cloudinary.com') || !url.includes('/upload/')) {
+  // Conservar URLs locales o de orígenes externos que no correspondan a Cloudinary
+  const uploadToken = '/upload/';
+  const uploadIdx = url.indexOf(uploadToken);
+  if (!url.includes('res.cloudinary.com') || uploadIdx === -1) {
     return url;
   }
 
@@ -62,32 +71,39 @@ export function getOptimizedCloudinaryUrl(
   const quality = resolvedOptions.quality || 'auto';
   const targetTransform = `f_auto,q_${quality},w_${width},c_limit`;
 
-  // Si la URL ya contiene transformaciones de Cloudinary bajo /upload/
-  const uploadIndex = url.indexOf('/upload/');
-  const afterUpload = url.slice(uploadIndex + '/upload/'.length);
+  const prefix = url.slice(0, uploadIdx + uploadToken.length);
+  const rest = url.slice(uploadIdx + uploadToken.length);
 
-  // Detectar si el segmento inmediato tras /upload/ contiene parámetros de transformación
-  const firstSlashIndex = afterUpload.indexOf('/');
-  if (firstSlashIndex !== -1) {
-    const firstSegment = afterUpload.slice(0, firstSlashIndex);
-    // Si el segmento es una transformación Cloudinary existente (contiene f_, w_, q_, c_, e_, etc.)
-    if (
-      firstSegment.includes('f_auto') ||
-      firstSegment.includes('w_') ||
-      firstSegment.includes('c_') ||
-      firstSegment.includes('q_')
-    ) {
-      // Si ya tiene exactamente la transformación objetivo, devolver intacta
-      if (firstSegment === targetTransform) {
-        return url;
-      }
-      // Si tiene una transformación diferente pero se especificó una nueva explícitamente, normalizar
-      if (optionsOrPreset !== undefined) {
-        return `${url.slice(0, uploadIndex)}/upload/${targetTransform}/${afterUpload.slice(firstSlashIndex + 1)}`;
-      }
-      return url;
+  // Extraer el camino del activo aislando cualquier segmento de transformación previo.
+  // Caso 1: Existe un segmento canónico de versión de Cloudinary (v\d+/)
+  const versionMatch = rest.match(/(?:^|\/)(v\d+\/.+)$/);
+  let assetPath = '';
+  let existingTransform = '';
+
+  if (versionMatch) {
+    assetPath = versionMatch[1];
+    const transformPart = rest.slice(0, versionMatch.index);
+    existingTransform = transformPart.replace(/^\/+|\/+$/g, '');
+  } else {
+    // Caso 2: Sin segmento de versión (e.g. /upload/transform/public_id.ext)
+    const segments = rest.split('/');
+    // Localizar el primer segmento que no parezca un parámetro de transformación
+    const nonTransformIdx = segments.findIndex(
+      (s) => !/^[a-z]{1,4}_|^(f_auto|q_auto)/i.test(s)
+    );
+    if (nonTransformIdx !== -1) {
+      assetPath = segments.slice(nonTransformIdx).join('/');
+      existingTransform = segments.slice(0, nonTransformIdx).join('/');
+    } else {
+      assetPath = segments[segments.length - 1];
+      existingTransform = segments.slice(0, segments.length - 1).join('/');
     }
   }
 
-  return url.replace('/upload/', `/upload/${targetTransform}/`);
+  // Si la transformación existente ya es exactamente la solicitada, devolver URL intacta
+  if (existingTransform === targetTransform) {
+    return url;
+  }
+
+  return `${prefix}${targetTransform}/${assetPath}`;
 }

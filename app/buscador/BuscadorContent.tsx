@@ -78,8 +78,8 @@ export default function BuscadorContent() {
                                         fill
                                         sizes="(max-width: 640px) 112px, 128px"
                                         className="object-cover group-hover:scale-110 transition-transform duration-700"
-                                        loading={index < 6 ? 'eager' : 'lazy'}
                                         priority={index < 3}
+                                        loading={index < 3 ? undefined : 'lazy'}
                                     />
                                 ) : (
                                     <div className="w-full h-full bg-linear-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white">

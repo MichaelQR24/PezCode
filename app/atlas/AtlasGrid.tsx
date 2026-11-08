@@ -247,8 +247,8 @@ export default function AtlasGrid({ initialFish, categories }: AtlasClientViewPr
                                         fill
                                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                                         className="object-cover group-hover:scale-110 transition-transform duration-1000 ease-out"
-                                        loading={index < 6 ? 'eager' : 'lazy'}
                                         priority={index < 3}
+                                        loading={index < 3 ? undefined : 'lazy'}
                                     />
                                     <div className="absolute inset-0 bg-linear-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
                                     <div className="absolute bottom-6 left-8 right-8">

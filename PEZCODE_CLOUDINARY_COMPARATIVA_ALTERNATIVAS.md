@@ -71,8 +71,8 @@ Consiste en alojar las 66 especies consolidadas del Atlas canónico como activos
 
 | Criterio Evaluado | Opción A: Cloudinary Optimizado (Actual) | Opción B: Cloudflare Pages 100% Local | Opción C: Estrategia Híbrida |
 |:---|:---:|:---:|:---:|
-| **Coste Operativo Inmediato** | **$0** (consumo proyectado: 1,2 créditos / 25) | **$0** (Cloudflare Pages gratuito ilimitado) | **$0** |
-| **Riesgo de Agotamiento de Cuota** | **Bajo** (margen de seguridad del 94% tras fix) | **NULO** (ancho de banda ilimitado) | **NULO** (catálogo central blindado) |
+| **Coste Operativo Inmediato** | **$0** (consumo estimado: ~1,2 créditos / 25) | **$0** (Cloudflare Pages gratuito ilimitado) | **$0** |
+| **Riesgo de Agotamiento de Cuota** | **Bajo** (consumo controlado en laboratorio tras fix) | **NULO** (ancho de banda ilimitado) | **NULO** (catálogo central blindado) |
 | **Tiempo de Respuesta (TTFB / LCP)** | Rápido (~80-150ms desde CDN Cloudinary) | **Ultrarrápido (~20-50ms desde Anycast Edge)** | **Ultrarrápido** en catálogo / Rápido en novedades |
 | **Complejidad de Mantenimiento** | **Mínima** (código ya implementado y verificado) | Media (requiere pipeline local con `sharp`) | Alta (dos rutas de resolución en paralelo) |
 | **Peso del Repositorio Git** | **0 MB agregados** | +20 MB a +30 MB en binarios | +15 MB en binarios |
@@ -89,7 +89,7 @@ Con la optimización completada en la rama `perf/cloudinary-optimization`:
 1. El consumo de `/buscador` se redujo de **216,93 MB** a **589,4 KB** (**reducción del 99,7%**).
 2. El consumo de `/atlas` se redujo en un **34,6%**.
 3. El número de peticiones en la portada descendió en un **50%**.
-4. La proyección mensual para 28.350 impresiones se sitúa en **~1,2 créditos sobre 25**, alejando de inmediato cualquier peligro de suspensión o cobro no planificado.
+4. La estimación mensual para un volumen similar al histórico (28.350 impresiones) se sitúa en **~1,2 a 1,5 créditos sobre 25**, alejando de inmediato cualquier peligro de suspensión o cobro imprevisto (sujeto a los patrones reales de tráfico y retención en caché).
 
 ### Dictamen Arquitectónico: Hoja de Ruta en Dos Fases
 

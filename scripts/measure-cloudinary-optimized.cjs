@@ -2,6 +2,11 @@
  * Cloudinary Bandwidth Post-Optimization Measurement Script for PezCode
  * Uses Playwright to measure real network bytes transferred from res.cloudinary.com
  * across desktop and mobile viewports for all critical routes after optimization.
+ *
+ * Mejoras de precisión de red:
+ * - Espera activa de todas las solicitudes HTTP en vuelo (inFlightRequests).
+ * - Espera obligatoria de resolución de todos los buffers/cuerpos de respuesta (pendingResponsePromises).
+ * - Cierre de contexto únicamente tras la finalización completa de las lecturas.
  */
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -32,7 +37,7 @@ function waitForServer(url, timeoutMs = 15000) {
   const start = Date.now();
   return new Promise((resolve, reject) => {
     function check() {
-      http.get(url, (res) => {
+      http.get(url, () => {
         resolve();
       }).on('error', () => {
         if (Date.now() - start > timeoutMs) {
@@ -56,24 +61,38 @@ async function measurePage(browser, route, viewport, scroll = false) {
 
   const page = await context.newPage();
   const cloudinaryRequests = [];
+  const pendingResponsePromises = [];
+  const inFlightRequests = new Set();
 
-  page.on('response', async (response) => {
+  page.on('request', (req) => {
+    if (req.url().includes('res.cloudinary.com')) {
+      inFlightRequests.add(req);
+    }
+  });
+
+  page.on('requestfinished', (req) => inFlightRequests.delete(req));
+  page.on('requestfailed', (req) => inFlightRequests.delete(req));
+
+  page.on('response', (response) => {
     const url = response.url();
     if (url.includes('res.cloudinary.com')) {
-      let bodySize = 0;
-      try {
-        const body = await response.body();
-        bodySize = body.length;
-      } catch {
-        const cl = response.headers()['content-length'];
-        bodySize = cl ? parseInt(cl, 10) : 0;
-      }
-      cloudinaryRequests.push({
-        url,
-        status: response.status(),
-        contentType: response.headers()['content-type'] || 'unknown',
-        bytes: bodySize,
-      });
+      const promise = (async () => {
+        let bodySize = 0;
+        try {
+          const body = await response.body();
+          bodySize = body.length;
+        } catch {
+          const cl = response.headers()['content-length'];
+          bodySize = cl ? parseInt(cl, 10) : 0;
+        }
+        cloudinaryRequests.push({
+          url,
+          status: response.status(),
+          contentType: response.headers()['content-type'] || 'unknown',
+          bytes: bodySize,
+        });
+      })();
+      pendingResponsePromises.push(promise);
     }
   });
 
@@ -98,8 +117,17 @@ async function measurePage(browser, route, viewport, scroll = false) {
         }, 100);
       });
     });
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(2000);
   }
+
+  // 1. Esperar activamente a que terminen todas las solicitudes de red en vuelo
+  const startWait = Date.now();
+  while (inFlightRequests.size > 0 && Date.now() - startWait < 10000) {
+    await page.waitForTimeout(100);
+  }
+
+  // 2. Esperar a que se resuelvan todas las lecturas de bytes asíncronas
+  await Promise.all(pendingResponsePromises);
 
   await context.close();
 
@@ -119,7 +147,7 @@ async function measurePage(browser, route, viewport, scroll = false) {
 }
 
 async function run() {
-  console.log('--- Iniciando Medición Post-Optimización Cloudinary ---');
+  console.log('--- Iniciando Medición Post-Optimización Cloudinary (Con espera estricta de red) ---');
   
   const serverProcess = spawn('node', ['scripts/serve-out.js'], {
     env: { ...process.env, PORT: String(PORT) },
@@ -206,4 +234,3 @@ run().catch((err) => {
   console.error('Error durante la medición:', err);
   process.exit(1);
 });
-

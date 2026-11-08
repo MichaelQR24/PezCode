@@ -111,9 +111,10 @@ Las mediciones se ejecutaron de manera automatizada mediante Playwright en `scri
 ### Impacto en el Consumo Mensual y Proyección de Créditos
 - **Consumo Previo (30 días):** 32,6 GB transferidos / 32,29 créditos.
 - **Consumo Proyectado con Optimizaciones:**  
-  Al eliminar la entrega de 216 MB en el Buscador y reducir en ~35% el consumo del Atlas y fichas, el consumo mensual estimado para el mismo volumen de 28.350 impresiones desciende a:
+  Al eliminar la entrega de 216 MB en el Buscador y reducir en ~35% el consumo del Atlas y fichas, el consumo mensual estimado para el mismo volumen de 28.350 impresiones desciende teóricamente a:
   $$\approx 0{,}85\text{ GB a }1{,}20\text{ GB mensuales}$$
-- **Créditos mensuales proyectados:** **1,2 a 1,5 créditos** sobre los 25 disponibles en el plan gratuito (**margen de seguridad del 94%**).
+- **Créditos mensuales proyectados:** Estimación de **1,2 a 1,5 créditos** sobre los 25 disponibles en el plan gratuito bajo condiciones estables de tráfico.  
+  *Aclaración de rigor técnico:* Este cálculo es un modelo de laboratorio proyectado sobre patrones de navegación idénticos; no constituye un ahorro garantizado contractualmente, ya que la tasa efectiva de aciertos de caché y el consumo total dependerán de la concurrencia de nuevos usuarios, la dispersión geográfica y las políticas de desalojo de la CDN.
 
 ---
 

@@ -56,24 +56,38 @@ async function measurePage(browser, route, viewport, scroll = false) {
 
   const page = await context.newPage();
   const cloudinaryRequests = [];
+  const pendingResponsePromises = [];
+  const inFlightRequests = new Set();
 
-  page.on('response', async (response) => {
+  page.on('request', (req) => {
+    if (req.url().includes('res.cloudinary.com')) {
+      inFlightRequests.add(req);
+    }
+  });
+
+  page.on('requestfinished', (req) => inFlightRequests.delete(req));
+  page.on('requestfailed', (req) => inFlightRequests.delete(req));
+
+  page.on('response', (response) => {
     const url = response.url();
     if (url.includes('res.cloudinary.com')) {
-      let bodySize = 0;
-      try {
-        const body = await response.body();
-        bodySize = body.length;
-      } catch {
-        const cl = response.headers()['content-length'];
-        bodySize = cl ? parseInt(cl, 10) : 0;
-      }
-      cloudinaryRequests.push({
-        url,
-        status: response.status(),
-        contentType: response.headers()['content-type'] || 'unknown',
-        bytes: bodySize,
-      });
+      const promise = (async () => {
+        let bodySize = 0;
+        try {
+          const body = await response.body();
+          bodySize = body.length;
+        } catch {
+          const cl = response.headers()['content-length'];
+          bodySize = cl ? parseInt(cl, 10) : 0;
+        }
+        cloudinaryRequests.push({
+          url,
+          status: response.status(),
+          contentType: response.headers()['content-type'] || 'unknown',
+          bytes: bodySize,
+        });
+      })();
+      pendingResponsePromises.push(promise);
     }
   });
 
@@ -99,8 +113,17 @@ async function measurePage(browser, route, viewport, scroll = false) {
         }, 100);
       });
     });
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(2000);
   }
+
+  // Esperar activamente a que terminen todas las solicitudes de red en vuelo
+  const startWait = Date.now();
+  while (inFlightRequests.size > 0 && Date.now() - startWait < 10000) {
+    await page.waitForTimeout(100);
+  }
+
+  // Esperar a que se resuelvan todas las lecturas de bytes asíncronas
+  await Promise.all(pendingResponsePromises);
 
   await context.close();
 
