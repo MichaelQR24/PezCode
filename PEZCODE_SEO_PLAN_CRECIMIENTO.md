@@ -84,3 +84,4 @@ flowchart LR
 Para proteger la integridad de PezCode contra futuras penalizaciones algorítmicas de Google (como Helpful Content Updates o Core Updates):
 - **Prohibido:** Crear páginas doorway, automatizar generación de fichas sin revisión humana o comprar enlaces externos (backlinks artificiales).
 - **Obligatorio:** Mantener la diferenciación entre afirmaciones verificadas y recomendaciones veterinarias formales, conservar la transparencia de autoría en `/sobre-nosotros` y verificar que cada nuevo contenido aporte valor tangible al aficionado a la acuariofilia.
+

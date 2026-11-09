@@ -110,3 +110,4 @@ Ejecución del auditor automatizado `scripts/audit-seo-matrix.cjs` sobre el dire
   6. `PEZCODE_SEO_ENLACES_INTERNOS.md`
   7. `PEZCODE_SEO_PLAN_CRECIMIENTO.md`
   8. `PEZCODE_SEO_QA_FINAL.md`
+

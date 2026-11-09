@@ -102,3 +102,4 @@ En la sección **Experiencia** → **Métricas web principales**:
 - [ ] **Semana 2:** Analizar informe de *Rendimiento*: Palabras clave con impresiones crecientes pero bajo CTR (oportunidades de mejora en meta title/description).
 - [ ] **Semana 3:** Inspeccionar informe de *Datos Estructurados* (Taxon, Article, FAQPage, BreadcrumbList). Confirmar cero advertencias críticas.
 - [ ] **Semana 4:** Verificar informe de *Seguridad y Acciones Manuales*. Confirmar "No se han detectado problemas".
+

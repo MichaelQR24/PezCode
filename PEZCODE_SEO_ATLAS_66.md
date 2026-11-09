@@ -122,3 +122,4 @@ Todas las 66 fichas inyectan en el HTML estático su esquema de datos estructura
 }
 ```
 Esto habilita fragmentos enriquecidos (Rich Snippets) en Google y ayuda a los asistentes inteligentes a reconocer las entidades biológicas exactas.
+

@@ -103,3 +103,4 @@ Google Search evalúa la relevancia del enlace a partir de las palabras que comp
   - Nivel 2: Las 66 fichas de peces y las 20 guías educativas (alcanzables en 1 solo clic desde los hubs de nivel 1 o 2 clics desde la Home).
   - Nivel 3: Variedades satélite y lecturas cruzadas.
   - **Conclusión:** Cero páginas a 4 o más clics de profundidad. Toda la web es rastreable eficientemente dentro del presupuesto de rastreo (Crawl Budget) de Googlebot.
+

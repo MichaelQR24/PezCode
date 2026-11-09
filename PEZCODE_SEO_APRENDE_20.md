@@ -96,3 +96,4 @@ Siguiendo las correcciones de la Fase 18.1 y 19:
 - Se eliminaron recomendaciones universales de reducción de dosis química a "1/2 o 1/4" que carecían de base científica en fichas de peces sin escamas.
 - En la guía de `ich`, el uso de verde de malaquita/formol se condiciona a las especificaciones exactas del prospecto del fabricante veterinario y se prioriza la termoterapia suave y la oxigenación forzada.
 - Se retiró la recomendación indiscriminada de adición de sal de acuario en especies sensibles (como Corydoras y laberíntidos), reservándola exclusivamente para tratamientos terapéuticos específicos y baños de inmersión en recipientes separados.
+
