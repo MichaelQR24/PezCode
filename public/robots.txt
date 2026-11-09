@@ -1,9 +1,0 @@
-User-agent: *
-Allow: /
-
-# Sitemap location
-Sitemap: https://pezcode.me/sitemap.xml
-
-# Prevent crawling of search results or private data if any
-Disallow: /api/
-Disallow: /admin/

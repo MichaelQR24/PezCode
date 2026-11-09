@@ -1,19 +1,147 @@
 import { articlesDatabase, type ArticleId } from '../articlesData';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Clock, Star, Fish as FishIcon, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Clock, Star, Fish as FishIcon, ChevronRight, Wrench } from 'lucide-react';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ArticleAuthor from '@/components/ArticleAuthor';
-import { getFishByCategory } from '@/lib/fishService';
+import { getAllFish, getFishByCategory } from '@/lib/fishService';
+import type { Fish } from '@/app/atlas/fishData';
 
-// Mapa de ID de artículo → categoría de peces del atlas
-const ARTICLE_FISH_CATEGORY: Partial<Record<ArticleId, string>> = {
-  'guia-tetras':                 'Tetras',
-  'guia-viviparios':             'Vivíparos',
-  'guia-ciclidos-sudamericanos': 'Cíclidos',
-  'guia-corydoras':              'Siluriformes',
-  'guia-loricariidos':            'Loricáridos',
+// Mapa semántico: Artículos → Categorías, Especies destacadas y Herramientas recomendadas
+interface RelatedConfig {
+  category?: string;
+  specificFishIds?: string[];
+  toolHref?: string;
+  toolLabel?: string;
+  toolBadge?: string;
+}
+
+const ARTICLE_RELATED_CONFIG: Partial<Record<ArticleId, RelatedConfig>> = {
+  'ciclado': {
+    specificFishIds: ['cebrita', 'guppy', 'neocaridina-azul'],
+    toolHref: '/calculadoras',
+    toolLabel: 'Calculadora de Litraje y Volumen Neto',
+    toolBadge: 'Herramienta de Ciclado'
+  },
+  'guppys': {
+    category: 'Vivíparos',
+    specificFishIds: ['guppy', 'guppy-endler'],
+    toolHref: '/compatibilidad',
+    toolLabel: 'Simulador de Compatibilidad para Guppys',
+    toolBadge: 'Herramienta Social'
+  },
+  'ich': {
+    specificFishIds: ['ancistrus', 'corydoras-panda', 'betta'],
+    toolHref: '/diagnostico',
+    toolLabel: 'Diagnóstico Clínico de Síntomas Acuáticos',
+    toolBadge: 'Salud Acuática'
+  },
+  'plantado': {
+    specificFishIds: ['otocinclus', 'cherry', 'neon-tetra'],
+    toolHref: '/calculadoras',
+    toolLabel: 'Calculadora de Sustrato Nutritivo e Inerte',
+    toolBadge: 'Aquascaping'
+  },
+  'filtracion': {
+    category: 'Loricáridos',
+    toolHref: '/calculadoras',
+    toolLabel: 'Calculadora de Caudal y Capacidad de Filtración',
+    toolBadge: 'Ingeniería Hidráulica'
+  },
+  'nutricion': {
+    specificFishIds: ['betta', 'disco', 'ancistrus'],
+    toolHref: '/atlas',
+    toolLabel: 'Consultar Dietas Especializadas en el Atlas',
+    toolBadge: 'Catálogo de Peces'
+  },
+  'quimica': {
+    specificFishIds: ['cardenal', 'ramirezi', 'molly'],
+    toolHref: '/calculadoras',
+    toolLabel: 'Calculadora de Parámetros y Dureza (GH/KH)',
+    toolBadge: 'Química del Agua'
+  },
+  'enfermedades': {
+    specificFishIds: ['betta', 'disco', 'escalar'],
+    toolHref: '/diagnostico',
+    toolLabel: 'Sistema de Diagnóstico Clínico Asistido',
+    toolBadge: 'Salud y Prevención'
+  },
+  'nano-acuarios': {
+    specificFishIds: ['rasbora-mosquito', 'cherry', 'killi-payaso'],
+    toolHref: '/calculadoras',
+    toolLabel: 'Calculadora de Capacidad para Nano Acuarios',
+    toolBadge: 'Bajo Volumen'
+  },
+  'control-algas': {
+    specificFishIds: ['otocinclus', 'caracol-cebra', 'cherry'],
+    toolHref: '/compatibilidad',
+    toolLabel: 'Compatibilidad de Especies Limpiadoras',
+    toolBadge: 'Equilibrio Biológico'
+  },
+  'aclimatacion-goteo': {
+    specificFishIds: ['cherry', 'ramirezi', 'disco'],
+    toolHref: '/atlas',
+    toolLabel: 'Fichas de Especies Sensibles a la Dureza',
+    toolBadge: 'Atlas de Peces'
+  },
+  'gambas-neocaridinas': {
+    category: 'Invertebrados',
+    specificFishIds: ['cherry', 'neocaridina-azul', 'caridina-japonica'],
+    toolHref: '/compatibilidad',
+    toolLabel: 'Compatibilidad de Invertebrados y Peces',
+    toolBadge: 'Simulador de Convivencia'
+  },
+  'reproduccion-ciclidos': {
+    category: 'Cíclidos',
+    specificFishIds: ['ramirezi', 'apistogramma-cacatuoides', 'escalar'],
+    toolHref: '/compatibilidad',
+    toolLabel: 'Territorialidad y Espacio de Freza',
+    toolBadge: 'Comportamiento Cíclido'
+  },
+  'iluminacion-led': {
+    specificFishIds: ['otocinclus', 'cherry'],
+    toolHref: '/calculadoras',
+    toolLabel: 'Herramientas de Sustrato e Iluminación',
+    toolBadge: 'Acuarios Plantados'
+  },
+  'acuario-latino': {
+    category: 'Cíclidos',
+    specificFishIds: ['corydoras-panda', 'apistogramma-cacatuoides', 'borrachito'],
+    toolHref: '/atlas',
+    toolLabel: 'Explorar Especies de la Cuenca Amazónica',
+    toolBadge: 'Biotopo Sudamericano'
+  },
+  'guia-tetras': {
+    category: 'Tetras',
+    toolHref: '/compatibilidad',
+    toolLabel: 'Simulador de Cardumen para Carácidos',
+    toolBadge: 'Compatibilidad'
+  },
+  'guia-viviparios': {
+    category: 'Vivíparos',
+    toolHref: '/calculadoras',
+    toolLabel: 'Calculadora de Población y Litraje Neto',
+    toolBadge: 'Control Poblacional'
+  },
+  'guia-ciclidos-sudamericanos': {
+    category: 'Cíclidos',
+    toolHref: '/compatibilidad',
+    toolLabel: 'Simulador de Jerarquías y Territorio',
+    toolBadge: 'Cíclidos Tropicales'
+  },
+  'guia-corydoras': {
+    category: 'Siluriformes',
+    toolHref: '/calculadoras',
+    toolLabel: 'Calculadora de Sustrato Fino de Fondo',
+    toolBadge: 'Protección de Barbillones'
+  },
+  'guia-loricariidos': {
+    category: 'Loricáridos',
+    toolHref: '/compatibilidad',
+    toolLabel: 'Compatibilidad de Especies de Fondo',
+    toolBadge: 'Loricáridos y Plecos'
+  },
 };
 
 export async function generateStaticParams() {
@@ -29,7 +157,7 @@ export async function generateMetadata({ params }: { params: Promise<{ articleId
     if (!article) return { title: 'Artículo no encontrado' };
 
     return {
-        title: `${article.title} - Aprende | Pezcode`,
+        title: `${article.title} | Pezcode`,
         description: article.excerpt,
         alternates: {
             canonical: `https://pezcode.me/aprende/${article.id}`,
@@ -38,6 +166,9 @@ export async function generateMetadata({ params }: { params: Promise<{ articleId
             title: article.title,
             description: article.excerpt,
             type: 'article',
+            publishedTime: article.publishDateISO,
+            modifiedTime: article.lastModifiedISO || article.publishDateISO,
+            authors: [article.author?.name || 'Michael Q.'],
         }
     };
 }
@@ -50,9 +181,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
         notFound();
     }
 
-    // Si el artículo es una guía maestra, cargar los peces de esa categoría
-    const fishCategory = ARTICLE_FISH_CATEGORY[articleId as ArticleId];
-    const relatedFish = fishCategory ? await getFishByCategory(fishCategory) : [];
+    // Cargar peces relacionados contextualmente
+    const relConfig = ARTICLE_RELATED_CONFIG[articleId as ArticleId];
+    let relatedFish: Fish[] = [];
+    if (relConfig?.category) {
+        relatedFish = await getFishByCategory(relConfig.category);
+    } else if (relConfig?.specificFishIds && relConfig.specificFishIds.length > 0) {
+        const all = await getAllFish();
+        relatedFish = all.filter(f => relConfig.specificFishIds?.includes(f.id));
+    }
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -62,19 +199,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
         image: 'https://pezcode.me/pezcode_banner.png',
         author: {
             '@type': 'Person',
-            name: 'Michael Q.',
-            url: 'https://pezcode.me/sobre-nosotros'
+            name: article.author?.name || 'Michael Q.',
+            url: article.author?.url || 'https://pezcode.me/sobre-nosotros'
         },
         publisher: {
             '@type': 'Organization',
             name: 'Pezcode',
             logo: {
                 '@type': 'ImageObject',
-                url: 'https://pezcode.me/images/iconopezcodeicon.ico'
+                url: 'https://pezcode.me/images/iconopezcode.svg'
             }
         },
-        datePublished: '2025-01-01',
-        dateModified: '2025-12-21',
+        ...(article.publishDateISO ? { datePublished: article.publishDateISO } : {}),
+        ...(article.lastModifiedISO ? { dateModified: article.lastModifiedISO } : {}),
         mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': `https://pezcode.me/aprende/${article.id}`
@@ -119,10 +256,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
                                 {article.title}
                             </h1>
 
-                            {/* NUEVO: Byline de Autor para E-E-A-T */}
+                            {/* Byline de Autor y Revisión E-E-A-T */}
                             <ArticleAuthor
-                                publishDate="15 de enero, 2026"
-                                lastUpdate="28 de enero, 2026"
+                                publishDate={article.publishDate}
+                                lastUpdate={article.lastModified}
+                                authorName={article.author?.name}
+                                reviewerName={article.reviewer?.name}
+                                reviewerRole={article.reviewer?.role}
+                                editorialStatus={article.editorialStatus}
                             />
 
                             <div
@@ -130,13 +271,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
                                 dangerouslySetInnerHTML={{ __html: article.content }}
                             />
 
-
                             {/* AVISO LEGAL */}
                             <p className="text-[10px] text-slate-400 mt-8 italic text-center">
                                 Aviso: La información proporcionada es para fines educativos. Siempre consulta con un especialista calificado para casos de salud específicos de tus ejemplares.
                             </p>
-
-
 
                             <div className="bg-slate-900 rounded-3xl p-8 text-center mt-12 shadow-2xl">
                                 <h3 className="text-xl font-bold text-white mb-2">¿Te ha sido útil esta guía?</h3>
@@ -157,15 +295,41 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
                     <div className="space-y-6">
                         <div className="sticky top-24 space-y-6">
 
-                            {/* Bloque: Fichas del Atlas (solo en guías maestras) */}
+                            {/* Herramienta Contextual Recomendada */}
+                            {relConfig?.toolHref && (
+                                <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-6 rounded-[2.5rem] border border-blue-800/40 shadow-xl relative overflow-hidden group">
+                                    <div className="absolute top-0 right-0 p-4 text-blue-400/10 group-hover:text-blue-400/20 transition-colors">
+                                        <Wrench size={72} />
+                                    </div>
+                                    <div className="relative z-10">
+                                        <span className="text-[10px] font-black uppercase tracking-wider text-cyan-400 bg-cyan-950/80 px-2.5 py-1 rounded-full border border-cyan-800/50 inline-block mb-3">
+                                            {relConfig.toolBadge || 'Herramienta Recomendada'}
+                                        </span>
+                                        <h4 className="font-black text-base text-white mb-2 leading-snug">
+                                            {relConfig.toolLabel}
+                                        </h4>
+                                        <p className="text-xs text-slate-300 mb-4 leading-relaxed">
+                                            Aplica los conceptos técnicos de este artículo directamente en nuestros simuladores interactivos.
+                                        </p>
+                                        <Link
+                                            href={relConfig.toolHref}
+                                            className="inline-flex items-center text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 px-4 py-2.5 rounded-xl transition-all shadow-md shadow-cyan-950/40 gap-1.5"
+                                        >
+                                            Abrir herramienta <ChevronRight size={14} />
+                                        </Link>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Bloque: Fichas del Atlas Relacionadas */}
                             {relatedFish.length > 0 && (
                                 <div className="bg-white/80 backdrop-blur-xl p-6 rounded-[2.5rem] border border-white shadow-xl">
                                     <h4 className="font-black text-slate-900 mb-4 flex items-center gap-2 text-base">
                                         <FishIcon size={18} className="text-blue-500" />
-                                        Fichas del Atlas
+                                        Fichas del Atlas Relacionadas
                                     </h4>
                                     <div className="space-y-2">
-                                        {relatedFish.map(fish => (
+                                        {relatedFish.slice(0, 6).map(fish => (
                                             <Link
                                                 key={fish.id}
                                                 href={`/atlas/${fish.id}`}
@@ -200,7 +364,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
                             <div className="bg-white/80 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white shadow-xl">
                                 <h4 className="font-black text-slate-900 mb-6 flex items-center gap-2 text-lg">
                                     <Star size={20} className="text-yellow-400 fill-yellow-400" />
-                                    Relacionados
+                                    Otras Guías Relacionadas
                                 </h4>
                                 <div className="space-y-4">
                                     {articlesDatabase.filter(a => a.id !== articleId).slice(0, 4).map(a => (

@@ -1,5 +1,3 @@
-import Script from 'next/script';
-
 export default function WebSiteSchema() {
     const baseUrl = 'https://pezcode.me';
 
@@ -54,12 +52,12 @@ export default function WebSiteSchema() {
 
     return (
         <>
-            <Script
+            <script
                 id="website-schema"
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
             />
-            <Script
+            <script
                 id="navigation-schema"
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(navigationSchema) }}

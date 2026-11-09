@@ -3,7 +3,6 @@
 import { Fragment } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import Script from 'next/script';
 
 type Breadcrumb = {
   name: string;
@@ -23,7 +22,7 @@ const BreadcrumbSchema = ({ breadcrumbs }: { breadcrumbs: Breadcrumb[] }) => {
   };
 
   return (
-    <Script
+    <script
       id="breadcrumb-schema"
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

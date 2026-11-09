@@ -3,8 +3,8 @@ import { SpeciesEditorialV2 } from '../types';
 export const guppyV2Data: SpeciesEditorialV2 = {
   fishId: 'guppy',
   heroBadge: 'Guía Especializada de Vivíparos y Control Demográfico',
-  seoTitle: 'Guppy (Poecilia reticulata) - Guía Real de Cuidados, Ratio y Cría | Pezcode',
-  seoDescription: 'Aprende a cuidar al Guppy (Poecilia reticulata): proporción 1:2 o 1:3, agua moderadamente dura (GH 10-25), pH 7.0-8.2, acuario de 40L y gestión poblacional.',
+  seoTitle: 'Guppy (Poecilia reticulata) - Cuidados | Pezcode',
+  seoDescription: 'Cuidados del Guppy (Poecilia reticulata): proporción 1:2 o 1:3, agua moderadamente dura (GH 10-25), acuario de 40L y control de cría en Pezcode.',
   searchIntentTarget: 'Cómo cuidar guppys, reducir el estrés de cortejo en hembras, regular el agua dura y gestionar la reproducción vivípara.',
   leadSummary:
     'El Guppy (Poecilia reticulata) es posiblemente el pez ornamental más popular y prolífico del mundo. Originario de cursos fluviales y charcas de Venezuela, Trinidad y Tobago y el norte de Sudamérica, este ciprinodontiforme destaca por un dimorfismo sexual extraordinario y una notable fecundidad vivípara. Para un mantenimiento responsable, es fundamental comprender sus necesidades biológicas: requiere aguas moderadamente duras a duras con pH neutro a alcalino para su equilibrio osmótico, aporte regular de fibra vegetal y una proporción adecuada de sexos (como el manejo en harén de 1 macho por cada 2-3 hembras) o comunidades de un solo sexo para moderar el desgaste durante el cortejo.',

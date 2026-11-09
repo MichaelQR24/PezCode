@@ -1,5 +1,3 @@
-import Script from 'next/script';
-
 export default function OrganizationSchema() {
     const schema = {
         '@context': 'https://schema.org',
@@ -9,7 +7,7 @@ export default function OrganizationSchema() {
         'url': 'https://pezcode.me',
         'logo': {
             '@type': 'ImageObject',
-            'url': 'https://pezcode.me/images/iconopezcodeicon.ico'
+            'url': 'https://pezcode.me/images/iconopezcode.svg'
         },
         'description': 'Plataforma educativa de referencia sobre acuariofilia y cuidado responsable de especies acuáticas.',
         'founder': {
@@ -33,7 +31,7 @@ export default function OrganizationSchema() {
     };
 
     return (
-        <Script
+        <script
             id="organization-schema"
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

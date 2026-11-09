@@ -3,8 +3,8 @@ import { SpeciesEditorialV2 } from '../types';
 export const barboTigreV2Data: SpeciesEditorialV2 = {
   fishId: 'barbo-tigre',
   heroBadge: 'Guía Especializada de Cardumen y Convivencia',
-  seoTitle: 'Barbo Tigre (Puntigrus tetrazona) - Cardumen, Convivencia y Cuidados | Pezcode',
-  seoDescription: 'Descubre cómo mantener al Barbo Tigre (Puntigrus tetrazona): tamaño de cardumen (8-12+), mitigación del mordisqueo de aletas, acuario de 80-100L y matriz de compatibilidad.',
+  seoTitle: 'Barbo Tigre (Puntigrus tetrazona) - Cuidados | Pezcode',
+  seoDescription: 'Cuidados del Barbo Tigre (Puntigrus tetrazona): cardumen de 8-12 peces, prevención de mordisqueo de aletas, acuario de 80L y parámetros en Pezcode.',
   searchIntentTarget: 'Cómo evitar que el Barbo Tigre muerda las aletas de otros peces, cuántos ejemplares mantener y con qué especies es compatible.',
   leadSummary:
     'El Barbo Tigre (Puntigrus tetrazona) es un ciprínido asiático famoso por su vibrante patrón de cuatro bandas oscuras y su extraordinaria energía natatoria, pero también temido por su tendencia a mordisquear las aletas de compañeros lentos. La clave para gestionar su comportamiento gregario radica en la etología: mantener un grupo de al menos 8 a 12 individuos en un acuario espacioso (mínimo 80 a 100 litros) ayuda a canalizar las interacciones dentro de su propia jerarquía, reduciendo significativamente el hostigamiento hacia otras especies compatibles.',

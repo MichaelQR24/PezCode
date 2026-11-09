@@ -9,13 +9,13 @@ import fishBackupData from '@/scripts/fish-data-backup.json';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
-  title: 'Inicio - Pezcode',
+  title: 'Pezcode - Acuariofilia Inteligente, Atlas y Cuidados de Peces',
   description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, parámetros acuáticos y acuarios plantados.',
   alternates: {
     canonical: 'https://pezcode.me/',
   },
   openGraph: {
-    title: 'Inicio - Pezcode',
+    title: 'Pezcode - Acuariofilia Inteligente, Atlas y Cuidados de Peces',
     description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, parámetros acuáticos y acuarios plantados.',
     url: 'https://pezcode.me',
     siteName: 'Pezcode',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Inicio - Pezcode',
+    title: 'Pezcode - Acuariofilia Inteligente, Atlas y Cuidados de Peces',
     description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, parámetros acuáticos y acuarios plantados.',
   },
 };

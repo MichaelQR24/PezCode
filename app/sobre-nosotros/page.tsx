@@ -4,14 +4,14 @@ import { ShieldCheck, Target, Heart, Users, BookOpen, Quote } from 'lucide-react
 
 export const metadata: Metadata = {
     metadataBase: new URL('https://pezcode.me'),
-    title: 'Sobre Nosotros - Pezcode',
-    description: 'Conoce la misión de Pezcode: transformar la acuariofilia a través de la educación y la tecnología. Descubre quién está detrás de la plataforma de divulgación acuariófila en español.',
+    title: 'Sobre Nosotros - Misión y Divulgación Científica | Pezcode',
+    description: 'Conoce la misión de Pezcode: educación acuariófila rigurosa, bienestar animal, fichas técnicas y herramientas para aficionados responsables.',
   alternates: {
     canonical: 'https://pezcode.me/sobre-nosotros',
   },
     openGraph: {
-        title: 'Sobre Nosotros - Pezcode',
-        description: 'Conoce la misión de Pezcode: transformar la acuariofilia a través de la educación y la tecnología.',
+        title: 'Sobre Nosotros - Misión y Divulgación Científica | Pezcode',
+        description: 'Conoce la misión de Pezcode: educación acuariófila rigurosa, bienestar animal, fichas técnicas y herramientas para aficionados responsables.',
         url: 'https://pezcode.me/sobre-nosotros',
         siteName: 'Pezcode',
         locale: 'es',
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Sobre Nosotros - Pezcode',
-        description: 'Conoce la misión de Pezcode: transformar la acuariofilia a través de la educación y la tecnología.',
+        title: 'Sobre Nosotros - Misión y Divulgación Científica | Pezcode',
+        description: 'Conoce la misión de Pezcode: educación acuariófila rigurosa, bienestar animal, fichas técnicas y herramientas para aficionados responsables.',
     },
     other: {
         'article:author': 'Michael Q.',

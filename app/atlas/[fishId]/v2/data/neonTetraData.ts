@@ -3,8 +3,8 @@ import { SpeciesEditorialV2 } from '../types';
 export const neonTetraV2Data: SpeciesEditorialV2 = {
   fishId: 'neon-tetra',
   heroBadge: 'Guía Especializada de Cardumen y Aguas Blandas',
-  seoTitle: 'Neón Tetra (Paracheirodon innesi) - Guía Real de Cuidados y Cardumen | Pezcode',
-  seoDescription: 'Aprende a cuidar al Neón Tetra (Paracheirodon innesi): cardumen mínimo de 10-12, agua blanda a moderada (GH 3-8), pH 6.0-7.2, acuario de 60L y prevención de patologías.',
+  seoTitle: 'Tetra Neón (Paracheirodon innesi) - Cuidados | Pezcode',
+  seoDescription: 'Cuidados del Neón Tetra (Paracheirodon innesi): cardumen mínimo de 10-12, agua blanda (GH 3-8), pH 6.0-7.2, acuario de 60L y salud en Pezcode.',
   searchIntentTarget: 'Cómo mantener vivos a los neones tetras, evitar el síndrome del acuario nuevo, calcular el cardumen y regular el pH y GH.',
   leadSummary:
     'El Neón Tetra (Paracheirodon innesi) es indiscutiblemente el carácido ornamental más icónico del acuarismo global. Descubierto en los tributarios selváticos de la cuenca amazónica occidental, su llamativa franja azul eléctrico y su vientre escarlata actúan como señales reflectantes para coordinar el cardumen en aguas sombrías de curso lento. Mientras que las poblaciones silvestres y los programas de cría requieren aguas extremadamente blandas y ácidas, los ejemplares comerciales de criadero prosperan en aguas estables con pH de 6.0 a 7.2 y durezas moderadamente bajas (GH 3–8 dGH). Su bienestar a largo plazo exige una filtración madura libre de amonio y un cardumen homogéneo de al menos 10 a 12 congéneres.',

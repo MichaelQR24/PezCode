@@ -26,6 +26,7 @@ import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import MoreArticles from '@/components/MoreArticles';
+import { AtlasVarietyNav } from '@/components/AtlasVarietyNav';
 import { getStoryByFishId } from '../stories';
 import { BehindTheGlass } from '@/components/BehindTheGlass';
 
@@ -33,6 +34,24 @@ function ensureCleanSentence(text: string): string {
   const trimmed = text.trim();
   if (!trimmed) return '';
   return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+}
+
+function formatFishSeoTitle(fish: { title: string; scientific: string }): string {
+  const cleanTitle = fish.title.replace(/\s*\([^)]*\)/g, '').split('/')[0].trim();
+  let candidate = `${cleanTitle} (${fish.scientific}) - Cuidados | Pezcode`;
+  if (candidate.length <= 65) return candidate;
+  const shortSci = fish.scientific.replace(/var\..*$/, '').replace(/\s*\/\s*.*$/, '').trim();
+  candidate = `${cleanTitle} (${shortSci}) - Cuidados | Pezcode`;
+  if (candidate.length <= 65) return candidate;
+  candidate = `${cleanTitle} - Cuidados y Acuario | Pezcode`;
+  if (candidate.length <= 65) return candidate;
+  return `${cleanTitle} - Cuidados | Pezcode`;
+}
+
+function formatFishSeoDescription(fish: { title: string; scientific: string; params: { ph: string; temp: string } }): string {
+  const cleanTitle = fish.title.replace(/\s*\([^)]*\)/g, '').split('/')[0].trim();
+  const shortSci = fish.scientific.replace(/var\..*$/, '').replace(/\s*\/\s*.*$/, '').trim();
+  return `Ficha técnica de ${cleanTitle} (${shortSci}): pH ${fish.params.ph}, temp ${fish.params.temp}, volumen mínimo, alimentación y compatibilidad en Pezcode.`;
 }
 
 export async function generateStaticParams() {
@@ -95,15 +114,15 @@ export async function generateMetadata({ params }: { params: Promise<{ fishId: s
   if (!fish) return { title: 'Pez no encontrado - Pezcode' };
 
   return {
-    title: `${fish.title} (${fish.scientific}) - Guía de Cuidados y Ficha Técnica | Pezcode`,
-    description: `Descubre todo lo necesario para cuidar a ${fish.title}. Parámetros técnicos: pH ${fish.params.ph}, Temp ${fish.params.temp}. Guía sobre alimentación, comportamiento y compatibilidad.`,
+    title: formatFishSeoTitle(fish),
+    description: formatFishSeoDescription(fish),
     keywords: [fish.title, fish.scientific, 'cuidados de peces', 'acuariofilia', fish.category, 'ficha técnica peces', 'pezcode'],
     alternates: {
       canonical: `https://pezcode.me/atlas/${fish.id}`,
     },
     openGraph: {
       title: `${fish.title} - Ficha Técnica Completa`,
-      description: fish.longDescription.substring(0, 160),
+      description: formatFishSeoDescription(fish),
       images: [
         {
           url: fish.image || "https://pezcode.me/pezcode_banner.png",
@@ -119,6 +138,7 @@ export async function generateMetadata({ params }: { params: Promise<{ fishId: s
 export default async function FishDetailPage({ params }: { params: Promise<{ fishId: string }> }) {
   const { fishId } = await params;
   const rawFish = await getFishById(fishId);
+  const allFish = await getAllFish();
 
   if (!rawFish) {
     notFound();
@@ -1024,6 +1044,8 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
             </div>
           </section>
         </div>
+
+        <AtlasVarietyNav currentFishId={fish.id} allFish={allFish} />
 
         <div className="mt-8 border-t border-slate-200 pt-16">
           <MoreArticles currentFishCategory={fish.category} />

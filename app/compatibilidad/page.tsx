@@ -4,14 +4,14 @@ import WaterBackground from '@/components/WaterBackground';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
-  title: 'Laboratorio de Compatibilidad - Pezcode',
-  description: 'Análisis educativo e interactivo para evaluar la compatibilidad entre especies de peces de acuario y prevenir problemas de convivencia.',
+  title: 'Laboratorio de Compatibilidad de Peces | Pezcode',
+  description: 'Calculadora y matriz de compatibilidad comunitaria: evalúa biotopos, agresividad, parámetros de agua y volumen mínimo entre especies.',
   alternates: {
     canonical: 'https://pezcode.me/compatibilidad',
   },
   openGraph: {
-    title: 'Laboratorio de Compatibilidad - Pezcode',
-    description: 'Análisis educativo e interactivo para evaluar la compatibilidad entre especies de peces de acuario y prevenir problemas de convivencia.',
+    title: 'Laboratorio de Compatibilidad de Peces | Pezcode',
+    description: 'Calculadora y matriz de compatibilidad comunitaria: evalúa biotopos, agresividad, parámetros de agua y volumen mínimo entre especies.',
     url: 'https://pezcode.me/compatibilidad',
     siteName: 'Pezcode',
     locale: 'es_ES',
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Laboratorio de Compatibilidad - Pezcode',
-    description: 'Análisis educativo e interactivo para evaluar la compatibilidad entre especies de peces de acuario y prevenir problemas de convivencia.',
+    title: 'Laboratorio de Compatibilidad de Peces | Pezcode',
+    description: 'Calculadora y matriz de compatibilidad comunitaria: evalúa biotopos, agresividad, parámetros de agua y volumen mínimo entre especies.',
   },
 };
 

@@ -2,14 +2,14 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
-  title: 'Seguridad y Calidad - Pezcode',
-  description: 'Nuestro compromiso con la seguridad, calidad y bienestar animal en la acuariofilia.',
+  title: 'Seguridad, Calidad y Bienestar Animal | Pezcode',
+  description: 'Compromiso de Pezcode con el bienestar de peces de agua dulce, rigor científico en parámetros, seguridad técnica y calidad de información.',
   alternates: {
     canonical: 'https://pezcode.me/seguridad',
   },
   openGraph: {
-    title: 'Seguridad y Calidad - Pezcode',
-    description: 'Nuestro compromiso con la seguridad, calidad y bienestar animal en la acuariofilia.',
+    title: 'Seguridad, Calidad y Bienestar Animal | Pezcode',
+    description: 'Compromiso de Pezcode con el bienestar de peces de agua dulce, rigor científico en parámetros, seguridad técnica y calidad de información.',
     url: 'https://pezcode.me/seguridad',
     siteName: 'Pezcode',
     locale: 'es_ES',
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Seguridad y Calidad - Pezcode',
-    description: 'Nuestro compromiso con la seguridad, calidad y bienestar animal en la acuariofilia.',
+    title: 'Seguridad, Calidad y Bienestar Animal | Pezcode',
+    description: 'Compromiso de Pezcode con el bienestar de peces de agua dulce, rigor científico en parámetros, seguridad técnica y calidad de información.',
   },
 };
 

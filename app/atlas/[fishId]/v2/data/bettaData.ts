@@ -3,8 +3,8 @@ import { SpeciesEditorialV2 } from '../types';
 export const bettaV2Data: SpeciesEditorialV2 = {
   fishId: 'betta',
   heroBadge: 'Guía Especializada de Hábitat y Bienestar',
-  seoTitle: 'Betta splendens (Pez Betta) - Guía Real de Cuidados, Acuario y Parámetros | Pezcode',
-  seoDescription: 'Aprende a montar un acuario real para Betta splendens: mínimo 20L, filtro de flujo suave, temperatura 25-27°C, alimentación adecuada y compatibilidad estricta.',
+  seoTitle: 'Betta Splendens (Betta splendens) - Cuidados | Pezcode',
+  seoDescription: 'Aprende a montar un acuario real para Betta splendens: mínimo 20L, filtro de flujo suave, temperatura 25-27°C, alimentación y compatibilidad en Pezcode.',
   searchIntentTarget: 'Cómo preparar un acuario adecuado, regular el flujo de agua, evitar errores letales y alimentar a un pez Betta.',
   leadSummary:
     'Betta splendens es uno de los peces más populares del acuarismo mundial, pero también uno de los más malentendidos. Originario de las aguas cálidas y lentas del sudeste asiático, este laberíntido no puede mantenerse dignamente en recipientes pequeños, esferas de cristal ni aguas frías. Un cuidado responsable exige un acuario ciclado de al menos 20 litros, termocalentador estable a 25–27°C, filtración con corriente atenuada y una dieta rica en proteínas de origen animal.',

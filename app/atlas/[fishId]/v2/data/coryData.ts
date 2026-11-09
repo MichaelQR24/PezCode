@@ -3,8 +3,8 @@ import { SpeciesEditorialV2 } from '../types';
 export const coryV2Data: SpeciesEditorialV2 = {
   fishId: 'cory',
   heroBadge: 'Guía Especializada de Siluriformes Bentónicos y Bienestar Social',
-  seoTitle: 'Corydoras (Pez Basurero) - Guía Real de Cuidados, Sustrato y Cardumen | Pezcode',
-  seoDescription: 'Aprende a cuidar a las Corydoras: sustrato de arena fina para barbillones, cardumen de mínimo 6, sensibilidad osmótica a la sal y alimentación bentónica específica.',
+  seoTitle: 'Corydoras (Corydoras paleatus) - Cuidados | Pezcode',
+  seoDescription: 'Cuidados de Corydoras: sustrato de arena fina para barbillones, cardumen de 6 ejemplares, sensibilidad a la sal y nutrición de fondo en Pezcode.',
   searchIntentTarget: 'Cómo cuidar Corydoras, qué sustrato usar para no dañar sus barbillones, mitos de pez basurero y parámetros de agua.',
   leadSummary:
     'Las Corydoras (subfamilia Corydoradinae dentro de la familia Callichthyidae, recientemente revisada filogenéticamente por Dias et al. en 2024 en linajes como Hoplisoma, Osteogaster y Brochis) son los siluriformes bentónicos más pacíficos y apreciados de la acuariofilia mundial. Nativas de las cuencas fluviales de Sudamérica, estas especies presentan dos hileras de placas óseas dérmicas superpuestas a modo de armadura y barbillones sensoriales especializados en el lecho. Como calíctido bentónico, cargan erróneamente con el estigma de "peces basureros": NO comen excrementos de otros peces, sufren desgaste en los barbillones sobre gravas cortantes combinado con suciedad orgánica y su osmorregulación se resiente si se usa sal de acuario de forma rutinaria. Su bienestar exige arena fina de sílice limpia, pastillas ricas en proteína animal y un cardumen homogéneo de al menos 6 congéneres.',

@@ -1,19 +1,18 @@
 import { Metadata } from 'next';
-import Script from 'next/script';
 import FAQComponent from '@/components/FAQComponent';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { CircleHelp } from 'lucide-react';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
-  title: 'Preguntas Frecuentes - Pezcode',
-  description: 'Respuestas a las preguntas más comunes sobre acuariofilia, cuidado de peces y mantenimiento de acuarios.',
+  title: 'Preguntas Frecuentes de Acuariofilia | Pezcode',
+  description: 'Respuestas claras a preguntas frecuentes sobre ciclado, compatibilidad, filtración, parámetros químicos y cuidado responsable en acuarios.',
   alternates: {
     canonical: 'https://pezcode.me/faq',
   },
   openGraph: {
-    title: 'Preguntas Frecuentes - Pezcode',
-    description: 'Respuestas a las preguntas más comunes sobre acuariofilia, cuidado de peces y mantenimiento de acuarios.',
+    title: 'Preguntas Frecuentes de Acuariofilia | Pezcode',
+    description: 'Respuestas claras a preguntas frecuentes sobre ciclado, compatibilidad, filtración, parámetros químicos y cuidado responsable en acuarios.',
     url: 'https://pezcode.me/faq',
     siteName: 'Pezcode',
     locale: 'es_ES',
@@ -21,8 +20,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Preguntas Frecuentes - Pezcode',
-    description: 'Respuestas a las preguntas más comunes sobre acuariofilia, cuidado de peces y mantenimiento de acuarios.',
+    title: 'Preguntas Frecuentes de Acuariofilia | Pezcode',
+    description: 'Respuestas claras a preguntas frecuentes sobre ciclado, compatibilidad, filtración, parámetros químicos y cuidado responsable en acuarios.',
   },
 };
 
@@ -80,8 +79,7 @@ export default function FAQ() {
     <div className="max-w-4xl mx-auto px-4 py-12">
       <Breadcrumbs />
       {/* Schema Markup para FAQ */}
-      <Script
-        id="faq-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />

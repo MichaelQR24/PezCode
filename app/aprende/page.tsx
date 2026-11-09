@@ -7,18 +7,23 @@ import { articlesDatabase } from './articlesData';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
-  title: 'Biblioteca de Acuariofilia - Aprende | Pezcode',
-  description: 'Explora nuestra colección completa de guías técnicas sobre acuariofilia, desde el ciclado hasta la filtración avanzada.',
+  title: 'Guías de Acuariofilia y Mantenimiento - Aprende | Pezcode',
+  description: 'Biblioteca técnica de 20 guías paso a paso: ciclado del nitrógeno, prevención de enfermedades, filtración, sustratos y cuidados avanzados.',
   alternates: {
     canonical: 'https://pezcode.me/aprende',
   },
   openGraph: {
-    title: 'Biblioteca de Acuariofilia - Pezcode',
-    description: 'Recursos gratuitos y guías técnicas para acuaristas de todos los niveles.',
+    title: 'Guías de Acuariofilia y Mantenimiento - Aprende | Pezcode',
+    description: 'Biblioteca técnica de 20 guías paso a paso: ciclado del nitrógeno, prevención de enfermedades, filtración, sustratos y cuidados avanzados.',
     url: 'https://pezcode.me/aprende',
     siteName: 'Pezcode',
     locale: 'es_ES',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Guías de Acuariofilia y Mantenimiento - Aprende | Pezcode',
+    description: 'Biblioteca técnica de 20 guías paso a paso: ciclado del nitrógeno, prevención de enfermedades, filtración, sustratos y cuidados avanzados.',
   },
 };
 

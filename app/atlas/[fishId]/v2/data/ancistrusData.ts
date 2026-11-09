@@ -3,8 +3,8 @@ import { SpeciesEditorialV2 } from '../types';
 export const ancistrusV2Data: SpeciesEditorialV2 = {
   fishId: 'ancistrus',
   heroBadge: 'Guía Especializada de Identificación y Hábitat',
-  seoTitle: 'Ancistrus sp. (Loricárido de Hocico Barbado) - Identificación y Cuidados | Pezcode',
-  seoDescription: 'Diferencia a Ancistrus sp. (12-15 cm) del Pleco gigante (50 cm): función real de los troncos de madera, pastoreo de biofilm, hábitos nocturnos y dimorfismo sexual.',
+  seoTitle: 'Ancistrus (Ancistrus sp.) - Cuidados | Pezcode',
+  seoDescription: 'Cuidados de Ancistrus sp. (12-15 cm) frente al Pleco gigante: pastoreo de biofilm en troncos de madera, hábitos nocturnos y acuario en Pezcode.',
   searchIntentTarget: 'Cómo identificar un Ancistrus frente al Pleco común, qué come en el fondo y qué función real cumple la madera en su acuario.',
   leadSummary:
     'El Ancistrus sp. (conocido popularmente como loricárido de hocico barbado o Bristlenose) es el limpiafondos acorazado más idóneo y sostenible para acuarios comunitarios de más de 80 litros. A diferencia del comúnmente mal vendido «Pleco» (que supera el medio metro de longitud), el Ancistrus mantiene una talla adulta manejable de 10 a 15 cm. Comprender su fisiología es vital: no es un basurero inerte ni un devorador exclusivo de madera, sino un raspador omnívoro de biofilm y perifiton que necesita troncos naturales como refugio y una dieta rica en vegetales y microalgas.',

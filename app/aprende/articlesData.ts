@@ -5,6 +5,18 @@ export type ArticleId =
   'nano-acuarios' | 'control-algas' | 'aclimatacion-goteo' | 'gambas-neocaridinas' | 'reproduccion-ciclidos' | 'iluminacion-led' | 'acuario-latino' |
   'guia-tetras' | 'guia-viviparios' | 'guia-ciclidos-sudamericanos' | 'guia-corydoras' | 'guia-loricariidos';
 
+export interface ArticleAuthorInfo {
+  name: string;
+  role: string;
+  url: string;
+}
+
+export interface ArticleReviewInfo {
+  name: string;
+  role: string;
+  date?: string;
+}
+
 export interface Article {
   id: ArticleId;
   title: string;
@@ -12,18 +24,35 @@ export interface Article {
   tagColor: string;
   readTime: string;
   excerpt: string;
-  content: string; // We'll store HTML/Markdown as string for now
+  content: string;
+  publishDate?: string;
+  publishDateISO?: string;
+  lastModified?: string;
+  lastModifiedISO?: string;
+  author?: ArticleAuthorInfo;
+  reviewer?: ArticleReviewInfo;
+  editorialStatus?: string;
 }
 
 export const articlesDatabase: Article[] = [
   // ... (existing articles)
   {
     id: 'ciclado',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Revisión técnica de ciclado sin peces y bioquímica del nitrógeno',
     title: 'El Ciclado del Acuario: Guía Definitiva',
     tag: 'Principiante',
     tagColor: 'bg-green-100 text-green-700',
     readTime: '10 min',
-    excerpt: 'Antes de meter peces, debes preparar el ecosistema. Aprende sobre el ciclo del nitrógeno y evita el "Síndrome del Acuario Nuevo".',
+    excerpt: 'Antes de meter peces, debes preparar el ecosistema. Aprende sobre el ciclo del nitrógeno, bacterias nitrificantes y evita el síndrome nuevo.',
     content: `
       <p>El error número uno de los principiantes es comprar el acuario, llenarlo de agua y meter los peces el mismo día. Esto casi siempre resulta en peces enfermos o muertos. ¿La solución? El ciclado profesional.</p>
 
@@ -146,11 +175,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'guppys',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Revisión de parámetros de dureza y ratio sexual',
     title: 'Guía de Cría de Guppys (Pecílidos)',
     tag: 'Intermedio',
     tagColor: 'bg-blue-100 text-blue-700',
     readTime: '8 min',
-    excerpt: 'La guía definitiva para reproducir tus primeros ovovivíparos con éxito y controlar la población.',
+    excerpt: 'Guía definitiva para reproducir peces vivíparos con éxito: proporción de sexos, control de sobrepoblación, parideras y alimentación de alevines.',
     content: `
       <p>Los Guppys (<i>Poecilia reticulata</i>) son famosos por su facilidad de reproducción. Son ovovivíparos, lo que significa que los huevos eclosionan dentro de la madre y ella 'da a luz' a alevines vivos y nadadores. Originarios de Venezuela, Trinidad y Tobago, y las Guyanas, estos pequeños peces de agua dulce se han convertido en una de las especies más populares del mundo gracias a su increíble variedad de colores y patrones.</p>
 
@@ -274,11 +313,26 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'ich',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    reviewer: {
+      name: 'Auditoría Farmacológica y Bienestar Animal',
+      role: 'Literatura veterinaria de referencia (Noga 2010, Francis-Floyd 2015)',
+      date: '8 de noviembre, 2026'
+    },
+    editorialStatus: 'Protocolo veterinario y farmacológico verificado',
     title: 'Enfermedad de Punto Blanco (Ich)',
     tag: 'Urgente',
     tagColor: 'bg-red-100 text-red-700',
     readTime: '8 min',
-    excerpt: 'Cómo detectar y curar el Ichthyophthirius multifiliis rápidamente antes de que afecte a todo el tanque.',
+    excerpt: 'Aprende a detectar y tratar el Ichthyophthirius multifiliis: ciclo del parásito, termoterapia segura, oxigenación y prevención en acuarios.',
     content: `
       <p>El 'Ich' es quizás la enfermedad más común y temida en acuarios tropicales. Es causada por el protozoo <i>Ichthyophthirius multifiliis</i>. Aunque parece una simple afección cutánea, es un parásito altamente complejo que utiliza al pez solo en una fase de su vida. Se estima que el Ich es responsable de más muertes de peces de acuario que cualquier otra enfermedad, y prácticamente todo acuarista lo enfrentará al menos una vez.</p>
 
@@ -404,11 +458,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'plantado',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Revisión de requerimientos lumínicos y sustratos',
     title: 'Acuario Plantado: Guía para Principiantes',
     tag: 'Avanzado',
     tagColor: 'bg-indigo-100 text-indigo-700',
     readTime: '15 min',
-    excerpt: 'Descubre el mundo del Aquascaping. Todo lo que necesitas saber sobre luz, sustrato nutritivo, CO2 y fertilización.',
+    excerpt: 'Descubre las bases del acuario plantado y aquascaping: requerimientos lumínicos, sustrato nutritivo, inyección de CO2 y fertilización básica.',
     content: `
       <p>Un acuario plantado, o "Nature Aquarium", es un ecosistema donde las plantas son las protagonistas. No solo aportan una estética natural impresionante, sino que actúan como un filtro biológico vivo, consumiendo nitratos y oxigenando el agua. Sin embargo, mantener un jardín subacuático requiere entender la fotosíntesis aplicada.</p>
 
@@ -527,11 +591,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'filtracion',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Revisión de cálculo de caudales y medios biológicos',
     title: 'La Ciencia de la Filtración Acuática',
     tag: 'Técnico',
     tagColor: 'bg-slate-100 text-slate-700',
     readTime: '12 min',
-    excerpt: 'Mecánica, biológica y química. Entiende cómo funciona cada etapa para mantener un agua cristalina y saludable.',
+    excerpt: 'Filtración mecánica, biológica y química en acuarios: cálculo de caudal por hora, material poroso cerámico y mantenimiento sin alterar bacterias.',
     content: `
       <p>El filtro es el pulmón y el riñón de tu acuario. Sin él, los desechos metabólicos de los peces transformarían el agua en un caldo tóxico en cuestión de horas. Entender la ciencia detrás de la filtración es la clave para la estabilidad a largo plazo.</p>
 
@@ -667,11 +741,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'nutricion',
-    title: 'Nutrición Acuática: ¿Qué comen tus peces?',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Revisión nutricional de perfiles tróficos',
+    title: 'Nutrición Acuática: Qué comen tus peces',
     tag: 'Salud',
     tagColor: 'bg-green-100 text-green-700',
     readTime: '8 min',
-    excerpt: 'Más allá de las escamas. Guía completa sobre alimentos vivos, congelados y papillas para potenciar el color.',
+    excerpt: 'Alimentación completa para peces de acuario: comida viva, congelada, papillas caseras, microgránulos y requerimientos carnívoros u herbívoros.',
     content: `
       <p>Una alimentación deficiente es la causa raíz de la mayoría de las enfermedades en el hobby. Los peces necesitan una dieta variada que imite lo que encontrarían en sus hábitats naturales para mantener su sistema inmune fuerte y sus colores brillantes.</p>
 
@@ -789,11 +873,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'quimica',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Revisión técnica de tampones carbonatados y conductividad',
     title: 'Química del Agua: pH, kH y gH',
     tag: 'Especialista',
     tagColor: 'bg-orange-100 text-orange-700',
     readTime: '15 min',
-    excerpt: 'La columna vertebral de la acuariofilia. Entiende cómo los parámetros químicos dictan la salud de tus peces.',
+    excerpt: 'Aprende cómo interactúan el pH, la dureza de carbonatos (kH) y la dureza general (gH) para mantener la estabilidad osmótica de tus peces.',
     content: `
       <p>Entender la química del agua es lo que separa a un poseedor de peces de un verdadero acuarista. No se trata solo de que el agua esté clara, sino de que su composición molecular sea la adecuada para la fisiología del pez.</p>
 
@@ -903,11 +997,26 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'enfermedades',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    reviewer: {
+      name: 'Auditoría Farmacológica y Bienestar Animal',
+      role: 'Literatura veterinaria de referencia (Noga 2010)',
+      date: '8 de noviembre, 2026'
+    },
+    editorialStatus: 'Protocolo veterinario y farmacológico verificado',
     title: 'Guía de Enfermedades y Salud Acuática',
     tag: 'Urgente',
     tagColor: 'bg-rose-100 text-rose-700',
     readTime: '15 min',
-    excerpt: 'Identifica y trata podredumbre de aletas, hongos y otras infecciones comunes antes de que sea tarde.',
+    excerpt: 'Identifica y trata a tiempo podredumbre de aletas, hongos saprolegnia, hidropesía y parásitos comunes mediante observación y cuarentena.',
     content: `
       <p>Mantener un acuario es, en gran medida, gestionar la salud de un ecosistema microscópico. Los peces no pueden decirnos qué les duele, pero sus cambios de comportamiento y signos físicos son indicadores técnicos precisos. Esta guía te ayudará a decodificar esos mensajes.</p>
 
@@ -1031,11 +1140,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'nano-acuarios',
-    title: 'Nano-Acuarios: El Reto de los Pequeños Volúmenes',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Revisión de estabilidad biológica en volúmenes reducidos',
+    title: 'Nano-Acuarios: El Reto de Menor Volumen',
     tag: 'Técnico',
     tagColor: 'bg-slate-100 text-slate-700',
     readTime: '12 min',
-    excerpt: 'Mantener un acuario de menos de 30 litros requiere una precisión extrema. Aprende a gestionar la química en espacios reducidos.',
+    excerpt: 'Mantener un acuario de menos de 30 litros requiere máxima precisión: estabilidad química, selección de especies mini y prevención de picos.',
     content: `
       <p>Los nano-acuarios han revolucionado el hobby gracias a su estética minimalista y su capacidad de encajar en cualquier rincón. Sin embargo, biológicamente, son mucho más inestables que un tanque grande. En 20 litros, cualquier error se magnifica diez veces.</p>
 
@@ -1158,11 +1277,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'control-algas',
-    title: 'Control de Algas: Estrategias Biológicas vs Químicas',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Estrategias de control biológico y fotoperiodo',
+    title: 'Control de Algas: Estrategias Biológicas y Químicas',
     tag: 'Avanzado',
     tagColor: 'bg-indigo-100 text-indigo-700',
     readTime: '15 min',
-    excerpt: 'Las algas no son el problema, son el síntoma. Aprende a identificar la causa de su aparición y cómo erradicarlas.',
+    excerpt: 'Identifica y erradica algas en el acuario: equilibrio de fotoperiodo, control de nitratos y fosfatos, y control biológico con caracoles y peces.',
     content: `
       <p>Todo acuarista se enfrenta tarde o temprano a las algas. Aunque son una parte natural de los ecosistemas acuáticos, una explosión de algas indica un desequilibrio entre luz, CO2 y nutrientes.</p>
 
@@ -1288,11 +1417,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'aclimatacion-goteo',
-    title: 'Aclimatación por Goteo: El Método Profesional',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Protocolo de prevención de choque osmótico',
+    title: 'Aclimatación por Goteo: El Método Seguro',
     tag: 'Técnico',
     tagColor: 'bg-slate-100 text-slate-700',
     readTime: '6 min',
-    excerpt: 'Evita el shock osmótico. Aprende la técnica correcta para introducir peces sensibles como Discos o Gambas.',
+    excerpt: 'Evita el shock osmótico y térmico al introducir peces y gambas: técnica paso a paso del goteo lento con tubo de aireador y llave reguladora.',
     content: `
       <p>La mayoría de las bajas ocurren en las primeras 48 horas tras la compra. El estrés del transporte sumado al cambio brusco de parámetros químicos (pH y dureza) destruye el sistema inmunológico del pez.</p>
 
@@ -1400,11 +1539,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'gambas-neocaridinas',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Revisión de parámetros TDS y muda en Neocaridina',
     title: 'Cuidado de Gambas: El Mundo de las Neocaridinas',
     tag: 'Especialista',
     tagColor: 'bg-orange-100 text-orange-700',
     readTime: '9 min',
-    excerpt: 'Descubre cómo mantener y reproducir gambas Cherry, Sakura y otras variedades de Neocaridina davidi.',
+    excerpt: 'Aprende a cuidar y reproducir gambas Neocaridina davidi: parámetros de dureza (gH/kH), muda segura, sustrato inerte y alimentación de crías.',
     content: `
       <p>Las gambas Neocaridinas son los invertebrados más populares del hobby. Su pequeño tamaño, colores vibrantes y facilidad de reproducción las hacen ideales para nano-acuarios.</p>
 
@@ -1515,11 +1664,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'reproduccion-ciclidos',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Revisión etológica de freza y territorialidad',
     title: 'Reproducción de Cíclidos: Escalares y Discos',
     tag: 'Experto',
     tagColor: 'bg-purple-100 text-purple-700',
     readTime: '14 min',
-    excerpt: 'Guía técnica sobre la formación de parejas, el desove y el cuidado parental en cíclidos sudamericanos.',
+    excerpt: 'Guía técnica sobre cortejo, formación de parejas, sustrato de puesta y cuidado parental en cíclidos sudamericanos de aguas blandas y ácidas.',
     content: `
       <p>Reproducir Escalares (Pterophyllum scalare) o Peces Disco (Symphysodon) es uno de los mayores hitos para cualquier acuarista. Requiere paciencia, agua impecable y una nutrición de alta gama.</p>
 
@@ -1632,11 +1791,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'iluminacion-led',
-    title: 'Iluminación LED: Ciencia Detrás del Espectro y PAR',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Revisión técnica de radiación fotosintéticamente activa (PAR)',
+    title: 'Iluminación LED: Espectro y PAR para Plantas',
     tag: 'Técnico',
     tagColor: 'bg-slate-100 text-slate-700',
     readTime: '11 min',
-    excerpt: 'No es solo ver el acuario bonito. Entiende qué luz necesitan realmente tus plantas para realizar la fotosíntesis.',
+    excerpt: 'Comprende la radiación fotosintéticamente activa (PAR), lúmenes por litro, espectro lumínico y fotoperiodo óptimo para evitar brotes de algas.',
     content: `
       <p>La iluminación LED ha cambiado las reglas. Ya no hablamos de watios por litro, sino de PAR (Radiación Fotosintéticamente Activa) y lúmenes.</p>
 
@@ -1755,11 +1924,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'acuario-latino',
+    publishDate: '21 de diciembre, 2025',
+    publishDateISO: '2025-12-21',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Revisión de biotopos de aguas negras y claras',
     title: 'El Acuario Latino: Mejores Especies Autóctonas',
     tag: 'Principiante',
     tagColor: 'bg-green-100 text-green-700',
     readTime: '7 min',
-    excerpt: 'Explora las especies de nuestra región ideales para acuarios de bajo mantenimiento.',
+    excerpt: 'Guía sobre biotopos de Sudamérica y Centroamérica: especies autóctonas compatibles, parámetros de aguas negras y decoración con troncos.',
     content: `
       <p>Latinoamérica es la cuna de los peces más famosos del mundo: el Neón, el Disco, el Óscar y el Escalar son todos sudamericanos. Sin embargo, hay especies menos conocidas que son perfectas para principiantes.</p>
 
@@ -1877,11 +2056,21 @@ export const articlesDatabase: Article[] = [
   // ────────────────────────────────────────────────────────────────────────────
   {
     id: 'guia-tetras',
-    title: 'Guía Maestra de Tetras: Todo sobre los Carácidos Tropicales',
+    publishDate: '15 de enero, 2026',
+    publishDateISO: '2026-01-15',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Guía Maestra: taxonomía y requerimientos de cardumen',
+    title: 'Guía Maestra de Tetras: Carácidos Tropicales',
     tag: 'Guía Maestra',
     tagColor: 'bg-cyan-100 text-cyan-700',
     readTime: '14 min',
-    excerpt: 'La guía definitiva para mantener tetras sanos y brillantes. Parámetros de agua blanda, comportamiento en cardumen, compatibilidad y reproducción de Neones, Cardenales y más.',
+    excerpt: 'Mantenimiento de tetras en acuario: parámetros de agua blanda, dinámica de cardumen, compatibilidad y alimentación de Neones, Cardenales y más.',
     content: `
       <p>Los tetras son la columna vertebral de la acuariofilia tropical. Con más de 1,500 especies dentro del orden Characiformes, el término «tetra» se aplica en el hobby a los carácidos de acuario: pequeños, resistentes, coloridos y perfectos para mantener en cardumen.</p>
 
@@ -1982,11 +2171,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'guia-viviparios',
-    title: 'Guía Maestra de Vivíparos: Guppy, Molly, Platy y Espada',
+    publishDate: '15 de enero, 2026',
+    publishDateISO: '2026-01-15',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Guía Maestra: osmorregulación y control poblacional',
+    title: 'Guía de Vivíparos: Guppy, Molly, Platy y Espada',
     tag: 'Guía Maestra',
     tagColor: 'bg-orange-100 text-orange-700',
     readTime: '12 min',
-    excerpt: 'Todo sobre los peces que dan a luz crías vivas. Cómo distinguir sexos, controlar la reproducción, prevenir sobrepoblación y elegir la variedad perfecta para tu acuario.',
+    excerpt: 'Cuidado de peces vivíparos: proporción de sexos 1:3, control poblacional, parámetros ideales y requerimientos de salinidad y dureza de agua.',
     content: `
       <p>Los vivíparos (familia Poeciliidae) son el punto de entrada de millones de acuaristas al hobby. Resistentes, coloridos, se reproducen con facilidad y toleran parámetros de agua que matarían a otras especies. Pero esa misma facilidad reproductiva puede convertirse en problema si no se gestiona adecuadamente.</p>
 
@@ -2055,11 +2254,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'guia-ciclidos-sudamericanos',
-    title: 'Guía Maestra de Cíclidos Sudamericanos: Disco, Escalar y Ramirezi',
+    publishDate: '15 de enero, 2026',
+    publishDateISO: '2026-01-15',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Guía Maestra: química de aguas blandas y estratos de nado',
+    title: 'Cíclidos Sudamericanos: Disco, Escalar y Ramirezi',
     tag: 'Guía Maestra',
     tagColor: 'bg-purple-100 text-purple-700',
     readTime: '16 min',
-    excerpt: 'La guía completa para los reyes del acuario: Disco, Pez Ángel, Ramirezi y Oscar. Parámetros críticos, comportamiento territorial, reproducción y cuidado parental.',
+    excerpt: 'Guía de cíclidos sudamericanos: Disco, Escalar y Ramirezi. Parámetros de agua ácida, jerarquías de cardumen y territorio en Pezcode.',
     content: `
       <p>Los cíclidos sudamericanos son el epítome de la acuariofilia de alto nivel. Inteligentes, territoriales, con comportamientos reproductivos fascinantes y con los colores más espectaculares de la acuariofilia de agua dulce. También son exigentes: los errores en parámetros o alimentación se pagan caro.</p>
 
@@ -2123,11 +2332,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'guia-corydoras',
-    title: 'Guía Maestra de Corydoras: Los Limpiadores del Fondo Perfecto',
+    publishDate: '15 de enero, 2026',
+    publishDateISO: '2026-01-15',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Guía Maestra: granulometría de sustrato y salud de barbillones',
+    title: 'Guía de Corydoras: Cuidados del Fondo Acuático',
     tag: 'Guía Maestra',
     tagColor: 'bg-green-100 text-green-700',
     readTime: '10 min',
-    excerpt: 'Todo sobre los Corydoras: por qué necesitan arena fina, cómo forman grupos sociales, su respiración intestinal única y cómo reproducirlos en casa.',
+    excerpt: 'Mantenimiento de Corydoras: sustrato de arena fina para barbillones, cardumen de 6 ejemplares, sensibilidad a la sal y nutrición de fondo en Pezcode.',
     content: `
       <p>Los Corydoras son los compañeros por excelencia del acuario tropical. Pequeños (2-8 cm según especie), pacíficos, gregarios y perfectamente adaptados para el fondo. Con más de 170 especies validadas, el género <i>Corydoras</i> es uno de los más diversos de la acuariofilia y el complemento ideal para prácticamente cualquier comunidad tropical.</p>
 
@@ -2193,11 +2412,21 @@ export const articlesDatabase: Article[] = [
   },
   {
     id: 'guia-loricariidos',
-    title: 'Guía Maestra de Loricáridos: Ancistrus, Otocinclus y Plecos',
+    publishDate: '15 de enero, 2026',
+    publishDateISO: '2026-01-15',
+    lastModified: '8 de noviembre, 2026',
+    lastModifiedISO: '2026-11-08',
+    author: {
+      name: 'Michael Q.',
+      role: 'Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software',
+      url: 'https://pezcode.me/sobre-nosotros'
+    },
+    editorialStatus: 'Guía Maestra: pastoreo de biofilm y requerimientos de celulosa',
+    title: 'Guía de Loricáridos: Ancistrus, Otocinclus y Plecos',
     tag: 'Guía Maestra',
     tagColor: 'bg-amber-100 text-amber-700',
     readTime: '22 min',
-    excerpt: 'Guía completa sobre los peces limpiadores acorazados. Diferencias críticas entre Ancistrus y Pleco común, el papel de los troncos como refugio y superficie de pastoreo de biofilm, y el cuidado del Otocinclus.',
+    excerpt: 'Diferencias entre Ancistrus y Plecostomus: volumen mínimo, pastoreo de biofilm en troncos de madera y cuidados del Otocinclus.',
     content: `
       <p>Los loricáridos (familia Loricariidae) son los peces acorazados del mundo dulceacuícola. Con más de 900 especies descritas, es la familia más diversa de peces del mundo. En acuariofilia, los términos «Pleco», «Ancistrus» y «Otocinclus» concentran la gran mayoría del interés del hobby. Son fascinantes no solo por su apariencia blindada, sino por sus adaptaciones únicas para raspar algas y biofilm de rocas y madera — adaptaciones que los hacen irreemplazables en cualquier acuario bien mantenido.</p>
 
