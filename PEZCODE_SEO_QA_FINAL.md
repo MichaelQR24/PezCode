@@ -73,8 +73,8 @@ Ejecución del auditor automatizado `scripts/audit-seo-matrix.cjs` sobre el dire
 - **Presencia en `sitemap.xml`:** 103 / 103 (100%).
 - **Canónicos estrictos (sin URLs relativas o con trailing slash duplicado):** 103 / 103 (100%).
 - **Etiqueta H1 única semántica:** 103 / 103 (100%).
-- **Títulos calibrados para Google SERP (30 a 65 caracteres):** 103 / 103 (100%, 0 truncamientos).
-- **Meta descripciones calibradas (120 a 160 caracteres):** 103 / 103 (100%, 0 truncamientos móviles).
+- **Títulos dentro del umbral editorial interno (30 a 65 caracteres):** 103 / 103 (100%, 0 incumplimientos de longitud).
+- **Meta descripciones dentro del umbral editorial interno (120 a 160 caracteres):** 103 / 103 (100%, 0 incumplimientos de longitud).
 - **Presencia de esquemas JSON-LD nativos en HTML estático:** 103 / 103 (100%).
 - **Imágenes sin atributo `alt`:** 0.
 - **Páginas con incidencias detectadas:** **0**.

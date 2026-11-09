@@ -82,12 +82,17 @@ const jsonLd = {
 };
 ```
 
-### Componente Visual `ArticleAuthor.tsx`
+### Componente Visual `ArticleAuthor.tsx` y Autenticidad E-E-A-T
 Cada artículo muestra visiblemente al lector:
 - Nombre y rol del autor principal: *Michael Q. (Fundador de Pezcode | Divulgador de Acuariofilia | Ingeniero de Software)*.
 - Fecha original de publicación y fecha de última revisión técnica (con distintivo verde de frescura de contenido).
 - Insignia de estado editorial: e.g. *"Revisión técnica de ciclado sin peces y bioquímica del nitrógeno"*, *"Protocolo térmico y prevención de parásitos"*.
-- Revisor técnico o fuentes académicas asociadas cuando aplique.
+
+> [!IMPORTANT]
+> **Autenticidad de Fechas y Roles Editoriales:**
+> 1. **Fechas de publicación:** `2025-12-21` (15 guías fundacionales) y `2026-01-15` (5 guías maestras de segunda fase) corresponden a los hitos de creación editorial interna del proyecto. Se documenta transparentemente que las fechas previas a la inicialización del repositorio git no pueden confirmarse mediante sellos criptográficos externos independientes.
+> 2. **Fecha de última modificación:** `2026-11-08` refleja la auditoría técnica integral, corrección de tratamientos veterinarios y enriquecimiento de metadatos de las Fases 18, 18.1 y 21.
+> 3. **Ausencia de autorizaciones ficticias:** El autor y revisores declarados en Schema `Article` y en la interfaz corresponden a roles editoriales e ingenieriles reales de PezCode. Queda terminantemente prohibido atribuir revisiones por colegios veterinarios o instituciones externas no acreditadas contractualmente.
 
 ---
 

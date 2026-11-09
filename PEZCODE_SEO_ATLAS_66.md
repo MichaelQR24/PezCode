@@ -29,8 +29,8 @@ PezCode organiza su catálogo de 66 fichas bajo dos modelos de presentación arq
 ### El Dilema de la Canibalización en Acuariofilia
 Uno de los riesgos SEO más críticos en sitios de peces ornamentales ocurre cuando un sitio crea fichas separadas para variedades de color de una misma especie (por ejemplo, `Betta Crowntail`, `Betta Halfmoon`, `Betta Plakat` vs el `Betta splendens` nominal). Si todas las fichas optimizan para "cuidados de pez betta" con parámetros idénticos, Googlebot detecta contenido duplicado o casi idéntico, dividiendo la autoridad del dominio y provocando fluctuaciones constantes en los rankings de búsqueda (SERP hopping).
 
-### La Solución Implementada en la Fase 21
-PezCode resuelve la canibalización mediante una **estrategia de clusterización semántica bidireccional**:
+### Estrategia de Mitigación Arquitectónica de la Canibalización
+PezCode aborda la prevención de la canibalización mediante una **estrategia de clusterización semántica y enlazado bidireccional**:
 
 1. **Diferenciación de Intención de Búsqueda:**
    - La especie nominal (ej. `/atlas/betta`) compite por intenciones globales e informativas de alta demanda: *"cuidados pez betta", "acuario betta 20 litros", "temperatura betta"*.
@@ -46,6 +46,9 @@ PezCode resuelve la canibalización mediante una **estrategia de clusterización
    - En lugar de ser páginas aisladas ("hojas huérfanas"), cada variedad contiene un bloque visual destacado que enlaza directamente a la especie nominal y a todas sus variedades hermanas.
    - La especie nominal enlaza a sus variedades con texto de anclaje contextual e informativo.
    - Googlebot y Bingbot comprenden la relación jerárquica: la especie nominal actúa como **nodo central (Pillar Page)** y las variedades actúan como **nodos satélite (Cluster Pages)**.
+
+> [!NOTE]
+> **Rigor Metodológico:** La mitigación estructural mediante enlazado horizontal y títulos especializados establece las bases técnicas para evitar colisiones de palabras clave en el grafo interno. No obstante, la verificación empírica de ausencia de canibalización deberá auditarse periódicamente en Google Search Console examinando las consultas e impresiones por URL a lo largo de ciclos de búsqueda reales.
 
 ---
 

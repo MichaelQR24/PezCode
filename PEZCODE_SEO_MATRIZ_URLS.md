@@ -4,7 +4,7 @@
 **Fecha:** 8 de noviembre de 2026  
 **Dominio Oficial:** `https://pezcode.me`  
 **Universo Auditado:** 103 URLs canónicas indexables  
-**Estado General:** 103/103 HTTP 200 OK | 103/103 En Sitemap | 0 Truncamientos de Title | 0 Truncamientos de Description | 103/103 Con JSON-LD  
+**Estado General:** 103/103 HTTP 200 OK | 103/103 En Sitemap | 0 Incumplimientos de Longitud Editorial en Titles | 0 Incumplimientos en Descriptions | 103/103 Con JSON-LD
 
 ---
 

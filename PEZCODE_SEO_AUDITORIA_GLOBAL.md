@@ -33,13 +33,16 @@ Para garantizar total transparencia científica y de ingeniería, todos los hall
 | **URLs con Código HTTP 200** | 103 / 103 | 103 / 103 (100%) | **CUMPLE** | `VERIFICADO EN HTML GENERADO` |
 | **Inclusión en `sitemap.xml`** | 103 / 103 | 103 / 103 (100%) | **CUMPLE** | `VERIFICADO EN CÓDIGO` |
 | **Páginas con `h1` Único Semántico** | 103 / 103 | 103 / 103 (100%) | **CUMPLE** | `VERIFICADO EN HTML GENERADO` |
-| **Titles Calibrados (30–65 car.)** | 43 / 103 (41.7%) | 103 / 103 (100%) | **OPTIMIZADO** | `VERIFICADO EN HTML GENERADO` |
-| **Titles con Truncamiento SERP** | 60 URLs (>65 car.) | **0 URLs (0%)** | **RESUELTO** | `VERIFICADO EN HTML GENERADO` |
-| **Descriptions Calibradas (120–160 car.)** | 47 / 103 (45.6%) | 103 / 103 (100%) | **OPTIMIZADO** | `VERIFICADO EN HTML GENERADO` |
-| **Descriptions con Truncamiento Móvil** | 24 URLs (>160 car.) | **0 URLs (0%)** | **RESUELTO** | `VERIFICADO EN HTML GENERADO` |
+| **Titles dentro de límites editoriales (30–65 car.)** | 43 / 103 (41.7%) | 103 / 103 (100%) | **OPTIMIZADO** | `VERIFICADO EN HTML GENERADO` |
+| **Titles fuera de umbral editorial (>65 car.)** | 60 URLs (>65 car.) | **0 URLs (0%)** | **CUMPLE UMBRAL** | `VERIFICADO EN HTML GENERADO` |
+| **Descriptions en límites editoriales (120–160 car.)**| 47 / 103 (45.6%) | 103 / 103 (100%) | **OPTIMIZADO** | `VERIFICADO EN HTML GENERADO` |
+| **Descriptions fuera de umbral editorial (>160 car.)** | 24 URLs (>160 car.)| **0 URLs (0%)** | **CUMPLE UMBRAL** | `VERIFICADO EN HTML GENERADO` |
 | **Presencia de Marcado JSON-LD Nativo** | 88 / 103 (85.4%) | 103 / 103 (100%) | **COMPLETO** | `VERIFICADO EN HTML GENERADO` |
 | **Imágenes sin Atributo `alt`** | 0 / 103 | 0 / 103 (0%) | **CUMPLE** | `VERIFICADO EN HTML GENERADO` |
 | **Páginas con Incidencias Técnicas** | 76 URLs | **0 URLs (0%)** | **100% CERO DEFECTOS** | `VERIFICADO EN HTML GENERADO` |
+
+> [!NOTE]
+> **Precisión sobre truncamiento en Google:** Google Search calcula el corte visual de títulos y descripciones en función del ancho de píxeles (~600px en escritorio) y el renderizado dinámico de fragmentos según la consulta del usuario. Los umbrales editoriales internos (30–65 caracteres para títulos y 120–160 para descripciones) eliminan los incumplimientos de longitud en el código fuente, optimizando la visibilidad sin constituir una garantía matemática de renderizado idéntico en el 100% de dispositivos.
 
 ---
 
@@ -68,9 +71,10 @@ Para garantizar total transparencia científica y de ingeniería, todos los hall
 - **Acción:** Extensión de la interfaz `Article` en `app/aprende/articlesData.ts` incorporando `publishDate`, `publishDateISO`, `lastModified`, `lastModifiedISO`, `author`, `reviewer` y `editorialStatus`. Ajuste de `components/ArticleAuthor.tsx` y `app/aprende/[articleId]/page.tsx` para sincronizar fechas visibles, cabeceras OpenGraph (`article:published_time`, `article:modified_time`) y esquemas JSON-LD `Article`.
 - **Nivel de evidencia:** `[VERIFICADO EN CÓDIGO]` y `[VERIFICADO EN HTML GENERADO]`.
 
-### 3.5. Red Taxonómica y Resolución de Canibalización de Variedades
+### 3.5. Red Taxonómica y Mitigación Arquitectónica de Canibalización
 - **Problema previo:** Especies con múltiples morfos o variedades cromáticas (e.g., `betta`, `betta-crowntail`, `betta-halfmoon`, `barbo-tigre`, `barbo-tigre-albino`, `ramirezi`, `ramirezi-electric-blue`) tenían páginas autónomas indexables con self-canonical, pero sin un enlazado horizontal explícito que las asociara como una familia o clúster temático ante Google.
-- **Acción:** Creación de `components/AtlasVarietyNav.tsx` con 20 clústeres taxonómicos que abarcan 59 especies. Cada ficha muestra un módulo interactivo y visual con enlaces recíprocos hacia la especie nominal y todas sus variedades hermanas, diferenciando la "Ficha actual" e indicando su nombre binomial.
+- **Acción:** Creación de `components/AtlasVarietyNav.tsx` con 20 clústeres taxonómicos que abarcan 59 especies. Cada ficha muestra un módulo interactivo y visual con enlaces recíprocos hacia la especie nominal (nodo pilar) y todas sus variedades hermanas (nodos satélite), diferenciando la "Ficha actual" e indicando su nombre binomial.
+- **Nota sobre canibalización:** Esta arquitectura mitiga el riesgo estructural de colisión de palabras clave en el grafo interno. Sin embargo, no se declara la canibalización resuelta de forma definitiva sin evidencia empírica en Search Console, la cual deberá monitorearse mediante el informe de consultas y páginas a lo largo del tiempo.
 - **Nivel de evidencia:** `[VERIFICADO EN CÓDIGO]` y `[VERIFICADO EN HTML GENERADO]`.
 
 ---
