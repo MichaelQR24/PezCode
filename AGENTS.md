@@ -1,128 +1,96 @@
-# PezCode — Guía de Arquitectura y Reglas Permanentes para Agentes
+# PezCode — Reglas Permanentes y Contrato Compartido para Agentes
 
-## 1. Descripción General
-PezCode (`https://pezcode.me`) es una plataforma web de referencia educativa y científica sobre acuariofilia tropical y cuidado responsable de peces de agua dulce. Ofrece fichas técnicas taxonómicamente rigurosas, calculadoras de parámetros acuáticos, herramientas de compatibilidad de especies y guías veterinarias y de mantenimiento.
-
----
-
-## 2. Stack Tecnológico Real
-- **Framework Web**: Next.js 16.4.3 (App Router)
-- **Biblioteca UI**: React 19.2.1
-- **Lenguaje**: TypeScript 5.9.3 (Modo estricto, 0 `any`, 0 `@ts-ignore`)
-- **Estilos**: Tailwind CSS 4 con `@tailwindcss/postcss`
-- **Renderizado / Hosting**: Exportación 100% estática (`output: 'export'`) en Cloudflare Pages
-- **Base de Datos / BaaS**: Supabase (PostgreSQL) — Consumo estricto de solo lectura (`SELECT`) con `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- **Pruebas Unitarias y de Integración**: Vitest 4.0.16 + React Testing Library + JSDOM
-- **Pruebas de Navegador y E2E**: Playwright Test (Chromium)
-- **Monetización**: Google AdSense (Auto Ads en `<head>`, sin bloques `<ins>` estáticos huérfanos)
-- **Analítica**: Google Analytics 4 (`gtag.js`)
+**Proyecto:** PezCode (`https://pezcode.me`) — Plataforma educativa y científica de acuariofilia de agua dulce orientada a tráfico orgánico y monetización con Google AdSense.
+**Ámbito:** Contrato único compartido por **Antigravity** (desarrollador principal), **Codex CLI** (especialista bajo demanda) y referencia para **ChatGPT Plus** (estrategia). No crear archivos de reglas duplicados (`GEMINI.md`, `CLAUDE.md`, `CODEX.md`, `.ai/`).
 
 ---
 
-## 3. Estructura del Repositorio y Rutas
-```text
-PezCode/
-├── .agents/                    # Infraestructura Engineering OS (Skills, Hooks, Reglas)
-│   ├── hooks.json              # Configuración de hooks del ciclo de vida
-│   └── skills/                 # Habilidades autónomas reutilizables
-├── app/                        # Next.js App Router
-│   ├── layout.tsx              # Root Layout: Script canónico de AdSense, GA4, Schemas
-│   ├── page.tsx                # Página de inicio con hero dinámico y accesos rápidos
-│   ├── atlas/                  # Atlas de 66 especies tropicales
-│   │   ├── page.tsx            # Grid y filtros de las 66 especies
-│   │   ├── fishData.ts         # Catálogo completo de especies
-│   │   ├── fishUniqueContent.ts # Contenido extendido y citas científicas
-│   │   └── [fishId]/           # Fichas dinámicas pre-renderizadas (SSG)
-│   │       ├── page.tsx        # Router: Despacha a Editorial V2 o plantilla Legacy
-│   │       └── v2/             # Arquitectura Editorial V2 (Betta, Barbo Tigre, Ancistrus)
-│   ├── aprende/                # 20 Guías educativas de ciclado, enfermedades, etc.
-│   ├── calculadoras/           # Calculadoras de litraje, sustrato y filtración
-│   ├── compatibilidad/         # Matriz interactiva de compatibilidad
-│   ├── robots.ts / sitemap.ts  # SEO dinámico generado durante el build
-│   └── páginas legales         # /privacidad, /terminos, /cookies, /seguridad, /avisos
-├── components/                 # Componentes reutilizables de UI y herramientas
-├── lib/                        # Clientes de servicios (supabase.ts, fishService.ts, calculatorUtils.ts)
-├── e2e/                        # Pruebas Playwright E2E y de responsividad
-└── scripts/                    # Scripts de Quality Gate, verificación y auditoría
-```
+## 1. Inicio y Cierre Obligatorio de Sesión
+
+### Al iniciar una sesión nueva
+1. Leer únicamente este archivo (`AGENTS.md`) y `docs/STATE.md`.
+2. Consultar `docs/DECISIONS.md` y `docs/PEZCODE_ARQUITECTURA.md` **solo** si la tarea afecta arquitectura, integraciones o decisiones previas.
+3. Cargar Agent Skills en `.agents/skills/` **bajo demanda**, únicamente cuando el alcance lo requiera.
+4. **Prohibido leer `docs/archive/` o informes históricos** salvo petición expresa del usuario.
+
+### Al finalizar cualquier tarea significativa (obligatorio)
+1. Actualizar `docs/STATE.md` con estado real, rama/HEAD verificados, validaciones ejecutadas, pendientes y bloqueos (nunca inventar hashes futuros ni presentar estados externos históricos como actuales).
+2. Registrar toda decisión técnica nueva o cambio de restricción en `docs/DECISIONS.md`.
+3. Entregar un resumen breve y verificable sin generar informes extensos redundantes (prohibido crear reportes de 50–150 KB en la raíz).
+4. Esta actualización de memoria es obligatoria por regla permanente, independientemente de si se invoca la Skill `session-handoff`.
 
 ---
 
-## 4. Arquitectura Editorial: Modelo V2 y Fallback Legacy
-- **Volumen Total**: 66 fichas del Atlas + 20 guías + 22 páginas raíz/herramientas = **108 páginas estáticas pre-renderizadas**.
-- **Fichas Piloto Editorial V2** (`app/atlas/[fishId]/v2/`):
-  - `/atlas/betta`: Checklist interactivo de ciclado y aviso estricto de no convivencia con crías de Neocaridina.
-  - `/atlas/barbo-tigre`: Selector dinámico de cardumen (mínimo 8-12) y advertencia de aletas con peces de velo.
-  - `/atlas/ancistrus`: Comparativa Ancistrus vs Plecostomus, tabla responsiva con scroll horizontal y aclaración sobre uso de madera (biofilm/refugio, sin xilofagia obligatoria).
-- **Fichas Legacy (63 especies)**: Mantienen la plantilla técnica optimizada sin romper URLs ni taxonomía.
+## 2. Stack Real y Funcionalidades que Deben Preservarse
+
+- **Stack verificado:** Next.js `16.4.3` (App Router, `output: 'export'`, `--webpack`), React `19.2.1`, TypeScript `5.9.3` (`strict: true`), Tailwind CSS `4`, Cloudflare Pages, Supabase JS `^2.90.1`, Vitest `^4.0.16`, Playwright `^1.64.1`. Node de referencia/CI: **22** (`.nvmrc` / `.node-version`).
+- **Catálogo intacto:** 66 especies del Atlas (`/atlas/[fishId]`), 66 relatos «Detrás del Cristal» (`app/atlas/stories/`), 6 fichas Editorial V2 (`betta`, `barbo-tigre`, `ancistrus`, `neon-tetra`, `guppy`, `cory`), 20 guías educativas (`/aprende`), 103 URLs canónicas en `sitemap.xml` y 108 páginas SSG. No eliminar ni romper URLs.
+- **Supabase solo lectura + fallback:** exclusivamente `SELECT` con `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`, respaldado por `scripts/fish-data-backup.json` en `lib/fishService.ts`. Prohibido usar `SUPABASE_SERVICE_ROLE_KEY` en frontend o reintroducir comentarios anónimos.
+- **Imágenes Cloudinary:** `images: { unoptimized: true }` con 5 presets centralizados (`thumbnail`, `card`, `hero`, `heroMobile`, `mini`) en `lib/imageUtils.ts` (`f_auto,q_auto,c_limit`). Prohibido usar URLs crudas sin preset.
+- **Monetización y Privacidad:** Google AdSense Auto Ads vía `<script async>` nativo y `<meta name="google-adsense-account">` en `<head>` de `app/layout.tsx` + `public/ads.txt`. Prohibido incrustar `<ins className="adsbygoogle">` en JSX (rompe hidratación React 19). Preservar Google Consent Mode v2 (denegado por defecto) y coexistencia TCF/CMP (`components/CookieBanner.tsx`, `lib/consentValidator.ts`).
+- **Responsividad y SEO:** cero scroll horizontal en 6 viewports (`320px`, `375px`, `390px`, `768px`, `1024px`, `1440px`), badges dentro del marco hero sin márgenes negativos, `X-Robots-Tag: noindex, nofollow` en previews Cloudflare (`scripts/prepare-headers.js`) y JSON-LD intacto.
 
 ---
 
-## 5. Estrategia de Imágenes y Responsividad
-- **Proveedor**: Cloudinary CDN + Next.js `<Image />` con `unoptimized: true` (requerido por `output: 'export'`).
-- **Contenedor Hero Responsivo**:
-  ```tsx
-  <div className="w-full lg:w-1/2 relative aspect-4/3 sm:aspect-16/10 lg:aspect-4/3 lg:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900/60 shadow-2xl border border-slate-700/50">
-    <Image fill priority sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw" className="object-cover object-center" />
-  ```
-- **Badges de Información**: Posicionados dentro del marco en coordenadas seguras (`bottom-3 sm:bottom-4`), **nunca con márgenes negativos externos** que provoquen overflow en viewports móviles (320px–375px).
-- **Viewports Obligatorios**: 320px, 375px, 390px, 768px, 1024px, 1440px. Ninguno debe presentar scroll horizontal no intencionado.
+## 3. Reglas Inviolables
+
+1. **Cero supresores hack:** prohibido usar `any`, `@ts-ignore`, `@ts-nocheck` o `suppressHydrationWarning`.
+2. **Rigor biológico:** no inventar taxonomía, parámetros de agua ni tratamientos veterinarios no verificados.
+3. **Hidratación determinista:** el HTML pre-renderizado debe coincidir exactamente con React 19 en cliente.
+4. **Aislamiento Git:** trabajar siempre en ramas dedicadas (`feat/*`, `fix/*`, `chore/*`, `seo/*`, `perf/*`). Prohibido editar, hacer merge o push directo en `main`.
+5. **Transparencia:** jamás reportar tareas fallidas como aprobadas, falsificar reportes QA ni reutilizar resultados expirados como vigentes.
+6. **Compatibilidad multiplataforma:** todo script debe ejecutarse en Windows (PowerShell/CMD) y Linux (GitHub Actions).
+7. **Presupuesto adicional S/ 0:** no contratar APIs, no usar claves API facturables, no instalar servidores MCP adicionales, no usar Ollama ni crear un AI Development Center.
 
 ---
 
-## 6. Integración de Publicidad (Google AdSense) e Hidratación React 19
-- **Script Canónico**: Se carga únicamente en `<head>` de `app/layout.tsx` mediante `<Script async strategy="afterInteractive" crossOrigin="anonymous" src="...pagead2..." />`.
-- **Prohibición de Bloques `<ins>` Huérfanos**: No incrustar etiquetas `<ins className="adsbygoogle" data-ad-slot="auto">` estáticas en el JSX. AdSense inyecta atributos (`data-ad-status`, `data-adsbygoogle-status`) e iframes asíncronamente antes de la reconciliación del cliente, provocando un fallo de hidratación fatal en React 19 (`Hydration failed because the server rendered HTML didn't match the client`).
-- **Auto Ads**: Se delega el emplazamiento publicitario al motor automatizado de Google AdSense.
+## 4. Política de Autonomía
+
+- **Autorizado autónomamente:** leer archivos, editar dentro del alcance asignado, ejecutar comandos locales seguros, correr pruebas pertinentes, corregir errores (máx. 3 ciclos), crear ramas locales, actualizar `docs/STATE.md`/`docs/DECISIONS.md` y crear commits locales selectivos tras pasar validaciones.
+- **Requiere autorización explícita del usuario:** `git push`, `git merge`, despliegues, cambios en producción, operaciones destructivas, cambios globales del equipo (`~/.codex`, Node global), migraciones remotas en Supabase/RLS, cambios sensibles de seguridad, instalación de dependencias y cualquier gasto.
 
 ---
 
-## 7. Integración de Supabase y Seguridad
-- **Modo de Operación**: 100% de Solo Lectura (`SELECT`) para el rol público `anon`.
-- **Variables de Entorno**: Solo `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-- **Prohibición**: Queda terminantemente prohibido incluir la clave privada `SUPABASE_SERVICE_ROLE_KEY` en el frontend, en archivos `.env` versionados o en el bundle de cliente.
-- **Políticas RLS**: Las políticas RLS residen en la base de datos de Supabase en la nube y no deben modificarse sin autorización expresa.
+## 5. Política de Validación Proporcional (Quality Gate y Hooks)
+
+Los hooks `.agents/hooks.json` (`hook-post-tool.js` y `hook-stop.js`) evalúan cambios reales mediante snapshots Git/SHA-256 y aplican el criterio **más estricto** en cambios mixtos:
+
+| Alcance detectado | Validación exigida | Comando |
+| :--- | :--- | :--- |
+| Solo lectura (`NONE`) | Ninguna | — |
+| Documentación y memoria (`DOCS`) | Integridad documental, ausencia de conflictos y secretos | Automática en hook |
+| Skills, reglas y CI (`SKILLS_CONFIG`) | JSON válido, frontmatter YAML de Skills, estructura CI | Automática en hook |
+| Hooks y scripts QA (`HOOKS`) | Suite reproducible de hooks + firma SHA-256 | `node scripts/test-stop-hook.js` |
+| Código funcional (`CODE`) | TS estricto + ESLint + Vitest + Build SSG | `npm run quality` |
+| UI / páginas / CSS / E2E (`UI`) | Quality Gate completo + Playwright 6 viewports | `npm run quality:full` |
+| Pre-release / integración | Auditoría completa y frescura criptográfica | `npm run audit:release` |
+
+- **Límite de autocorrección:** máximo **3 ciclos** automáticos por sesión; si persiste el fallo, detener y reportar estado **`BLOQUEADO`** (nunca `APROBADO`).
 
 ---
 
-## 8. SEO Técnico y Marcado Estructurado
-- **Metadatos**: Todas las páginas exportan `title`, `description`, `canonical`, `openGraph` y `twitter`.
-- **Datos Estructurados (JSON-LD)**:
-  - Fichas de peces: Schema `Taxon` (`name` para nombre científico, `alternateName` para nombre común) y `BreadcrumbList`.
-  - Artículos: Schema `Article` y `FAQPage`.
-- **Robots e Indexación**:
-  - Dominio de Producción (`https://pezcode.me`): Indexable vía `app/robots.ts` y `app/sitemap.ts`.
-  - Entornos Preview (`*.pages.dev`): Obligatoriamente protegidos con cabecera `X-Robots-Tag: noindex`.
+## 6. Delegación a Codex CLI (Especialista Bajo Demanda)
+
+- **Antigravity** ejecuta el desarrollo principal y conserva la responsabilidad final de integración y QA.
+- **Codex CLI** (`codex-cli 0.174.0`, autenticación `chatgpt`) se invoca **solo** ante bloqueos técnicos, errores complejos, TypeScript/concurrencia difícil, revisión de diffs críticos o segunda opinión justificada.
+- Modo por defecto: **solo lectura** (`codex exec -s read-only` o `codex review`), máximo **2 invocaciones por tarea**, sin recursión hacia Antigravity y **nunca** usando API keys facturables. Ver protocolo completo en `.agents/ORCHESTRATION.md`.
 
 ---
 
-## 9. Comandos del Quality Gate
-- `npm run quality:quick`: Verificación estática rápida (TypeScript + ESLint + Vitest).
-- `npm run quality`: Quality Gate técnico completo (TypeScript + ESLint + Vitest + Build SSG Webpack).
-- `npm run test:e2e`: Pruebas de navegador automatizadas con Playwright sobre Chromium.
-- `npm run quality:full`: Verificación integral de código + build + pruebas de navegador Playwright.
+## 7. Eficiencia de Contexto y Tokens
+
+- Usar búsquedas selectivas y leer solo fragmentos pertinentes; nunca escanear todo el repositorio ni leer JSONs voluminosos (`scripts/*-raw.json`, `fish-data-backup.json`) sin necesidad directa.
+- No repetir comandos que ya aportaron evidencia suficiente ni ejecutar auditorías generales por rutina.
+- Resumir salidas extensas de terminal y no reenviar historiales completos a subagentes ni a Codex.
+- Detener la ejecución ante bloqueos reales sin bucles especulativos.
 
 ---
 
-## 10. Las 10 Reglas Inviolables para Agentes Autónomos
-1. **Preservación del Catálogo**: No eliminar ni romper ninguna de las 66 fichas del Atlas ni de las 108 páginas estáticas.
-2. **Cero Supresores Hack**: Prohibido utilizar `any`, `@ts-ignore`, `@ts-nocheck` o `suppressHydrationWarning`.
-3. **Rigurosidad Biológica**: No inventar nombres científicos, parámetros ni tratamientos químicos o térmicos no verificados.
-4. **Hidratación Determinista**: Garantizar que el HTML pre-renderizado en el servidor coincida byte a byte con el árbol virtual de React 19.
-5. **Responsividad Garantizada**: Toda interfaz debe validarse libre de scroll horizontal involuntario en anchos de 320px a 1440px.
-6. **Seguridad y Secretos**: Prohibido exponer claves privadas, tokens de servicio o alterar configuraciones de DNS y Supabase.
-7. **Protección de Producción**: Jamás realizar merge directo a `main`, ni push directo a producción sin autorización.
-8. **Transparencia en Reportes**: No entregar tareas fallidas como completadas ni inventar resultados de pruebas o URLs.
-9. **Compatibilidad Multiplataforma**: Todo script o herramienta de automatización debe ser ejecutable de forma idéntica en Windows (PowerShell/CMD) y Linux (GitHub Actions).
-10. **Aislamiento de Trabajo**: Trabajar exclusivamente en ramas dedicadas (`feat/*`, `fix/*`).
+## 8. Mapa de Referencia
 
----
-
-## 11. Habilidades del Agente (Skills)
-Los procedimientos operativos detallados se encuentran encapsulados en `.agents/skills/`:
-- [`quality-gate`](./.agents/skills/quality-gate/SKILL.md): Verificación técnica exhaustiva antes de cerrar código.
-- [`frontend-qa`](./.agents/skills/frontend-qa/SKILL.md): Pruebas visuales, responsivas, interactivas y de hidratación con Playwright.
-- [`scientific-editorial-audit`](./.agents/skills/scientific-editorial-audit/SKILL.md): Auditoría de rigor biológico, bienestar animal y fuentes.
-- [`seo-review`](./.agents/skills/seo-review/SKILL.md): Auditoría técnica de indexación, metadatos, schema y enlaces.
-- [`security-review`](./.agents/skills/security-review/SKILL.md): Detección de secretos, escaneo de dependencias y auditoría de permisos.
-- [`release-review`](./.agents/skills/release-review/SKILL.md): Checklist de entrega, validación de diffs y preparación de releases.
+- **Estado operativo vivo:** `docs/STATE.md`
+- **Decisiones técnicas (ADR):** `docs/DECISIONS.md`
+- **Arquitectura del sistema:** `docs/PEZCODE_ARQUITECTURA.md`
+- **Orquestación y protocolo Codex:** `.agents/ORCHESTRATION.md`
+- **Agent Skills (`.agents/skills/`):** `quality-gate`, `frontend-qa`, `scientific-editorial-audit`, `seo-review`, `security-review`, `release-review`, `session-handoff`
+- **Histórico archivado (solo consulta bajo demanda):** `docs/archive/INDEX.md`

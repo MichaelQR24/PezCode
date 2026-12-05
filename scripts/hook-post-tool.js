@@ -1,14 +1,130 @@
 /**
  * Antigravity PostToolUse Hook Handler
- * Reads protojson payload from stdin, performs lightweight proportional checks,
- * tracks touched files for delivery validation, and responds with valid {} on stdout.
+ * Reads protojson payload from stdin, reliably distinguishes reads from real repo mutations
+ * using tool semantics + differential Git/SHA-256 snapshots, preserves pre-existing user changes,
+ * enforces security guards on modified files, and responds with valid {} on stdout.
  */
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
-const { recordTouchedFile } = require('./quality-gate-validator');
+const {
+  captureRepoSnapshot,
+  diffRepoSnapshots,
+  resolveRootDir,
+  isInternalIgnoredPath,
+} = require('./code-state');
+const {
+  loadSessionState,
+  saveSessionState,
+  createFreshSessionState,
+  extractSessionId,
+} = require('./quality-gate-validator');
 
-const ROOT_DIR = path.resolve(__dirname, '..');
+const ROOT_DIR = resolveRootDir();
+
+const READ_ONLY_TOOLS = new Set([
+  'read_file',
+  'view_file',
+  'view_file_outline',
+  'view_code_item',
+  'list_dir',
+  'find_by_name',
+  'grep_search',
+  'search_web',
+  'read_url_content',
+  'update_focus',
+  'update_steps',
+  'ask_question',
+  'list_plugin_accounts',
+  'search_marketplace',
+  'manage_task',
+  'manage_subagents',
+  'list_resources',
+  'read_resource',
+]);
+
+const WRITE_TOOLS = new Set([
+  'edit_file',
+  'write_file',
+  'replace_file_content',
+  'multi_replace_file_content',
+  'write_to_file',
+  'delete_file',
+  'create_file',
+  'apply_patch',
+]);
+
+const SECURITY_GUARD_EXEMPT = new Set([
+  'scripts/audit-security.js',
+  'scripts/hook-post-tool.js',
+  'scripts/quality-gate-validator.js',
+  'scripts/test-stop-hook.js',
+]);
+
+function extractToolInfo(payload = {}) {
+  const toolCall = payload.toolCall || payload.tool_call || {};
+  const rawName =
+    toolCall.name ||
+    payload.toolName ||
+    payload.tool_name ||
+    payload.name ||
+    '';
+  const args =
+    toolCall.args ||
+    payload.tool_input ||
+    payload.args ||
+    {};
+  const targetPath =
+    args.Path ||
+    args.path ||
+    args.TargetFile ||
+    args.file_path ||
+    '';
+  return {
+    toolName: String(rawName).trim().toLowerCase(),
+    args,
+    targetPath: typeof targetPath === 'string' ? targetPath : '',
+  };
+}
+
+function toRelRepoPath(targetPath) {
+  if (!targetPath) return '';
+  const abs = path.isAbsolute(targetPath) ? targetPath : path.resolve(ROOT_DIR, targetPath);
+  const rel = path.relative(ROOT_DIR, abs).replace(/\\/g, '/');
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) return '';
+  return rel;
+}
+
+function runSecurityGuards(changedFiles) {
+  for (const relPath of changedFiles) {
+    if (!relPath || isInternalIgnoredPath(relPath)) continue;
+    const baseName = path.basename(relPath);
+
+    // 1. Immediate Secret / Env Modification Guard
+    if (baseName === '.env' || baseName.startsWith('.env.')) {
+      console.error(`[Guard] Alerta: Modificación de archivo de variables de entorno: ${relPath}`);
+    }
+
+    if (SECURITY_GUARD_EXEMPT.has(relPath)) continue;
+
+    // 2. Forbidden Keyword Guard in modified source files
+    const fullPath = path.resolve(ROOT_DIR, relPath);
+    if (!fs.existsSync(fullPath)) continue;
+    try {
+      if (!fs.statSync(fullPath).isFile()) continue;
+      if (/\.(ts|tsx|js|jsx|mjs|cjs)$/i.test(relPath)) {
+        const content = fs.readFileSync(fullPath, 'utf8');
+        if (content.includes('SUPABASE_SERVICE_ROLE_KEY')) {
+          console.error(`[Guard] Alerta de Seguridad: Uso potencial de SUPABASE_SERVICE_ROLE_KEY en ${relPath}`);
+        }
+        if (/\.(ts|tsx)$/i.test(relPath) && (content.includes('@ts-ignore') || content.includes('@ts-nocheck'))) {
+          console.error(`[Guard] Alerta de Calidad: Directiva supresora encontrada en ${relPath}`);
+        }
+      }
+    } catch {
+      // ignore read errors
+    }
+  }
+}
 
 let inputData = '';
 
@@ -20,55 +136,88 @@ process.stdin.on('data', chunk => {
 process.stdin.on('end', () => {
   try {
     const payload = inputData.trim() ? JSON.parse(inputData) : {};
-    const toolCall = payload.toolCall || {};
-    const args = toolCall.args || {};
-    const targetPath = args.Path || args.path || '';
+    const sessionId = extractSessionId(payload);
+    const { toolName, targetPath } = extractToolInfo(payload);
+    const relTarget = toRelRepoPath(targetPath);
 
-    // Proportional check: Only inspect if modifying source files or configuration
-    if (targetPath) {
-      recordTouchedFile(targetPath);
-      const relPath = path.relative(ROOT_DIR, targetPath).replace(/\\/g, '/');
+    let session = loadSessionState({ rootDir: ROOT_DIR, sessionId });
+    const hadPriorSession = Boolean(session);
 
-      // 1. Immediate Secret Leak Guard
-      if (relPath.endsWith('.env') || relPath.includes('.env.')) {
-        console.error(`[Guard] Alerta: Modificación de archivo de variables de entorno: ${relPath}`);
+    // Read-only tools: never mark args.Path as modified; initialize baseline once to preserve pre-existing user changes
+    if (toolName && READ_ONLY_TOOLS.has(toolName)) {
+      if (!session) {
+        session = createFreshSessionState({ rootDir: ROOT_DIR, sessionId });
+      }
+      saveSessionState(session, { rootDir: ROOT_DIR });
+      process.stdout.write(JSON.stringify({}));
+      process.exit(0);
+      return;
+    }
+
+    // Write tools, terminal commands, or unknown tools: compare against real repository snapshot
+    const currentSnapshot = captureRepoSnapshot(ROOT_DIR);
+
+    if (!hadPriorSession) {
+      // Bootstrap baseline preserving pre-existing user changes while catching mutations made by this first tool call
+      const bootstrapFiles = { ...currentSnapshot.files };
+      const now = Date.now();
+
+      if (WRITE_TOOLS.has(toolName) && relTarget && !isInternalIgnoredPath(relTarget)) {
+        delete bootstrapFiles[relTarget];
+      } else {
+        // Terminal or unknown tool as very first call: any file touched in the last 10s is treated as a fresh mutation
+        for (const [f, info] of Object.entries(bootstrapFiles)) {
+          if (info.mtimeMs && now - info.mtimeMs <= 10000) {
+            delete bootstrapFiles[f];
+          }
+        }
       }
 
-      // 2. Immediate Forbidden Keyword Guard in TypeScript / JSX files
-      if (fs.existsSync(targetPath) && (targetPath.endsWith('.ts') || targetPath.endsWith('.tsx'))) {
-        try {
-          const content = fs.readFileSync(targetPath, 'utf8');
-          if (content.includes('SUPABASE_SERVICE_ROLE_KEY') && !targetPath.includes('audit-security.js')) {
-            console.error(`[Guard] Alerta de Seguridad: Uso potencial de SUPABASE_SERVICE_ROLE_KEY en ${relPath}`);
-          }
-          if (content.includes('@ts-ignore') || content.includes('@ts-nocheck')) {
-            console.error(`[Guard] Alerta de Calidad: Directiva supresora encontrada en ${relPath}`);
-          }
-        } catch {
-          // ignore read error
-        }
+      session = createFreshSessionState({
+        rootDir: ROOT_DIR,
+        sessionId,
+        baseline: {
+          ...currentSnapshot,
+          files: bootstrapFiles,
+        },
+      });
+    }
+
+    const diff = diffRepoSnapshots(session.baseline, currentSnapshot, ROOT_DIR);
+    const changedSet = new Set(diff.changedFiles);
+
+    // Update explicit write records only when the file actually changed vs baseline
+    const explicitWrites = { ...(session.explicitWrites || {}) };
+    if (WRITE_TOOLS.has(toolName) && relTarget && !isInternalIgnoredPath(relTarget)) {
+      const currEntry = currentSnapshot.files[relTarget];
+      const baseEntry = (session.baseline.files || {})[relTarget];
+      const actuallyChanged =
+        changedSet.has(relTarget) ||
+        Boolean(currEntry && (!baseEntry || currEntry.contentHash !== baseEntry.contentHash));
+
+      if (actuallyChanged) {
+        explicitWrites[relTarget] = {
+          toolName,
+          contentHash: currEntry ? currEntry.contentHash : '__CHANGED__',
+          at: new Date().toISOString(),
+        };
+        changedSet.add(relTarget);
       }
     }
 
-    // 3. Capture real working tree modifications made via terminal (run_command) or other tools
-    try {
-      const statusOut = execSync('git status --porcelain', {
-        cwd: ROOT_DIR,
-        encoding: 'utf8',
-        stdio: ['pipe', 'pipe', 'ignore'],
-      });
-      if (statusOut) {
-        statusOut.split(/\r?\n/).forEach(line => {
-          if (!line.trim()) return;
-          const filePart = line.slice(3).trim();
-          const actualFile = filePart.includes(' -> ') ? filePart.split(' -> ')[1] : filePart;
-          if (actualFile && !actualFile.startsWith('.qa/')) {
-            recordTouchedFile(actualFile);
-          }
-        });
+    // Prune any previously tracked explicit writes that were reverted back to baseline
+    for (const prevPath of Object.keys(explicitWrites)) {
+      if (!changedSet.has(prevPath)) {
+        delete explicitWrites[prevPath];
       }
-    } catch {
-      // ignore
+    }
+
+    session.explicitWrites = explicitWrites;
+    saveSessionState(session, { rootDir: ROOT_DIR });
+
+    // Run security guards strictly on files that actually changed in this session
+    if (changedSet.size > 0) {
+      runSecurityGuards(Array.from(changedSet));
     }
   } catch (err) {
     // Non-blocking fallback

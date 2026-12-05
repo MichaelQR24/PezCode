@@ -18,10 +18,13 @@ const reports = [
 
 let allReportsExist = true;
 reports.forEach(r => {
-  const exists = fs.existsSync(r);
-  const size = exists ? fs.statSync(r).size : 0;
+  const resolved = fs.existsSync(r)
+    ? r
+    : path.join('docs', 'archive', 'reports', r);
+  const exists = fs.existsSync(resolved);
+  const size = exists ? fs.statSync(resolved).size : 0;
   if (!exists) allReportsExist = false;
-  console.log(`  ${exists ? '✔ [OK]' : '✖ [FALTA]'} ${r} (${size.toLocaleString()} bytes)`);
+  console.log(`  ${exists ? '✔ [OK]' : '✖ [FALTA]'} ${r} -> ${resolved} (${size.toLocaleString()} bytes)`);
 });
 
 // 2. Cargar catálogo oficial de 66 peces

@@ -6,8 +6,15 @@ on:
       - main
       - 'feat/**'
       - 'fix/**'
+      - 'seo/**'
+      - 'perf/**'
+      - 'chore/**'
   pull_request:
     branches: [ main ]
+
+concurrency:
+  group: ci-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read

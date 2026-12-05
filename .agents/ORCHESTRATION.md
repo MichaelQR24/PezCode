@@ -1,53 +1,100 @@
-# PezCode Engineering OS — Orquestación Multiagente y Autocorrección
+# PezCode Engineering OS — Orquestación Adaptativa y Protocolo Antigravity + Codex
 
-## 1. Flujo Operativo en 8 Etapas
-Para garantizar que cualquier nuevo requerimiento en PezCode se desarrolle, audite y entregue con la mínima intervención humana, los agentes siguen un ciclo cerrado de 8 fases:
+## 1. Flujo de Ejecución Adaptativo
+
+El flujo de PezCode se adapta al tamaño y riesgo real de cada tarea. Una tarea sencilla se ejecuta directamente en **Antigravity** sin crear múltiples roles artificiales ni abrir subagentes innecesarios.
 
 ```mermaid
 flowchart TD
-    A[1. Objetivo: Prompt del Usuario] --> B[2. Plan: Análisis y Matriz de Tareas]
-    B --> C[3. Desarrollo: Implementación en Rama Aislada]
-    C --> D[4. Auditoría Especializada: SEO, Seguridad, Biología]
-    D --> E[5. Pruebas Automatizadas: Vitest & Playwright E2E]
-    E --> F{¿Falla alguna prueba?}
-    F -- SÍ (Máx 3 ciclos) --> G[6. Autocorrección Controlada]
+    A["1. Recuperar Memoria (AGENTS.md + docs/STATE.md)"] --> B["2. Interpretar Objetivo"]
+    B --> C["3. Determinar Alcance y Riesgo"]
+    C --> D["4. Implementar (Rama Dedicada)"]
+    D --> E["5. Validar Proporcionalmente"]
+    E --> F{"¿Falla la validación?"}
+    F -- "SÍ (Máx. 3 ciclos)" --> G["6. Corregir Causa Raíz"]
     G --> E
-    F -- NO --> H[7. Quality Gate Final: npm run quality:full]
-    H --> I[8. Entrega: Informe y Estado de la Rama]
+    F -- "NO" --> H["7. Actualizar Memoria (STATE.md / DECISIONS.md)"]
+    H --> I["8. Entregar Resumen Compacto"]
 ```
 
----
-
-## 2. Definición de Roles Especializados
-
-### 1. Agente Orquestador (Tech Lead)
-- **Función**: Descompone el objetivo del usuario, selecciona las Skills pertinentes y coordina la ejecución secuencial.
-- **Criterio de Aceptación**: No declara una tarea como terminada hasta que el reporte `.qa/quality-report.json` indique `status: "PASSED"`.
-
-### 2. Agente Desarrollador (Frontend & Full-Stack)
-- **Función**: Escribe código TypeScript estricto, componentes React 19 y estilos Tailwind CSS 4.
-- **Regla Inviolable**: Cero uso de `any`, `@ts-ignore` o `suppressHydrationWarning`.
-
-### 3. Agente Auditor Especializado (Biología, SEO, Seguridad)
-- **Función**: Evalúa el código frente a las directrices de `scientific-editorial-audit`, `seo-review` y `security-review`.
-- **Criterio**: Detecta inconsistencias biológicas, afirmaciones no fundamentadas o fugas de secretos antes de pasar a QA.
-
-### 4. Agente QA Automation Lead (Playwright & Vitest)
-- **Función**: Ejecuta las suites de pruebas en 6 viewports móviles/desktop, verifica hidratación, carga real de imágenes y ausencia de overflow horizontal.
-- **Herramientas**: `npm test`, `npm run test:e2e`, capturas en `.qa/screenshots/`.
-
-### 5. Agente de Release (DevOps & Release Reviewer)
-- **Función**: Verifica el aislamiento de la rama de Git (`feat/*`), la integridad de `git diff --check`, el estado de Cloudflare Pages y prepara el resumen final.
-- **Regla Inviolable**: Prohibido hacer merge a `main` o desplegar a producción sin autorización expresa.
+### Reglas de Coordinación Interna
+- **Desarrollo principal:** Antigravity ejecuta directamente lectura, edición, terminal, pruebas y cierre.
+- **Subagentes:** usar solo cuando aporten valor concreto (p. ej. exploración amplia aislada o QA visual en navegador).
+- **Prohibición de colisiones:** nunca ejecutar agentes paralelos escribiendo sobre los mismos archivos.
+- **Límite de autocorrección:** máximo **3 ciclos automáticos** por sesión (controlados con contador persistente en `.qa/.session-state.json` por `scripts/hook-stop.js`). Si el fallo persiste en el ciclo 3, detener el flujo y entregar estado **`BLOQUEADO`** (nunca `APROBADO`).
 
 ---
 
-## 3. Protocolo de Autocorrección Controlada (Máximo 3 Ciclos)
+## 2. Matriz de Autonomía
 
-Cuando se detecta un fallo durante el flujo:
-1. **Captura de Evidencia**: Registrar el comando fallido, archivo, línea y mensaje de error exacto.
-2. **Diagnóstico de Causa Raíz**: Analizar si es un problema de tipos, de hidratación, de dimensiones CSS o de aserción biológica.
-3. **Parche Mínimo y Enfocado**: Modificar únicamente las líneas indispensables en la rama de trabajo.
-4. **Verificación Focalizada**: Reejecutar la prueba unitaria o de navegador específica afectada.
-5. **Reverificación Global**: Reejecutar `npm run quality` para certificar que el parche no introdujo regresiones.
-6. **Límite de Parada**: Si tras 3 intentos el fallo persiste, el agente se detiene de inmediato y entrega el informe en estado **BLOQUEADO** con el diagnóstico preciso.
+| Autonomía autorizada (sin pedir permiso repetitivo) | Requiere autorización explícita del usuario |
+| :--- | :--- |
+| Leer archivos y buscar en el repositorio | `git push`, `git merge` y despliegues |
+| Editar archivos dentro del alcance asignado | Cambios en producción o en rama `main` |
+| Ejecutar comandos locales seguros y pruebas pertinentes | Operaciones destructivas (`reset --hard`, borrar ramas/archivos históricos) |
+| Corregir errores detectados (máx. 3 ciclos) | Cambios globales del equipo (`~/.codex`, Node global, permisos) |
+| Crear ramas locales dedicadas (`feat/*`, `fix/*`, `chore/*`, `seo/*`, `perf/*`) | Migraciones remotas en Supabase / cambios en RLS |
+| Actualizar `docs/STATE.md` y `docs/DECISIONS.md` | Cambios sensibles de seguridad o exposición de variables |
+| Crear commits locales selectivos tras superar validaciones | Instalación de dependencias, servidores MCP o cualquier gasto |
+
+---
+
+## 3. Validación Proporcional al Alcance
+
+En cambios mixtos se aplica siempre el control **más estricto**:
+
+| Alcance | Validación requerida |
+| :--- | :--- |
+| Solo lectura (`NONE`) | Ninguna |
+| Documentación / memoria (`DOCS`) | Integridad documental, sin conflictos ni secretos (inline en hook) |
+| Skills / reglas / CI (`SKILLS_CONFIG`) | JSON válido, frontmatter YAML de Skills, estructura CI (inline en hook) |
+| Hooks y scripts QA (`HOOKS`) | `node scripts/test-stop-hook.js` (firma SHA-256 en `.qa/hook-test-report.json`) |
+| Código funcional (`CODE`) | `npm run quality` (TS + ESLint + Vitest + Build SSG) |
+| UI / páginas / CSS / E2E (`UI`) | `npm run quality:full` (+ Playwright en 6 viewports) |
+| Pre-release | `npm run audit:release` + auditorías de dominio aplicables |
+
+---
+
+## 4. Protocolo de Delegación a Codex CLI (Especialista Bajo Demanda)
+
+**Antigravity** sigue siendo el desarrollador principal y el único responsable de la integración y validación final. **Codex CLI** (`codex-cli 0.174.0`, autenticación verificada `auth_mode: chatgpt`) actúa únicamente como especialista bajo demanda.
+
+### 4.1. Cuándo delegar a Codex
+Solo ante necesidad técnica concreta:
+- Errores complejos o regresiones difíciles.
+- Bloqueos técnicos tras diagnóstico inicial.
+- Decisiones de arquitectura especializada o concurrencia.
+- TypeScript estricto complejo.
+- Revisiones focalizadas de diffs importantes o segunda opinión técnica justificada.
+
+### 4.2. Reglas de Seguridad, Cuota y Sandbox
+1. **Contrato compartido:** Codex reutiliza `AGENTS.md` en la raíz del proyecto. No crear copias duplicadas ni modificar `~/.codex/config.toml`.
+2. **Skills por ruta explícita:** no asumir auto-descubrimiento de `.agents/skills/` por Codex; cuando una Skill aplique, indicar su ruta exacta (ej. `.agents/skills/security-review/SKILL.md`).
+3. **Solo lectura por defecto:** iniciar siempre en modo solo lectura no interactivo:
+   - Consulta/diagnóstico: `codex exec -s read-only -C . --ephemeral "<brief>"`
+   - Revisión de diff: `codex review --uncommitted` (o `--base main`)
+4. **Edición excepcional:** solo permitir `-s workspace-write` cuando la tarea lo justifique, el sandbox lo permita y **no existan ediciones simultáneas** de Antigravity. Tras cualquier edición de Codex, Antigravity ejecuta obligatoriamente el Quality Gate correspondiente (Codex no dispara los hooks de Antigravity).
+5. **Límite de invocaciones:** máximo **2 invocaciones a Codex por tarea**, salvo autorización adicional del usuario.
+6. **Cero recursión y cero infraestructura extra:** prohibido que Codex invoque a Antigravity; prohibido construir orquestadores externos, servidores o dashboards intermedios.
+7. **Cero gasto facturable:** usar exclusivamente la suscripción `chatgpt`. Prohibido recurrir a `OPENAI_API_KEY` facturable como respaldo; si el acceso por suscripción no puede garantizarse, **no ejecutar la delegación e informar del bloqueo**.
+
+### 4.3. Plantilla Mínima de Delegación
+Todo encargo a Codex debe incluir brevemente:
+- **Objetivo específico:** qué resolver o revisar.
+- **Motivo de delegación:** por qué requiere segunda opinión o especialista.
+- **Archivos relevantes:** rutas exactas (evitar escaneo completo).
+- **Restricciones:** `AGENTS.md`, solo lectura / alcance acotado.
+- **Fragmentos de contexto:** error exacto o diff puntual (no la conversación completa).
+- **Criterios de aceptación:** qué constituye una respuesta válida.
+- **Formato de respuesta:** diagnóstico breve y accionable (máx. 15–25 líneas).
+
+---
+
+## 5. Eficiencia de Contexto y Tokens (Reglas Permanentes)
+
+- Leer `AGENTS.md` y `docs/STATE.md` al iniciar sesión; consultar `docs/DECISIONS.md` y `docs/PEZCODE_ARQUITECTURA.md` solo si aplica.
+- No escanear todo el repositorio ni leer `docs/archive/` o JSONs voluminosos (`scripts/*-raw.json`, `fish-data-backup.json`) sin necesidad directa.
+- Cargar Skills bajo demanda; usar búsquedas selectivas y lectura por rangos.
+- No repetir comandos que ya aportaron evidencia suficiente ni correr auditorías generales por rutina.
+- Resumir salidas largas de terminal, no reenviar historiales completos a subagentes/Codex y no producir informes redundantes.
+- Detenerse ante bloqueos reales respetando las cuotas de suscripción vigentes (presupuesto adicional S/ 0).

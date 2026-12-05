@@ -1,0 +1,71 @@
+# PezCode — Registro de Decisiones Técnicas (`DECISIONS.md`)
+
+Registro compacto de decisiones arquitectónicas y operativas vigentes. Consultar antes de proponer cambios estructurales para evitar revertir garantías ya consolidadas.
+
+---
+
+## ADR-01 — Exportación 100 % estática (`output: 'export'`)
+- **Fecha:** Registrada desde arquitectura base (verificada 2026-10-31).
+- **Decisión:** Compilar Next.js App Router como sitio estático puro (`output: 'export'`, `images: { unoptimized: true }`, build `--webpack`) alojado en Cloudflare Pages.
+- **Motivo:** Costo cero, latencia mínima en edge, alta resiliencia para SEO/Core Web Vitals y cero mantenimiento de servidor backend.
+- **Restricciones:** No crear API Routes (`app/api/`), Server Actions ni middleware de servidor; todas las rutas dinámicas deben pre-renderizarse con `generateStaticParams`.
+
+## ADR-02 — Supabase estrictamente en modo solo lectura (`SELECT`)
+- **Fecha:** Consolidada en auditorías de seguridad y retiro de comentarios (2026-10-31).
+- **Decisión:** El frontend y el build consumen únicamente `SELECT` sobre `public.fish` usando `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+- **Motivo:** Eliminar superficie de ataque de escritura pública y proteger la base de datos sin backend intermedio.
+- **Restricciones:** Prohibido exponer `SUPABASE_SERVICE_ROLE_KEY`, agregar mutaciones desde frontend o modificar políticas RLS remotas sin autorización explícita.
+
+## ADR-03 — Fallback determinista del catálogo de 66 especies
+- **Fecha:** Consolidada en Fase 12 (`lib/fishService.ts`).
+- **Decisión:** Reconciliar campo por campo los registros de Supabase contra `scripts/fish-data-backup.json` (66 especies curadas), usando el respaldo si Supabase falla, se pausa o entrega campos vacíos.
+- **Motivo:** Garantizar disponibilidad 100 % en build y runtime, evitar publicación de especies no curadas y jamás inventar parámetros biológicos por defecto.
+- **Restricciones:** Mantener las 66 especies canónicas y su reconciliación estricta en `lib/fishService.ts`.
+
+## ADR-04 — Retiro intencional de comentarios y experiencias anónimas
+- **Fecha:** 2026-10-31 (`docs/archive/legacy-docs/PEZCODE_RETIRO_COMENTARIOS.md`).
+- **Decisión:** Retirar completamente `ExperienceForm` y `experienceService` del frontend; página `/contacto` solo informativa sin formulario.
+- **Motivo:** Evitar spam, riesgos de seguridad/moderación y costes de antispam o backend en una plataforma estática.
+- **Restricciones:** No reintroducir formularios de escritura anónima a Supabase desde el cliente.
+
+## ADR-05 — Arquitectura Editorial V2 progresiva con fallback Legacy
+- **Fecha:** Fases editoriales piloto y ola 2 (verificada con 6 especies en `app/atlas/[fishId]/v2/data/index.ts`).
+- **Decisión:** Migrar especies prioritarias (`betta`, `barbo-tigre`, `ancistrus`, `neon-tetra`, `guppy`, `cory`) a componentes interactivos V2 manteniendo las 60 especies restantes en plantilla Legacy enriquecidas con los 66 relatos «Detrás del Cristal».
+- **Motivo:** Elevar profundidad editorial y E-E-A-T para SEO/AdSense sin romper URLs ni reescribir de golpe todo el catálogo.
+- **Restricciones:** Preservar las 66 URLs `/atlas/[fishId]`, hidratación determinista en React 19 y cero overflow horizontal en 6 viewports.
+
+## ADR-06 — Optimización centralizada de imágenes Cloudinary por presets
+- **Fecha:** 2026-11-08 (PR #3, `perf/cloudinary-optimization`).
+- **Decisión:** Centralizar todas las URLs de Cloudinary en `lib/imageUtils.ts` con 5 presets tipados (`thumbnail`, `card`, `hero`, `heroMobile`, `mini`) aplicando `f_auto,q_auto,c_limit` y eliminando fondos desenfocados por red (`e_blur`).
+- **Motivo:** Corregir la fuga de ancho de banda (~32.6 GB / 32.29 créditos) que superó la cuota gratuita de 25 créditos/mes.
+- **Restricciones:** Prohibido renderizar `fish.image` crudo en `<Image />`; toda imagen nueva de Cloudinary debe pasar por `getOptimizedCloudinaryUrl`.
+
+## ADR-07 — Google AdSense Auto Ads con `<script async>` nativo sin `<ins>`
+- **Fecha:** Consolidada en Fases 13–18 (`app/layout.tsx`).
+- **Decisión:** Cargar AdSense únicamente mediante `<meta name="google-adsense-account">` y `<script async>` directo en `<head>` de `app/layout.tsx`, delegando ubicaciones a Auto Ads.
+- **Motivo:** Evitar fallos fatales de hidratación en React 19 provocados por mutaciones asíncronas de AdSense sobre etiquetas `<ins className="adsbygoogle">` en JSX, y asegurar detección estática por bots.
+- **Restricciones:** Prohibido incrustar `<ins className="adsbygoogle">` o reimportar `components/AdContainer.tsx` tal como está.
+
+## ADR-08 — Google Consent Mode v2 y coexistencia soberana con CMP/TCF
+- **Fecha:** Consolidada en Fase 13 (`lib/consentValidator.ts`, `components/CookieBanner.tsx`).
+- **Decisión:** Inicializar Consent Mode v2 en estado denegado por defecto mediante script inline en `<head>` antes de AdSense/GA4, y ceder soberanía publicitaria a la CMP certificada (TCF `__tcfapi`) en tráfico EEE.
+- **Motivo:** Cumplimiento RGPD/EEE sin señales contradictorias ni doble banner.
+- **Restricciones:** Mantener el orden de carga en `<head>` y no sobrescribir decisiones de la CMP en jurisdicción EEE.
+
+## ADR-09 — Protección estricta de `main` y entornos preview `noindex`
+- **Fecha:** Consolidada en Engineering OS y `scripts/prepare-headers.js`.
+- **Decisión:** Prohibir ediciones, merges y pushes directos a `main`; inyectar `X-Robots-Tag: noindex, nofollow` en `out/_headers` cuando la rama no sea `main` o el entorno sea preview.
+- **Motivo:** Proteger producción y evitar indexación duplicada de despliegues `*.pages.dev`.
+- **Restricciones:** Toda tarea se desarrolla en rama dedicada; `main` solo se actualiza mediante integración autorizada.
+
+## ADR-10 — Ecosistema de agentes sobrio: Antigravity principal + Codex bajo demanda + ChatGPT estrategia
+- **Fecha:** 2026-12-05 (Fase 22).
+- **Decisión:** Optimizar el Engineering OS existente con `AGENTS.md` compartido, memoria compacta (`docs/STATE.md`, `docs/DECISIONS.md`), hooks proporcionales con contador persistente (máx. 3 ciclos) y delegación puntual a `codex-cli` (solo lectura por defecto, máx. 2 invocaciones/tarea).
+- **Motivo:** Reducir consumo de contexto/tokens, eliminar falsos positivos de hooks en sesiones de lectura/documentación y evitar infraestructura paralela redundante.
+- **Restricciones:** No crear `.ai/`, AI Development Center ni reglas duplicadas por herramienta; mantener `AGENTS.md` como contrato único.
+
+## ADR-11 — Política de gastos adicionales cero (S/ 0)
+- **Fecha:** 2026-12-05 (Fase 22).
+- **Decisión:** Operar exclusivamente con suscripciones ya disponibles (ChatGPT Plus vía Codex `auth_mode: chatgpt`, Google AI Pro/Antigravity) y capas gratuitas (Cloudflare Pages, Supabase Free, Cloudinary Free, GitHub Actions).
+- **Motivo:** Mantener viabilidad económica mientras crece el tráfico orgánico y se consolida la monetización AdSense.
+- **Restricciones:** Prohibido usar API keys facturables como respaldo automático, contratar APIs, añadir servicios pagos o instalar Ollama/servidores MCP adicionales.

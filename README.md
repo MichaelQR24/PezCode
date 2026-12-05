@@ -1,44 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PezCode (`https://pezcode.me`)
 
-## Getting Started
+Plataforma web educativa y científica sobre acuariofilia de agua dulce, desarrollada con **Next.js 16 (App Router, exportación estática)**, **React 19**, **TypeScript estricto** y **Tailwind CSS 4**, desplegada en **Cloudflare Pages**.
 
-First, run the development server:
+## Requisitos Locales
+
+- **Node.js:** `22` LTS (referencia en `.nvmrc`, `.node-version` y CI).
+- **Variables de entorno:** crear `.env` o `.env.local` con `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` (ver [docs/PEZCODE_ENV_TEMPLATE.md](docs/PEZCODE_ENV_TEMPLATE.md)).
+
+## Comandos Principales
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install               # Instalar dependencias
+npm run dev               # Desarrollo local (http://localhost:3000)
+npm run build             # Exportación estática (108 páginas en out/ + out/_headers)
+npm run lint              # ESLint
+npm test                  # Pruebas unitarias y de hidratación (Vitest)
+npm run test:e2e          # Pruebas E2E en 6 viewports (Playwright sobre out/)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Quality Gate y Auditorías
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run quality:quick     # TypeScript + ESLint + Vitest
+npm run quality           # Quality Gate estándar (+ Build SSG)
+npm run quality:full      # Quality Gate completo (+ Playwright E2E)
+node scripts/test-stop-hook.js   # Suite específica de hooks de agentes
+npm run audit:scientific  # Rigor taxonómico y bienestar animal
+npm run audit:seo         # Sitemap, canónicos y JSON-LD
+npm run audit:security    # Secretos y consumo solo lectura de Supabase
+npm run audit:release     # Verificación de pre-release
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Documentación Vigente
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Google AdSense Implementation
-
-This project includes Google AdSense integration for monetization:
-
-- `ads.txt` file is located in the `public` directory at `public/ads.txt`
-- `GoogleAdSense` component handles the main AdSense script
-- `GoogleAd` component provides ad units throughout the site
+- [AGENTS.md](AGENTS.md) — Reglas permanentes y contrato compartido para agentes.
+- [docs/STATE.md](docs/STATE.md) — Estado operativo actual, rama vigente y pendientes.
+- [docs/DECISIONS.md](docs/DECISIONS.md) — Registro de decisiones técnicas (ADR).
+- [docs/PEZCODE_ARQUITECTURA.md](docs/PEZCODE_ARQUITECTURA.md) — Arquitectura técnica del sistema.
+- [.agents/ORCHESTRATION.md](.agents/ORCHESTRATION.md) — Flujo adaptativo y protocolo Antigravity + Codex.
+- [docs/archive/INDEX.md](docs/archive/INDEX.md) — Índice de informes históricos archivados.

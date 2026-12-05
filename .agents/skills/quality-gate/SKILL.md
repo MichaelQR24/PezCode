@@ -9,7 +9,13 @@ description: >-
 # Quality Gate Skill — PezCode
 
 ## Propósito y Cuándo Usar
-Esta habilidad debe activarse de forma obligatoria antes de finalizar cualquier tarea o pull request que modifique código fuente TypeScript/TSX, dependencias o configuración del proyecto.
+Esta habilidad se aplica de forma **proporcional al alcance real** antes de finalizar cambios:
+- Solo lectura (`NONE`): no requiere ejecución.
+- Documentación (`DOCS`) o Skills/configuración (`SKILLS_CONFIG`): validación estructural/documental sin Playwright.
+- Hooks y scripts QA (`HOOKS`): `node scripts/test-stop-hook.js`.
+- Código funcional (`CODE`): `npm run quality`.
+- Cambios relevantes de UI, páginas, CSS o E2E (`UI`): `npm run quality:full`.
+- En cambios mixtos prevalece siempre el requisito más estricto.
 
 ## Comandos Principales
 El proyecto provee ejecutores unificados en `package.json`:
@@ -18,10 +24,13 @@ El proyecto provee ejecutores unificados en `package.json`:
 # 1. Comprobación rápida (Desarrollo activo)
 npm run quality:quick
 
-# 2. Quality Gate técnico completo (Pre-commit / CI)
+# 2. Pruebas específicas de hooks (Cambios en .agents/hooks.json o scripts de hooks)
+node scripts/test-stop-hook.js
+
+# 3. Quality Gate técnico estándar (Cambios funcionales CODE / Pre-commit / CI)
 npm run quality
 
-# 3. Quality Gate integral incluyendo pruebas E2E de navegador
+# 4. Quality Gate integral incluyendo pruebas E2E de navegador (Cambios UI)
 npm run quality:full
 ```
 
@@ -32,8 +41,8 @@ npm run quality:full
 2. **ESLint**: `npm run lint`
    - Tolerancia: **0 errores**.
 3. **Vitest Unit & Integration**: `npm test -- --run`
-   - Todas las pruebas deben aprobarse (mínimo 36 pruebas).
-   - Verifica calculadoras, hidratación y aserciones editoriales.
+   - Todas las pruebas deben aprobarse (9 suites / 145 pruebas registradas).
+   - Verifica calculadoras, hidratación, consentimiento, imágenes, `fishService` y SEO canónico.
 4. **Next.js Static Export**: `npm run build`
    - Ejecuta `next build --webpack`.
    - Verifica la generación completa de las 108 páginas estáticas en `out/`.
