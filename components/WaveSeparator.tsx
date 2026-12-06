@@ -1,25 +1,49 @@
 import React from 'react';
 
 interface WaveSeparatorProps {
-    position: 'top' | 'bottom';
-    className?: string;
-    color?: string;
+  position: 'top' | 'bottom';
+  className?: string;
+  color?: string;
 }
 
+/**
+ * Separador oceánico multicapa sin costuras (dos ciclos periódicos exactos de 1440px
+ * en un viewBox de 2880×120 para que `animate-wave` deslice de 0% a -50% sin saltos
+ * ni cortes rectos).
+ */
 const WaveSeparator = ({ position, className = '', color = '#f8fafc' }: WaveSeparatorProps) => {
-    return (
-        <div className={`w-full overflow-hidden leading-[0] ${position === 'bottom' ? 'rotate-180' : ''} ${className}`}>
-            <svg
-                viewBox="0 0 1200 120"
-                preserveAspectRatio="none"
-                className="relative block w-[200%] h-[80px] animate-wave"
-                style={{ fill: color }}
-            >
-                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5,73.84-4.36,147.54,16.88,218.2,52.38,57.18,28.73,114,51.87,175.7,46.12,65.65-6.13,124.77-40.48,187-57.5,60.16-16.45,123.33-14.71,184.3,6.26V0Z" opacity=".5"></path>
-                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"></path>
-            </svg>
-        </div>
-    );
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none w-full overflow-hidden leading-[0] select-none ${
+        position === 'top' ? 'rotate-180' : ''
+      } ${className}`}
+    >
+      <svg
+        viewBox="0 0 2880 120"
+        preserveAspectRatio="none"
+        className="relative block w-[200%] h-[56px] sm:h-[72px] md:h-[88px] -mb-px animate-wave"
+      >
+        {/* Capa posterior: brillo oceánico cian suave */}
+        <path
+          d="M0,56 C240,18 480,18 720,56 C960,94 1200,94 1440,56 C1680,18 1920,18 2160,56 C2400,94 2640,94 2880,56 L2880,120 L0,120 Z"
+          fill="#38bdf8"
+          fillOpacity="0.18"
+        />
+        {/* Capa intermedia: ola translúcida desfasada */}
+        <path
+          d="M0,70 C180,104 360,104 540,70 C720,36 900,36 1080,70 C1260,104 1440,70 1440,70 C1620,104 1800,104 1980,70 C2160,36 2340,36 2520,70 C2700,104 2880,70 2880,70 L2880,120 L0,120 Z"
+          fill={color}
+          fillOpacity="0.32"
+        />
+        {/* Capa frontal: transición limpia y continua al fondo claro */}
+        <path
+          d="M0,84 C240,48 480,112 720,80 C960,48 1200,112 1440,84 C1680,48 1920,112 2160,80 C2400,48 2640,112 2880,84 L2880,120 L0,120 Z"
+          fill={color}
+        />
+      </svg>
+    </div>
+  );
 };
 
 export default WaveSeparator;

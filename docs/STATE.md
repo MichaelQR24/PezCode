@@ -8,7 +8,7 @@
 
 ## 1. Estado Git y Etapa Actual
 
-- **Etapa actual:** **Etapa 01 — Inicio** (completada en local, pendiente de aprobación visual de Michael antes de iniciar la siguiente etapa).
+- **Etapa actual:** **Etapa 01.1 — Pulido Visual de Inicio** (completada en local sobre `feat/pezcode-inicio`, pendiente de aprobación visual de Michael antes de iniciar la siguiente etapa).
 - **Rama activa:** `feat/pezcode-inicio` (worktree `C:\Users\USER\Desktop\PezCode-original`), creada desde `restore/pezcode-original` (`28d6a0f`, conservada intacta como punto de recuperación).
 - **Respaldo histórico preservado intacto:**
   - `restore/pezcode-original` @ `28d6a0f` (PezCode original completo antes de Etapa 01).
@@ -28,6 +28,9 @@
 - **Retirada temporal reversible de 95 rutas funcionales:** 11 entrypoints renombrados vía `git mv` a `_staged.page.tsx` (`atlas`, `atlas/[fishId]`, `aprende`, `aprende/[articleId]`, `calculadoras`, `compatibilidad`, `buscador`, `diagnostico`, `faq`, `glosario`, `trucos-y-ahorro`), preservando todo el código, 66 fichas, 66 relatos, 20 guías y pruebas. Inventario y estrategia SEO en [docs/ETAPA01_INVENTARIO_RUTAS.md](ETAPA01_INVENTARIO_RUTAS.md).
 - **Decisión futura registrada:** el antiguo Atlas pasará a llamarse **Peces** (ruta objetivo `/peces` con migración SEO controlada desde `/atlas`), sin implementarse ni añadirse al menú todavía.
 - **AdSense y Privacidad:** `public/ads.txt`, `<meta name="google-adsense-account">`, GA4, Consent Mode v2 y CMP intactos; añadido `lib/adsenseConfig.ts` para no cargar publicidad real en previews.
+- **Pulido visual Etapa 01.1 (`HeroVolumeCalculator.tsx`, `WaveSeparator.tsx`, `app/page.tsx`):**
+  - Integración nativa en el hero azul: gradiente glass translúcido con brillo especular cian superior, selector pill `cm`/`in` con degradado cian-azul, inputs con unidad integrada, barra de progreso luminosa en el slider, tarjetas de resultado limpias y diagrama 3D flotante con halo subacuático, reflejo de vidrio y burbujas sutiles sin cajas oscuras pesadas.
+  - Olas inferiores corregidas (`WaveSeparator.tsx`): SVG periódico sin costuras (`2880×120`, dos ciclos exactos de `1440px`) con 3 capas oceánicas (brillo cian posterior, ola translúcida intermedia y frente `#f8fafc` continuo con `-mb-px`) y mayor respiro vertical en el hero (`pb-20 sm:pb-24 md:pb-28`).
 
 ---
 

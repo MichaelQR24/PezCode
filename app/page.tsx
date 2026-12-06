@@ -36,7 +36,7 @@ export default function HomePage() {
       {/* =========================================
           SECCIÓN 1: HERO (PORTADA AZUL ORIGINAL)
           ========================================= */}
-      <section className="relative w-full pt-12 sm:pt-14 md:pt-16 pb-10 sm:pb-12 md:pb-14 px-3 sm:px-4 overflow-hidden flex items-center justify-center">
+      <section className="relative w-full pt-10 sm:pt-12 md:pt-14 pb-20 sm:pb-24 md:pb-28 px-3 sm:px-4 overflow-hidden flex items-center justify-center">
         {/* Deep Ocean Liquid Background */}
         <div className="absolute inset-0 bg-[#020617] -z-10 overflow-hidden">
           {/* Base Gradient Layer */}
@@ -81,7 +81,7 @@ export default function HomePage() {
             </span>
           </h1>
 
-          <p className="text-xs sm:text-sm md:text-base lg:text-lg text-blue-100/70 max-w-2xl mb-3 sm:mb-4 leading-snug sm:leading-relaxed font-normal tracking-tight">
+          <p className="text-xs sm:text-sm md:text-base lg:text-lg text-blue-100/75 max-w-2xl mb-5 sm:mb-6 leading-snug sm:leading-relaxed font-normal tracking-tight">
             Evoluciona tu pasión. Herramientas y rigor técnico para el cuidado de{' '}
             <span className="text-white font-semibold relative inline-block mx-1">
               especies exóticas
