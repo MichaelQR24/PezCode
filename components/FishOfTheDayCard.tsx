@@ -1,76 +1,228 @@
-// components/FishOfTheDayCard.tsx
 'use client';
 
-import { getFishOfTheDay } from '@/app/atlas/fishUtils';
 import { useEffect, useState } from 'react';
-import { Fish } from '@/app/atlas/fishData';
 import Link from 'next/link';
-import DynamicFishHero from './DynamicFishHero';
+import {
+  ArrowRight,
+  Camera,
+  Droplets,
+  Gauge,
+  Ruler,
+  Sparkles,
+  Thermometer,
+} from 'lucide-react';
+import {
+  LOCAL_DEV_PREVIEW_FISH,
+  selectFishOfTheDay,
+  type FishOfTheDayEntry,
+  type FishOfTheDaySelection,
+} from '@/lib/fishOfTheDay';
 
-export default function FishOfTheDayCard() {
-    const [fish, setFish] = useState<Fish | null>(null);
+interface FishOfTheDayCardProps {
+  /** Catálogo publicado y aprobado de especies (vacío hasta activar la etapa Peces). */
+  entries?: readonly FishOfTheDayEntry[];
+  /** Solo en desarrollo local se muestra la demostración estructural diferenciada. */
+  isLocalDevelopment?: boolean;
+}
 
-    useEffect(() => {
-        getFishOfTheDay().then(setFish);
-    }, []);
+export default function FishOfTheDayCard({
+  entries = [],
+  isLocalDevelopment = process.env.NODE_ENV === 'development',
+}: FishOfTheDayCardProps) {
+  const hasPublishedEntries = entries.length > 0;
+  const shouldRenderDemo = !hasPublishedEntries && isLocalDevelopment;
 
-    if (!fish) {
-        return (
-            <div className="glass rounded-[3rem] shadow-2xl overflow-hidden flex flex-col md:flex-row items-stretch min-h-[600px] mb-20 bg-white/10 animate-pulse border border-white/20">
-                <div className="w-full md:w-1/2 p-8 md:p-16 flex flex-col justify-center items-start">
-                    <div className="w-48 h-6 bg-cyan-500/20 rounded-full mb-5"></div>
-                    <div className="w-3/4 h-12 bg-slate-200/40 rounded-2xl mb-4"></div>
-                    <div className="w-1/2 h-6 bg-cyan-400/20 rounded-xl mb-6"></div>
-                    <div className="w-full h-16 bg-slate-100/30 rounded-xl mb-8"></div>
-                    <div className="w-44 h-12 bg-slate-900/30 rounded-2xl"></div>
-                </div>
-                <div className="w-full md:w-1/2 min-h-[350px] md:min-h-[600px] bg-slate-900/10"></div>
-            </div>
-        );
-    }
+  // Se resuelve tras el montaje en cliente para evitar hydration mismatch entre fecha
+  // de compilación estática y fecha actual del navegador en America/Lima.
+  const [selection, setSelection] = useState<FishOfTheDaySelection<FishOfTheDayEntry> | null>(null);
 
+  useEffect(() => {
+    if (!hasPublishedEntries && !shouldRenderDemo) return;
+    const source = hasPublishedEntries ? entries : LOCAL_DEV_PREVIEW_FISH;
+    setSelection(selectFishOfTheDay(source, new Date()));
+  }, [entries, hasPublishedEntries, shouldRenderDemo]);
+
+  // En producción/exportación sin especies publicadas, no renderizar recuadros vacíos ni ficticios.
+  if (!hasPublishedEntries && !shouldRenderDemo) {
+    return null;
+  }
+
+  // Esqueleto estable hasta resolver fecha cliente (solo cuando hay contenido real o demo local).
+  if (!selection) {
     return (
-        <div className="glass rounded-[3rem] shadow-2xl overflow-hidden flex flex-col md:flex-row items-stretch min-h-[600px] mb-20 transition-all hover:shadow-cyan-200/20 group">
-            <div className="w-full md:w-1/2 p-8 md:p-16 flex flex-col justify-center items-start text-left">
-                <div className="flex items-center gap-2 text-cyan-600 font-bold mb-5 tracking-wider text-xs md:text-sm uppercase bg-cyan-50 px-3 py-1 rounded-full">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 fill-current" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                    Especie Destacada del Día
-                </div>
-
-                <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6 leading-tight group-hover:translate-x-1 transition-transform duration-500">
-                    {fish.title} <br />
-                    <span className="text-2xl md:text-3xl font-extrabold text-cyan-600/70 block mt-2 tracking-tight italic">
-                        {fish.scientific}
-                    </span>
-                </h2>
-
-                <p className="text-slate-600 mb-8 leading-relaxed text-xl max-w-lg">
-                    {fish.popularity}
-                </p>
-
-                <Link href={`/atlas/${fish.id}`} className="inline-flex items-center bg-slate-900 text-white px-10 py-5 rounded-[1.5rem] font-bold text-lg hover:bg-cyan-600 transition-all group/btn shadow-2xl hover:scale-105 active:scale-95">
-                    Ver Ficha Técnica
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 ml-2 group-hover/btn:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                </Link>
-
-                <div className="mt-8 flex flex-wrap gap-4">
-                    <span className="px-4 py-2 bg-slate-100 rounded-xl text-slate-500 text-xs font-black uppercase tracking-widest border border-slate-200">{fish.category}</span>
-                    <span className={`px-4 py-2 rounded-xl text-white text-xs font-black uppercase tracking-widest ${fish.difficulty === 'Fácil' ? 'bg-emerald-500' : fish.difficulty === 'Intermedio' ? 'bg-blue-500' : 'bg-rose-500'}`}>{fish.difficulty}</span>
-                </div>
-            </div>
-
-            <div className="w-full md:w-1/2 bg-linear-to-br from-slate-900/5 to-cyan-900/5 flex items-center justify-center relative min-h-[350px] md:min-h-[600px] overflow-hidden rounded-3xl md:rounded-r-3xl border-l border-white/20">
-                <DynamicFishHero fish={fish} />
-
-                <div className="absolute top-6 right-6 glass px-6 py-3 rounded-2xl text-slate-800 text-sm font-black shadow-2xl flex items-center gap-3 z-20 backdrop-blur-3xl border-white/40">
-                    <div className="w-3 h-3 rounded-full bg-cyan-500 animate-pulse shadow-[0_0_10px_rgba(34,211,238,0.8)]"></div>
-                    {fish.params.temp}
-                </div>
-            </div>
-        </div>
+      <section
+        aria-label="Pez del día"
+        className="mb-20 rounded-[2.25rem] border border-slate-200/80 bg-white/80 p-8 md:p-12 shadow-lg min-h-[340px]"
+      >
+        <div className="h-5 w-44 rounded-full bg-slate-200/70 mb-5" />
+        <div className="h-9 w-72 rounded-xl bg-slate-200/70 mb-4" />
+        <div className="h-4 w-full max-w-xl rounded-lg bg-slate-100 mb-2" />
+        <div className="h-4 w-2/3 max-w-lg rounded-lg bg-slate-100" />
+      </section>
     );
+  }
+
+  const { item: fish, dateKey } = selection;
+  const isDemo = !hasPublishedEntries;
+
+  return (
+    <section
+      aria-labelledby="fish-of-the-day-heading"
+      data-testid={isDemo ? 'fish-of-the-day-dev-demo' : 'fish-of-the-day-card'}
+      className={`relative overflow-hidden rounded-[2.25rem] mb-20 shadow-xl border transition-all ${
+        isDemo
+          ? 'bg-linear-to-br from-slate-50 via-white to-cyan-50/40 border-dashed border-cyan-300/90'
+          : 'glass bg-white/85 border-white/70'
+      }`}
+    >
+      {/* Franja explícita de demostración exclusivamente visible en desarrollo local */}
+      {isDemo && (
+        <div className="bg-amber-50 border-b border-amber-200/80 px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-amber-900">
+          <span>
+            Vista previa de desarrollo local — Estructura preparada para el futuro Pez del día (oculta en producción hasta publicar Peces)
+          </span>
+          <span className="font-mono text-[11px] text-amber-800">
+            Rotación America/Lima: {dateKey}
+          </span>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] items-stretch">
+        {/* Columna izquierda: información ictiológica y parámetros */}
+        <div className="p-7 sm:p-10 md:p-12 flex flex-col justify-center">
+          <div className="flex flex-wrap items-center gap-2.5 mb-4">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200/70 text-cyan-700 text-xs font-extrabold uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              Pez del día
+            </span>
+            {fish.difficulty && (
+              <span
+                className={`px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${
+                  fish.difficulty === 'Fácil'
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : fish.difficulty === 'Intermedio'
+                      ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                      : 'bg-rose-50 text-rose-700 border border-rose-200'
+                }`}
+              >
+                <Gauge className="w-3 h-3 inline mr-1 -mt-0.5" aria-hidden="true" />
+                {fish.difficulty}
+              </span>
+            )}
+          </div>
+
+          <h2
+            id="fish-of-the-day-heading"
+            className="text-3xl sm:text-4xl md:text-[42px] font-black text-slate-900 tracking-tight leading-tight"
+          >
+            {fish.commonName}
+          </h2>
+          <p className="text-lg sm:text-xl font-bold italic text-cyan-700/85 mt-1 mb-4">
+            {fish.scientificName}
+          </p>
+
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl mb-6">
+            {fish.shortDescription}
+          </p>
+
+          {/* Ficha rápida de parámetros */}
+          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+            <div className="rounded-2xl bg-slate-50 border border-slate-200/70 px-4 py-3">
+              <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                <Thermometer className="w-3.5 h-3.5 text-cyan-600" aria-hidden="true" />
+                Temperatura
+              </dt>
+              <dd className="text-sm font-extrabold text-slate-900">{fish.temperature}</dd>
+            </div>
+            <div className="rounded-2xl bg-slate-50 border border-slate-200/70 px-4 py-3">
+              <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                <Droplets className="w-3.5 h-3.5 text-blue-600" aria-hidden="true" />
+                Parámetros
+              </dt>
+              <dd className="text-sm font-extrabold text-slate-900">{fish.waterParameters}</dd>
+            </div>
+            <div className="rounded-2xl bg-slate-50 border border-slate-200/70 px-4 py-3">
+              <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                <Ruler className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                Tamaño adulto
+              </dt>
+              <dd className="text-sm font-extrabold text-slate-900">{fish.adultSize}</dd>
+            </div>
+          </dl>
+
+          {/* Enlace a futura ficha de Peces solo cuando la ruta esté activa */}
+          {fish.href && !isDemo ? (
+            <div>
+              <Link
+                href={fish.href}
+                className="inline-flex items-center gap-2 bg-slate-900 hover:bg-blue-700 text-white font-bold text-sm px-6 py-3 rounded-2xl shadow-md transition-all"
+              >
+                <span>Ver ficha en Peces</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+          ) : (
+            <p className="text-xs font-medium text-slate-500">
+              El enlace a la ficha técnica se habilitará cuando se publique la sección Peces.
+            </p>
+          )}
+        </div>
+
+        {/* Columna derecha: fotografía real verificada (o ilustración SVG en modo demo local) */}
+        <div className="relative bg-linear-to-br from-[#0f172a] via-[#172554] to-[#0e7490] min-h-[260px] lg:min-h-full flex flex-col items-center justify-center p-8 text-center">
+          {fish.photoUrl && !isDemo ? (
+            <img
+              src={fish.photoUrl}
+              alt={fish.photoAlt || `${fish.commonName} (${fish.scientificName})`}
+              className="absolute inset-0 w-full h-full object-cover"
+              loading="lazy"
+            />
+          ) : (
+            <div className="relative z-10 flex flex-col items-center max-w-xs">
+              <svg
+                viewBox="0 0 220 120"
+                className="w-48 h-28 text-cyan-200/85 mb-3"
+                role="img"
+                aria-label="Espacio reservado para fotografía real verificada de la especie"
+              >
+                <defs>
+                  <linearGradient id="fish-silhouette-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#67e8f9" stopOpacity="0.85" />
+                    <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.45" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M42,60 C72,26 128,24 166,54 L196,34 L188,60 L196,86 L166,66 C128,96 72,94 42,60 Z"
+                  fill="url(#fish-silhouette-grad)"
+                  stroke="#a5f3fc"
+                  strokeWidth="2"
+                />
+                <circle cx="72" cy="54" r="4" fill="#0f172a" />
+                <circle cx="73.5" cy="52.5" r="1.4" fill="#ffffff" />
+                <path d="M104,36 C116,18 134,18 142,36" fill="none" stroke="#67e8f9" strokeWidth="2" strokeLinecap="round" />
+                <path d="M108,84 C118,96 132,96 140,84" fill="none" stroke="#67e8f9" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+              <span className="text-xs font-bold uppercase tracking-widest text-cyan-200">
+                Fotografía real verificada
+              </span>
+              <span className="text-[11px] text-blue-100/70 mt-1">
+                Se conectará en la etapa Peces desde Supabase Storage / WebP locales
+              </span>
+            </div>
+          )}
+
+          {fish.photoCredit && (
+            <div className="relative z-10 mt-auto pt-6 w-full flex items-center justify-center lg:justify-end">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/65 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] text-slate-200">
+                <Camera className="w-3 h-3 text-cyan-300 shrink-0" aria-hidden="true" />
+                <span>
+                  {fish.photoCredit.author} · {fish.photoCredit.license}
+                </span>
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
 }

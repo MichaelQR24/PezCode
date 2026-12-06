@@ -8,7 +8,7 @@
 
 ## 1. Estado Git y Etapa Actual
 
-- **Etapa actual:** **Etapa 01.1 — Pulido Visual de Inicio** (completada en local sobre `feat/pezcode-inicio`, pendiente de aprobación visual de Michael antes de iniciar la siguiente etapa).
+- **Etapa actual:** **Etapa 01.2 — Contenido Inferior de Inicio y Preparación del Pez del Día** (completada en local sobre `feat/pezcode-inicio`, calculadora y hero intactos, pendiente de aprobación visual de Michael antes de iniciar Peces).
 - **Rama activa:** `feat/pezcode-inicio` (worktree `C:\Users\USER\Desktop\PezCode-original`), creada desde `restore/pezcode-original` (`28d6a0f`, conservada intacta como punto de recuperación).
 - **Respaldo histórico preservado intacto:**
   - `restore/pezcode-original` @ `28d6a0f` (PezCode original completo antes de Etapa 01).
@@ -31,6 +31,9 @@
 - **Pulido visual Etapa 01.1 (`HeroVolumeCalculator.tsx`, `WaveSeparator.tsx`, `app/page.tsx`):**
   - Integración nativa en el hero azul: gradiente glass translúcido con brillo especular cian superior, selector pill `cm`/`in` con degradado cian-azul, inputs con unidad integrada, barra de progreso luminosa en el slider, tarjetas de resultado limpias y diagrama 3D flotante con halo subacuático, reflejo de vidrio y burbujas sutiles sin cajas oscuras pesadas.
   - Olas inferiores corregidas (`WaveSeparator.tsx`): SVG periódico sin costuras (`2880×120`, dos ciclos exactos de `1440px`) con 3 capas oceánicas (brillo cian posterior, ola translúcida intermedia y frente `#f8fafc` continuo con `-mb-px`) y mayor respiro vertical en el hero (`pb-20 sm:pb-24 md:pb-28`).
+- **Contenido inferior de Inicio y preparación del Pez del día (Etapa 01.2):**
+  - Jerarquía inferior renovada en `app/page.tsx` sin tocar hero, calculadora ni olas: introducción breve a la acuariofilia, 3 pilares visuales (`Calidad del agua`, `Bienestar animal`, `Equilibrio del ecosistema`), ubicación protagonista para `<FishOfTheDayCard />`, bloque de fundamentos con diagrama SVG del ciclo del nitrógeno + 4 bloques prácticos (`Ciclado`, `Filtración`, `Alimentación`, `Mantenimiento`) y presentación breve de PezCode con enlaces institucionales activos.
+  - Motor determinista `lib/fishOfTheDay.ts` (rotación diaria en `America/Lima` sin IA, sin Supabase por visita y sin reconstrucciones diarias) + `components/FishOfTheDayCard.tsx` (hidratación segura en React 19, demo claramente diferenciada solo en `NODE_ENV === 'development'`, oculto limpiamente en producción hasta publicar `Peces`).
 
 ---
 
