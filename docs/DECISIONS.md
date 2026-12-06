@@ -69,3 +69,9 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Decisión:** Operar exclusivamente con suscripciones ya disponibles (ChatGPT Plus vía Codex `auth_mode: chatgpt`, Google AI Pro/Antigravity) y capas gratuitas (Cloudflare Pages, Supabase Free, Cloudinary Free, GitHub Actions).
 - **Motivo:** Mantener viabilidad económica mientras crece el tráfico orgánico y se consolida la monetización AdSense.
 - **Restricciones:** Prohibido usar API keys facturables como respaldo automático, contratar APIs, añadir servicios pagos o instalar Ollama/servidores MCP adicionales.
+
+## ADR-12 — Colaboración autónoma en 3 modalidades (A/B/C) con Codex CLI y Git worktrees
+- **Fecha:** 2026-12-05 (Fase 22.1).
+- **Decisión:** Operar con 3 modalidades seleccionadas automáticamente por Antigravity sin confirmaciones rutinarias: **A** (individual Antigravity), **B** (delegación especializada a `codex.cmd -a never exec -s read-only --ephemeral`) y **C** (desarrollo paralelo coordinado usando Git worktrees temporales aislados con `-s workspace-write`).
+- **Motivo:** Aprovechar ambas suscripciones sin colisiones de escritura, sin modificar `ExecutionPolicy` global de PowerShell y manteniendo a Antigravity como único integrador, validador y consolidador de `docs/STATE.md`/`docs/DECISIONS.md`.
+- **Restricciones:** Máximo 2 invocaciones reales a Codex por tarea ordinaria, prohibido `danger-full-access` o bypass de sandbox, prohibida la recursión Codex → Antigravity y obligatorio validar localmente cualquier cambio integrado desde worktrees.

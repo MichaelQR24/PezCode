@@ -44,10 +44,11 @@
 
 ---
 
-## 4. Política de Autonomía
+## 4. Política Permanente de Autonomía
 
-- **Autorizado autónomamente:** leer archivos, editar dentro del alcance asignado, ejecutar comandos locales seguros, correr pruebas pertinentes, corregir errores (máx. 3 ciclos), crear ramas locales, actualizar `docs/STATE.md`/`docs/DECISIONS.md` y crear commits locales selectivos tras pasar validaciones.
-- **Requiere autorización explícita del usuario:** `git push`, `git merge`, despliegues, cambios en producción, operaciones destructivas, cambios globales del equipo (`~/.codex`, Node global), migraciones remotas en Supabase/RLS, cambios sensibles de seguridad, instalación de dependencias y cualquier gasto.
+- **Autorizado autónomamente (Antigravity y Codex dentro de su alcance, sin pedir confirmaciones técnicas rutinarias):** interpretar requisitos, planificar, seleccionar Skills, analizar archivos pertinentes, elegir estrategia de implementación, delegar subtareas, crear ramas locales y worktrees temporales, editar archivos dentro del alcance, ejecutar comandos locales seguros y pruebas pertinentes, corregir errores (máx. 3 ciclos), integrar cambios locales, actualizar `docs/STATE.md`/`docs/DECISIONS.md` (solo Antigravity en tareas paralelas) y crear commits locales selectivos tras superar validaciones.
+- **Ante ambigüedades menores:** elegir una solución razonable, reversible y coherente con `AGENTS.md` y registrarla en el resumen final.
+- **Requiere autorización explícita del usuario:** `git push`, `git merge` hacia `main`, despliegues, cambios en producción, operaciones destructivas, cambios globales del equipo (`~/.codex`, Node global, `ExecutionPolicy`), migraciones remotas en Supabase/RLS, cambios sensibles de seguridad, instalación de dependencias/MCP y cualquier gasto.
 
 ---
 
@@ -69,11 +70,14 @@ Los hooks `.agents/hooks.json` (`hook-post-tool.js` y `hook-stop.js`) evalúan c
 
 ---
 
-## 6. Delegación a Codex CLI (Especialista Bajo Demanda)
+## 6. Colaboración Autónoma Antigravity + Codex CLI (Modalidades A, B y C)
 
-- **Antigravity** ejecuta el desarrollo principal y conserva la responsabilidad final de integración y QA.
-- **Codex CLI** (`codex-cli 0.174.0`, autenticación `chatgpt`) se invoca **solo** ante bloqueos técnicos, errores complejos, TypeScript/concurrencia difícil, revisión de diffs críticos o segunda opinión justificada.
-- Modo por defecto: **solo lectura** (`codex exec -s read-only` o `codex review`), máximo **2 invocaciones por tarea**, sin recursión hacia Antigravity y **nunca** usando API keys facturables. Ver protocolo completo en `.agents/ORCHESTRATION.md`.
+- **Antigravity** es el desarrollador principal y coordinador (integración, validación final y consolidación exclusiva de memoria). **Codex CLI** (`codex-cli 0.174.0`, shim `codex.cmd` en Windows, autenticación verificada `Logged in using ChatGPT`) actúa como especialista, colaborador paralelo y revisor independiente bajo demanda.
+- **Selección automática de modalidad (sin preguntar al usuario):**
+  - **Modalidad A (Individual):** tareas sencillas, rutinarias o indivisibles → ejecuta solo Antigravity (sin invocar Codex).
+  - **Modalidad B (Delegación especializada):** arquitectura compleja, algoritmos, TypeScript avanzado, errores difíciles, rendimiento, regresiones, pruebas especializadas o revisión independiente → Antigravity delega en no interactivo (`codex.cmd -a never exec -s read-only --ephemeral` o `codex review`) desde la planificación o cuando aporte valor, sin esperar a fallar.
+  - **Modalidad C (Paralelo coordinado):** subtareas independientes con beneficio real → Antigravity asigna archivos exclusivos y usa un **Git worktree temporal** para Codex (`-s workspace-write`), continúa su subtarea en paralelo, integra localmente, valida y consolida `docs/STATE.md`/`docs/DECISIONS.md`.
+- **Límites operativos:** máx. **2 invocaciones reales a Codex por tarea**, sin recursión hacia Antigravity, sin `danger-full-access` ni bypass de sandbox, sin editar los mismos archivos simultáneamente y **nunca** usando API keys facturables. Detalle operativo completo en `.agents/ORCHESTRATION.md`.
 
 ---
 

@@ -19,7 +19,8 @@ const {
 } = require('./code-state');
 
 const DEFAULT_ROOT_DIR = path.resolve(__dirname, '..');
-const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours inactivity resets stale sessions
+const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours inactivity resets idle sessions without pending changes
+const LONG_SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours ceiling for active/same-ID or dirty sessions
 const MAX_STOP_RETRIES = 3;
 
 function getQaPaths(rootDirInput) {
@@ -158,8 +159,27 @@ function loadSessionState(options = {}) {
       return null;
     }
 
-    // Check inactivity TTL
-    const ttlMs = typeof options.ttlMs === 'number' ? options.ttlMs : SESSION_TTL_MS;
+    // Check inactivity TTL:
+    // - If sessionId matches explicitly, preserve long active sessions up to LONG_SESSION_TTL_MS (12h)
+    // - If session has pending tracked changes (explicitWrites or dirty diff vs baseline), also preserve up to LONG_SESSION_TTL_MS
+    //   so a >2h pause never silently absorbs pending edits into a fresh baseline.
+    const sameActiveSession = Boolean(incomingId && parsed.sessionId && parsed.sessionId === incomingId);
+    const hasPendingWrites = Boolean(
+      parsed.explicitWrites && Object.keys(parsed.explicitWrites).length > 0
+    );
+    let hasPendingDiff = false;
+    if (!sameActiveSession && !hasPendingWrites && parsed.baseline) {
+      try {
+        const snap = captureRepoSnapshot(options.rootDir);
+        hasPendingDiff = diffRepoSnapshots(parsed.baseline, snap, options.rootDir).changedFiles.length > 0;
+      } catch {
+        hasPendingDiff = false;
+      }
+    }
+    const defaultTtl = (sameActiveSession || hasPendingWrites || hasPendingDiff)
+      ? LONG_SESSION_TTL_MS
+      : SESSION_TTL_MS;
+    const ttlMs = typeof options.ttlMs === 'number' ? options.ttlMs : defaultTtl;
     const lastTs = parsed.lastActivityAt ? new Date(parsed.lastActivityAt).getTime() : 0;
     if (!lastTs || Date.now() - lastTs > ttlMs) {
       return null;

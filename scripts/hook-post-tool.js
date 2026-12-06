@@ -158,16 +158,19 @@ process.stdin.on('end', () => {
     const currentSnapshot = captureRepoSnapshot(ROOT_DIR);
 
     if (!hadPriorSession) {
-      // Bootstrap baseline preserving pre-existing user changes while catching mutations made by this first tool call
+      // Bootstrap baseline preserving pre-existing user changes while ensuring a first mutation
+      // (including long-running terminal commands like Codex CLI or deletions) is NEVER omitted.
       const bootstrapFiles = { ...currentSnapshot.files };
       const now = Date.now();
+      const FIRST_CALL_MUTATION_WINDOW_MS = 5 * 60 * 1000; // 5 minutes covers long commands (e.g. codex exec)
 
       if (WRITE_TOOLS.has(toolName) && relTarget && !isInternalIgnoredPath(relTarget)) {
         delete bootstrapFiles[relTarget];
       } else {
-        // Terminal or unknown tool as very first call: any file touched in the last 10s is treated as a fresh mutation
+        // Terminal or unknown tool as very first call: never absorb deleted files or files modified
+        // within the first-call window into the baseline, while preserving older pre-existing user WIP.
         for (const [f, info] of Object.entries(bootstrapFiles)) {
-          if (info.mtimeMs && now - info.mtimeMs <= 10000) {
+          if (info.contentHash === '__DELETED__' || (info.mtimeMs && now - info.mtimeMs <= FIRST_CALL_MUTATION_WINDOW_MS)) {
             delete bootstrapFiles[f];
           }
         }

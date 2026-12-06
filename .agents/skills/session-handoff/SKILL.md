@@ -12,7 +12,7 @@ description: >-
 ## Propósito y Cuándo Usar
 Activar al concluir cualquier tarea significativa o cambio de fase para garantizar continuidad inmediata entre **Antigravity**, **Codex CLI** y **ChatGPT Plus** sin consumir tokens releyendo historiales largos.
 
-> **Nota permanente:** la actualización de memoria es obligatoria por regla directa en `AGENTS.md`, incluso si el agente no carga explícitamente esta Skill.
+> **Nota permanente:** la actualización de memoria es obligatoria por regla directa en `AGENTS.md`, incluso si el agente no carga explícitamente esta Skill. En tareas paralelas (Modalidad C con Codex), **solo Antigravity** consolida `docs/STATE.md` y `docs/DECISIONS.md` tras integrar y validar los resultados.
 
 ## Checklist Obligatorio de Cierre
 

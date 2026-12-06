@@ -464,6 +464,60 @@ try {
   assert(mainTry1.parsed.decision === 'continue' && mainTry1.parsed.reason.includes('BLOQUEO DE RAMA'), 'Protección de rama main activa en intento 1');
   assert(mainTry2.parsed.decision === 'continue', 'Protección de rama main activa en intento 2');
   assert(mainTry3.parsed.decision === 'allow' && mainTry3.delivery.deliveryStatus === 'BLOQUEADO', 'Protección de rama main corta en ciclo 3 con estado BLOQUEADO');
+  git(fixtureDir, 'checkout feat/fixture-work');
+
+  // =========================================================================
+  console.log('\n[Prueba 11/11] Fase 22.1: TTL de sesión larga, primera mutación sin baseline e integración desde Codex/worktree...');
+  // =========================================================================
+  cleanQa(fixtureDir);
+  // 11a. Long session (>2h idle with pending edit) must NOT lose state or absorb edits into a fresh baseline
+  runPostHook(fixtureDir, {
+    sessionId: 'sess-long-ttl',
+    toolCall: { name: 'read_file', args: { Path: path.join(fixtureDir, 'lib', 'calculatorUtils.ts') } },
+  });
+  fs.appendFileSync(path.join(fixtureDir, 'lib', 'calculatorUtils.ts'), '// Edit before 3h break\n');
+  runPostHook(fixtureDir, {
+    sessionId: 'sess-long-ttl',
+    toolCall: { name: 'edit_file', args: { Path: path.join(fixtureDir, 'lib', 'calculatorUtils.ts') } },
+  });
+  // Simulate 3 hours passing without closing session, then a read_file runs
+  const qaPathsFixture = getQaPaths(fixtureDir);
+  const rawState = JSON.parse(fs.readFileSync(qaPathsFixture.sessionStateFile, 'utf8'));
+  rawState.lastActivityAt = new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString();
+  fs.writeFileSync(qaPathsFixture.sessionStateFile, JSON.stringify(rawState, null, 2), 'utf8');
+  runPostHook(fixtureDir, {
+    sessionId: 'sess-long-ttl',
+    toolCall: { name: 'read_file', args: { Path: path.join(fixtureDir, 'README.md') } },
+  });
+  const stopAfterLongPause = runStopHook(fixtureDir, { sessionId: 'sess-long-ttl' });
+  assert(stopAfterLongPause.parsed.decision === 'continue', 'Sesión larga (>2h) con ediciones pendientes NO pierde su baseline ni omite QA');
+  git(fixtureDir, 'checkout -- .');
+
+  // 11b. First-call terminal mutation (30s old edit or deletion with NO prior baseline) is NOT omitted
+  cleanQa(fixtureDir);
+  const codexIntegratedFile = path.join(fixtureDir, 'lib', 'codexIntegrated.ts');
+  fs.writeFileSync(codexIntegratedFile, 'export const fromCodex = 42;\n', 'utf8');
+  // Backdate mtime by 30 seconds to simulate a long-running first codex exec command
+  const thirtySecsAgo = new Date(Date.now() - 30 * 1000);
+  fs.utimesSync(codexIntegratedFile, thirtySecsAgo, thirtySecsAgo);
+  runPostHook(fixtureDir, {
+    sessionId: 'sess-first-codex',
+    toolCall: { name: 'run_command', args: { CommandLine: 'codex.cmd -a never exec -s workspace-write ...' } },
+  });
+  const stopFirstCodex = runStopHook(fixtureDir, { sessionId: 'sess-first-codex' });
+  assert(stopFirstCodex.parsed.decision === 'continue' && stopFirstCodex.parsed.reason.includes('npm run quality'), 'Primera mutación por terminal/Codex (30s) sin baseline previo SÍ es detectada y exige QA');
+  fs.unlinkSync(codexIntegratedFile);
+
+  // 11c. First-call deletion without prior baseline is also NOT omitted
+  cleanQa(fixtureDir);
+  fs.unlinkSync(path.join(fixtureDir, 'lib', 'calculatorUtils.ts'));
+  runPostHook(fixtureDir, {
+    sessionId: 'sess-first-del',
+    toolCall: { name: 'run_command', args: { CommandLine: 'rm lib/calculatorUtils.ts' } },
+  });
+  const stopFirstDel = runStopHook(fixtureDir, { sessionId: 'sess-first-del' });
+  assert(stopFirstDel.parsed.decision === 'continue', 'Primera eliminación sin baseline previo NO es absorbida ni omitida');
+  git(fixtureDir, 'checkout -- .');
 } finally {
   // Always delete temporary fixture directory
   try {
