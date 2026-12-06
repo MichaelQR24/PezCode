@@ -6,7 +6,7 @@ Referencia técnica vigente de la arquitectura de **PezCode** (`https://pezcode.
 
 ## 1. Patrón Arquitectónico
 
-- **Modelo:** Sitio 100 % estático pre-renderizado (**SSG** con Next.js `16.4.3` App Router y `output: 'export'`) combinado con lectura defensiva **client-side** hacia Supabase PostgreSQL.
+- **Modelo:** Sitio 100 % estático pre-renderizado (**SSG** con Next.js `16.4.6` App Router y `output: 'export'`) combinado con lectura defensiva **client-side** hacia Supabase PostgreSQL.
 - **Sin backend propio:** No existen `app/api/`, Server Actions ni middleware de servidor.
 - **Hosting:** Cloudflare Pages sirve la carpeta compilada `out/` junto con cabeceras de seguridad (y `X-Robots-Tag: noindex, nofollow` en previews) generadas en `postbuild` por `scripts/prepare-headers.js`.
 - **Imágenes:** Cloudinary CDN (`res.cloudinary.com/duzblxx5e/...`) con `images: { unoptimized: true }` y 5 presets centralizados (`thumbnail`, `card`, `hero`, `heroMobile`, `mini`) en `lib/imageUtils.ts` (`f_auto,q_auto,c_limit`).
@@ -14,7 +14,7 @@ Referencia técnica vigente de la arquitectura de **PezCode** (`https://pezcode.
 ```mermaid
 flowchart TB
     subgraph Build["Build SSG (npm run build -> out/)"]
-        Next["Next.js 16.4.3 (--webpack, output: export)"]
+        Next["Next.js 16.4.6 (--webpack, output: export)"]
         LocalData["Datos locales: fish-data-backup.json (66), stories (66), articlesData (20), V2 (6)"]
         Headers["postbuild: scripts/prepare-headers.js -> out/_headers"]
         Next --> Headers

@@ -23,7 +23,7 @@
 
 ## 2. Stack Real y Funcionalidades que Deben Preservarse
 
-- **Stack verificado:** Next.js `16.4.3` (App Router, `output: 'export'`, `--webpack`), React `19.2.1`, TypeScript `5.9.3` (`strict: true`), Tailwind CSS `4`, Cloudflare Pages, Supabase JS `^2.90.1`, Vitest `^4.0.16`, Playwright `^1.64.1`. Node de referencia/CI: **22** (`.nvmrc` / `.node-version`).
+- **Stack verificado:** Next.js `16.4.6` (App Router, `output: 'export'`, `--webpack`), React `19.2.1`, TypeScript `5.9.3` (`strict: true`), Tailwind CSS `4`, Cloudflare Pages, Supabase JS `^2.90.1`, Vitest `^4.0.16`, Playwright `^1.64.1`. Node de referencia/CI: **22** (`.nvmrc` / `.node-version`).
 - **Catálogo intacto:** 66 especies del Atlas (`/atlas/[fishId]`), 66 relatos «Detrás del Cristal» (`app/atlas/stories/`), 6 fichas Editorial V2 (`betta`, `barbo-tigre`, `ancistrus`, `neon-tetra`, `guppy`, `cory`), 20 guías educativas (`/aprende`), 103 URLs canónicas en `sitemap.xml` y 108 páginas SSG. No eliminar ni romper URLs.
 - **Supabase solo lectura + fallback:** exclusivamente `SELECT` con `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`, respaldado por `scripts/fish-data-backup.json` en `lib/fishService.ts`. Prohibido usar `SUPABASE_SERVICE_ROLE_KEY` en frontend o reintroducir comentarios anónimos.
 - **Imágenes Cloudinary:** `images: { unoptimized: true }` con 5 presets centralizados (`thumbnail`, `card`, `hero`, `heroMobile`, `mini`) en `lib/imageUtils.ts` (`f_auto,q_auto,c_limit`). Prohibido usar URLs crudas sin preset.
