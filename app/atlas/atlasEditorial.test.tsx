@@ -58,7 +58,7 @@ import HomePage from '@/app/page';
 import FishDetailPage, {
   generateStaticParams,
   generateMetadata,
-} from './[fishId]/page';
+} from './[fishId]/_staged.page';
 
 async function renderFishPage(fishId: string) {
   const jsx = await FishDetailPage({ params: Promise.resolve({ fishId }) });
@@ -715,23 +715,22 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
     }
   });
 
-  it('16. verifica el Hero de inicio: invitación destacada al Atlas con 66 especies y ausencia de claims institucionales exagerados', async () => {
-    const jsx = await HomePage();
+  it('16. verifica el Hero de inicio (Etapa 01): calculadora de litraje integrada, cero enlaces retirados y ausencia de claims exagerados', async () => {
+    const jsx = HomePage();
     const { container, unmount } = render(jsx);
     const text = container.textContent || '';
     const html = container.innerHTML;
 
-    // Invitación al Atlas destacada en el Hero
-    expect(text).toContain('¿Quieres conocer las especies de nuestro Atlas?');
-    expect(text).toContain('Explora nuestras 66 especies de peces e invertebrados acuáticos');
-    expect(html).toContain('href="/atlas"');
-    expect(text).toContain('Explorar Atlas completo');
+    // Calculadora de litraje integrada en el Hero azul original
+    expect(text).toContain('Calculadora de Litraje');
+    expect(text).toContain('Calcula los litros de tu acuario');
+    expect(html).toContain('id="calculadora-litraje"');
 
-    // Botones secundarios integrados
-    expect(html).toContain('href="/compatibilidad"');
-    expect(text).toContain('Laboratorio de Convivencia');
-    expect(html).toContain('href="/calculadoras"');
-    expect(text).toContain('Calculadoras Técnicas');
+    // Ausencia de enlaces a páginas retiradas temporalmente
+    expect(html).not.toContain('href="/atlas"');
+    expect(html).not.toContain('href="/compatibilidad"');
+    expect(html).not.toContain('href="/calculadoras"');
+    expect(html).not.toContain('res.cloudinary.com');
 
     // Ausencia de afirmaciones pseudocientíficas o exageradas
     expect(text).not.toContain('comunidad #1');

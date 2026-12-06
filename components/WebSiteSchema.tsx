@@ -1,67 +1,50 @@
 export default function WebSiteSchema() {
-    const baseUrl = 'https://pezcode.me';
+  const baseUrl = 'https://pezcode.me';
 
-    const websiteSchema = {
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        'name': 'Pezcode',
-        'url': baseUrl,
-        'potentialAction': {
-            '@type': 'SearchAction',
-            'target': `${baseUrl}/buscador?q={search_term_string}`,
-            'query-input': 'required name=search_term_string'
-        }
-    };
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Pezcode',
+    url: baseUrl,
+  };
 
-    const navigationSchema = {
-        '@context': 'https://schema.org',
-        '@type': 'ItemList',
-        'itemListElement': [
-            {
-                '@type': 'SiteNavigationElement',
-                'position': 1,
-                'name': 'Atlas de Peces',
-                'url': `${baseUrl}/atlas`
-            },
-            {
-                '@type': 'SiteNavigationElement',
-                'position': 2,
-                'name': 'Calculadoras',
-                'url': `${baseUrl}/calculadoras`
-            },
-            {
-                '@type': 'SiteNavigationElement',
-                'position': 3,
-                'name': 'Compatibilidad',
-                'url': `${baseUrl}/compatibilidad`
-            },
-            {
-                '@type': 'SiteNavigationElement',
-                'position': 4,
-                'name': 'Aprende',
-                'url': `${baseUrl}/aprende`
-            },
-            {
-                '@type': 'SiteNavigationElement',
-                'position': 5,
-                'name': 'Trucos y Ahorro',
-                'url': `${baseUrl}/trucos-y-ahorro`
-            }
-        ]
-    };
+  const navigationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: [
+      {
+        '@type': 'SiteNavigationElement',
+        position: 1,
+        name: 'Inicio',
+        url: `${baseUrl}/`,
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        position: 2,
+        name: 'Sobre Nosotros',
+        url: `${baseUrl}/sobre-nosotros`,
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        position: 3,
+        name: 'Contacto',
+        url: `${baseUrl}/contacto`,
+      },
+    ],
+  };
 
-    return (
-        <>
-            <script
-                id="website-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-            />
-            <script
-                id="navigation-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(navigationSchema) }}
-            />
-        </>
-    );
+  return (
+    <>
+      <script
+        id="website-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+      <script
+        id="navigation-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(navigationSchema) }}
+      />
+    </>
+  );
 }

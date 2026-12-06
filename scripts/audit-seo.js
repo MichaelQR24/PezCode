@@ -221,23 +221,38 @@ function runAudit() {
       return null;
     });
 
-    check('Fichas Atlas exportadas en out/atlas/', () => {
-      const atlasDir = path.join(OUT_DIR, 'atlas');
-      if (!fs.existsSync(atlasDir)) return 'out/atlas no existe';
-      const entries = fs.readdirSync(atlasDir);
-      const count = entries.filter(e => e.endsWith('.html') || fs.existsSync(path.join(atlasDir, e, 'index.html'))).length;
-      if (count < 66) return `Se esperaban 66 fichas, se encontraron ${count}`;
+    check('Ausencia de rutas funcionales retiradas temporalmente en out/', () => {
+      const stagedSegments = [
+        'atlas',
+        'aprende',
+        'calculadoras',
+        'compatibilidad',
+        'buscador',
+        'diagnostico',
+        'faq',
+        'glosario',
+        'trucos-y-ahorro',
+      ];
+      const leaked = stagedSegments.filter(
+        (seg) => fs.existsSync(path.join(OUT_DIR, seg)) || fs.existsSync(path.join(OUT_DIR, `${seg}.html`))
+      );
+      if (leaked.length > 0) {
+        return `Rutas retiradas encontradas en exportación pública out/: ${leaked.join(', ')}`;
+      }
       return null;
     });
 
-    check('Ausencia de bloques AdSense <ins> con data-ad-slot="auto" en out/', () => {
-      const bettaPath = path.join(OUT_DIR, 'atlas', 'betta.html');
-      const bettaDir = path.join(OUT_DIR, 'atlas', 'betta', 'index.html');
-      const targetPath = fs.existsSync(bettaPath) ? bettaPath : fs.existsSync(bettaDir) ? bettaDir : null;
-      if (!targetPath) return 'No se encontró la página estática de Betta';
-      const html = fs.readFileSync(targetPath, 'utf-8');
-      if (html.includes('data-ad-slot="auto"')) {
-        return 'Se encontró bloque <ins> con data-ad-slot="auto", causante de hydration mismatch en React 19';
+    check('Ausencia de bloques AdSense <ins> con data-ad-slot="auto" y cero Cloudinary en out/', () => {
+      const htmlFiles = getAllHtml(OUT_DIR);
+      for (const file of htmlFiles) {
+        const html = fs.readFileSync(file, 'utf-8');
+        const rel = path.relative(OUT_DIR, file);
+        if (html.includes('data-ad-slot="auto"')) {
+          return `${rel}: bloque <ins> con data-ad-slot="auto" detectado`;
+        }
+        if (html.includes('res.cloudinary.com')) {
+          return `${rel}: referencia activa a res.cloudinary.com detectada`;
+        }
       }
       return null;
     });

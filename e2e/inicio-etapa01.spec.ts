@@ -1,0 +1,236 @@
+import { test, expect, type Page } from '@playwright/test';
+
+async function acceptCookiesIfVisible(page: Page): Promise<void> {
+  const acceptBtn = page.locator('button:has-text("Aceptar todo")');
+  try {
+    const isVisible = await acceptBtn
+      .waitFor({ state: 'visible', timeout: 1500 })
+      .then(() => true)
+      .catch(() => false);
+    if (isVisible) {
+      await acceptBtn.click();
+      await expect(acceptBtn).not.toBeVisible({ timeout: 5000 });
+    }
+  } catch {
+    // Banner ya aceptado o no presente
+  }
+}
+
+const ACTIVE_ROUTES = [
+  { path: '/', titleKeyword: 'Pezcode' },
+  { path: '/sobre-nosotros', titleKeyword: 'Pezcode' },
+  { path: '/contacto', titleKeyword: 'Contacto' },
+  { path: '/seguridad', titleKeyword: 'Seguridad' },
+  { path: '/privacidad', titleKeyword: 'Privacidad' },
+  { path: '/terminos', titleKeyword: 'Términos' },
+  { path: '/cookies', titleKeyword: 'Cookies' },
+  { path: '/avisos', titleKeyword: 'Avisos' },
+];
+
+const WITHDRAWN_ROUTES = [
+  '/atlas',
+  '/atlas/betta',
+  '/aprende',
+  '/calculadoras',
+  '/compatibilidad',
+  '/buscador',
+  '/diagnostico',
+  '/faq',
+  '/glosario',
+  '/trucos-y-ahorro',
+];
+
+const FORBIDDEN_NAV_LABELS = [
+  'Atlas',
+  'Trucos',
+  'Calculadoras',
+  'Compatibilidad',
+  'FAQ',
+  'Buscar',
+  'Aprende',
+  'Diagnóstico',
+];
+
+test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
+  for (const route of ACTIVE_ROUTES) {
+    test(`Ruta activa ${route.path}: 200, H1 único, cero overflow, cero imágenes rotas y cero Cloudinary`, async ({ page }) => {
+      const pageErrors: string[] = [];
+      const hydrationErrors: string[] = [];
+      const localHttpErrors: string[] = [];
+      const cloudinaryRequests: string[] = [];
+
+      page.on('pageerror', (err) => pageErrors.push(err.message));
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') {
+          const text = msg.text();
+          if (
+            text.includes('Hydration failed') ||
+            text.includes('Minified React error') ||
+            text.includes('Uncaught Error') ||
+            /hydrat/i.test(text)
+          ) {
+            hydrationErrors.push(text);
+          }
+        }
+      });
+      page.on('request', (req) => {
+        if (req.url().includes('res.cloudinary.com')) {
+          cloudinaryRequests.push(req.url());
+        }
+      });
+      page.on('response', (res) => {
+        const url = res.url();
+        const isNextStaticPrefetch = url.includes('?_rsc=') && url.includes('__next.');
+        if (
+          res.status() >= 400 &&
+          !isNextStaticPrefetch &&
+          (url.includes('127.0.0.1') || url.includes('localhost') || url.includes('pezcode.me'))
+        ) {
+          localHttpErrors.push(`${res.status()} ${url}`);
+        }
+      });
+
+      const response = await page.goto(route.path, { waitUntil: 'load' });
+      expect(response?.status()).toBe(200);
+
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('h1').first()).toBeVisible();
+
+      const title = await page.title();
+      expect(title.toLowerCase()).toContain(route.titleKeyword.toLowerCase());
+
+      // Cero overflow horizontal
+      const hasOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth
+      );
+      expect(hasOverflow).toBe(false);
+
+      // Todas las imágenes <img> cargadas y reales
+      const brokenImages = await page.evaluate(() => {
+        return Array.from(document.querySelectorAll<HTMLImageElement>('img'))
+          .filter((img) => !img.complete || img.naturalWidth === 0)
+          .map((img) => img.src);
+      });
+      expect(brokenImages).toEqual([]);
+
+      // Cero peticiones a Cloudinary
+      expect(cloudinaryRequests).toEqual([]);
+
+      // Cero errores locales HTTP, runtime o hidratación React 19
+      expect(localHttpErrors).toEqual([]);
+      expect(pageErrors).toEqual([]);
+      expect(hydrationErrors).toEqual([]);
+    });
+  }
+
+  test('Navegación principal (escritorio y móvil) muestra exclusivamente Inicio y barra promocional apunta al ancla', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+
+    // Barra promocional dirige al ancla de la calculadora
+    const promoLink = page.locator('[aria-label="Aviso de utilidad"] a');
+    await expect(promoLink).toHaveAttribute('href', '/#calculadora-litraje');
+
+    const viewportWidth = page.viewportSize()?.width ?? 1280;
+    const nav = page.locator('nav').first();
+
+    if (viewportWidth >= 1280) {
+      // Menú escritorio: solo Inicio (además del logo)
+      const navText = await nav.innerText();
+      expect(navText).toContain('Inicio');
+      for (const label of FORBIDDEN_NAV_LABELS) {
+        expect(navText).not.toContain(label);
+      }
+    } else {
+      // Menú móvil: abrir y comprobar exclusivamente Inicio
+      const menuBtn = page.locator('button[aria-controls="mobile-menu"]');
+      await expect(menuBtn).toBeVisible();
+      await menuBtn.click();
+      const mobileMenu = page.locator('#mobile-menu');
+      await expect(mobileMenu).toBeVisible();
+      const mobileText = await mobileMenu.innerText();
+      expect(mobileText).toContain('Inicio');
+      for (const label of FORBIDDEN_NAV_LABELS) {
+        expect(mobileText).not.toContain(label);
+      }
+      await menuBtn.click();
+      await expect(mobileMenu).toBeHidden();
+    }
+  });
+
+  test('Calculadora interactiva en portada azul: cálculo exacto, cambio de unidad, llenado y validación', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page);
+
+    const calc = page.locator('#calculadora-litraje');
+    await expect(calc).toBeVisible();
+
+    // Valores iniciales 60 x 30 x 35 cm @ 90% => 63.0 L bruto / 56.7 L agua estimada
+    await expect(page.getByTestId('gross-liters-value')).toContainText('63.0');
+    await expect(page.getByTestId('gross-gallons-value')).toContainText('16.6');
+    await expect(page.getByTestId('estimated-water-liters-value')).toContainText('56.7');
+    await expect(page.getByTestId('estimated-water-gallons-value')).toContainText('15.0');
+
+    // Diagrama SVG visible con etiquetas de dimensiones
+    const diagram = calc.locator('svg[role="img"]');
+    await expect(diagram).toBeVisible();
+    await expect(diagram).toContainText('Largo: 60 cm');
+
+    // Actualización instantánea: 80 x 40 x 45 cm => 144.0 L bruto, 129.6 L al 90%
+    await page.locator('#calc-largo').fill('80');
+    await page.locator('#calc-ancho').fill('40');
+    await page.locator('#calc-alto').fill('45');
+    await expect(page.getByTestId('gross-liters-value')).toContainText('144.0');
+    await expect(page.getByTestId('estimated-water-liters-value')).toContainText('129.6');
+
+    // Cambiar nivel de llenado a 100%
+    await page.locator('#calc-llenado').fill('100');
+    await expect(page.getByTestId('estimated-water-liters-value')).toContainText('144.0');
+
+    // Cambiar unidad a pulgadas y volver a cm sin pérdida de precisión
+    const inchBtn = page.getByRole('button', { name: /Pulgadas/i });
+    await inchBtn.scrollIntoViewIfNeeded();
+    await inchBtn.click();
+    await expect(page.locator('#calc-largo')).toHaveValue('31.5');
+    await expect(page.getByTestId('gross-liters-value')).toContainText('144.0');
+    await expect(diagram).toContainText('in');
+
+    const cmBtn = page.getByRole('button', { name: /Centímetros/i });
+    await cmBtn.click();
+    await expect(page.locator('#calc-largo')).toHaveValue('80');
+    await expect(page.getByTestId('gross-liters-value')).toContainText('144.0');
+
+    // Validar entrada negativa / vacía
+    await page.locator('#calc-largo').fill('-10');
+    await expect(calc.locator('[role="alert"]')).toBeVisible();
+
+    await page.locator('#calc-largo').fill('');
+    await expect(calc.locator('[role="alert"]')).toBeVisible();
+  });
+
+  test('Todos los enlaces internos de Inicio tienen destino válido y cero rutas retiradas expuestas', async ({ page, request }) => {
+    await page.goto('/', { waitUntil: 'load' });
+
+    const internalHrefs = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href]'))
+        .map((a) => a.getAttribute('href') || '')
+        .filter((href) => href.startsWith('/'));
+    });
+
+    expect(internalHrefs.length).toBeGreaterThan(0);
+
+    const uniquePaths = new Set(internalHrefs.map((h) => h.split('#')[0] || '/'));
+    for (const p of uniquePaths) {
+      for (const withdrawn of WITHDRAWN_ROUTES) {
+        expect(p === withdrawn || p.startsWith(`${withdrawn}/`)).toBe(false);
+      }
+      const res = await request.get(p);
+      expect(res.status(), `Ruta interna enlazada rota: ${p}`).toBe(200);
+    }
+
+    // Confirmar que las rutas funcionales retiradas responden 404 en exportación estática
+    for (const withdrawn of WITHDRAWN_ROUTES) {
+      const res = await request.get(withdrawn);
+      expect(res.status(), `Ruta retirada no debería estar publicada: ${withdrawn}`).toBe(404);
+    }
+  });
+});
