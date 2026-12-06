@@ -1,5 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { getOptimizedCloudinaryUrl } from './imageUtils';
+import fishBackup from '../scripts/fish-data-backup.json';
+import {
+    extractCloudinaryPublicId,
+    getAbsoluteImageUrl,
+    getOptimizedCloudinaryUrl,
+    resolveLocalSpeciesImage,
+    type CloudinaryPreset,
+    type CloudinaryTransformOptions,
+} from './imageUtils';
+import { LOCAL_IMAGE_MANIFEST, PUBLIC_ID_TO_SPECIES_ID, type LocalImageVariant } from './localImageManifest';
 
 describe('imageUtils - Cloudinary optimization & normalization', () => {
     it('debe devolver la imagen por defecto si la URL es nula, vacía o indefinida', () => {
@@ -91,5 +100,94 @@ describe('imageUtils - Cloudinary optimization & normalization', () => {
                 'https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_800,c_limit/v9999/catalogo/sudamerica/siluriformes/ancistrus_macho.jpg'
             );
         });
+    });
+});
+
+describe('imageUtils - resolución de imágenes locales', () => {
+    const bettaUrl = 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766706766/pezbetta_blvsvx.png';
+    const availableBetta = { ...LOCAL_IMAGE_MANIFEST.betta, available: true };
+
+    it('cubre las 66 especies del respaldo con ambas claves y disponibilidad desactivada', () => {
+        expect(fishBackup).toHaveLength(66);
+        expect(Object.keys(LOCAL_IMAGE_MANIFEST)).toHaveLength(66);
+        expect(Object.keys(PUBLIC_ID_TO_SPECIES_ID)).toHaveLength(66);
+
+        for (const { id, image } of fishBackup) {
+            const publicId = new URL(image).pathname.split('/upload/')[1]
+                .replace(/^v\d+\//, '').replace(/\.[^/.]+$/, '').toLowerCase();
+            expect(LOCAL_IMAGE_MANIFEST[id]).toEqual({
+                speciesId: id,
+                cloudinaryPublicId: publicId,
+                available: false,
+                variants: {
+                    hero: `/images/species/${id}-hero.webp`,
+                    card: `/images/species/${id}-card.webp`,
+                    mini: `/images/species/${id}-mini.webp`,
+                },
+            });
+            expect(PUBLIC_ID_TO_SPECIES_ID[publicId]).toBe(id);
+        }
+    });
+
+    it.each([
+        ['Fish.PNG', 'fish'],
+        ['v123/Fish.JPG', 'fish'],
+        ['w_200,c_fit/e_sharpen/Fish.webp', 'fish'],
+        ['w_200/catalogo/Sudamerica/Fish.AVIF?cache=1#image', 'catalogo/sudamerica/fish'],
+        ['t_named/v123/Catalogo/Sudamerica/Fish.png', 'catalogo/sudamerica/fish'],
+    ])('extrae el public ID de %s', (path, expected) => {
+        expect(extractCloudinaryPublicId(`https://res.cloudinary.com/pezcode/image/upload/${path}`)).toBe(expected);
+    });
+
+    it('descarta rutas locales y URLs de otros orígenes', () => {
+        expect(extractCloudinaryPublicId('/images/species/betta-hero.webp')).toBeNull();
+        expect(extractCloudinaryPublicId('https://example.com/res.cloudinary.com/pezcode/image/upload/Fish.png')).toBeNull();
+    });
+
+    const variants: [CloudinaryPreset | CloudinaryTransformOptions | undefined, LocalImageVariant][] = [
+        ['hero', 'hero'],
+        ['heroMobile', 'hero'],
+        ['card', 'card'],
+        ['thumbnail', 'card'],
+        ['mini', 'mini'],
+        [{ width: 220 }, 'mini'],
+        [{ width: 221 }, 'card'],
+        [{ width: 480 }, 'card'],
+        [{ width: 481 }, 'hero'],
+        [{ quality: 80 }, 'hero'],
+        [undefined, 'hero'],
+    ];
+
+    it.each(variants)('resuelve %j a la variante %s por especie y URL', (options, variant) => {
+        const manifest = { betta: availableBetta };
+        const expected = `/images/species/betta-${variant}.webp`;
+        expect(resolveLocalSpeciesImage('betta', options, manifest)).toBe(expected);
+        expect(resolveLocalSpeciesImage(bettaUrl, options, manifest)).toBe(expected);
+    });
+
+    it('devuelve null para imágenes ausentes o no disponibles', () => {
+        expect(resolveLocalSpeciesImage(null)).toBeNull();
+        expect(resolveLocalSpeciesImage('desconocida')).toBeNull();
+        expect(resolveLocalSpeciesImage(bettaUrl)).toBeNull();
+        expect(resolveLocalSpeciesImage(bettaUrl, 'hero', {})).toBeNull();
+    });
+
+    it('prefiere la imagen local disponible y construye la URL absoluta', () => {
+        const originalBetta = LOCAL_IMAGE_MANIFEST.betta;
+        LOCAL_IMAGE_MANIFEST.betta = availableBetta;
+        try {
+            expect(getOptimizedCloudinaryUrl(bettaUrl, 'card')).toBe('/images/species/betta-card.webp');
+            expect(getAbsoluteImageUrl(bettaUrl, 'mini')).toBe('https://pezcode.me/images/species/betta-mini.webp');
+        } finally {
+            LOCAL_IMAGE_MANIFEST.betta = originalBetta;
+        }
+    });
+
+    it('usa el origen indicado para rutas locales y conserva URLs absolutas', () => {
+        expect(getAbsoluteImageUrl('/images/species/betta-hero.webp', undefined, 'https://preview.example/'))
+            .toBe('https://preview.example/images/species/betta-hero.webp');
+        expect(getAbsoluteImageUrl(null)).toBe('https://pezcode.me/pezcode_banner.png');
+        expect(getAbsoluteImageUrl('https://example.com/fish.png')).toBe('https://example.com/fish.png');
+        expect(getAbsoluteImageUrl(bettaUrl, 'hero')).toBe(getOptimizedCloudinaryUrl(bettaUrl, 'hero'));
     });
 });

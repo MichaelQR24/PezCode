@@ -3,6 +3,13 @@
  * Compatible con Cloudinary CDN y exportación estática de Next.js (unoptimized: true).
  */
 
+import {
+  LOCAL_IMAGE_MANIFEST,
+  PUBLIC_ID_TO_SPECIES_ID,
+  type LocalImageEntry,
+  type LocalImageVariant,
+} from './localImageManifest';
+
 export interface CloudinaryTransformOptions {
   width?: number;
   quality?: string | number;
@@ -27,6 +34,51 @@ export const CLOUDINARY_PRESETS = {
 
 export type CloudinaryPreset = keyof typeof CLOUDINARY_PRESETS;
 
+export function extractCloudinaryPublicId(url: string): string | null {
+  const uploadPath = url.trim().match(/^https?:\/\/res\.cloudinary\.com\/[^/?#]+\/image\/upload\/([^?#]+)/i);
+  if (!uploadPath) return null;
+
+  const segments = uploadPath[1].split('/');
+  const versionIndex = segments.findIndex((segment) => /^v\d+$/.test(segment));
+  const isTransformation = (segment: string) => /^(?:[a-z]{1,4}_|\$[a-z])/i.test(segment);
+  const assetStart = versionIndex >= 0
+    ? versionIndex + 1
+    : segments.findIndex((segment, index) => index === segments.length - 1 || !isTransformation(segment));
+
+  return segments.slice(assetStart).join('/').replace(/\.[^/.]+$/, '').toLowerCase() || null;
+}
+
+export function mapOptionsToLocalVariant(
+  optionsOrPreset?: CloudinaryTransformOptions | CloudinaryPreset
+): LocalImageVariant {
+  const width = typeof optionsOrPreset === 'string'
+    ? CLOUDINARY_PRESETS[optionsOrPreset]?.width
+    : optionsOrPreset?.width;
+
+  if (width !== undefined && width <= 220) return 'mini';
+  if (width !== undefined && width <= 480) return 'card';
+  return 'hero';
+}
+
+export function resolveLocalSpeciesImage(
+  urlOrId: string | undefined | null,
+  optionsOrPreset?: CloudinaryTransformOptions | CloudinaryPreset,
+  manifestOverride?: Record<string, LocalImageEntry>
+): string | null {
+  if (typeof urlOrId !== 'string' || !urlOrId) return null;
+
+  const manifest = manifestOverride ?? LOCAL_IMAGE_MANIFEST;
+  let speciesId = urlOrId;
+  if (!Object.prototype.hasOwnProperty.call(manifest, speciesId)) {
+    const publicId = extractCloudinaryPublicId(urlOrId);
+    if (!publicId || !Object.prototype.hasOwnProperty.call(PUBLIC_ID_TO_SPECIES_ID, publicId)) return null;
+    speciesId = PUBLIC_ID_TO_SPECIES_ID[publicId];
+  }
+
+  const entry = manifest[speciesId];
+  return entry?.available === true ? entry.variants[mapOptionsToLocalVariant(optionsOrPreset)] : null;
+}
+
 /**
  * Optimiza y normaliza URLs de Cloudinary inyectando transformaciones seguras:
  * - `f_auto`: Negociación automática de formato moderno (AVIF / WebP) según cabeceras Accept.
@@ -48,6 +100,9 @@ export function getOptimizedCloudinaryUrl(
   url: string | undefined | null,
   optionsOrPreset?: CloudinaryTransformOptions | CloudinaryPreset
 ): string {
+  const localImage = resolveLocalSpeciesImage(url, optionsOrPreset);
+  if (localImage) return localImage;
+
   if (!url || typeof url !== 'string' || url.trim() === '') {
     return '/pezcode_banner.png';
   }
@@ -106,4 +161,13 @@ export function getOptimizedCloudinaryUrl(
   }
 
   return `${prefix}${targetTransform}/${assetPath}`;
+}
+
+export function getAbsoluteImageUrl(
+  url: string | undefined | null,
+  optionsOrPreset?: CloudinaryTransformOptions | CloudinaryPreset,
+  siteOrigin = 'https://pezcode.me'
+): string {
+  const resolvedUrl = getOptimizedCloudinaryUrl(url, optionsOrPreset);
+  return resolvedUrl.startsWith('/') ? `${siteOrigin.replace(/\/+$/, '')}${resolvedUrl}` : resolvedUrl;
 }
