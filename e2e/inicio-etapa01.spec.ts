@@ -127,11 +127,11 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
   }
 
   test('Navegación principal (escritorio y móvil) muestra exclusivamente Inicio y Peces', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'load' });
+    await page.goto('/?ref=test#calculadora-litraje', { waitUntil: 'load' });
 
-    // Barra promocional dirige al ancla de la calculadora
-    const promoLink = page.locator('[aria-label="Aviso de utilidad"] a');
-    await expect(promoLink).toHaveAttribute('href', '/#calculadora-litraje');
+    // Barra promocional oculta en Inicio (incluyendo anclas y parámetros de consulta)
+    const promoBar = page.locator('[aria-label="Aviso de utilidad"]');
+    await expect(promoBar).toHaveCount(0);
 
     const viewportWidth = page.viewportSize()?.width ?? 1280;
     const nav = page.locator('nav').first();
@@ -158,6 +158,16 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
       await menuBtn.click();
       await expect(mobileMenu).toBeHidden();
     }
+
+    // Visible en /peces y /peces/betta, y al hacer clic vuelve a /#calculadora-litraje ocultándose
+    await page.goto('/peces/betta', { waitUntil: 'load' });
+    await expect(promoBar).toBeVisible();
+    const promoLink = promoBar.locator('a');
+    await expect(promoLink).toHaveAttribute('href', '/#calculadora-litraje');
+    await promoLink.click();
+    await page.waitForURL('**/#calculadora-litraje');
+    await expect(page.locator('#calculadora-litraje')).toBeVisible();
+    await expect(promoBar).toHaveCount(0);
   });
 
   test('Transferencia de volumen estimado desde Inicio hacia Peces, filtros y navegación a ficha', async ({ page }) => {

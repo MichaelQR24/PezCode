@@ -8,7 +8,7 @@
 
 ## 1. Estado Git y Etapa Actual
 
-- **Etapa actual:** **Etapa 02.1 — Catálogo y Explorador de Peces** (completada en local sobre `feat/pezcode-peces`, creada desde `feat/pezcode-inicio` @ `a91f1db`, pendiente de aprobación visual de Michael antes de integrar fotografías reales).
+- **Etapa actual:** **Etapa 02.2 — Visibilidad condicional de la barra promocional** (completada en local sobre `feat/pezcode-peces`: oculta en `/` incluyendo anclas/query, visible en `/peces`, `/peces/[slug]` y demás páginas con actualización automática vía `usePathname`).
 - **Rama activa:** `feat/pezcode-peces` (worktree `C:\Users\USER\Desktop\PezCode-original`), conservando intactas `feat/pezcode-inicio` (`a91f1db`) y `restore/pezcode-original` (`28d6a0f`).
 - **Respaldo histórico preservado intacto:**
   - `restore/pezcode-original` @ `28d6a0f` (PezCode original completo antes de Etapa 01).

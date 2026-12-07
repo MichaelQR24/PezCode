@@ -14,20 +14,22 @@ const Navbar = () => {
 
   return (
     <>
-      {/* --- BARRA DE NOTIFICACIÓN --- */}
-      <div
-        className="bg-linear-to-r from-orange-500 via-red-500 to-pink-500 text-white text-xs md:text-sm font-bold py-2 text-center relative z-50"
-        role="complementary"
-        aria-label="Aviso de utilidad"
-      >
-        <Link
-          href="/#calculadora-litraje"
-          className="hover:underline flex items-center justify-center gap-1 w-full h-full cursor-pointer px-2"
+      {/* --- BARRA DE NOTIFICACIÓN (oculta en Inicio, visible en el resto de páginas) --- */}
+      {!isHomeActive && (
+        <div
+          className="bg-linear-to-r from-orange-500 via-red-500 to-pink-500 text-white text-xs md:text-sm font-bold py-2 text-center relative z-50"
+          role="complementary"
+          aria-label="Aviso de utilidad"
         >
-          <span>🤔 ¿No sabes cuántos litros tiene tu pecera?, aca puedes averiguarlo.</span>
-          <span className="animate-bounce" aria-hidden="true">💧</span>
-        </Link>
-      </div>
+          <Link
+            href="/#calculadora-litraje"
+            className="hover:underline flex items-center justify-center gap-1 w-full h-full cursor-pointer px-2"
+          >
+            <span>🤔 ¿No sabes cuántos litros tiene tu pecera?, aca puedes averiguarlo.</span>
+            <span className="animate-bounce" aria-hidden="true">💧</span>
+          </Link>
+        </div>
+      )}
 
       {/* --- BARRA DE NAVEGACIÓN PRINCIPAL --- */}
       <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm h-20">
