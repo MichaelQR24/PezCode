@@ -11,6 +11,7 @@ describe('adsenseConfig', () => {
 
     expect(isPreviewEnvironment({ GITHUB_REF_NAME: 'feat/pezcode-inicio' })).toBe(true);
     expect(shouldLoadAdSense({ GITHUB_REF_NAME: 'feat/pezcode-inicio' })).toBe(false);
+    expect(shouldLoadAdSense({ NODE_ENV: 'development' })).toBe(false);
   });
 
   it('permite AdSense en producción (main) salvo desactivación explícita', () => {

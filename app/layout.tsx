@@ -145,6 +145,7 @@ export default function RootLayout({
                 <h4 className="text-white font-bold text-lg mb-6">Explorar</h4>
                 <ul className="space-y-4 text-sm">
                   <li><Link href="/" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Inicio</Link></li>
+                  <li><Link href="/peces" className="hover:text-cyan-400 transition-colors flex items-center gap-2">→ Peces</Link></li>
                   <li><Link href="/#calculadora-litraje" className="hover:text-cyan-400 transition-colors flex items-center gap-2">→ Calculadora de Litraje</Link></li>
                   <li><Link href="/sobre-nosotros" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Sobre Nosotros</Link></li>
                   <li><Link href="/contacto" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Contacto</Link></li>

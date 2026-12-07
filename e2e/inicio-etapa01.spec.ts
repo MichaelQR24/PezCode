@@ -18,6 +18,9 @@ async function acceptCookiesIfVisible(page: Page): Promise<void> {
 
 const ACTIVE_ROUTES = [
   { path: '/', titleKeyword: 'Pezcode' },
+  { path: '/peces', titleKeyword: 'Peces' },
+  { path: '/peces/betta', titleKeyword: 'Betta' },
+  { path: '/peces/guppy', titleKeyword: 'Guppy' },
   { path: '/sobre-nosotros', titleKeyword: 'Pezcode' },
   { path: '/contacto', titleKeyword: 'Contacto' },
   { path: '/seguridad', titleKeyword: 'Seguridad' },
@@ -123,7 +126,7 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     });
   }
 
-  test('Navegación principal (escritorio y móvil) muestra exclusivamente Inicio y barra promocional apunta al ancla', async ({ page }) => {
+  test('Navegación principal (escritorio y móvil) muestra exclusivamente Inicio y Peces', async ({ page }) => {
     await page.goto('/', { waitUntil: 'load' });
 
     // Barra promocional dirige al ancla de la calculadora
@@ -134,14 +137,13 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     const nav = page.locator('nav').first();
 
     if (viewportWidth >= 1280) {
-      // Menú escritorio: solo Inicio (además del logo)
       const navText = await nav.innerText();
       expect(navText).toContain('Inicio');
+      expect(navText).toContain('Peces');
       for (const label of FORBIDDEN_NAV_LABELS) {
         expect(navText).not.toContain(label);
       }
     } else {
-      // Menú móvil: abrir y comprobar exclusivamente Inicio
       const menuBtn = page.locator('button[aria-controls="mobile-menu"]');
       await expect(menuBtn).toBeVisible();
       await menuBtn.click();
@@ -149,12 +151,46 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
       await expect(mobileMenu).toBeVisible();
       const mobileText = await mobileMenu.innerText();
       expect(mobileText).toContain('Inicio');
+      expect(mobileText).toContain('Peces');
       for (const label of FORBIDDEN_NAV_LABELS) {
         expect(mobileText).not.toContain(label);
       }
       await menuBtn.click();
       await expect(mobileMenu).toBeHidden();
     }
+  });
+
+  test('Transferencia de volumen estimado desde Inicio hacia Peces, filtros y navegación a ficha', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page);
+
+    // 60 x 30 x 35 cm @ 90% => 56.7 L estimados
+    const exploreLink = page.getByTestId('explore-peces-with-volume');
+    await expect(exploreLink).toBeVisible();
+    await exploreLink.click();
+
+    await page.waitForURL('**/peces**');
+    await expect(page.getByTestId('transferred-volume-banner')).toContainText('56.7 L');
+    await expect(page.getByTestId('peces-result-count')).toContainText('2 de 6 especies');
+
+    // Quitar filtro de volumen -> 6 de 6 especies
+    await page.getByRole('button', { name: /Quitar filtro de volumen/i }).click();
+    await expect(page.getByTestId('peces-result-count')).toContainText('6 de 6 especies');
+
+    // Buscador + combinación de filtros
+    await page.locator('#peces-search').fill('neon');
+    await expect(page.getByTestId('peces-result-count')).toContainText('1 de 6 especies');
+    await expect(page.getByTestId('pez-card-neon-tetra')).toBeVisible();
+
+    // Limpiar y abrir ficha individual de Betta
+    await page.getByRole('button', { name: 'Limpiar', exact: true }).click();
+    await expect(page.getByTestId('peces-result-count')).toContainText('6 de 6 especies');
+    await page.getByTestId('pez-card-betta').locator('a').click();
+
+    await page.waitForURL('**/peces/betta**');
+    await expect(page.locator('h1')).toContainText('Betta');
+    await page.getByRole('tab', { name: /Alimentación/i }).click();
+    await expect(page.getByRole('tabpanel')).toContainText('Dieta y alimentación');
   });
 
   test('Calculadora interactiva en portada azul: cálculo exacto, cambio de unidad, llenado y validación', async ({ page }) => {

@@ -9,5 +9,9 @@ export function isPreviewEnvironment(env: Record<string, string | undefined> = p
 }
 
 export function shouldLoadAdSense(env: Record<string, string | undefined> = process.env): boolean {
-  return !isPreviewEnvironment(env) && env.NEXT_PUBLIC_DISABLE_ADSENSE !== 'true';
+  return (
+    !isPreviewEnvironment(env) &&
+    env.NODE_ENV !== 'development' &&
+    env.NEXT_PUBLIC_DISABLE_ADSENSE !== 'true'
+  );
 }

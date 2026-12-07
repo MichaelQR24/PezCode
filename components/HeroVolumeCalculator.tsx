@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
   DEFAULT_FILL_PERCENT,
   MAX_FILL_PERCENT,
@@ -11,6 +12,7 @@ import {
   type LengthUnit,
   type TankDiagramProportions,
 } from '@/lib/volumeCalculator';
+import { buildPecesVolumeHref, saveTransferredVolume } from '@/lib/volumeTransfer';
 
 interface TankDiagramProps {
   proportions: TankDiagramProportions;
@@ -620,15 +622,30 @@ export default function HeroVolumeCalculator() {
           </div>
         </div>
 
-        {/* Explicación breve de medición interior */}
-        <p className="mt-4 pt-3 border-t border-white/10 text-[11px] sm:text-xs text-blue-100/75 leading-relaxed flex items-start gap-2">
-          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0" aria-hidden="true" />
-          <span>
-            <strong className="text-white font-semibold">Cómo medir:</strong> toma el largo, ancho y alto desde el{' '}
-            <strong className="text-cyan-200 font-semibold">interior del vidrio</strong> (sin marcos ni tapa). La capacidad bruta aplica{' '}
-            <span className="font-mono text-cyan-200">L = largo × ancho × alto ÷ 1000</span> en cm; ajusta el nivel de llenado para estimar el agua real disponible.
-          </span>
-        </p>
+        {/* Explicación breve de medición interior + acceso discreto a Peces con volumen estimado */}
+        <div className="mt-4 pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <p className="text-[11px] sm:text-xs text-blue-100/75 leading-relaxed flex items-start gap-2">
+            <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0" aria-hidden="true" />
+            <span>
+              <strong className="text-white font-semibold">Cómo medir:</strong> toma el largo, ancho y alto desde el{' '}
+              <strong className="text-cyan-200 font-semibold">interior del vidrio</strong> (sin marcos ni tapa). La capacidad bruta aplica{' '}
+              <span className="font-mono text-cyan-200">L = largo × ancho × alto ÷ 1000</span> en cm; ajusta el nivel de llenado para estimar el agua real disponible.
+            </span>
+          </p>
+
+          {calculation.valid && (
+            <Link
+              href={buildPecesVolumeHref(calculation.estimatedWaterLiters)}
+              onClick={() => saveTransferredVolume(calculation.estimatedWaterLiters, 'estimado')}
+              data-testid="explore-peces-with-volume"
+              className="inline-flex items-center gap-1.5 shrink-0 self-start sm:self-center text-[11px] sm:text-xs font-bold text-cyan-200 hover:text-white bg-cyan-400/12 hover:bg-cyan-400/20 border border-cyan-300/30 rounded-full px-3 py-1.5 transition-colors"
+            >
+              <span>
+                Explorar peces ({formatVolumeNumber(calculation.estimatedWaterLiters, 1)} L) →
+              </span>
+            </Link>
+          )}
+        </div>
       </div>
     </div>
   );

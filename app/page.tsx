@@ -18,6 +18,7 @@ import WaterBackground from '@/components/WaterBackground';
 import WaveSeparator from '@/components/WaveSeparator';
 import HeroVolumeCalculator from '@/components/HeroVolumeCalculator';
 import FishOfTheDayCard from '@/components/FishOfTheDayCard';
+import { getApprovedFishOfTheDayEntries } from '@/lib/pecesCatalog';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
@@ -184,7 +185,7 @@ export default function HomePage() {
         {/* 3. UBICACIÓN PROTAGONISTA PARA EL FUTURO PEZ DEL DÍA
             (Solo visible como demo diferenciada en desarrollo local; en producción
             permanece oculto sin huecos hasta publicar el catálogo de Peces) */}
-        <FishOfTheDayCard />
+        <FishOfTheDayCard entries={getApprovedFishOfTheDayEntries()} />
 
         {/* 4. FUNDAMENTOS: CICLADO, FILTRACIÓN, ALIMENTACIÓN Y MANTENIMIENTO */}
         <section aria-labelledby="fundamentos-acuario" className="mb-20">

@@ -3,11 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { Fish, Menu, X } from 'lucide-react';
+import { Fish, Home, Menu, X } from 'lucide-react';
 
 const Navbar = () => {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const isHomeActive = pathname === '/';
+  const isPecesActive = pathname === '/peces' || pathname.startsWith('/peces/');
 
   return (
     <>
@@ -45,18 +48,30 @@ const Navbar = () => {
             <span className="text-2xl font-black text-[#1e3a8a] tracking-tight">Pezcode</span>
           </Link>
 
-          {/* MENU ESCRITORIO — Etapa 01: exclusivamente Inicio */}
-          <div className="hidden xl:flex items-center gap-1">
+          {/* MENU ESCRITORIO — Etapa 02.1: exclusivamente Inicio y Peces */}
+          <div className="hidden xl:flex items-center gap-2">
             <Link
-              className={`px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1 sm:gap-2 border transition-all ${
-                pathname === '/'
+              className={`px-3.5 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1.5 border transition-all ${
+                isHomeActive
                   ? 'bg-blue-50 text-blue-600 border-blue-100 hover:bg-blue-100'
-                  : 'text-slate-600 hover:text-blue-600 border-slate-200'
+                  : 'text-slate-600 hover:text-blue-600 border-slate-200 hover:border-blue-200'
               }`}
               href="/"
             >
-              <Fish size={16} aria-hidden="true" />
+              <Home size={16} aria-hidden="true" />
               <span>Inicio</span>
+            </Link>
+
+            <Link
+              className={`px-3.5 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1.5 border transition-all ${
+                isPecesActive
+                  ? 'bg-blue-50 text-blue-600 border-blue-100 hover:bg-blue-100'
+                  : 'text-slate-600 hover:text-blue-600 border-slate-200 hover:border-blue-200'
+              }`}
+              href="/peces"
+            >
+              <Fish size={16} aria-hidden="true" />
+              <span>Peces</span>
             </Link>
           </div>
 
@@ -72,7 +87,7 @@ const Navbar = () => {
             {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>
 
-          {/* MENU MOVIL DESPLEGABLE — Etapa 01: exclusivamente Inicio */}
+          {/* MENU MOVIL DESPLEGABLE — Etapa 02.1: exclusivamente Inicio y Peces */}
           {mobileMenuOpen && (
             <div
               id="mobile-menu"
@@ -83,7 +98,7 @@ const Navbar = () => {
               <div className="flex flex-col space-y-2">
                 <Link
                   className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${
-                    pathname === '/'
+                    isHomeActive
                       ? 'bg-blue-600 text-white'
                       : 'text-slate-700 hover:bg-blue-50'
                   }`}
@@ -91,8 +106,23 @@ const Navbar = () => {
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   <div className="flex items-center gap-2">
-                    <Fish size={18} aria-hidden="true" />
+                    <Home size={18} aria-hidden="true" />
                     Inicio
+                  </div>
+                </Link>
+
+                <Link
+                  className={`px-4 py-3 rounded-lg font-bold text-sm transition-colors ${
+                    isPecesActive
+                      ? 'bg-blue-600 text-white'
+                      : 'text-slate-700 hover:bg-blue-50'
+                  }`}
+                  href="/peces"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <div className="flex items-center gap-2">
+                    <Fish size={18} aria-hidden="true" />
+                    Peces
                   </div>
                 </Link>
               </div>

@@ -3,6 +3,7 @@ import path from 'path';
 import { describe, it, expect } from 'vitest';
 import sitemap from '@/app/sitemap';
 import { metadata as homeMetadata } from '@/app/page';
+import { metadata as pecesMetadata } from '@/app/peces/page';
 import { metadata as privacidadMetadata } from '@/app/privacidad/page';
 import { metadata as terminosMetadata } from '@/app/terminos/page';
 import { metadata as cookiesMetadata } from '@/app/cookies/page';
@@ -39,10 +40,10 @@ const WITHDRAWN_PREFIXES = [
 ];
 
 describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Staged Routes', () => {
-  describe('Sitemap integrity (Etapa 01)', () => {
-    it('debe generar exactamente las 8 URLs activas únicas y válidas', async () => {
+  describe('Sitemap integrity (Etapa 02.1)', () => {
+    it('debe generar exactamente las 15 URLs activas únicas y válidas', async () => {
       const items = await sitemap();
-      expect(items.length).toBe(8);
+      expect(items.length).toBe(15);
 
       const urls = items.map((i) => i.url);
       const uniqueUrls = new Set(urls);
@@ -54,6 +55,7 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Staged Routes',
 
       expect(urls).toEqual([
         'https://pezcode.me/',
+        'https://pezcode.me/peces',
         'https://pezcode.me/sobre-nosotros',
         'https://pezcode.me/contacto',
         'https://pezcode.me/seguridad',
@@ -61,6 +63,12 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Staged Routes',
         'https://pezcode.me/terminos',
         'https://pezcode.me/cookies',
         'https://pezcode.me/avisos',
+        'https://pezcode.me/peces/betta',
+        'https://pezcode.me/peces/guppy',
+        'https://pezcode.me/peces/neon-tetra',
+        'https://pezcode.me/peces/barbo-tigre',
+        'https://pezcode.me/peces/ancistrus',
+        'https://pezcode.me/peces/cory',
       ]);
     });
 
@@ -89,8 +97,9 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Staged Routes',
       expect(metadata.alternates?.canonical).toBeUndefined();
     });
 
-    it('las páginas activas (Inicio + institucionales + legales) deben declarar su canonical específico', () => {
+    it('las páginas activas (Inicio + Peces + institucionales + legales) deben declarar su canonical específico', () => {
       expect(homeMetadata.alternates?.canonical).toBe('https://pezcode.me/');
+      expect(pecesMetadata.alternates?.canonical).toBe('https://pezcode.me/peces');
       expect(contactoMetadata.alternates?.canonical).toBe('https://pezcode.me/contacto');
       expect(sobreNosotrosMetadata.alternates?.canonical).toBe('https://pezcode.me/sobre-nosotros');
       expect(privacidadMetadata.alternates?.canonical).toBe('https://pezcode.me/privacidad');
@@ -191,19 +200,19 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Staged Routes',
       }
     });
 
-    it('si el directorio out/ ya fue generado, debe cumplir correspondencia exacta de las 8 páginas activas', () => {
+    it('si el directorio out/ ya fue generado, debe cumplir correspondencia exacta de las 15 páginas activas', () => {
       const outPath = path.join(process.cwd(), 'out');
       if (fs.existsSync(outPath) && fs.existsSync(path.join(outPath, 'index.html'))) {
         const canonicalRes = validateExactCanonicals(outPath);
         expect(canonicalRes.valid).toBe(true);
         expect(canonicalRes.errors).toEqual([]);
-        expect(canonicalRes.indexableCount).toBe(8);
+        expect(canonicalRes.indexableCount).toBe(15);
 
         const sitemapRes = validateSitemapCorrespondence(outPath);
         expect(sitemapRes.valid).toBe(true);
         expect(sitemapRes.errors).toEqual([]);
-        expect(sitemapRes.sitemapCount).toBe(8);
-        expect(sitemapRes.indexableCount).toBe(8);
+        expect(sitemapRes.sitemapCount).toBe(15);
+        expect(sitemapRes.indexableCount).toBe(15);
       }
     });
   });

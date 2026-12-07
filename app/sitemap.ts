@@ -1,22 +1,26 @@
 import { MetadataRoute } from 'next';
+import { PECES_CATALOG } from '@/lib/pecesCatalog';
 
 export const dynamic = 'force-static';
 export const revalidate = false;
 
 /**
- * Etapa 01 (Inicio): sitemap acotado estrictamente a las rutas activas
- * (Inicio + páginas legales e institucionales). Las rutas funcionales
- * temporalmente retiradas se conservan en el repositorio como `_staged.page.tsx`
- * y se reincorporarán progresivamente en etapas posteriores.
+ * Etapa 02.1 (Inicio + Peces): sitemap acotado estrictamente a las rutas activas
+ * (Inicio, Peces + 6 fichas de referencia y páginas legales/institucionales).
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://pezcode.me';
 
-  const activeRoutes: MetadataRoute.Sitemap = [
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
       changeFrequency: 'weekly',
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/peces`,
+      changeFrequency: 'weekly',
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/sobre-nosotros`,
@@ -55,5 +59,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  return activeRoutes;
+  const pecesRoutes: MetadataRoute.Sitemap = PECES_CATALOG.map((fish) => ({
+    url: `${baseUrl}/peces/${fish.slug}`,
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...pecesRoutes];
 }

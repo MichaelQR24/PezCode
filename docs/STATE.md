@@ -8,8 +8,8 @@
 
 ## 1. Estado Git y Etapa Actual
 
-- **Etapa actual:** **Etapa 01.3 — Corrección de `FishOfTheDayCard`** (completada en local sobre `feat/pezcode-inicio`: eliminado bucle infinito `Maximum update depth exceeded` en desarrollo con estado mínimo `limaDateKey` + `EMPTY_ENTRIES` estable + `useMemo`, verificado en `next dev`).
-- **Rama activa:** `feat/pezcode-inicio` (worktree `C:\Users\USER\Desktop\PezCode-original`), creada desde `restore/pezcode-original` (`28d6a0f`, conservada intacta como punto de recuperación).
+- **Etapa actual:** **Etapa 02.1 — Catálogo y Explorador de Peces** (completada en local sobre `feat/pezcode-peces`, creada desde `feat/pezcode-inicio` @ `a91f1db`, pendiente de aprobación visual de Michael antes de integrar fotografías reales).
+- **Rama activa:** `feat/pezcode-peces` (worktree `C:\Users\USER\Desktop\PezCode-original`), conservando intactas `feat/pezcode-inicio` (`a91f1db`) y `restore/pezcode-original` (`28d6a0f`).
 - **Respaldo histórico preservado intacto:**
   - `restore/pezcode-original` @ `28d6a0f` (PezCode original completo antes de Etapa 01).
   - `feat/pezcode-v2-aqua-lab` @ `4e9b2f7` (worktree `C:\Users\USER\Desktop\PezCode`; preserva Fases 25–28A en `1d89054` con las 12 fotografías reales verificadas + 36 WebP + manifiesto de licencias + `sync-supabase-storage.js`).
@@ -34,6 +34,13 @@
 - **Contenido inferior de Inicio y preparación del Pez del día (Etapa 01.2):**
   - Jerarquía inferior renovada en `app/page.tsx` sin tocar hero, calculadora ni olas: introducción breve a la acuariofilia, 3 pilares visuales (`Calidad del agua`, `Bienestar animal`, `Equilibrio del ecosistema`), ubicación protagonista para `<FishOfTheDayCard />`, bloque de fundamentos con diagrama SVG del ciclo del nitrógeno + 4 bloques prácticos (`Ciclado`, `Filtración`, `Alimentación`, `Mantenimiento`) y presentación breve de PezCode con enlaces institucionales activos.
   - Motor determinista `lib/fishOfTheDay.ts` (rotación diaria en `America/Lima` sin IA, sin Supabase por visita y sin reconstrucciones diarias) + `components/FishOfTheDayCard.tsx` (hidratación segura en React 19, demo claramente diferenciada solo en `NODE_ENV === 'development'`, oculto limpiamente en producción hasta publicar `Peces`).
+- **Etapa 02.1 — Catálogo y Explorador de Peces (`/peces` y `/peces/[slug]`):**
+  - Navegación principal (escritorio y móvil) actualizada a **`Inicio`** (`/`) y **`Peces`** (`/peces`).
+  - Catálogo interactivo (`components/PecesExplorer.tsx` + `lib/pecesCatalog.ts`) basado en `PezCode-Peces-Prototipo-01.html`: buscador instantáneo (nombre común, científico y familia), 6 filtros combinables (familia, litraje orientativo, temperatura, tamaño adulto, comportamiento, dificultad respaldada), chips de grupo de cuidado, contador, ordenamiento, estado sin resultados, diferenciación estricta de datos desconocidos (`null`) y avisos de bienestar animal.
+  - Transferencia local de volumen estimado desde Inicio (`lib/volumeTransfer.ts` + acceso discreto en `HeroVolumeCalculator.tsx`) mediante query `?litros=...&origen=estimado` y `sessionStorage`, modificable y removible por el visitante sin registro ni cambios a la lógica de la calculadora.
+  - 6 fichas de referencia SSG (`/peces/betta`, `/peces/guppy`, `/peces/neon-tetra`, `/peces/barbo-tigre`, `/peces/ancistrus`, `/peces/cory`) en `components/PezDetailView.tsx` reutilizando el contenido científico verificado de Editorial V2 (respetando alcance taxonómico de género/subfamilia en `Ancistrus sp.` y `Corydoradinae`, sin historias ficticias ni fotos pendientes en producción). Las otras 60 especies siguen preservadas en `scripts/fish-data-backup.json` (66 totales).
+  - Pez del día conectado al catálogo mediante `getApprovedFishOfTheDayEntries()` (devuelve `[]` mientras las fotos estén pendientes) y actualización automática tras medianoche `America/Lima` (`getMsUntilNextLimaMidnight`).
+  - Migración SEO selectiva 1-a-1 preparada en `public/_redirects` (`/atlas` → `/peces` y 6 especies equivalentes) y `app/sitemap.ts` actualizado a **15 URLs activas** con cero referencias a Cloudinary en `out/`.
 
 ---
 

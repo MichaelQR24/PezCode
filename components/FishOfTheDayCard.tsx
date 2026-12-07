@@ -15,6 +15,7 @@ import {
   LOCAL_DEV_PREVIEW_FISH,
   getLimaDateKey,
   getLimaDayNumber,
+  getMsUntilNextLimaMidnight,
   type FishOfTheDayEntry,
   type FishOfTheDaySelection,
 } from '@/lib/fishOfTheDay';
@@ -42,8 +43,20 @@ export default function FishOfTheDayCard({
 
   useEffect(() => {
     if (!shouldCompute) return;
-    const todayKey = getLimaDateKey(new Date());
-    setLimaDateKey((prev) => (prev === todayKey ? prev : todayKey));
+    let timerId: ReturnType<typeof setTimeout> | undefined;
+
+    const syncDateAndSchedule = () => {
+      const now = new Date();
+      const todayKey = getLimaDateKey(now);
+      setLimaDateKey((prev) => (prev === todayKey ? prev : todayKey));
+      timerId = setTimeout(syncDateAndSchedule, getMsUntilNextLimaMidnight(now));
+    };
+
+    syncDateAndSchedule();
+
+    return () => {
+      if (timerId !== undefined) clearTimeout(timerId);
+    };
   }, [shouldCompute]);
 
   const selection = useMemo<FishOfTheDaySelection<FishOfTheDayEntry> | null>(() => {

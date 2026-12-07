@@ -21,12 +21,18 @@ export default function WebSiteSchema() {
       {
         '@type': 'SiteNavigationElement',
         position: 2,
+        name: 'Peces',
+        url: `${baseUrl}/peces`,
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        position: 3,
         name: 'Sobre Nosotros',
         url: `${baseUrl}/sobre-nosotros`,
       },
       {
         '@type': 'SiteNavigationElement',
-        position: 3,
+        position: 4,
         name: 'Contacto',
         url: `${baseUrl}/contacto`,
       },

@@ -74,6 +74,19 @@ export function getLimaDayNumber(dateKey: string): number {
 }
 
 /**
+ * Calcula los milisegundos restantes hasta la próxima medianoche en America/Lima (UTC-5 fijo)
+ * para actualizar el Pez del día si la pestaña permanece abierta tras el cambio de día.
+ */
+export function getMsUntilNextLimaMidnight(now: Date = new Date()): number {
+  const limaOffsetMs = 5 * 60 * 60 * 1000;
+  const limaNowMs = now.getTime() - limaOffsetMs;
+  const msPerDay = 86_400_000;
+  const elapsedToday = ((limaNowMs % msPerDay) + msPerDay) % msPerDay;
+  // +1000 ms de margen para asegurar que el reloj ya haya cruzado las 00:00:00
+  return Math.max(1000, msPerDay - elapsedToday + 1000);
+}
+
+/**
  * Selecciona de forma determinista el Pez del Día para la fecha actual en America/Lima.
  * Funciona 100% en cliente/local sin IA, sin consultas a Supabase por visita y sin
  * reconstrucciones diarias del sitio estático.
