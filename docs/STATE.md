@@ -8,7 +8,7 @@
 
 ## 1. Estado Git y Etapa Actual
 
-- **Etapa actual:** **Etapa 01.2 — Contenido Inferior de Inicio y Preparación del Pez del Día** (completada en local sobre `feat/pezcode-inicio`, calculadora y hero intactos, pendiente de aprobación visual de Michael antes de iniciar Peces).
+- **Etapa actual:** **Etapa 01.3 — Corrección de `FishOfTheDayCard`** (completada en local sobre `feat/pezcode-inicio`: eliminado bucle infinito `Maximum update depth exceeded` en desarrollo con estado mínimo `limaDateKey` + `EMPTY_ENTRIES` estable + `useMemo`, verificado en `next dev`).
 - **Rama activa:** `feat/pezcode-inicio` (worktree `C:\Users\USER\Desktop\PezCode-original`), creada desde `restore/pezcode-original` (`28d6a0f`, conservada intacta como punto de recuperación).
 - **Respaldo histórico preservado intacto:**
   - `restore/pezcode-original` @ `28d6a0f` (PezCode original completo antes de Etapa 01).

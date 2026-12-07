@@ -1,9 +1,35 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, waitFor } from '@testing-library/react';
 import FishOfTheDayCard from './FishOfTheDayCard';
 import type { FishOfTheDayEntry } from '@/lib/fishOfTheDay';
 
 describe('FishOfTheDayCard', () => {
+  it('no entra en bucle infinito cuando se omite entries o se pasa [] en desarrollo local', async () => {
+    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const { getByTestId, rerender, unmount } = render(
+        <FishOfTheDayCard isLocalDevelopment={true} />
+      );
+
+      await waitFor(() => {
+        expect(getByTestId('fish-of-the-day-dev-demo')).toBeInTheDocument();
+      });
+
+      // Re-renderizar con nuevas referencias de array vacío no debe disparar actualizaciones infinitas
+      rerender(<FishOfTheDayCard entries={[]} isLocalDevelopment={true} />);
+      rerender(<FishOfTheDayCard isLocalDevelopment={true} />);
+
+      const maxDepthErrors = consoleErrorSpy.mock.calls.filter((call) =>
+        call.some((arg) => String(arg).includes('Maximum update depth exceeded'))
+      );
+      expect(maxDepthErrors).toEqual([]);
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+
+      unmount();
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
+  });
   it('no renderiza ningún bloque vacío ni ficticio en producción cuando no hay especies publicadas', () => {
     const { container } = render(<FishOfTheDayCard entries={[]} isLocalDevelopment={false} />);
     expect(container.innerHTML).toBe('');

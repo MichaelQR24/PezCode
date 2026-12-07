@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -13,10 +13,13 @@ import {
 } from 'lucide-react';
 import {
   LOCAL_DEV_PREVIEW_FISH,
-  selectFishOfTheDay,
+  getLimaDateKey,
+  getLimaDayNumber,
   type FishOfTheDayEntry,
   type FishOfTheDaySelection,
 } from '@/lib/fishOfTheDay';
+
+const EMPTY_ENTRIES: readonly FishOfTheDayEntry[] = [];
 
 interface FishOfTheDayCardProps {
   /** Catálogo publicado y aprobado de especies (vacío hasta activar la etapa Peces). */
@@ -26,21 +29,35 @@ interface FishOfTheDayCardProps {
 }
 
 export default function FishOfTheDayCard({
-  entries = [],
+  entries = EMPTY_ENTRIES,
   isLocalDevelopment = process.env.NODE_ENV === 'development',
 }: FishOfTheDayCardProps) {
   const hasPublishedEntries = entries.length > 0;
   const shouldRenderDemo = !hasPublishedEntries && isLocalDevelopment;
+  const shouldCompute = hasPublishedEntries || shouldRenderDemo;
 
-  // Se resuelve tras el montaje en cliente para evitar hydration mismatch entre fecha
-  // de compilación estática y fecha actual del navegador en America/Lima.
-  const [selection, setSelection] = useState<FishOfTheDaySelection<FishOfTheDayEntry> | null>(null);
+  // Estado mínimo: solo la fecha America/Lima resuelta en cliente tras el montaje
+  // para evitar hydration mismatch y actualizaciones redundantes.
+  const [limaDateKey, setLimaDateKey] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!hasPublishedEntries && !shouldRenderDemo) return;
+    if (!shouldCompute) return;
+    const todayKey = getLimaDateKey(new Date());
+    setLimaDateKey((prev) => (prev === todayKey ? prev : todayKey));
+  }, [shouldCompute]);
+
+  const selection = useMemo<FishOfTheDaySelection<FishOfTheDayEntry> | null>(() => {
+    if (!shouldCompute || !limaDateKey) return null;
     const source = hasPublishedEntries ? entries : LOCAL_DEV_PREVIEW_FISH;
-    setSelection(selectFishOfTheDay(source, new Date()));
-  }, [entries, hasPublishedEntries, shouldRenderDemo]);
+    if (source.length === 0) return null;
+    const dayNumber = getLimaDayNumber(limaDateKey);
+    const index = ((dayNumber % source.length) + source.length) % source.length;
+    return {
+      item: source[index],
+      dateKey: limaDateKey,
+      index,
+    };
+  }, [entries, hasPublishedEntries, limaDateKey, shouldCompute]);
 
   // En producción/exportación sin especies publicadas, no renderizar recuadros vacíos ni ficticios.
   if (!hasPublishedEntries && !shouldRenderDemo) {
