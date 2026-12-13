@@ -195,7 +195,7 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     await expect(search).toBeVisible();
     await search.fill('guppy');
     await page.getByRole('button', { name: 'Ir a resultados de peces' }).click();
-    await page.waitForURL(url => url.pathname.replace(/\\/$/, '') === '/peces' && url.searchParams.get('q') === 'guppy');
+    await page.waitForURL(url => (url.pathname === '/peces' || url.pathname === '/peces/') && url.searchParams.get('q') === 'guppy');
     await expect(page.locator('#peces-search')).toHaveValue('guppy');
     await expect(page.getByTestId('peces-result-count')).toContainText('1 de 6 especies');
   });
