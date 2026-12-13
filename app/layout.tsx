@@ -108,71 +108,57 @@ export default function RootLayout({
             {children}
           </main>
 
-          <footer className="bg-[#0f172a] text-slate-300 pt-16 pb-8 mt-auto border-t border-slate-800">
-            <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
-
-              {/* Columna 1: Brand */}
-              <div className="md:col-span-2 space-y-6">
-                <div className="flex items-center gap-2 text-white font-black text-2xl tracking-tight">
-                  <div className="bg-blue-600 p-1.5 rounded-lg shadow-lg shadow-blue-900/50">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l-2-1v-2.5" /></svg>
-                  </div>
+          <footer data-testid="site-footer" className="bg-[#061525] text-slate-300 pt-10 sm:pt-12 pb-6 mt-auto border-t border-sky-200/10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,0.8fr)] gap-8 lg:gap-12">
+              <div className="sm:col-span-2 lg:col-span-1 min-w-0">
+                <Link href="/" className="inline-flex items-center gap-2.5 text-white text-2xl font-extrabold tracking-tight rounded-lg focus-visible:outline-2 focus-visible:outline-cyan-300">
+                  <span className="h-10 w-10 shrink-0 rounded-lg overflow-hidden bg-white flex items-center justify-center">
+                    <img src="/images/iconopezcode.svg" alt="" width={40} height={40} className="object-contain" />
+                  </span>
                   Pezcode
-                </div>
-                <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-                  Plataforma educativa de referencia sobre acuariofilia y cuidado responsable de peces de agua dulce y ecosistemas plantados.
+                </Link>
+                <p className="text-slate-300 text-sm leading-relaxed max-w-sm mt-4">
+                  Plataforma educativa sobre acuariofilia y cuidado responsable de peces de agua dulce y ecosistemas plantados.
                 </p>
-                <div className="flex gap-4 pt-2 h-[40px]">
-                  <a
-                    href="https://www.facebook.com/profile.php?id=61587282956434"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all cursor-pointer hover:scale-110"
-                    aria-label="Facebook"
-                  >
-                    <Facebook className="w-5 h-5" />
+                <div className="flex flex-wrap items-center gap-4 mt-5">
+                  <a href="https://www.facebook.com/profile.php?id=61587282956434" target="_blank" rel="noopener noreferrer"
+                    className="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center hover:bg-white/15 text-white focus-visible:outline-2 focus-visible:outline-cyan-300" aria-label="Facebook">
+                    <Facebook className="w-5 h-5" aria-hidden="true" />
                   </a>
-                </div>
-                <div className="min-h-[20px]">
-                  <Link href="/seguridad" className="text-xs text-slate-500 hover:text-blue-400 transition-colors">
-                    Compromiso con la seguridad y calidad →
+                  <Link href="/seguridad" className="text-sm text-sky-200 hover:text-white py-3 rounded-sm focus-visible:outline-2 focus-visible:outline-cyan-300">
+                    Seguridad y calidad →
                   </Link>
                 </div>
               </div>
-
-              {/* Columna 2: Navegación */}
               <div>
-                <h4 className="text-white font-bold text-lg mb-6">Explorar</h4>
-                <ul className="space-y-4 text-sm">
-                  <li><Link href="/" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Inicio</Link></li>
-                  <li><Link href="/peces" className="hover:text-cyan-400 transition-colors flex items-center gap-2">→ Peces</Link></li>
-                  <li><Link href="/#calculadora-litraje" className="hover:text-cyan-400 transition-colors flex items-center gap-2">→ Calculadora de Litraje</Link></li>
-                  <li><Link href="/sobre-nosotros" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Sobre Nosotros</Link></li>
-                  <li><Link href="/contacto" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Contacto</Link></li>
-                  <li><Link href="/seguridad" className="hover:text-blue-400 transition-colors flex items-center gap-2">→ Seguridad y Calidad</Link></li>
+                <h2 className="text-white font-semibold text-base mb-3">Explorar</h2>
+                <ul className="text-sm">
+                  {[
+                    ['Inicio', '/'], ['Peces', '/peces'], ['Calculadora de litraje', '/#calculadora-litraje'],
+                    ['Guías esenciales', '/#fundamentos-acuario'], ['Sobre nosotros', '/sobre-nosotros'], ['Contacto', '/contacto'],
+                  ].map(([label, href]) => (
+                    <li key={href}><Link href={href} className="inline-flex items-center min-h-10 py-2 hover:text-white rounded-sm focus-visible:outline-2 focus-visible:outline-cyan-300">{label}</Link></li>
+                  ))}
                 </ul>
               </div>
-
-              {/* Columna 3: Legal */}
               <div>
-                <h4 className="text-white font-bold text-lg mb-6">Legal</h4>
-                <ul className="space-y-4 text-sm">
-                  <li><Link href="/privacidad" className="hover:text-blue-400 transition-colors">Política de Privacidad</Link></li>
-                  <li><Link href="/terminos" className="hover:text-blue-400 transition-colors">Términos de Servicio</Link></li>
-                  <li><Link href="/cookies" className="hover:text-blue-400 transition-colors">Política de Cookies</Link></li>
-                  <li><Link href="/avisos" className="hover:text-blue-400 transition-colors">Avisos Legales</Link></li>
-                  <li><Link href="/contacto" className="hover:text-blue-400 transition-colors">Contacto</Link></li>
-                  <li><Link href="/sobre-nosotros" className="hover:text-blue-400 transition-colors font-bold text-white">Sobre Nosotros</Link></li>
-                  <li><CookiePreferencesButton className="hover:text-blue-400 transition-colors cursor-pointer text-left text-slate-300 text-sm" /></li>
+                <h2 className="text-white font-semibold text-base mb-3">Legal y privacidad</h2>
+                <ul className="text-sm">
+                  {[
+                    ['Política de privacidad', '/privacidad'], ['Términos de servicio', '/terminos'],
+                    ['Política de cookies', '/cookies'], ['Avisos legales', '/avisos'],
+                  ].map(([label, href]) => (
+                    <li key={href}><Link href={href} className="inline-flex items-center min-h-10 py-2 hover:text-white rounded-sm focus-visible:outline-2 focus-visible:outline-cyan-300">{label}</Link></li>
+                  ))}
+                  <li><CookiePreferencesButton className="min-h-11 py-2 hover:text-white cursor-pointer text-left text-slate-300 text-sm rounded-sm focus-visible:outline-2 focus-visible:outline-cyan-300" /></li>
                 </ul>
               </div>
             </div>
-
-            <div className="max-w-6xl mx-auto px-4 mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
-              <p>© 2026 Pezcode. Todos los derechos reservados.</p>
-              <p className="flex items-center gap-1 mt-2 md:mt-0">
-                Creado con <span className="text-red-500 animate-pulse">❤</span> por Michael Q.
-              </p>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-8">
+              <div className="pt-5 border-t border-sky-200/15 flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-400">
+                <p>© 2026 Pezcode. Todos los derechos reservados.</p>
+                <p>Creado por Michael Q.</p>
+              </div>
             </div>
           </footer>
         </div>

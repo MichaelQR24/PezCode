@@ -93,3 +93,9 @@
 - Implementación: cuatro pilares compactos, centro de descubrimiento responsive, tarjeta oscura Pez del día en Preview con rotación Lima y seis referencias reales, fotografía marcada pendiente. Se preserva la regla de ocultar el Pez del día en producción sin aprobaciones editoriales. No se habilitan imágenes ficticias ni se cambian los datos científicos.
 - Cuatro categorías reales enlazan al catálogo mediante filtros de dificultad, grupo y litraje. Se usa Cuidados específicos en vez de un filtro de acuarios plantados que el catálogo todavía no soporta. Se mantiene advertencia de que no garantizan compatibilidad.
 - Se añaden pruebas unitarias y E2E. Nuevo CI y despliegue pendientes de comprobación. Guías, footer y fotografía del hero quedan pendientes. Sin cambios en main, Supabase, Cloudflare ni gastos adicionales.
+
+## 10. Home 2.0 — fases 2.0.6 y 2.0.7 (2026-12-13)
+- Base `dcc1470`: Cloudflare confirmó Preview exitoso `76dd8f7d`. CI #65 (49075667389) aprobó TypeScript, ESLint, Vitest, build y Playwright; al último control aún ejecutaba auditorías finales.
+- Guías esenciales: cuatro tarjetas editoriales con iconos, explicación desplegable nativa (details/summary), ciclo de nitrógeno adaptable y presentación institucional simplificada. Contenido en Inicio, no se restauran rutas /aprende ni se inventan enlaces a artículos. No hay fotos nuevas.
+- Footer global compacto y consistente con navegación azul marino, logo original, enlaces a rutas activas y anclas, Facebook, créditos y preferencias de cookies preservados. Se añade prueba E2E en seis tamaños para guías y footer.
+- CI/Preview del nuevo commit y revisión visual final pendientes. Fase 2.0.8: verificar regresiones, móvil real, accesibilidad, rendimiento y noindex; no publicar main hasta autorización específica.

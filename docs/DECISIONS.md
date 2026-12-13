@@ -114,3 +114,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** Franja de cuatro pilares y centro de descubrimiento compacto, responsivo. Mostrar referencias reales del Pez del día solo en Preview mientras no se aprueben para producción; conservar rotación America/Lima y enlace a fichas activas. Usar marcador visual claramente etiquetado. Categorías con filtros existentes: dificultad fácil, grupo comunitario, volumen 60 L y cuidados específicos. Plantados queda como pilar informativo hasta disponer de un campo validado.
 - **Restricciones:** Sin inventar compatibilidad ni aprobación científica/fotográfica; no reactivar Cloudinary ni rutas retiradas. Sin cambios de permisos o de datos remotos. Validar mediante CI y Preview.
+
+## ADR-19 — Guías de Inicio y footer editorial
+- **Fecha:** 2026-12-13.
+- **Decisión:** Presentar los fundamentos educativos existentes con cuatro tarjetas de lectura expandible mediante HTML nativo y diagrama de nitrógeno legible en móvil. No reactivar aún páginas de guías. Footer compartido con identidad aprobada, mantener rutas legales, preferencias de cookies, contacto, Facebook y autoría.
+- **Restricciones:** sin dependencias, imágenes ficticias, cambios de datos remotos, permisos, DNS o producción; nuevas guías completas requieren fase editorial posterior.

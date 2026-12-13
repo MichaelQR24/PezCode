@@ -153,152 +153,76 @@ export default function HomePage() {
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">Conocer el volumen real, estabilizar el ciclo del nitrógeno y respetar las necesidades de cada especie ayuda a prevenir problemas desde el primer montaje.</p>
         </section>
 
-        {/* 4. FUNDAMENTOS: CICLADO, FILTRACIÓN, ALIMENTACIÓN Y MANTENIMIENTO */}
-        <section aria-labelledby="fundamentos-acuario" className="mb-20">
-          {/* Bloque visual de contexto + esquema SVG del ciclo biológico */}
-          <div className="rounded-[2.5rem] bg-white border border-slate-200/80 shadow-lg overflow-hidden mb-8">
-            <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] items-center">
-              <div className="p-8 sm:p-10 md:p-12">
-                <span className="inline-block text-xs font-extrabold uppercase tracking-[0.18em] text-blue-600 mb-3">
-                  Bases del cuidado diario
-                </span>
-                <h2
-                  id="fundamentos-acuario"
-                  className="scroll-mt-24 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-4"
-                >
-                  Cuatro pilares prácticos para mantener tu acuario estable
-                </h2>
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                  La estabilidad de un acuario de agua dulce no depende de productos milagro, sino de respetar el proceso biológico del agua, sostener la filtración y mantener una rutina constante.
-                </p>
-              </div>
-
-              {/* Ilustración SVG propia: Ciclo del nitrógeno y flujo de filtración */}
-              <div className="bg-linear-to-br from-[#0f172a] via-[#172554] to-[#0c4a6e] p-6 sm:p-8 flex flex-col justify-center h-full">
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-300 mb-3 text-center">
-                  Ciclo biológico del agua en equilibrio
-                </p>
-                <svg
-                  viewBox="0 0 420 108"
-                  className="w-full max-w-[420px] mx-auto h-auto"
-                  role="img"
-                  aria-label="Diagrama del ciclo del nitrógeno: desechos orgánicos a amoníaco, luego nitritos por bacterias y finalmente nitratos controlados con plantas y cambios de agua"
-                >
-                  {/* Conexiones */}
-                  <path d="M98,54 L132,54" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" />
-                  <polygon points="132,54 124,49 124,59" fill="#38bdf8" />
-                  <path d="M214,54 L248,54" stroke="#22d3ee" strokeWidth="2.2" strokeLinecap="round" />
-                  <polygon points="248,54 240,49 240,59" fill="#22d3ee" />
-                  <path d="M330,54 L362,54" stroke="#34d399" strokeWidth="2.2" strokeLinecap="round" />
-                  <polygon points="362,54 354,49 354,59" fill="#34d399" />
-
-                  {/* Nodo 1: Amoníaco */}
-                  <rect x="14" y="24" width="84" height="60" rx="14" fill="rgba(244,63,94,0.16)" stroke="rgba(251,113,133,0.6)" strokeWidth="1.4" />
-                  <text x="56" y="49" textAnchor="middle" fill="#fecdd3" fontSize="11.5" fontWeight="800">NH₃ / NH₄⁺</text>
-                  <text x="56" y="67" textAnchor="middle" fill="#fda4af" fontSize="9.5" fontWeight="600">Amoníaco</text>
-
-                  {/* Nodo 2: Nitritos */}
-                  <rect x="134" y="24" width="80" height="60" rx="14" fill="rgba(245,158,11,0.16)" stroke="rgba(251,191,36,0.6)" strokeWidth="1.4" />
-                  <text x="174" y="49" textAnchor="middle" fill="#fde68a" fontSize="11.5" fontWeight="800">NO₂⁻</text>
-                  <text x="174" y="67" textAnchor="middle" fill="#fcd34d" fontSize="9.5" fontWeight="600">Nitritos</text>
-
-                  {/* Nodo 3: Nitratos */}
-                  <rect x="250" y="24" width="80" height="60" rx="14" fill="rgba(16,185,129,0.16)" stroke="rgba(52,211,153,0.65)" strokeWidth="1.4" />
-                  <text x="290" y="49" textAnchor="middle" fill="#a7f3d0" fontSize="11.5" fontWeight="800">NO₃⁻</text>
-                  <text x="290" y="67" textAnchor="middle" fill="#6ee7b7" fontSize="9.5" fontWeight="600">Nitratos</text>
-
-                  {/* Nodo 4: Control */}
-                  <rect x="364" y="24" width="44" height="60" rx="14" fill="rgba(56,189,248,0.18)" stroke="rgba(125,211,252,0.65)" strokeWidth="1.4" />
-                  <text x="386" y="51" textAnchor="middle" fill="#e0f2fe" fontSize="9.5" fontWeight="800">Agua</text>
-                  <text x="386" y="65" textAnchor="middle" fill="#7dd3fc" fontSize="8.5" fontWeight="700">limpia</text>
-                </svg>
-                <p className="text-center text-xs text-blue-100/80 mt-2 leading-relaxed max-w-md mx-auto">
-                  Las bacterias del filtro transforman tóxicos; las plantas y los cambios parciales controlan los nitratos.
-                </p>
-              </div>
-            </div>
+        {/* Contenido educativo de Inicio, sin reactivar rutas retiradas. */}
+        <section aria-labelledby="fundamentos-acuario" className="mb-12 sm:mb-16">
+          <div className="mb-5">
+            <h2 id="fundamentos-acuario" className="scroll-mt-24 flex items-center gap-2 text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+              <BookOpen className="w-6 h-6 shrink-0 text-sky-700" aria-hidden="true" />
+              Guías esenciales de acuariofilia
+            </h2>
+            <p className="text-sm text-slate-600 mt-2 leading-relaxed">Cuatro fundamentos para cuidar tu acuario desde el primer día.</p>
           </div>
-
-          {/* 4 bloques editoriales estructurados (2×2 con numeración e iconos profesionales) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <article className="rounded-[2rem] bg-white border border-slate-200/80 p-7 sm:p-8 shadow-sm flex items-start gap-5">
-              <div className="w-12 h-12 shrink-0 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                <RefreshCw className="w-6 h-6" aria-hidden="true" />
-              </div>
-              <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-emerald-600 block mb-1">
-                  01 · Arranque seguro
-                </span>
-                <h3 className="text-xl font-black text-slate-900 mb-2">Ciclado del acuario</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  Antes de introducir peces, las colonias de bacterias nitrificantes deben establecerse en el material biológico del filtro hasta que amoníaco y nitritos marquen cero en los test.
-                </p>
-              </div>
-            </article>
-
-            <article className="rounded-[2rem] bg-white border border-slate-200/80 p-7 sm:p-8 shadow-sm flex items-start gap-5">
-              <div className="w-12 h-12 shrink-0 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                <Filter className="w-6 h-6" aria-hidden="true" />
-              </div>
-              <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-blue-600 block mb-1">
-                  02 · Soporte biológico
-                </span>
-                <h3 className="text-xl font-black text-slate-900 mb-2">Filtración en etapas</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  Combina filtración mecánica para retener partículas con abundante material poroso para bacterias. El filtro debe operar las 24 horas y enjuagarse siempre con agua del propio acuario, nunca con agua clorada.
-                </p>
-              </div>
-            </article>
-
-            <article className="rounded-[2rem] bg-white border border-slate-200/80 p-7 sm:p-8 shadow-sm flex items-start gap-5">
-              <div className="w-12 h-12 shrink-0 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
-                <Utensils className="w-6 h-6" aria-hidden="true" />
-              </div>
-              <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-amber-700 block mb-1">
-                  03 · Control orgánico
-                </span>
-                <h3 className="text-xl font-black text-slate-900 mb-2">Alimentación medida</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  Ofrece raciones pequeñas que los peces consuman en pocos minutos y adapta la dieta a cada especie. El exceso de comida se descompone rápidamente y dispara los compuestos nitrogenados.
-                </p>
-              </div>
-            </article>
-
-            <article className="rounded-[2rem] bg-white border border-slate-200/80 p-7 sm:p-8 shadow-sm flex items-start gap-5">
-              <div className="w-12 h-12 shrink-0 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center">
-                <CalendarCheck className="w-6 h-6" aria-hidden="true" />
-              </div>
-              <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-cyan-700 block mb-1">
-                  04 · Rutina semanal
-                </span>
-                <h3 className="text-xl font-black text-slate-900 mb-2">Mantenimiento y cambios de agua</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  Realiza cambios parciales periódicos con agua declorada a temperatura similar, sifona los restos del sustrato y utiliza el volumen real de agua calculado para dosificar con precisión.
-                </p>
-              </div>
-            </article>
+          <div data-testid="home-education-grid" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            {[
+              { title: 'Ciclado del acuario', category: 'Arranque seguro', icon: RefreshCw, color: 'text-emerald-700 bg-emerald-50', summary: 'El proceso biológico que prepara el filtro antes de introducir peces.', detail: 'Antes de introducir peces, las colonias de bacterias nitrificantes deben establecerse en el material biológico del filtro. Comprueba que el sistema pueda procesar la carga prevista y que el amoníaco y los nitritos permanezcan en cero.' },
+              { title: 'Filtración en etapas', category: 'Soporte biológico', icon: Filter, color: 'text-sky-700 bg-sky-50', summary: 'Cómo conservar un filtro estable y proteger sus bacterias.', detail: 'Combina filtración mecánica para retener partículas con material poroso para bacterias. Mantén el filtro funcionando las 24 horas. Enjuaga el material biológico cuando sea necesario con agua del acuario, sin usar agua clorada.' },
+              { title: 'Alimentación medida', category: 'Control orgánico', icon: Utensils, color: 'text-amber-700 bg-amber-50', summary: 'Ajusta la cantidad y el tipo de alimento a cada especie.', detail: 'Ofrece raciones pequeñas y adapta la dieta a cada especie. El exceso de comida se descompone y aumenta los compuestos nitrogenados. Observa el comportamiento y retira los restos cuando corresponda.' },
+              { title: 'Cambios de agua', category: 'Rutina de cuidado', icon: CalendarCheck, color: 'text-cyan-700 bg-cyan-50', summary: 'Mantén una rutina de medición y mantenimiento del acuario.', detail: 'Realiza cambios parciales periódicos con agua declorada y de temperatura similar, según las mediciones y necesidades del acuario. Sifona los restos del sustrato y utiliza el volumen real de agua para calcular la dosificación.' },
+            ].map(({ title, category, icon: Icon, color, summary, detail }) => (
+              <article key={title} className="min-w-0 flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden">
+                <div className={'h-24 flex items-center justify-center ' + color}>
+                  <Icon className="h-11 w-11" strokeWidth={1.5} aria-hidden="true" />
+                </div>
+                <div className="p-4 sm:p-5 flex flex-col grow">
+                  <span className="text-xs font-medium text-slate-500">{category}</span>
+                  <h3 className="text-lg font-bold tracking-tight text-slate-900 mt-2">{title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed mt-2 mb-4 grow">{summary}</p>
+                  <details className="group border-t border-slate-200 pt-1">
+                    <summary className="flex cursor-pointer list-none [&::-webkit-details-marker]:hidden min-h-11 items-center justify-between gap-2 text-sm font-semibold text-sky-700 rounded-md focus-visible:outline-2 focus-visible:outline-sky-600">
+                      Leer explicación <ChevronRight className="w-4 h-4 shrink-0 group-open:rotate-90 motion-safe:transition-transform" aria-hidden="true" />
+                    </summary>
+                    <p className="text-sm leading-relaxed text-slate-700 pt-2 pb-2">{detail}</p>
+                  </details>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-5 rounded-2xl bg-[#0b2537] text-white p-4 sm:p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-5 items-center">
+            <div>
+              <h3 className="text-xl font-bold tracking-tight">El ciclo del nitrógeno</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-200">Las bacterias del filtro transforman los compuestos nitrogenados. Las plantas y los cambios parciales ayudan a controlar la acumulación de nitratos.</p>
+            </div>
+            <ol aria-label="Etapas del ciclo del nitrógeno" className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {[
+                { formula: 'NH₃ / NH₄⁺', label: 'Amoníaco y amonio', color: 'text-rose-200' },
+                { formula: 'NO₂⁻', label: 'Nitritos', color: 'text-amber-200' },
+                { formula: 'NO₃⁻', label: 'Nitratos', color: 'text-emerald-200' },
+                { formula: 'Control', label: 'Plantas y cambios', color: 'text-sky-200' },
+              ].map(({ formula, label, color }, index) => (
+                <li key={formula} className="min-w-0 rounded-xl border border-white/15 bg-white/5 p-3">
+                  <span className="block text-xs text-slate-300 mb-2">0{index + 1}</span>
+                  <strong className={'block text-sm sm:text-base font-semibold ' + color}>{formula}</strong>
+                  <span className="block text-xs text-slate-200 mt-1 leading-relaxed">{label}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
         {/* 5. PRESENTACIÓN BREVE DE PEZCODE */}
         <section
           aria-labelledby="sobre-pezcode"
-          className="glass rounded-[2.5rem] p-8 sm:p-12 md:p-14 border-white/70 relative overflow-hidden shadow-xl"
+          className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 lg:p-10"
         >
-          <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-[100px]" />
-          <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 bg-blue-500/10 rounded-full blur-[100px]" />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-6 lg:gap-10 items-center">
             <div>
               <span className="inline-block text-xs font-extrabold uppercase tracking-[0.18em] text-blue-600 mb-3">
                 Sobre la plataforma
               </span>
               <h2
                 id="sobre-pezcode"
-                className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4"
+                className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4"
               >
                 Pezcode: divulgación acuariófila con criterio técnico
               </h2>
@@ -309,19 +233,19 @@ export default function HomePage() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/sobre-nosotros"
-                  className="px-5 py-2.5 bg-slate-900 hover:bg-blue-700 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-colors shadow-sm"
+                  className="inline-flex items-center min-h-11 px-5 py-2.5 bg-slate-900 hover:bg-blue-700 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-colors shadow-sm"
                 >
                   Sobre Nosotros
                 </Link>
                 <Link
                   href="/seguridad"
-                  className="px-5 py-2.5 bg-white hover:border-blue-300 border border-slate-200 text-slate-700 hover:text-blue-700 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors"
+                  className="inline-flex items-center min-h-11 px-5 py-2.5 bg-white hover:border-blue-300 border border-slate-200 text-slate-700 hover:text-blue-700 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors"
                 >
                   Seguridad y Calidad
                 </Link>
                 <Link
                   href="/contacto"
-                  className="px-5 py-2.5 bg-white hover:border-blue-300 border border-slate-200 text-slate-700 hover:text-blue-700 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors"
+                  className="inline-flex items-center min-h-11 px-5 py-2.5 bg-white hover:border-blue-300 border border-slate-200 text-slate-700 hover:text-blue-700 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors"
                 >
                   Contacto
                 </Link>

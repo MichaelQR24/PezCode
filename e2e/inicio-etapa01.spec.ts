@@ -300,6 +300,26 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     await expect(calc.locator('[role="alert"]')).toBeVisible();
   });
 
+  test('Home 2.0: guías desplegables, ancla educativa y footer accesible', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page);
+    const education = page.getByTestId('home-education-grid');
+    await expect(education.locator('article')).toHaveCount(4);
+    const first = education.locator('details').first();
+    await expect(first).not.toHaveAttribute('open', '');
+    await first.locator('summary').click();
+    await expect(first).toHaveAttribute('open', '');
+    await expect(first.locator('p')).toBeVisible();
+    await first.locator('summary').click();
+    await expect(first).not.toHaveAttribute('open', '');
+    const footer = page.getByTestId('site-footer');
+    await expect(footer.getByRole('link', { name: 'Política de privacidad' })).toHaveAttribute('href', '/privacidad');
+    await expect(footer.getByRole('button', { name: /preferencias de cookies/i })).toBeVisible();
+    await footer.getByRole('link', { name: 'Guías esenciales' }).click();
+    await expect(page.locator('#fundamentos-acuario')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
   test('Todos los enlaces internos de Inicio tienen destino válido y cero rutas retiradas expuestas', async ({ page, request }) => {
     await page.goto('/', { waitUntil: 'load' });
 
