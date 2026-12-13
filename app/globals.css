@@ -145,23 +145,32 @@ body {
   z-index: -1;
   background: linear-gradient(90deg, rgba(3,16,27,.86) 0%, rgba(3,16,27,.57) 24%, rgba(3,16,27,.06) 47%, rgba(3,16,27,.19) 63%, rgba(3,16,27,.39) 100%);
 }
+/* El degradado termina con la imagen, no con la altura variable de la calculadora. */
 @media (max-width: 1279px) {
-  .home-hero-picture img {
+  .home-hero-picture,
+  .home-hero-shade {
+    bottom: auto;
     height: auto;
-    object-position: center top;
+    aspect-ratio: 16 / 9;
+  }
+  .home-hero-picture img {
+    object-position: center;
   }
   .home-hero-shade {
-    background: linear-gradient(180deg, #06152580 0%, #06152580 24%, #061525 57%);
+    background: linear-gradient(180deg, #061525c9 0%, #06152570 32%, #06152544 58%, #061525 100%);
   }
 }
 @media (max-width: 600px) {
-  .home-hero-picture {
-    top: -45px;
+  .home-hero-picture,
+  .home-hero-shade {
+    top: 96px;
+    height: clamp(320px, 100vw, 500px);
+    aspect-ratio: auto;
   }
   .home-hero-artwork .home-hero-intro {
-    padding-bottom: 130px;
+    padding-bottom: clamp(140px, 44vw, 220px);
   }
   .home-hero-shade {
-    background: linear-gradient(180deg, #061525df 0%, #06152599 19%, #06152510 34%, #061525 47%);
+    background: linear-gradient(180deg, #061525 0%, #061525d9 17%, #06152555 34%, #0615250a 55%, #06152544 76%, #061525 100%);
   }
 }

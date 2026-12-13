@@ -139,3 +139,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** Guardar los seis recursos proporcionados por Michael en public/images/peces/ilustraciones/, con un manifiesto explícito reutilizable. Mostrarlos como ilustraciones de referencia en Pez del día exclusivamente en Preview. La ficha Corydoras mantiene slug cory y alcance de subfamilia; el recurso no acredita una identificación taxonómica. No cambiar aprobaciones editoriales, créditos ni estados de fotografías. Una sola copia por especie y respaldo ante ausencias.
 - **Restricciones:** No habilitar en producción ni restaurar rutas históricas; catálogo/fichas se integrarán posteriormente en su propia revisión visual. Sin cambios de base de datos, servicios ni gastos.
+
+## ADR-24 — Pulido responsive conservador de Home
+- **Fecha:** 2026-12-13.
+- **Decisión:** Conservar composición Ocean Editorial aprobada; ajustar gradiente a la altura de la imagen, espacios móviles proporcionales, legibilidad, tarjetas y controles táctiles. Mantener el bloque de Pez del día ilustrativo únicamente en Preview, sin alterar el estado científico. Medir geometría mediante E2E; no confundir cambios CSS o CI con medición de experiencia real.
+- **Restricciones:** no reemplazar imágenes, cambiar fórmulas, rutas, servicios, dependencias o producción. Auditoría real pendiente por DNS.

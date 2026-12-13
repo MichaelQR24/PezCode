@@ -368,8 +368,8 @@ export default function HeroVolumeCalculator() {
     >
       {/* Brillo especular superior nativo del hero oceánico */}
       <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-linear-to-r from-transparent via-cyan-300/65 to-transparent" />
-      <div className="pointer-events-none absolute -top-20 -right-16 w-56 h-56 bg-cyan-400/12 rounded-full blur-3xl group-hover:bg-cyan-400/18 transition-all duration-700" />
-      <div className="pointer-events-none absolute -bottom-24 -left-16 w-56 h-56 bg-blue-500/14 rounded-full blur-3xl" />
+      <div className="pointer-events-none absolute hidden lg:block -top-20 -right-16 w-56 h-56 bg-cyan-400/12 rounded-full blur-3xl" />
+      <div className="pointer-events-none absolute hidden lg:block -bottom-24 -left-16 w-56 h-56 bg-blue-500/14 rounded-full blur-3xl" />
 
       <div className="relative z-10">
         {/* Encabezado refinado con jerarquía PezCode */}
@@ -387,13 +387,13 @@ export default function HeroVolumeCalculator() {
           <div
             role="group"
             aria-label="Unidad de medida"
-            className="inline-flex self-start sm:self-center rounded-full bg-white/[0.06] border border-white/15 p-1 backdrop-blur-md"
+            className="inline-flex max-w-full self-start sm:self-center rounded-full bg-white/[0.06] border border-white/15 p-1"
           >
             <button
               type="button"
               onClick={() => handleUnitChange('cm')}
               aria-pressed={unit === 'cm'}
-              className={`min-h-11 px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-300 ${
+              className={`min-h-11 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-300 ${
                 unit === 'cm'
                   ? 'bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-[0_6px_18px_-4px_rgba(34,211,238,0.55)]'
                   : 'text-blue-100/80 hover:text-white'
@@ -405,7 +405,7 @@ export default function HeroVolumeCalculator() {
               type="button"
               onClick={() => handleUnitChange('in')}
               aria-pressed={unit === 'in'}
-              className={`min-h-11 px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-300 ${
+              className={`min-h-11 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-300 ${
                 unit === 'in'
                   ? 'bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-[0_6px_18px_-4px_rgba(34,211,238,0.55)]'
                   : 'text-blue-100/80 hover:text-white'
@@ -421,7 +421,7 @@ export default function HeroVolumeCalculator() {
           {/* Columna izquierda: medidas, llenado y resultados */}
           <div className="flex flex-col gap-4">
             {/* 3 entradas con unidad integrada */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 [&>div]:min-w-0">
               <div>
                 <label
                   htmlFor="calc-largo"
@@ -545,7 +545,7 @@ export default function HeroVolumeCalculator() {
                   className="hero-volume-range relative z-10 w-full h-11 appearance-none bg-transparent accent-cyan-400 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
                 />
               </div>
-              <div className="flex justify-between text-[10px] text-blue-100/55 mt-1">
+              <div className="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[11px] text-blue-100/75 mt-1">
                 <span>10%</span>
                 <span>85–90% habitual</span>
                 <span>100% total</span>

@@ -439,6 +439,39 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
+  test('Home: proporciones de imagen y controles dentro de su contenedor', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page);
+    const picture = page.getByTestId('home-hero-picture');
+    if (await picture.count()) {
+      const photoBox = await picture.boundingBox();
+      const shadeBox = await page.getByTestId('home-hero-shade').boundingBox();
+      expect(photoBox).not.toBeNull();
+      expect(shadeBox).not.toBeNull();
+      if (photoBox && shadeBox) {
+        expect(Math.abs(photoBox.height - shadeBox.height)).toBeLessThan(2);
+        expect(Math.abs(photoBox.y - shadeBox.y)).toBeLessThan(2);
+      }
+    }
+    const calculator = page.locator('#calculadora-litraje');
+    const unit = calculator.getByRole('group', { name: 'Unidad de medida' });
+    const bounds = await calculator.boundingBox();
+    const unitBounds = await unit.boundingBox();
+    expect(bounds).not.toBeNull();
+    expect(unitBounds).not.toBeNull();
+    if (bounds && unitBounds) {
+      expect(unitBounds.x).toBeGreaterThanOrEqual(bounds.x);
+      expect(unitBounds.x + unitBounds.width).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
+    }
+    for (const image of await page.getByTestId('home-education-grid').locator('img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      const box = await image.boundingBox();
+      expect(box?.height ?? 0).toBeGreaterThan(0);
+      if (box) expect(Math.abs(box.width / box.height - 16 / 9)).toBeLessThan(0.04);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
   test('Todos los enlaces internos de Inicio tienen destino válido y cero rutas retiradas expuestas', async ({ page, request }) => {
     await page.goto('/', { waitUntil: 'load' });
 

@@ -70,17 +70,17 @@ export default function HomePage() {
       {/* =========================================
           SECCIÓN 1: HERO (PORTADA AZUL ORIGINAL)
           ========================================= */}
-      <section className={'relative isolate overflow-hidden bg-[#061525] text-white px-3 sm:px-6 pt-8 sm:pt-12 xl:pt-16 pb-20 sm:pb-24' + (hasHeroArtwork ? ' home-hero-artwork' : '')}>
+      <section className={'relative isolate overflow-hidden bg-[#061525] text-white px-3 sm:px-6 pt-7 sm:pt-12 xl:pt-16 pb-16 sm:pb-24' + (hasHeroArtwork ? ' home-hero-artwork' : '')}>
         {/* Fondo de respaldo; se conserva mientras las imágenes no estén disponibles. */}
         <div aria-hidden="true" className="absolute inset-0 -z-10 pointer-events-none"
           style={{ backgroundImage: 'radial-gradient(ellipse at 32% 30%, #15536a55, transparent 50%), radial-gradient(ellipse at 95% 80%, #0b537b55, transparent 50%), linear-gradient(120deg, #061525, #09283c 55%, #061525)' }} />
         {hasHeroArtwork && (
           <>
             <picture aria-hidden="true" className="home-hero-picture pointer-events-none" data-testid="home-hero-picture">
-              <source media="(max-width: 600px)" srcSet="/images/home/pezcode-home-hero-mobile.webp" />
+              <source media="(max-width: 600px)" srcSet="/images/home/pezcode-home-hero-mobile.webp" width={648} height={864} />
               <img src="/images/home/pezcode-home-hero-desktop.webp" alt="" width={1536} height={864} fetchPriority="high" loading="eager" />
             </picture>
-            <div aria-hidden="true" className="home-hero-shade pointer-events-none" />
+            <div aria-hidden="true" className="home-hero-shade pointer-events-none" data-testid="home-hero-shade" />
           </>
         )}
         <div data-testid="home-hero-layout" className="relative max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-7 xl:gap-12">
@@ -112,7 +112,7 @@ export default function HomePage() {
       {/* =========================================
           CONTENEDOR PRINCIPAL INFERIOR (ETAPA 01.2)
           ========================================= */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-30 pt-4 sm:pt-6 pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-30 pt-4 sm:pt-6 pb-12 sm:pb-20">
 
         {/* Franja editorial: cuatro pilares, sin cajas decorativas innecesarias. */}
         <section aria-label="Pilares fundamentales de la acuariofilia" data-testid="home-pillars"
@@ -133,8 +133,8 @@ export default function HomePage() {
           ))}
         </section>
 
-        {/* Descubrimiento: fotografía futura a la izquierda y filtros reales a la derecha. */}
-        <div data-testid="home-discovery" className={`grid grid-cols-1 gap-5 lg:gap-6 mb-12 sm:mb-16 ${hasDailyFish ? 'xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]' : ''}`}>
+        {/* Descubrimiento: especie destacada y filtros reales. */}
+        <div data-testid="home-discovery" className={`grid grid-cols-1 gap-4 sm:gap-5 lg:gap-6 mb-10 sm:mb-14 ${hasDailyFish ? 'xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]' : ''}`}>
           <FishOfTheDayCard entries={approvedEntries} previewEntries={previewEntries} />
           <section aria-labelledby="home-categories-heading" className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
             <div className="flex items-center gap-2 mb-2">
@@ -150,11 +150,11 @@ export default function HomePage() {
                 { key: 'cuidados-especificos', title: 'Cuidados específicos', text: 'Especies con necesidades particulares.', icon: HeartHandshake, color: 'text-sky-700' },
               ].map(({ key, title, text, icon: Icon, color }) => (
                 <Link key={key} href={`/peces?categoria=${key}`} data-testid={`home-category-${key}`}
-                  className="group flex items-center min-w-0 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-4 min-h-24 hover:border-sky-300 hover:bg-sky-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                  className="group flex items-center min-w-0 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-4 min-h-20 sm:min-h-24 hover:border-sky-300 hover:bg-sky-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
                   <Icon className={`w-7 h-7 shrink-0 ${color}`} strokeWidth={1.7} aria-hidden="true" />
                   <div className="min-w-0 grow">
                     <h3 className="font-semibold text-sm sm:text-base text-slate-900">{title}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1">{text}</p>
+                    <p className="text-sm text-slate-600 leading-relaxed mt-1">{text}</p>
                   </div>
                   <ChevronRight className="w-4 h-4 text-slate-500 shrink-0 group-hover:text-sky-700" aria-hidden="true" />
                 </Link>
@@ -164,7 +164,7 @@ export default function HomePage() {
           </section>
         </div>
 
-        <section aria-labelledby="intro-acuariofilia" className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+        <section aria-labelledby="intro-acuariofilia" className="max-w-3xl mx-auto text-center mb-8 sm:mb-12">
           <h2 id="intro-acuariofilia" className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
             Un acuario sano comienza por entender su <span className="text-sky-700">agua y biología</span>
           </h2>

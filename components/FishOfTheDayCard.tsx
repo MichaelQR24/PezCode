@@ -56,10 +56,20 @@ export default function FishOfTheDayCard({
 
   if (!selection) {
     return (
-      <section aria-label="Pez del día" aria-busy="true" className="min-w-0 rounded-2xl bg-[#0b2537] border border-sky-900/20 p-5 min-h-[320px] text-white">
+      <section aria-label="Pez del día" aria-busy="true" className="min-w-0 rounded-2xl bg-[#0b2537] border border-sky-900/20 p-4 sm:p-5 text-white">
         <div className="flex gap-2 items-center"><CalendarDays className="w-6 h-6 text-sky-300" aria-hidden="true" /><h2 className="text-xl font-bold">Pez del día</h2></div>
-        <div className="mt-5 h-44 rounded-xl bg-white/5" aria-hidden="true" />
-        <p className="mt-4 text-sm text-slate-300">Preparando la especie destacada…</p>
+        <p className="text-xs text-slate-300 mt-3 mb-3">Preparando la especie destacada…</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start" aria-hidden="true">
+          <div className="aspect-video rounded-xl bg-white/5" />
+          <div className="space-y-3 min-h-[210px]">
+            <div className="h-7 w-2/3 rounded bg-white/10" />
+            <div className="h-4 w-1/2 rounded bg-white/5" />
+            <div className="h-4 w-full rounded bg-white/5" />
+            <div className="h-4 w-5/6 rounded bg-white/5" />
+            <div className="h-8 w-3/4 rounded bg-white/5" />
+            <div className="h-11 w-1/2 rounded-lg bg-white/10" />
+          </div>
+        </div>
       </section>
     );
   }
@@ -75,7 +85,7 @@ export default function FishOfTheDayCard({
       </div>
       {isDemo && <p className="text-xs text-amber-200 mb-3">Vista previa de desarrollo local · Rotación America/Lima: {dateKey}</p>}
       {isPreview && <p className="text-xs text-sky-200 mb-3">{fish.illustrationUrl ? 'Ilustración de referencia · aprobación final pendiente.' : 'Vista previa editorial · Fotografías y aprobación final pendientes.'}</p>}
-      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-4 items-center">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
         <div className="min-w-0">
           <div className="relative overflow-hidden rounded-xl bg-slate-800">
             {isPreview && fish.illustrationUrl ? (
@@ -95,7 +105,7 @@ export default function FishOfTheDayCard({
           )}
         </div>
         <div className="min-w-0">
-          <h3 className="text-2xl font-bold tracking-tight">{fish.commonName}</h3>
+          <h3 className="text-xl sm:text-2xl font-bold tracking-tight">{fish.commonName}</h3>
           <p className="italic text-sm text-sky-100 mt-1">{fish.scientificName}</p>
           <p className="text-sm text-slate-200 leading-relaxed mt-3">{fish.shortDescription}</p>
           <dl className="flex flex-wrap gap-x-3 gap-y-2 my-4 text-xs leading-relaxed">
@@ -104,7 +114,7 @@ export default function FishOfTheDayCard({
             <div className="flex gap-1.5 items-start"><dt><Ruler className="w-4 h-4 text-sky-300" aria-hidden="true" /><span className="sr-only">Tamaño adulto</span></dt><dd>{fish.adultSize}</dd></div>
           </dl>
           {fish.href && !isDemo ? (
-            <Link href={fish.href} className="inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+            <Link href={fish.href} className="inline-flex w-full sm:w-auto min-h-11 items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
               Ver ficha completa <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           ) : (
