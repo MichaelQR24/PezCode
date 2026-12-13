@@ -124,3 +124,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** Reducir decoración animada del Home, respetar preferencias de movimiento, mejorar controles táctiles y navegación por teclado, mantener el encabezado noindex existente y comprobar el archivo generado en CI. Medir antes de afirmar mejoras cuantitativas.
 - **Restricciones:** conservar identidad Ocean Editorial, resultados de calculadora y controles de calidad; no modificar producción, datos remotos ni contratar servicios. La revisión en dispositivo físico y medición del sitio desplegado quedan pendientes.
+
+## ADR-21 — Arte decorativo de portada local
+- **Fecha:** 2026-12-13.
+- **Decisión:** Adoptar el recurso de portada aprobado por Michael, generado con Gemini, exclusivamente como decoración de Home, sin rótulos visibles. Conservar bytes del archivo de escritorio; usar recorte WebP móvil preparado y aprobado en vista previa. Servir desde Cloudflare Pages como estáticos de GitHub, sin Storage externo. El build activa el fondo solo con ambos recursos y conserva fallback en su ausencia.
+- **Restricciones:** No tratar este recurso como fotografía científica ni alterar aprobaciones editoriales de especies. No publicar main ni modificar servicios.

@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 async function acceptCookiesIfVisible(page: Page): Promise<void> {
   const acceptBtn = page.locator('button:has-text("Aceptar todo")');
@@ -363,6 +363,25 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     } else {
       expect(headers).not.toContain('X-Robots-Tag: noindex');
     }
+  });
+
+  test('Portada: fondo responsive local o respaldo sin peticiones rotas', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    const desktop = '/images/home/pezcode-home-hero-desktop.webp';
+    const mobile = '/images/home/pezcode-home-hero-mobile.webp';
+    const hasArtwork = [desktop, mobile].every(path => existsSync('out' + path));
+    const picture = page.getByTestId('home-hero-picture');
+    if (!hasArtwork) {
+      await expect(picture).toHaveCount(0);
+    } else {
+      const img = picture.locator('img');
+      await expect(img).toHaveJSProperty('complete', true);
+      expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+      const expectedPath = (page.viewportSize()?.width ?? 1440) <= 600 ? mobile : desktop;
+      expect(await img.evaluate((el: HTMLImageElement) => new URL(el.currentSrc).pathname)).toBe(expectedPath);
+    }
+    await expect(page.locator('#calculadora-litraje')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
   test('Todos los enlaces internos de Inicio tienen destino válido y cero rutas retiradas expuestas', async ({ page, request }) => {

@@ -122,3 +122,46 @@ body {
   background: #0891b2;
   box-shadow: 0 1px 5px #02061780;
 }
+
+
+/* Portada decorativa aprobada: un solo recurso responsive por viewport. */
+.home-hero-picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  overflow: hidden;
+}
+.home-hero-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 49%;
+}
+.home-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(3,16,27,.86) 0%, rgba(3,16,27,.57) 24%, rgba(3,16,27,.06) 47%, rgba(3,16,27,.19) 63%, rgba(3,16,27,.39) 100%);
+}
+@media (max-width: 1279px) {
+  .home-hero-picture img {
+    height: auto;
+    object-position: center top;
+  }
+  .home-hero-shade {
+    background: linear-gradient(180deg, #06152580 0%, #06152580 24%, #061525 57%);
+  }
+}
+@media (max-width: 600px) {
+  .home-hero-picture {
+    top: -45px;
+  }
+  .home-hero-artwork .home-hero-intro {
+    padding-bottom: 130px;
+  }
+  .home-hero-shade {
+    background: linear-gradient(180deg, #061525df 0%, #06152599 19%, #06152510 34%, #061525 47%);
+  }
+}

@@ -1,4 +1,6 @@
 import { Metadata } from 'next';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import Link from 'next/link';
 import {
   ArrowUpRight,
@@ -51,6 +53,9 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const previewEntries = isPreviewEnvironment() ? getPreviewFishOfTheDayEntries() : undefined;
   const approvedEntries = getApprovedFishOfTheDayEntries();
+  // Activar el fondo únicamente si ambas versiones están presentes en el build estático.
+  const hasHeroArtwork = ['pezcode-home-hero-desktop.webp', 'pezcode-home-hero-mobile.webp']
+    .every(file => existsSync(join(process.cwd(), 'public', 'images', 'home', file)));
   const hasDailyFish = approvedEntries.length > 0 || Boolean(previewEntries?.length) || process.env.NODE_ENV === 'development';
   return (
     <div className="relative min-h-screen bg-slate-50 font-sans selection:bg-blue-200 overflow-x-hidden">
@@ -59,12 +64,21 @@ export default function HomePage() {
       {/* =========================================
           SECCIÓN 1: HERO (PORTADA AZUL ORIGINAL)
           ========================================= */}
-      <section className="relative isolate overflow-hidden bg-[#061525] text-white px-3 sm:px-6 pt-8 sm:pt-12 xl:pt-16 pb-20 sm:pb-24">
-        {/* Fondo oceánico sin fotografías provisionales ni dependencias externas. */}
+      <section className={'relative isolate overflow-hidden bg-[#061525] text-white px-3 sm:px-6 pt-8 sm:pt-12 xl:pt-16 pb-20 sm:pb-24' + (hasHeroArtwork ? ' home-hero-artwork' : '')}>
+        {/* Fondo de respaldo; se conserva mientras las imágenes no estén disponibles. */}
         <div aria-hidden="true" className="absolute inset-0 -z-10 pointer-events-none"
           style={{ backgroundImage: 'radial-gradient(ellipse at 32% 30%, #15536a55, transparent 50%), radial-gradient(ellipse at 95% 80%, #0b537b55, transparent 50%), linear-gradient(120deg, #061525, #09283c 55%, #061525)' }} />
+        {hasHeroArtwork && (
+          <>
+            <picture aria-hidden="true" className="home-hero-picture pointer-events-none" data-testid="home-hero-picture">
+              <source media="(max-width: 600px)" srcSet="/images/home/pezcode-home-hero-mobile.webp" />
+              <img src="/images/home/pezcode-home-hero-desktop.webp" alt="" width={1536} height={864} fetchPriority="high" loading="eager" />
+            </picture>
+            <div aria-hidden="true" className="home-hero-shade pointer-events-none" />
+          </>
+        )}
         <div data-testid="home-hero-layout" className="relative max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-7 xl:gap-12">
-          <div className="min-w-0 max-w-xl mx-auto xl:mx-0 text-center xl:text-left px-2 sm:px-0">
+          <div className="home-hero-intro min-w-0 max-w-xl mx-auto xl:mx-0 text-center xl:text-left px-2 sm:px-0">
             <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200/25 bg-white/5 px-3 py-1.5 text-xs sm:text-sm font-medium text-cyan-100">
               <span className="w-2 h-2 rounded-full bg-cyan-400" aria-hidden="true" />
               Plataforma de acuariofilia
