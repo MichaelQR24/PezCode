@@ -39,3 +39,7 @@ npm run audit:release     # Verificación de pre-release
 - [docs/PEZCODE_ARQUITECTURA.md](docs/PEZCODE_ARQUITECTURA.md) — Arquitectura técnica del sistema.
 - [.agents/ORCHESTRATION.md](.agents/ORCHESTRATION.md) — Flujo adaptativo y protocolo Antigravity + Codex.
 - [docs/archive/INDEX.md](docs/archive/INDEX.md) — Índice de informes históricos archivados.
+
+## Derechos y licencias
+
+Todos los derechos reservados sobre los materiales originales protegidos cuyos derechos correspondan a PezCode. No se concede una licencia general de código abierto. Se mantienen los permisos de GitHub, las excepciones legales y las licencias de terceros. Consultar [NOTICE.md](NOTICE.md). La disponibilidad de una imagen o una referencia bibliográfica no acredita su licencia de reutilización.

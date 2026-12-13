@@ -164,3 +164,13 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** Mantener escaneo sin exclusiones y aprobar después de evaluar cada hallazgo. Solo se admiten las dos identidades históricas de anon pública exactamente coincidente y una de cabecera JWT truncada comprobada en su línea histórica. Se bloquean hallazgos distintos, duplicados, discrepancias o imposibilidad de verificar; 13 pruebas de política. No usar allowlist global por tipo, archivo o clave.
 - **Restricción:** aprobar este gate no autoriza publicación. Mantener confidencialidad de reportes brutos y conservar los controles restantes.
+
+## ADR-29 — Conservar repositorio e historial; proteger rama principal
+- **Fecha:** 2026-12-13.
+- **Decisión:** El propietario elige mantener el repositorio existente, sin migración a una copia ni reescritura de historia por defecto. Ruleset activo 29429977 protege la rama por defecto con PR, resolución de conversaciones, Quality Gate obligatorio y actualización estricta; cero revisiones obligatorias para preservar trabajo individual.
+- **Restricciones:** No interpretar Gitleaks aprobado como certificación de ausencia absoluta de secretos o consentimiento automático para publicar datos personales/históricos. No merge a main, cambios de visibilidad o seguridad adicionales sin aprobación correspondiente.
+
+## ADR-30 — Aviso de derechos reservados y respeto a licencias de terceros
+- **Fecha:** 2026-12-13.
+- **Decisión:** Añadir NOTICE.md y referencia en README; no conceder licencia general open source. Reservar exclusivamente los derechos que correspondan al titular, preservar términos GitHub y excepciones legales, licencias y avisos de terceros. No afirmar registro marcario ni titularidad exclusiva de recursos ajenos.
+- **Restricciones:** Inventario de activos y lockfile no sustituye acreditación de procedencia ni revisión de obligaciones de distribución. Fotografías históricas pendientes; no cambiar aprobaciones editoriales, contenido visual o producción. No realizar gastos.
