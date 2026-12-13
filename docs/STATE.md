@@ -68,11 +68,17 @@
 
 1. Etapas 01, 02.1 y 02.2 implementadas; verificar su estado actual mediante CI y preview antes de ampliar el alcance. Los resultados históricos anteriores no prueban el HEAD actual.
 2. El propietario autorizó continuar la misión documental de migración a agentes web. Usar ChatGPT/Gemini Web y GitHub como flujo principal; agentes locales solo bajo demanda. Base verificada antes de esta edición: `eeccdf9b60a0a95b29f3c062203e8d8bd99af46b`.
-3. CI push #49 (run 49059657737) observado en ejecución, resultado todavía no confirmado. Cloudflare Preview y escritura de Gemini pendientes de verificar.
-4. `supabase-health.yml` existe en la rama de desarrollo pero no en `main` al verificar; el cron requiere la rama predeterminada. Pendiente propuesta separada y autorización para integrarla, configurar secretos y probar la consulta real. No garantiza ausencia de pausas en Free. RLS pendiente.
+3. CI #49 falló; CI #55 (run 49060327351, `244f66e`) completó todos los controles exitosamente. Cloudflare Preview y escritura de Gemini pendientes de verificar.
+4. Supabase Health integrado con autorización en `main` por PR #4 (`cd365cc`); ejecución manual #2 (49065714249) devolvió HTTP 200. Cron cada seis horas configurado; ejecución programada aún no verificada. RLS pendiente. No garantiza ausencia de pausas en Free.
 5. No modificar `main`, producción, DNS, RLS ni generar gastos sin autorización expresa. Nuevas funcionalidades requieren alcance definido por Michael.
 
 ## 6. Incidencia CI #49 — adaptación de auditorías (2026-12-12)
 - Evidencia del propietario: 230/230 Vitest, 14/14 archivos, build y Playwright aprobados; auditoría científica falló por exigir la tarjeta Atlas retirada del hero. Pasos posteriores omitidos.
 - Corrección: comprobar presencia de HeroVolumeCalculator y su ancla sin retirar controles de honestidad editorial ni científicos. Adaptar los ensayos de rutas exportadas y canónicos a `/peces`; conservar la inyección de hidratación en su ubicación fuente histórica.
-- Resultado de la nueva ejecución CI pendiente; no declarar Quality Gate aprobado hasta confirmar el nuevo HEAD. No se modifican UI, datos, main ni Supabase.
+- CI #55 confirmó éxito completo en `244f66e`; los cambios posteriores requieren una nueva validación. No se modifican UI, datos, main ni Supabase.
+
+## 7. Sincronización de infraestructura y revisión previa a publicación (2026-12-12)
+- Se sincronizan exclusivamente los dos archivos de monitoreo de Supabase desde `main` hacia `feat/pezcode-peces`, sin integrar código antiguo ni modificar producción.
+- El propietario confirmó que las imágenes antiguas de Cloudinary se perdieron. No restaurar Cloudinary; mantener espacios de fotografía pendiente en Peces y añadir imágenes nuevas con licencias y comprobación de carga. No usar imágenes falsas como fotografías científicas.
+- CI de main #59 (49065497927): 180 pruebas E2E aprobadas, 24 fallidas por fotografías de cuatro especies en seis viewports. No desactivar controles ni publicar la nueva versión solo para borrar el indicador rojo.
+- Próximo: confirmar CI de la rama de desarrollo tras sincronización, verificar Cloudflare Preview (rama de producción main, rama de preview feat/pezcode-peces), revisar visualmente y obtener autorización específica antes de fusionar a main.
