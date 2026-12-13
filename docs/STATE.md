@@ -113,3 +113,8 @@
 - Se añade prueba E2E de selección responsive y fallback. Nuevo CI/Preview pendientes; sin cambios en main, Supabase ni configuración de Cloudflare.
 
 - Validación de carga: el propietario subió ambos WebP en `608b16d`, con sufijo `(2)` añadido al nombre. GitHub devolvió formato WebP y tamaños esperados (42208 y 32942 bytes). Se normalizan los nombres reutilizando exactamente los mismos blobs Git, sin recomprimir. CI #68 cancelado por el nuevo push; validar el commit de normalización y su Preview antes de cerrar la fase.
+
+## 13. Home — imágenes de guías esenciales (2026-12-13)
+- Base 44d2e44: CI #70 exitoso (49079672242), Cloudflare Preview 042a721d desplegado y alias activo; imágenes de portada verificadas.
+- Michael entregó cuatro recursos de Gemini para ilustrar las guías (ciclado, filtración, alimentación y mantenimiento). Originales recibidos WebP 1536×864, 733168 bytes. Copias WebP 960×540 preparadas con calidad 86, 400258 bytes totales; originales sin alterar. Uso decorativo, no evidencia fotográfica científica.
+- Se integra carga diferida, aspecto 16:9, dimensiones reservadas y fallback de icono individual si el recurso falta. Se amplían pruebas E2E de carga de imágenes sin eliminar controles previos. Subida manual requerida en public/images/home/ de feat/pezcode-peces con nombres exactos home-guia-ciclado.webp, home-guia-filtracion.webp, home-guia-alimentacion.webp y home-guia-mantenimiento.webp. Los binarios aún no se han cargado. CI y Preview del nuevo commit pendientes. No se modifica main, Supabase ni configuración Cloudflare.

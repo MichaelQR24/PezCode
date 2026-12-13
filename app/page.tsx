@@ -176,15 +176,19 @@ export default function HomePage() {
           </div>
           <div data-testid="home-education-grid" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             {[
-              { title: 'Ciclado del acuario', category: 'Arranque seguro', icon: RefreshCw, color: 'text-emerald-700 bg-emerald-50', summary: 'El proceso biológico que prepara el filtro antes de introducir peces.', detail: 'Antes de introducir peces, las colonias de bacterias nitrificantes deben establecerse en el material biológico del filtro. Comprueba que el sistema pueda procesar la carga prevista y que el amoníaco y los nitritos permanezcan en cero.' },
-              { title: 'Filtración en etapas', category: 'Soporte biológico', icon: Filter, color: 'text-sky-700 bg-sky-50', summary: 'Cómo conservar un filtro estable y proteger sus bacterias.', detail: 'Combina filtración mecánica para retener partículas con material poroso para bacterias. Mantén el filtro funcionando las 24 horas. Enjuaga el material biológico cuando sea necesario con agua del acuario, sin usar agua clorada.' },
-              { title: 'Alimentación medida', category: 'Control orgánico', icon: Utensils, color: 'text-amber-700 bg-amber-50', summary: 'Ajusta la cantidad y el tipo de alimento a cada especie.', detail: 'Ofrece raciones pequeñas y adapta la dieta a cada especie. El exceso de comida se descompone y aumenta los compuestos nitrogenados. Observa el comportamiento y retira los restos cuando corresponda.' },
-              { title: 'Cambios de agua', category: 'Rutina de cuidado', icon: CalendarCheck, color: 'text-cyan-700 bg-cyan-50', summary: 'Mantén una rutina de medición y mantenimiento del acuario.', detail: 'Realiza cambios parciales periódicos con agua declorada y de temperatura similar, según las mediciones y necesidades del acuario. Sifona los restos del sustrato y utiliza el volumen real de agua para calcular la dosificación.' },
-            ].map(({ title, category, icon: Icon, color, summary, detail }) => (
+              { title: 'Ciclado del acuario', artwork: 'home-guia-ciclado.webp', category: 'Arranque seguro', icon: RefreshCw, color: 'text-emerald-700 bg-emerald-50', summary: 'El proceso biológico que prepara el filtro antes de introducir peces.', detail: 'Antes de introducir peces, las colonias de bacterias nitrificantes deben establecerse en el material biológico del filtro. Comprueba que el sistema pueda procesar la carga prevista y que el amoníaco y los nitritos permanezcan en cero.' },
+              { title: 'Filtración en etapas', artwork: 'home-guia-filtracion.webp', category: 'Soporte biológico', icon: Filter, color: 'text-sky-700 bg-sky-50', summary: 'Cómo conservar un filtro estable y proteger sus bacterias.', detail: 'Combina filtración mecánica para retener partículas con material poroso para bacterias. Mantén el filtro funcionando las 24 horas. Enjuaga el material biológico cuando sea necesario con agua del acuario, sin usar agua clorada.' },
+              { title: 'Alimentación medida', artwork: 'home-guia-alimentacion.webp', category: 'Control orgánico', icon: Utensils, color: 'text-amber-700 bg-amber-50', summary: 'Ajusta la cantidad y el tipo de alimento a cada especie.', detail: 'Ofrece raciones pequeñas y adapta la dieta a cada especie. El exceso de comida se descompone y aumenta los compuestos nitrogenados. Observa el comportamiento y retira los restos cuando corresponda.' },
+              { title: 'Cambios de agua', artwork: 'home-guia-mantenimiento.webp', category: 'Rutina de cuidado', icon: CalendarCheck, color: 'text-cyan-700 bg-cyan-50', summary: 'Mantén una rutina de medición y mantenimiento del acuario.', detail: 'Realiza cambios parciales periódicos con agua declorada y de temperatura similar, según las mediciones y necesidades del acuario. Sifona los restos del sustrato y utiliza el volumen real de agua para calcular la dosificación.' },
+            ].map(({ title, artwork, category, icon: Icon, color, summary, detail }) => (
               <article key={title} className="min-w-0 flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden">
-                <div className={'h-24 flex items-center justify-center ' + color}>
-                  <Icon className="h-11 w-11" strokeWidth={1.5} aria-hidden="true" />
-                </div>
+                {existsSync(join(process.cwd(), 'public', 'images', 'home', artwork)) ? (
+                  <img src={'/images/home/' + artwork} alt="" width={960} height={540} loading="lazy" decoding="async" className="block aspect-video w-full object-cover" />
+                ) : (
+                  <div className={'aspect-video flex items-center justify-center ' + color}>
+                    <Icon className="h-11 w-11" strokeWidth={1.5} aria-hidden="true" />
+                  </div>
+                )}
                 <div className="p-4 sm:p-5 flex flex-col grow">
                   <span className="text-xs font-medium text-slate-500">{category}</span>
                   <h3 className="text-lg font-bold tracking-tight text-slate-900 mt-2">{title}</h3>

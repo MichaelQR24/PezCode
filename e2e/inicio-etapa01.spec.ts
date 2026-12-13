@@ -109,6 +109,11 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
       );
       expect(hasOverflow).toBe(false);
 
+      // Cargar también las imágenes diferidas antes de comprobar su integridad.
+      for (const img of await page.locator('img[loading="lazy"]').all()) {
+        await img.scrollIntoViewIfNeeded();
+        await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+      }
       // Todas las imágenes <img> cargadas y reales
       const brokenImages = await page.evaluate(() => {
         return Array.from(document.querySelectorAll<HTMLImageElement>('img'))
@@ -381,6 +386,28 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
       expect(await img.evaluate((el: HTMLImageElement) => new URL(el.currentSrc).pathname)).toBe(expectedPath);
     }
     await expect(page.locator('#calculadora-litraje')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
+  test('Home: imágenes educativas locales con carga diferida y respaldo', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page);
+    const grid = page.getByTestId('home-education-grid');
+    const cards = grid.locator('article');
+    await expect(cards).toHaveCount(4);
+    const files = ['ciclado', 'filtracion', 'alimentacion', 'mantenimiento'];
+    for (let i = 0; i < files.length; i++) {
+      const path = '/images/home/home-guia-' + files[i] + '.webp';
+      const img = cards.nth(i).locator('img');
+      if (existsSync('out' + path)) {
+        await expect(img).toHaveAttribute('src', path);
+        await expect(img).toHaveAttribute('loading', 'lazy');
+        await img.scrollIntoViewIfNeeded();
+        await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+      } else {
+        await expect(img).toHaveCount(0);
+      }
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 

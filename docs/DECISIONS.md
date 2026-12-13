@@ -129,3 +129,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** Adoptar el recurso de portada aprobado por Michael, generado con Gemini, exclusivamente como decoración de Home, sin rótulos visibles. Conservar bytes del archivo de escritorio; usar recorte WebP móvil preparado y aprobado en vista previa. Servir desde Cloudflare Pages como estáticos de GitHub, sin Storage externo. El build activa el fondo solo con ambos recursos y conserva fallback en su ausencia.
 - **Restricciones:** No tratar este recurso como fotografía científica ni alterar aprobaciones editoriales de especies. No publicar main ni modificar servicios.
+
+## ADR-22 — Recursos decorativos de guías en Home
+- **Fecha:** 2026-12-13.
+- **Decisión:** Integrar los cuatro recursos proporcionados por Michael como ilustraciones decorativas locales 16:9, WebP de 960×540, con carga diferida y fallback de iconos. Conservar texto educativo y acordeones, sin nuevas rutas. No mostrar etiquetas de origen en las tarjetas ni presentar los recursos como prueba científica. Originales sin cambios.
+- **Restricciones:** validar los cuatro archivos y su carga tras el commit manual. No modificar producción ni contratar almacenamiento.
