@@ -51,62 +51,32 @@ export default function HomePage() {
       {/* =========================================
           SECCIÓN 1: HERO (PORTADA AZUL ORIGINAL)
           ========================================= */}
-      <section className="relative w-full pt-10 sm:pt-12 md:pt-14 pb-20 sm:pb-24 md:pb-28 px-3 sm:px-4 overflow-hidden flex items-center justify-center">
-        {/* Deep Ocean Liquid Background */}
-        <div className="absolute inset-0 bg-[#020617] -z-10 overflow-hidden">
-          {/* Base Gradient Layer */}
-          <div className="absolute inset-0 bg-linear-to-b from-blue-900/40 via-blue-950/60 to-[#020617]"></div>
-
-          {/* Caustics Light Rays Layer */}
-          <div
-            className="absolute inset-[-50%] opacity-30 mix-blend-screen pointer-events-none transition-opacity duration-1000"
-            style={{
-              backgroundImage: `radial-gradient(circle at 50% 50%, white 0%, transparent 2%),
-                                radial-gradient(circle at 20% 30%, white 0%, transparent 4%),
-                                radial-gradient(circle at 80% 40%, white 0%, transparent 3%),
-                                radial-gradient(circle at 40% 70%, white 0%, transparent 5%),
-                                radial-gradient(circle at 70% 80%, white 0%, transparent 4%)`,
-              filter: 'blur(35px)',
-              animation: 'caustics 20s ease-in-out infinite',
-            }}
-          ></div>
-
-          {/* Depth Clouds */}
-          <div className="absolute top-1/4 -left-20 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[140px] animate-float opacity-30 pointer-events-none"></div>
-          <div className="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px] animate-float-slow opacity-20 pointer-events-none"></div>
-
-          {/* Vignette */}
-          <div className="absolute inset-0 bg-radial-[circle_at_center,transparent_0%,rgba(2,6,23,0.8)_100%]"></div>
-        </div>
-
-        <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto w-full py-1 sm:py-2">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl mb-2 sm:mb-3 shadow-2xl transition-transform hover:scale-105 duration-500">
-            <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
+      <section className="relative isolate overflow-hidden bg-[#061525] text-white px-3 sm:px-6 pt-8 sm:pt-12 xl:pt-16 pb-20 sm:pb-24">
+        {/* Fondo oceánico sin fotografías provisionales ni dependencias externas. */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 pointer-events-none"
+          style={{ backgroundImage: 'radial-gradient(ellipse at 32% 30%, #15536a55, transparent 50%), radial-gradient(ellipse at 95% 80%, #0b537b55, transparent 50%), linear-gradient(120deg, #061525, #09283c 55%, #061525)' }} />
+        <div data-testid="home-hero-layout" className="relative max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-7 xl:gap-12">
+          <div className="min-w-0 max-w-xl mx-auto xl:mx-0 text-center xl:text-left px-2 sm:px-0">
+            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200/25 bg-white/5 px-3 py-1.5 text-xs sm:text-sm font-medium text-cyan-100">
+              <span className="w-2 h-2 rounded-full bg-cyan-400" aria-hidden="true" />
+              Plataforma de acuariofilia
             </span>
-            <span className="text-cyan-100/80 font-semibold text-[9px] sm:text-xs md:text-sm tracking-[0.2em] uppercase">
-              Plataforma de Divulgación Acuariófila
-            </span>
+            <h1 className="text-5xl sm:text-6xl xl:text-7xl font-extrabold leading-none tracking-tight mt-5 mb-4">Pezcode</h1>
+            <p className="text-base sm:text-lg xl:text-xl text-slate-200 leading-relaxed max-w-md mx-auto xl:mx-0">
+              Información, herramientas y guías para el cuidado responsable de peces y acuarios de agua dulce.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center xl:justify-start gap-3">
+              <Link href="/peces" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                Explorar peces <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+              <Link href="#fundamentos-acuario" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sky-200/35 px-5 py-3 text-sm font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                <BookOpen size={17} aria-hidden="true" /> Aprende lo esencial
+              </Link>
+            </div>
           </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-1.5 sm:mb-2 tracking-tighter leading-none select-none">
-            <span className="bg-clip-text text-transparent bg-linear-to-b from-white via-white to-white/40 drop-shadow-[0_20px_50px_rgba(34,211,238,0.2)]">
-              Pezcode
-            </span>
-          </h1>
-
-          <p className="text-xs sm:text-sm md:text-base lg:text-lg text-blue-100/75 max-w-2xl mb-5 sm:mb-6 leading-snug sm:leading-relaxed font-normal tracking-tight">
-            Evoluciona tu pasión. Herramientas y rigor técnico para el cuidado de{' '}
-            <span className="text-white font-semibold relative inline-block mx-1">
-              especies exóticas
-              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-cyan-500/50 blur-[1px]"></span>
-            </span>{' '}
-            y ecosistemas plantados.
-          </p>
-
-          {/* Calculadora interactiva de litraje integrada en el recuadro principal */}
-          <HeroVolumeCalculator />
+          <div className="min-w-0 w-full">
+            <HeroVolumeCalculator />
+          </div>
         </div>
         <WaveSeparator position="bottom" className="absolute bottom-0 left-0" color="#f8fafc" />
       </section>
@@ -198,7 +168,7 @@ export default function HomePage() {
                 </span>
                 <h2
                   id="fundamentos-acuario"
-                  className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-4"
+                  className="scroll-mt-24 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-4"
                 >
                   Cuatro pilares prácticos para mantener tu acuario estable
                 </h2>

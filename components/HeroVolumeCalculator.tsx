@@ -364,7 +364,7 @@ export default function HeroVolumeCalculator() {
   return (
     <div
       id="calculadora-litraje"
-      className="scroll-mt-24 w-full max-w-4xl mx-auto p-4 sm:p-6 md:p-7 rounded-[1.75rem] sm:rounded-[2rem] bg-linear-to-b from-white/[0.11] via-white/[0.06] to-blue-950/35 border border-white/20 backdrop-blur-2xl shadow-[0_30px_80px_-20px_rgba(2,6,23,0.85),0_0_50px_-15px_rgba(34,211,238,0.18)] transition-all hover:border-cyan-300/35 text-left relative overflow-hidden group"
+      className="scroll-mt-24 w-full max-w-4xl mx-auto p-3 sm:p-5 xl:p-5 rounded-2xl bg-[#0b2235]/95 border border-sky-200/25 shadow-xl text-left relative overflow-hidden group"
     >
       {/* Brillo especular superior nativo del hero oceánico */}
       <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-linear-to-r from-transparent via-cyan-300/65 to-transparent" />
@@ -373,13 +373,13 @@ export default function HeroVolumeCalculator() {
 
       <div className="relative z-10">
         {/* Encabezado refinado con jerarquía PezCode */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 sm:mb-5 border-b border-white/10">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 mb-4 border-b border-white/10">
           <div>
             <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-[10px] sm:text-xs font-bold tracking-[0.16em] uppercase mb-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
               Calculadora de Litraje
             </span>
-            <h2 className="text-lg sm:text-2xl md:text-[26px] font-black tracking-tight leading-tight bg-clip-text text-transparent bg-linear-to-r from-white via-white to-cyan-100">
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight leading-tight text-white">
               Calcula los litros de tu acuario
             </h2>
           </div>
@@ -393,7 +393,7 @@ export default function HeroVolumeCalculator() {
               type="button"
               onClick={() => handleUnitChange('cm')}
               aria-pressed={unit === 'cm'}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
+              className={`min-h-11 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 unit === 'cm'
                   ? 'bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-[0_6px_18px_-4px_rgba(34,211,238,0.55)]'
                   : 'text-blue-100/80 hover:text-white'
@@ -405,7 +405,7 @@ export default function HeroVolumeCalculator() {
               type="button"
               onClick={() => handleUnitChange('in')}
               aria-pressed={unit === 'in'}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
+              className={`min-h-11 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 unit === 'in'
                   ? 'bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-[0_6px_18px_-4px_rgba(34,211,238,0.55)]'
                   : 'text-blue-100/80 hover:text-white'
@@ -417,11 +417,11 @@ export default function HeroVolumeCalculator() {
         </div>
 
         {/* Cuerpo equilibrado en dos columnas integradas (sin cajas oscuras pesadas) */}
-        <div className="grid grid-cols-1 md:grid-cols-[1.06fr_0.94fr] gap-5 md:gap-6 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] gap-4 items-center">
           {/* Columna izquierda: medidas, llenado y resultados */}
           <div className="flex flex-col gap-4">
             {/* 3 entradas con unidad integrada */}
-            <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
               <div>
                 <label
                   htmlFor="calc-largo"
@@ -430,7 +430,7 @@ export default function HeroVolumeCalculator() {
                   Largo
                 </label>
                 <div
-                  className={`flex items-center rounded-2xl bg-[#051024]/55 border px-3 py-2 transition-all focus-within:ring-2 ${
+                  className={`flex items-center rounded-xl bg-[#051024]/55 border px-2 sm:px-3 py-2 min-h-11 transition-all focus-within:ring-2 ${
                     fieldErrors.length
                       ? 'border-rose-400/80 focus-within:ring-rose-400/25'
                       : 'border-white/15 hover:border-cyan-400/35 focus-within:border-cyan-400 focus-within:ring-cyan-400/25'
@@ -461,7 +461,7 @@ export default function HeroVolumeCalculator() {
                   Ancho
                 </label>
                 <div
-                  className={`flex items-center rounded-2xl bg-[#051024]/55 border px-3 py-2 transition-all focus-within:ring-2 ${
+                  className={`flex items-center rounded-xl bg-[#051024]/55 border px-2 sm:px-3 py-2 min-h-11 transition-all focus-within:ring-2 ${
                     fieldErrors.width
                       ? 'border-rose-400/80 focus-within:ring-rose-400/25'
                       : 'border-white/15 hover:border-cyan-400/35 focus-within:border-cyan-400 focus-within:ring-cyan-400/25'
@@ -492,7 +492,7 @@ export default function HeroVolumeCalculator() {
                   Alto
                 </label>
                 <div
-                  className={`flex items-center rounded-2xl bg-[#051024]/55 border px-3 py-2 transition-all focus-within:ring-2 ${
+                  className={`flex items-center rounded-xl bg-[#051024]/55 border px-2 sm:px-3 py-2 min-h-11 transition-all focus-within:ring-2 ${
                     fieldErrors.height
                       ? 'border-rose-400/80 focus-within:ring-rose-400/25'
                       : 'border-white/15 hover:border-cyan-400/35 focus-within:border-cyan-400 focus-within:ring-cyan-400/25'
@@ -542,7 +542,7 @@ export default function HeroVolumeCalculator() {
                   step={1}
                   value={fillPercent}
                   onChange={(e) => setFillPercent(Number(e.target.value))}
-                  className="relative z-10 w-full h-4 appearance-none bg-transparent accent-cyan-400 cursor-pointer"
+                  className="relative z-10 w-full h-7 appearance-none bg-transparent accent-cyan-400 cursor-pointer"
                 />
               </div>
               <div className="flex justify-between text-[10px] text-blue-100/55 mt-1">
@@ -562,17 +562,17 @@ export default function HeroVolumeCalculator() {
               </div>
             ) : (
               <div
-                className="grid grid-cols-2 gap-3"
+                className="grid grid-cols-2 gap-2 sm:gap-3"
                 aria-live="polite"
                 data-testid="calculator-results"
               >
                 {/* Capacidad bruta (total) */}
-                <div className="rounded-2xl bg-white/[0.06] border border-white/15 px-3.5 py-3 backdrop-blur-md">
+                <div className="rounded-2xl bg-white/[0.06] border border-white/15 px-2.5 sm:px-3 py-3">
                   <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-blue-200/75 mb-1">
                     Capacidad bruta
                   </span>
                   <p
-                    className="text-2xl sm:text-[28px] font-black text-white tabular-nums leading-none"
+                    className="text-xl sm:text-2xl font-extrabold text-white tabular-nums leading-none"
                     data-testid="gross-liters-value"
                   >
                     {formatVolumeNumber(calculation.grossLiters, 1)}{' '}
@@ -587,12 +587,12 @@ export default function HeroVolumeCalculator() {
                 </div>
 
                 {/* Volumen estimado de agua */}
-                <div className="rounded-2xl bg-linear-to-br from-cyan-400/18 via-blue-500/12 to-transparent border border-cyan-300/40 px-3.5 py-3 shadow-[0_12px_32px_-12px_rgba(34,211,238,0.35)]">
+                <div className="rounded-2xl bg-linear-to-br from-cyan-400/18 via-blue-500/12 to-transparent border border-cyan-300/40 px-2.5 sm:px-3 py-3">
                   <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-cyan-300 mb-1">
                     Agua estimada ({calculation.fillPercent}%)
                   </span>
                   <p
-                    className="text-2xl sm:text-[28px] font-black text-cyan-200 tabular-nums leading-none"
+                    className="text-xl sm:text-2xl font-extrabold text-cyan-200 tabular-nums leading-none"
                     data-testid="estimated-water-liters-value"
                   >
                     {formatVolumeNumber(calculation.estimatedWaterLiters, 1)}{' '}
@@ -623,7 +623,7 @@ export default function HeroVolumeCalculator() {
         </div>
 
         {/* Explicación breve de medición interior + acceso discreto a Peces con volumen estimado */}
-        <div className="mt-4 pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div className="mt-4 pt-3 border-t border-white/10 flex flex-col gap-2.5">
           <p className="text-[11px] sm:text-xs text-blue-100/75 leading-relaxed flex items-start gap-2">
             <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0" aria-hidden="true" />
             <span>
@@ -638,7 +638,7 @@ export default function HeroVolumeCalculator() {
               href={buildPecesVolumeHref(calculation.estimatedWaterLiters)}
               onClick={() => saveTransferredVolume(calculation.estimatedWaterLiters, 'estimado')}
               data-testid="explore-peces-with-volume"
-              className="inline-flex items-center gap-1.5 shrink-0 self-start sm:self-center text-[11px] sm:text-xs font-bold text-cyan-200 hover:text-white bg-cyan-400/12 hover:bg-cyan-400/20 border border-cyan-300/30 rounded-full px-3 py-1.5 transition-colors"
+              className="inline-flex items-center gap-1.5 shrink-0 self-start min-h-11 text-xs font-bold text-cyan-200 hover:text-white bg-cyan-400/12 hover:bg-cyan-400/20 border border-cyan-300/30 rounded-full px-3 py-1.5 transition-colors"
             >
               <span>
                 Explorar peces ({formatVolumeNumber(calculation.estimatedWaterLiters, 1)} L) →

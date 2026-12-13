@@ -47,6 +47,12 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
+    const queryParam = params.get('q');
+    if (queryParam !== null) {
+      setFilters((prev) => ({ ...prev, query: queryParam.trim().slice(0, 100) }));
+      clearTransferredVolume();
+      return;
+    }
     const litrosParam = params.get('litros');
     if (litrosParam) {
       const parsed = Number(litrosParam.replace(',', '.'));

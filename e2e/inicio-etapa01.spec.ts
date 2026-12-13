@@ -170,6 +170,36 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     await expect(promoBar).toHaveCount(0);
   });
 
+  test('Home 2.0: portada adaptativa y búsqueda desde navegación', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page);
+    const layout = page.getByTestId('home-hero-layout');
+    const heading = layout.locator('h1');
+    const calculator = layout.locator('#calculadora-litraje');
+    await expect(heading).toBeVisible();
+    await expect(calculator).toBeVisible();
+    const titleBox = await heading.boundingBox();
+    const calcBox = await calculator.boundingBox();
+    expect(titleBox).not.toBeNull();
+    expect(calcBox).not.toBeNull();
+    if (!titleBox || !calcBox) throw new Error('Falta la geometría del hero');
+    if ((page.viewportSize()?.width ?? 1280) >= 1280) {
+      expect(calcBox.x).toBeGreaterThan(titleBox.x + titleBox.width - 1);
+    } else {
+      expect(calcBox.y).toBeGreaterThan(titleBox.y + titleBox.height);
+    }
+
+    const menuButton = page.getByRole('button', { name: 'Abrir menú principal' });
+    if (await menuButton.isVisible()) await menuButton.click();
+    const search = page.getByRole('searchbox', { name: 'Buscar especies en PezCode' });
+    await expect(search).toBeVisible();
+    await search.fill('guppy');
+    await page.getByRole('button', { name: 'Ir a resultados de peces' }).click();
+    await page.waitForURL(url => url.pathname.replace(/\\/$/, '') === '/peces' && url.searchParams.get('q') === 'guppy');
+    await expect(page.locator('#peces-search')).toHaveValue('guppy');
+    await expect(page.getByTestId('peces-result-count')).toContainText('1 de 6 especies');
+  });
+
   test('Transferencia de volumen estimado desde Inicio hacia Peces, filtros y navegación a ficha', async ({ page }) => {
     await page.goto('/', { waitUntil: 'load' });
     await acceptCookiesIfVisible(page);
