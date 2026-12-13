@@ -1,7 +1,7 @@
 # PezCode — Reglas Permanentes y Contrato Compartido para Agentes
 
 **Proyecto:** PezCode (`https://pezcode.me`) — Plataforma educativa y científica de acuariofilia de agua dulce orientada a tráfico orgánico y monetización con Google AdSense.
-**Ámbito:** Contrato único compartido por **Antigravity** (desarrollador principal), **Codex CLI** (especialista bajo demanda) y referencia para **ChatGPT Plus** (estrategia). No crear archivos de reglas duplicados (`GEMINI.md`, `CLAUDE.md`, `CODEX.md`, `.ai/`).
+**Ámbito:** Contrato único compartido por **ChatGPT Web y Gemini Web** (desarrollo principal y revisión según permisos efectivos), **Antigravity y Codex CLI** (especialistas bajo demanda). No crear archivos de reglas duplicados (`GEMINI.md`, `CLAUDE.md`, `CODEX.md`, `.ai/`).
 
 ---
 
@@ -24,7 +24,7 @@
 ## 2. Stack Real y Funcionalidades que Deben Preservarse
 
 - **Stack verificado:** Next.js `16.4.6` (App Router, `output: 'export'`, `--webpack`), React `19.2.1`, TypeScript `5.9.3` (`strict: true`), Tailwind CSS `4`, Cloudflare Pages, Supabase JS `^2.90.1`, Vitest `^4.0.16`, Playwright `^1.64.1`. Node de referencia/CI: **22** (`.nvmrc` / `.node-version`).
-- **Catálogo intacto:** 66 especies del Atlas (`/atlas/[fishId]`), 66 relatos «Detrás del Cristal» (`app/atlas/stories/`), 6 fichas Editorial V2 (`betta`, `barbo-tigre`, `ancistrus`, `neon-tetra`, `guppy`, `cory`), 20 guías educativas (`/aprende`), 103 URLs canónicas en `sitemap.xml` y 108 páginas SSG. No eliminar ni romper URLs.
+- **Catálogo histórico preservado (no equivale a rutas activas):** 66 especies del Atlas (`/atlas/[fishId]`), 66 relatos «Detrás del Cristal» (`app/atlas/stories/`), 6 fichas Editorial V2 (`betta`, `barbo-tigre`, `ancistrus`, `neon-tetra`, `guppy`, `cory`), 20 guías educativas (`/aprende`), 103 URLs canónicas en `sitemap.xml` y 108 páginas SSG. Preservar el código histórico y respetar la retirada reversible y redirecciones selectivas registradas en `docs/STATE.md`; no restaurar rutas sin autorización.
 - **Supabase solo lectura + fallback:** exclusivamente `SELECT` con `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`, respaldado por `scripts/fish-data-backup.json` en `lib/fishService.ts`. Prohibido usar `SUPABASE_SERVICE_ROLE_KEY` en frontend o reintroducir comentarios anónimos.
 - **Imágenes estáticas locales y compatibilidad Cloudinary:** `images: { unoptimized: true }` con resolución centralizada en `lib/imageUtils.ts` + manifiesto `lib/localImageManifest.ts` (prioriza WebP locales en `public/images/species/` en 3 niveles: `hero` 800 px, `card` 440 px, `mini` 160 px servidos por Cloudflare Pages; mantiene normalización Cloudinary por presets como respaldo mientras existan especies pendientes). Optimizar nuevos originales con `node scripts/optimize-species-images.js`. Prohibido usar URLs crudas sin pasar por `lib/imageUtils.ts` o sustituir fotografías científicas por imágenes generadas con IA.
 - **Monetización y Privacidad:** Google AdSense Auto Ads vía `<script async>` nativo y `<meta name="google-adsense-account">` en `<head>` de `app/layout.tsx` + `public/ads.txt`. Prohibido incrustar `<ins className="adsbygoogle">` en JSX (rompe hidratación React 19). Preservar Google Consent Mode v2 (denegado por defecto) y coexistencia TCF/CMP (`components/CookieBanner.tsx`, `lib/consentValidator.ts`).
@@ -70,9 +70,14 @@ Los hooks `.agents/hooks.json` (`hook-post-tool.js` y `hook-stop.js`) evalúan c
 
 ---
 
-## 6. Colaboración Autónoma Antigravity + Codex CLI (Modalidades A, B y C)
+## 6. Desarrollo web prioritario y colaboración local de respaldo
 
-- **Antigravity** es el desarrollador principal y coordinador (integración, validación final y consolidación exclusiva de memoria). **Codex CLI** (`codex-cli 0.174.0`, shim `codex.cmd` en Windows, autenticación verificada `Logged in using ChatGPT`) actúa como especialista, colaborador paralelo y revisor independiente bajo demanda.
+- Flujo preferido: leer la rama `feat/pezcode-peces` y su memoria en GitHub, implementar cambios pequeños dentro del alcance autorizado, validar con CI y consultar resultados reales; entregar preview de Cloudflare si existe. No asumir acceso a terminal, `node_modules`, capturas ni permisos de escritura desde un chat web. Usar documentación versionada o documentación oficial pertinente y CI cuando no exista entorno local.
+- El propietario conserva la aprobación explícita para escrituras remotas (puede autorizar una misión delimitada), merge a `main`, producción, gastos y cambios de seguridad. No ejecutar agentes locales de rutina. Gemini puede proponer parches si su conector es de solo lectura. No usar cuentas empresariales para proyectos personales sin permiso de la organización.
+- Las modalidades locales siguientes son respaldo, no flujo principal. Sus reglas y límites continúan aplicando cuando se utilicen.
+
+
+- **Antigravity** es el coordinador cuando se elige la modalidad local (integración, validación final y consolidación exclusiva de memoria). **Codex CLI** (`codex-cli 0.174.0`, shim `codex.cmd` en Windows, autenticación verificada `Logged in using ChatGPT`) actúa como especialista, colaborador paralelo y revisor independiente bajo demanda.
 - **Selección automática de modalidad (sin preguntar al usuario):**
   - **Modalidad A (Individual):** tareas sencillas, rutinarias o indivisibles → ejecuta solo Antigravity (sin invocar Codex).
   - **Modalidad B (Delegación especializada):** arquitectura compleja, algoritmos, TypeScript avanzado, errores difíciles, rendimiento, regresiones, pruebas especializadas o revisión independiente → Antigravity delega en no interactivo (`codex.cmd -a never exec -s read-only --ephemeral` o `codex review`) desde la planificación o cuando aporte valor, sin esperar a fallar.
