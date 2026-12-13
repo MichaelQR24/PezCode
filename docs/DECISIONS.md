@@ -159,3 +159,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** conservar el gate estricto; identificar metadatos mínimos de coincidencias y comparar JWT con clave anon pública del proyecto dentro del runner efímero. Claims no verificados no prueban validez. No emitir coincidencias brutas ni artefactos. Cualquier secreto privado o coincidencia no resuelta mantiene el bloqueo.
 - **Restricción:** ninguna revocación, modificación remota de permisos o reescritura de historial sin decisión explícita posterior del propietario.
+
+## ADR-28 — Excepciones históricas acotadas tras clasificación
+- **Fecha:** 2026-12-13.
+- **Decisión:** Mantener escaneo sin exclusiones y aprobar después de evaluar cada hallazgo. Solo se admiten las dos identidades históricas de anon pública exactamente coincidente y una de cabecera JWT truncada comprobada en su línea histórica. Se bloquean hallazgos distintos, duplicados, discrepancias o imposibilidad de verificar; 13 pruebas de política. No usar allowlist global por tipo, archivo o clave.
+- **Restricción:** aprobar este gate no autoriza publicación. Mantener confidencialidad de reportes brutos y conservar los controles restantes.

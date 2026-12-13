@@ -90,6 +90,47 @@ jobs:
           host = urllib.parse.urlparse(os.environ.get("PUBLIC_SUPABASE_URL", "")).hostname or ""
           project = host.split(".")[0] if host.endswith(".supabase.co") else ""
           lines += ["", "### PUB-02.1 — metadatos mínimos y clasificación", "Referencia pública configurada: " + ("disponible" if anon and project else "no disponible")]
+          # Excepciones posteriores al escaneo: identidad histórica exacta y prueba de valor.
+          reviewed_anon = {
+              ("08ba413b05bdad12a140f50ba14dd3abc4fc7d94", "vitest.setup.ts", 12),
+              ("c30d2d46780e6caaebc1dbcc2d07e2049ef9f81b", "vitest.setup.ts", 12),
+          }
+          reviewed_example = ("8529803489bce9d4437f7e65638742b7562951f6", "docs/PEZCODE_ENV_SETUP.md", 159)
+          example_header = base64.urlsafe_b64encode(b'{"alg":"HS256","typ":"JWT"}').decode().rstrip("=")
+          example_line = "NEXT_PUBLIC_SUPABASE_ANON_KEY=" + example_header + "..."
+          def approved_exception(rule, identity, secret, anon_value, role, same_project, issuer, historical_line):
+              if (rule == "jwt" and identity in reviewed_anon and anon_value and secret
+                  and hmac.compare_digest(secret.encode(), anon_value.encode())
+                  and role == "anon" and same_project == "coincide" and issuer == "supabase"):
+                  return "anon_publica_historica_verificada"
+              if (rule == "generic-api-key" and identity == reviewed_example
+                  and historical_line.strip() == example_line
+                  and secret in (example_header, example_header + "...")):
+                  return "ejemplo_JWT_incompleto_verificado"
+              return None
+          # Pruebas negativas: un hallazgo nuevo o cambiado nunca queda exento.
+          known_anon = sorted(reviewed_anon)[0]
+          test_cases = [
+              ("jwt", known_anon, "synthetic", "synthetic", "anon", "coincide", "supabase", "", True),
+              ("jwt", known_anon, "different", "synthetic", "anon", "coincide", "supabase", "", False),
+              ("jwt", known_anon, "synthetic", "", "anon", "coincide", "supabase", "", False),
+              ("jwt", known_anon, "synthetic", "synthetic", "service_role", "coincide", "supabase", "", False),
+              ("jwt", known_anon, "synthetic", "synthetic", "anon", "no_confirmado", "supabase", "", False),
+              ("jwt", ("0"*40, known_anon[1], known_anon[2]), "synthetic", "synthetic", "anon", "coincide", "supabase", "", False),
+              ("jwt", (known_anon[0], "other.ts", known_anon[2]), "synthetic", "synthetic", "anon", "coincide", "supabase", "", False),
+              ("generic-api-key", reviewed_example, example_header, "", "no_aplica", "no_aplica", "", example_line, True),
+              ("generic-api-key", reviewed_example, example_header + "...", "", "no_aplica", "no_aplica", "", example_line, True),
+              ("generic-api-key", reviewed_example, "different", "", "no_aplica", "no_aplica", "", example_line, False),
+              ("generic-api-key", reviewed_example, example_header, "", "no_aplica", "no_aplica", "", example_line + "x", False),
+              ("generic-api-key", (reviewed_example[0], reviewed_example[1], 160), example_header, "", "no_aplica", "no_aplica", "", example_line, False),
+              ("other", reviewed_example, example_header, "", "no_aplica", "no_aplica", "", example_line, False),
+          ]
+          for case in test_cases:
+              if bool(approved_exception(*case[:-1])) != case[-1]:
+                  raise SystemExit("Fallo de prueba de política de excepciones")
+          lines.append(f"Pruebas de política de excepciones: {len(test_cases)}/{len(test_cases)}")
+          accepted = set()
+          unresolved = 0
           for idx, f in enumerate(findings, 1):
               rule = str(f.get("RuleID", ""))
               rule = rule if re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", rule) else "other"
@@ -106,6 +147,7 @@ jobs:
               jwt_role = "no_aplica"
               jwt_project = "no_aplica"
               expired = "no_aplica"
+              issuer = ""
               if rule == "jwt":
                   classification = "jwt_no_verificado"
                   try:
@@ -115,6 +157,7 @@ jobs:
                       payload = json.loads(base64.urlsafe_b64decode(parts[1] + "=" * (-len(parts[1]) % 4)))
                       if not isinstance(payload, dict):
                           raise ValueError("payload")
+                      issuer = payload.get("iss")
                       role = payload.get("role")
                       jwt_role = role if role in ("anon", "authenticated", "service_role") else "otro_o_ausente"
                       jwt_project = "coincide" if project and payload.get("ref") == project else "no_confirmado"
@@ -142,14 +185,34 @@ jobs:
                   refs = subprocess.run(["git", "for-each-ref", "--contains", commit, "--format=%(refname)", "refs/remotes/origin"], capture_output=True, text=True)
                   if refs.returncode == 0:
                       branch_count = sum(not x.endswith("/HEAD") for x in refs.stdout.splitlines() if x)
+              identity = (commit, path, line)
+              historical_line = ""
+              if rule == "generic-api-key" and identity == reviewed_example:
+                  result = subprocess.run(["git", "show", commit + ":" + path], capture_output=True, text=True)
+                  if result.returncode == 0:
+                      file_lines = result.stdout.splitlines()
+                      if len(file_lines) >= line:
+                          historical_line = file_lines[line - 1]
+              exception = approved_exception(rule, identity, secret, anon, jwt_role, jwt_project, issuer, historical_line)
+              if exception and identity not in accepted:
+                  accepted.add(identity)
+                  decision = exception
+              else:
+                  unresolved += 1
+                  decision = "BLOQUEADO"
+              lines.append(f"- Decision PUB-02.2 {idx}: {decision}")
               lines.append(f"- Hallazgo {idx}: regla={rule}; commit={commit}; archivo={path}; linea={line}; clasificacion={classification}; rol_JWT={jwt_role}; proyecto_JWT={jwt_project}; expirado_segun_claim={expired}; en_main={in_main}; ramas={branch_count}")
           lines += ["", "Claims JWT decodificados no equivalen a verificación criptográfica. Solo una igualdad exacta con la clave pública configurada confirma esa coincidencia. No se ha intentado usar ni validar credenciales contra ningún servicio."]
+          lines += ["", "### PUB-02.2 — Decisión del gate",
+                    f"Excepciones verificadas: {len(accepted)}",
+                    f"Hallazgos pendientes: {unresolved}",
+                    "Resultado del gate: " + ("BLOQUEADO" if unresolved else "APROBADO"),
+                    "Escaneo sin exclusiones: se evalúan todas las coincidencias; ninguna excepción es global.",
+                    "Este gate no autoriza por sí solo cambiar la visibilidad del repositorio."]
           summary = "\n".join(lines) + "\n"
           print(summary)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
               out.write(summary)
+          if unresolved:
+              raise SystemExit(1)
           PY
-          if [ "$status" -eq 23 ]; then
-            echo "::error::Hay coincidencias por clasificar. No autorizar cambio de visibilidad."
-            exit 1
-          fi
