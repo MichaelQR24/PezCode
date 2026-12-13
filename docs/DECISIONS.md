@@ -98,3 +98,9 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
   5. Desactivar la carga del script de AdSense en previews mediante `lib/adsenseConfig.ts` y eliminar todo enlace/preconnect hacia `res.cloudinary.com` en el sitio publicado.
 - **Motivo:** Permitir validar y perfeccionar cada sección paso a paso sobre la identidad visual original sin imágenes rotas, sin enlaces a páginas inactivas, sin dependencia de Cloudinary ni Supabase en Inicio y sin degradar el SEO de producción (sin redirecciones masivas a `/` ni bajas en GSC).
 - **Restricciones:** No implementar **Peces** ni otras secciones sin aprobación visual previa de Michael; no modificar `main` ni producción; mantener las rutas retiradas preservadas de forma reversible (ver `docs/ETAPA01_INVENTARIO_RUTAS.md`).
+
+## ADR-16 — Desarrollo desde chats web y GitHub como memoria compartida
+- **Fecha:** 2026-12-12.
+- **Decisión:** Priorizar ChatGPT Web y Gemini Web para desarrollo y revisión de PezCode sobre `feat/pezcode-peces`; utilizar GitHub para código y memoria, CI para validación y Cloudflare Preview para revisión si está disponible. Antigravity y Codex quedan como respaldo bajo demanda. AI Bridge y APIs adicionales no son necesarios para esta prueba.
+- **Motivo:** Reducir el uso de cuotas de agentes especializados y permitir continuidad entre conversaciones sin depender de la PC local.
+- **Restricciones:** Escrituras remotas solo dentro de una misión autorizada; nunca modificar `main` ni producción sin permiso explícito. No declarar pruebas aprobadas sin evidencia ni asumir permisos de Gemini. Presupuesto adicional S/ 0 como objetivo, sujeto a cuotas de servicios. Mantener el monitoreo Supabase de solo lectura separado de cambios funcionales; activar su cron en la rama predeterminada requiere autorización independiente.
