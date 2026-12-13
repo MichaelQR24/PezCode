@@ -158,8 +158,13 @@ check('Honestidad Institucional y Rigor Editorial en app/page.tsx', () => {
   if (homeCode.includes('Algoritmo predictivo diseñado para asegurar la')) {
     return 'Se detectó claim pseudocientífico de algoritmo predictivo garantizado en app/page.tsx.';
   }
-  if (!homeCode.includes('¿Quieres conocer todos los peces de nuestro Atlas?') && !homeCode.includes('¿Quieres conocer las especies de nuestro Atlas?')) {
-    return 'Falta la tarjeta de invitación destacada al Atlas en el Hero de app/page.tsx.';
+  // Etapa 02: el hero conserva la calculadora aprobada, no la antigua tarjeta Atlas.
+  if (!/<HeroVolumeCalculator\s*\/>/.test(homeCode)) {
+    return 'Falta la calculadora de litraje integrada en app/page.tsx.';
+  }
+  const calculatorPath = path.join(ROOT_DIR, 'components', 'HeroVolumeCalculator.tsx');
+  if (!fs.existsSync(calculatorPath) || !/id=["']calculadora-litraje["']/.test(fs.readFileSync(calculatorPath, 'utf-8'))) {
+    return 'Falta el ancla de la calculadora de litraje.';
   }
   return null;
 });
