@@ -411,6 +411,34 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
+  test('Pez del día: ilustración local de Preview y respaldo editorial', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page);
+    const branch = process.env.CF_PAGES_BRANCH || process.env.GITHUB_REF_NAME || '';
+    const isPreview = (Boolean(branch) && branch !== 'main') || process.env.CF_PAGES_ENVIRONMENT === 'preview';
+    const daily = page.getByTestId('fish-of-the-day-preview');
+    if (!isPreview) {
+      await expect(daily).toHaveCount(0);
+      return;
+    }
+    await expect(daily).toBeVisible();
+    const href = await daily.getByRole('link', { name: 'Ver ficha completa' }).getAttribute('href');
+    const slug = href?.split('/').filter(Boolean).pop();
+    expect(['betta', 'guppy', 'neon-tetra', 'barbo-tigre', 'cory', 'ancistrus']).toContain(slug);
+    const filename = slug === 'cory' ? 'corydoras-paleatus' : slug;
+    const path = '/images/peces/ilustraciones/' + filename + '.webp';
+    const img = daily.locator('img');
+    if (existsSync('out' + path)) {
+      await expect(img).toHaveAttribute('src', path);
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    } else {
+      await expect(img).toHaveCount(0);
+      await expect(daily.getByRole('img', { name: /Fotografía pendiente/ })).toBeVisible();
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
   test('Todos los enlaces internos de Inicio tienen destino válido y cero rutas retiradas expuestas', async ({ page, request }) => {
     await page.goto('/', { waitUntil: 'load' });
 

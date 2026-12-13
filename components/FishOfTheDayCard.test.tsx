@@ -103,3 +103,20 @@ it('muestra una especie de referencia en Preview con marcador honesto y enlace a
   expect(container.querySelector('img')).toBeNull();
   expect(container.innerHTML).toContain('href="/peces/guppy"');
 });
+
+it('usa una ilustración solo en Preview sin atribuir créditos fotográficos falsos', async () => {
+  const entry: FishOfTheDayEntry = {
+    id: 'cory', commonName: 'Corydoras', scientificName: 'Corydoradinae',
+    shortDescription: 'Pez de fondo.', temperature: '20–26 °C',
+    waterParameters: 'pH 6.0–7.5', adultSize: '4.5–7 cm',
+    href: '/peces/cory', illustrationUrl: '/images/peces/ilustraciones/corydoras-paleatus.webp',
+  };
+  const { getByTestId, container, rerender } = render(
+    <FishOfTheDayCard previewEntries={[entry]} isLocalDevelopment={false} />
+  );
+  await waitFor(() => expect(getByTestId('fish-of-the-day-preview')).toBeInTheDocument());
+  expect(container.querySelector('img')?.getAttribute('src')).toBe(entry.illustrationUrl);
+  expect(container.textContent).toContain('Ilustración de referencia');
+  rerender(<FishOfTheDayCard entries={[]} isLocalDevelopment={false} />);
+  expect(container.innerHTML).toBe('');
+});

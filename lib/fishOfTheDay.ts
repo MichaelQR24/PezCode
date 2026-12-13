@@ -18,6 +18,8 @@ export interface FishOfTheDayEntry {
   adultSize: string;
   difficulty?: FishDifficultyLevel;
   href?: string;
+  /** Recurso ilustrativo de Preview, nunca una fotografía científica aprobada. */
+  illustrationUrl?: string;
   photoUrl?: string;
   photoAlt?: string;
   photoCredit?: FishPhotoCredit;

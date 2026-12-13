@@ -134,3 +134,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** Integrar los cuatro recursos proporcionados por Michael como ilustraciones decorativas locales 16:9, WebP de 960×540, con carga diferida y fallback de iconos. Conservar texto educativo y acordeones, sin nuevas rutas. No mostrar etiquetas de origen en las tarjetas ni presentar los recursos como prueba científica. Originales sin cambios.
 - **Restricciones:** validar los cuatro archivos y su carga tras el commit manual. No modificar producción ni contratar almacenamiento.
+
+## ADR-23 — Ilustraciones de especies separadas de fotografías científicas
+- **Fecha:** 2026-12-13.
+- **Decisión:** Guardar los seis recursos proporcionados por Michael en public/images/peces/ilustraciones/, con un manifiesto explícito reutilizable. Mostrarlos como ilustraciones de referencia en Pez del día exclusivamente en Preview. La ficha Corydoras mantiene slug cory y alcance de subfamilia; el recurso no acredita una identificación taxonómica. No cambiar aprobaciones editoriales, créditos ni estados de fotografías. Una sola copia por especie y respaldo ante ausencias.
+- **Restricciones:** No habilitar en producción ni restaurar rutas históricas; catálogo/fichas se integrarán posteriormente en su propia revisión visual. Sin cambios de base de datos, servicios ni gastos.

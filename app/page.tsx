@@ -27,6 +27,7 @@ import HeroVolumeCalculator from '@/components/HeroVolumeCalculator';
 import FishOfTheDayCard from '@/components/FishOfTheDayCard';
 import { getApprovedFishOfTheDayEntries, getPreviewFishOfTheDayEntries } from '@/lib/pecesCatalog';
 import { isPreviewEnvironment } from '@/lib/adsenseConfig';
+import { getPreviewFishIllustration } from '@/lib/pezIllustrations.server';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
@@ -51,7 +52,12 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const previewEntries = isPreviewEnvironment() ? getPreviewFishOfTheDayEntries() : undefined;
+  const previewEntries = isPreviewEnvironment()
+    ? getPreviewFishOfTheDayEntries().map(entry => ({
+        ...entry,
+        illustrationUrl: getPreviewFishIllustration(entry.id),
+      }))
+    : undefined;
   const approvedEntries = getApprovedFishOfTheDayEntries();
   // Activar el fondo únicamente si ambas versiones están presentes en el build estático.
   const hasHeroArtwork = ['pezcode-home-hero-desktop.webp', 'pezcode-home-hero-mobile.webp']
