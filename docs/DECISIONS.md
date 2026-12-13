@@ -144,3 +144,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** Conservar composición Ocean Editorial aprobada; ajustar gradiente a la altura de la imagen, espacios móviles proporcionales, legibilidad, tarjetas y controles táctiles. Mantener el bloque de Pez del día ilustrativo únicamente en Preview, sin alterar el estado científico. Medir geometría mediante E2E; no confundir cambios CSS o CI con medición de experiencia real.
 - **Restricciones:** no reemplazar imágenes, cambiar fórmulas, rutas, servicios, dependencias o producción. Auditoría real pendiente por DNS.
+
+## ADR-25 — Auditoría independiente de Home en Preview
+- **Fecha:** 2026-12-13.
+- **Decisión:** Medir la versión inmutable validada 9435b43 con Lighthouse CLI 13.8.0 temporal en GitHub Actions y comprobar cabeceras realmente servidas. Una medición inicial por perfil móvil/escritorio, JSON y resumen recuperables. No añadir dependencias persistentes ni modificar el Quality Gate principal.
+- **Restricciones:** no cambiar noindex, datos científicos, producción, secretos ni facturación. No presentar puntuaciones hasta disponer de los resultados; INP de campo y revisión visual física permanecen independientes.
