@@ -87,3 +87,19 @@ describe('FishOfTheDayCard', () => {
     expect(container.innerHTML).toContain('/images/species/betta-hero.webp');
   });
 });
+
+it('muestra una especie de referencia en Preview con marcador honesto y enlace activo', async () => {
+  const entries: FishOfTheDayEntry[] = [{
+    id: 'guppy', commonName: 'Guppy', scientificName: 'Poecilia reticulata',
+    shortDescription: 'Vivíparo tropical.', temperature: '22–28 °C',
+    waterParameters: 'pH 7.0–8.2', adultSize: '3–6.5 cm', href: '/peces/guppy',
+  }];
+  const { getByTestId, container } = render(
+    <FishOfTheDayCard entries={[]} previewEntries={entries} isLocalDevelopment={false} />
+  );
+  await waitFor(() => expect(getByTestId('fish-of-the-day-preview')).toBeInTheDocument());
+  expect(container.textContent).toContain('Fotografía pendiente');
+  expect(container.textContent).toContain('aprobación final pendiente');
+  expect(container.querySelector('img')).toBeNull();
+  expect(container.innerHTML).toContain('href="/peces/guppy"');
+});

@@ -200,6 +200,23 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     await expect(page.getByTestId('peces-result-count')).toContainText('1 de 6 especies');
   });
 
+  test('Home 2.0: cuatro pilares y categorías enlazadas a filtros reales', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page);
+    await expect(page.getByTestId('home-pillars').locator('article')).toHaveCount(4);
+    await expect(page.getByTestId('home-category-grid').locator('a')).toHaveCount(4);
+    const categories = [
+      ['principiantes', 5], ['comunitarios', 4], ['acuario-60l', 4], ['cuidados-especificos', 2],
+    ] as const;
+    for (const [category, count] of categories) {
+      await page.getByTestId(`home-category-${category}`).click();
+      await page.waitForURL(url => url.searchParams.get('categoria') === category);
+      await expect(page.getByTestId('peces-result-count')).toContainText(`${count} de 6 especies`);
+      await expect(page.getByTestId('transferred-volume-banner')).toHaveCount(0);
+      await page.goto('/', { waitUntil: 'load' });
+    }
+  });
+
   test('Transferencia de volumen estimado desde Inicio hacia Peces, filtros y navegación a ficha', async ({ page }) => {
     await page.goto('/', { waitUntil: 'load' });
     await acceptCookiesIfVisible(page);

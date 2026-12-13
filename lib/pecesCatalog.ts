@@ -380,3 +380,30 @@ export function getApprovedFishOfTheDayEntries(
       href: `/peces/${item.slug}`,
     }));
 }
+
+
+/** Categorías de Inicio respaldadas por los filtros existentes; no infiere compatibilidad. */
+export function getHomeCategoryFilters(category: string | null): Partial<PecesFilterState> | null {
+  switch (category) {
+    case 'principiantes': return { difficulty: 'Fácil' };
+    case 'comunitarios': return { careGroup: 'Comunitarios' };
+    case 'acuario-60l': return { volumeLitersRaw: '60' };
+    case 'cuidados-especificos': return { careGroup: 'Cuidados específicos' };
+    default: return null;
+  }
+}
+
+/** Datos reales de referencia para revisión visual; no cambia la aprobación editorial. */
+export function getPreviewFishOfTheDayEntries(items: readonly PezCatalogEntry[] = PECES_CATALOG): FishOfTheDayEntry[] {
+  return items.map(item => ({
+    id: item.slug,
+    commonName: item.commonName,
+    scientificName: item.scientificName,
+    shortDescription: item.shortDescription,
+    temperature: item.tempLabel,
+    waterParameters: `pH ${item.phLabel} · ${item.ghLabel}`,
+    adultSize: item.adultSizeLabel,
+    difficulty: item.difficulty ?? undefined,
+    href: `/peces/${item.slug}`,
+  }));
+}

@@ -18,6 +18,7 @@ import {
   INITIAL_PECES_FILTERS,
   filterAndSortPeces,
   getPecesFamilies,
+  getHomeCategoryFilters,
   type PecesBehaviorFilter,
   type PecesCareGroup,
   type PecesFilterState,
@@ -50,6 +51,12 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
     const queryParam = params.get('q');
     if (queryParam !== null) {
       setFilters((prev) => ({ ...prev, query: queryParam.trim().slice(0, 100) }));
+      clearTransferredVolume();
+      return;
+    }
+    const categoryFilters = getHomeCategoryFilters(params.get('categoria'));
+    if (categoryFilters) {
+      setFilters({ ...INITIAL_PECES_FILTERS, ...categoryFilters });
       clearTransferredVolume();
       return;
     }

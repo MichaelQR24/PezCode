@@ -7,6 +7,12 @@ import {
   Droplets,
   Filter,
   HeartHandshake,
+  Fish,
+  Layers,
+  ChevronRight,
+  Star,
+  Box,
+  Wrench,
   RefreshCw,
   Scale,
   ShieldCheck,
@@ -18,7 +24,8 @@ import WaterBackground from '@/components/WaterBackground';
 import WaveSeparator from '@/components/WaveSeparator';
 import HeroVolumeCalculator from '@/components/HeroVolumeCalculator';
 import FishOfTheDayCard from '@/components/FishOfTheDayCard';
-import { getApprovedFishOfTheDayEntries } from '@/lib/pecesCatalog';
+import { getApprovedFishOfTheDayEntries, getPreviewFishOfTheDayEntries } from '@/lib/pecesCatalog';
+import { isPreviewEnvironment } from '@/lib/adsenseConfig';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
@@ -43,6 +50,9 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const previewEntries = isPreviewEnvironment() ? getPreviewFishOfTheDayEntries() : undefined;
+  const approvedEntries = getApprovedFishOfTheDayEntries();
+  const hasDailyFish = approvedEntries.length > 0 || Boolean(previewEntries?.length) || process.env.NODE_ENV === 'development';
   return (
     <div className="relative min-h-screen font-sans selection:bg-blue-200 overflow-x-hidden">
       <WaterBackground />
@@ -84,78 +94,64 @@ export default function HomePage() {
       {/* =========================================
           CONTENEDOR PRINCIPAL INFERIOR (ETAPA 01.2)
           ========================================= */}
-      <main className="max-w-6xl mx-auto px-4 relative z-30 pt-10 md:pt-14 pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-30 pt-4 sm:pt-6 pb-20">
 
-        {/* 1. INTRODUCCIÓN BREVE AL MUNDO DE LA ACUARIOFILIA */}
-        <section aria-labelledby="intro-acuariofilia" className="max-w-3xl mx-auto text-center mb-14 md:mb-16">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-extrabold uppercase tracking-[0.16em] mb-4">
-            Acuariofilia de agua dulce
-          </span>
-          <h2
-            id="intro-acuariofilia"
-            className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-4"
-          >
-            Un acuario sano comienza por entender su{' '}
-            <span className="text-blue-600">agua y biología</span>
+        {/* Franja editorial: cuatro pilares, sin cajas decorativas innecesarias. */}
+        <section aria-label="Pilares fundamentales de la acuariofilia" data-testid="home-pillars"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-slate-200 pb-5 sm:pb-7 mb-7 sm:mb-9 gap-y-4 sm:gap-y-5">
+          {[
+            { title: 'Calidad del agua', text: 'Parámetros, medición y control.', icon: Droplets, color: 'text-sky-600' },
+            { title: 'Acuario plantado', text: 'Plantas y equilibrio del ecosistema.', icon: Sprout, color: 'text-emerald-700' },
+            { title: 'Bienestar animal', text: 'Cuidados y necesidades de cada especie.', icon: Fish, color: 'text-sky-600' },
+            { title: 'Herramientas', text: 'Calcula el volumen de tu acuario.', icon: Wrench, color: 'text-cyan-700' },
+          ].map(({ title, text, icon: Icon, color }, index) => (
+            <article key={title} className={`min-w-0 flex items-start gap-3 px-2 sm:px-4 lg:px-5 ${index % 2 === 1 ? 'sm:border-l sm:border-slate-200' : ''} ${index === 2 ? 'lg:border-l lg:border-slate-200' : ''}`}>
+              <Icon className={`w-8 h-8 shrink-0 mt-0.5 ${color}`} strokeWidth={1.7} aria-hidden="true" />
+              <div className="min-w-0">
+                <h2 className="text-base font-bold tracking-tight text-slate-900">{title}</h2>
+                <p className="text-sm leading-relaxed text-slate-600 mt-1">{text}</p>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        {/* Descubrimiento: fotografía futura a la izquierda y filtros reales a la derecha. */}
+        <div data-testid="home-discovery" className={`grid grid-cols-1 gap-5 lg:gap-6 mb-12 sm:mb-16 ${hasDailyFish ? 'xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]' : ''}`}>
+          <FishOfTheDayCard entries={approvedEntries} previewEntries={previewEntries} />
+          <section aria-labelledby="home-categories-heading" className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+            <div className="flex items-center gap-2 mb-2">
+              <Layers className="w-6 h-6 text-sky-700 shrink-0" aria-hidden="true" />
+              <h2 id="home-categories-heading" className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Explora por categoría</h2>
+            </div>
+            <p className="text-sm text-slate-600 mb-4">Encuentra especies según las necesidades de tu acuario.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" data-testid="home-category-grid">
+              {[
+                { key: 'principiantes', title: 'Principiantes', text: 'Especies de dificultad fácil.', icon: Star, color: 'text-sky-600' },
+                { key: 'comunitarios', title: 'Comunitarios', text: 'Explora especies de grupo comunitario.', icon: Fish, color: 'text-cyan-700' },
+                { key: 'acuario-60l', title: 'Acuarios pequeños', text: 'Litraje mínimo orientativo de hasta 60 L.', icon: Box, color: 'text-sky-600' },
+                { key: 'cuidados-especificos', title: 'Cuidados específicos', text: 'Especies con necesidades particulares.', icon: HeartHandshake, color: 'text-sky-700' },
+              ].map(({ key, title, text, icon: Icon, color }) => (
+                <Link key={key} href={`/peces?categoria=${key}`} data-testid={`home-category-${key}`}
+                  className="group flex items-center min-w-0 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-4 min-h-24 hover:border-sky-300 hover:bg-sky-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                  <Icon className={`w-7 h-7 shrink-0 ${color}`} strokeWidth={1.7} aria-hidden="true" />
+                  <div className="min-w-0 grow">
+                    <h3 className="font-semibold text-sm sm:text-base text-slate-900">{title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1">{text}</p>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-slate-500 shrink-0 group-hover:text-sky-700" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+            <p className="text-xs text-slate-500 leading-relaxed mt-4">El litraje y la categoría son filtros orientativos, no garantizan compatibilidad entre peces. Revisa cada ficha antes de elegir.</p>
+          </section>
+        </div>
+
+        <section aria-labelledby="intro-acuariofilia" className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+          <h2 id="intro-acuariofilia" className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
+            Un acuario sano comienza por entender su <span className="text-sky-700">agua y biología</span>
           </h2>
-          <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-            Cada pecera es un ecosistema cerrado. Conocer su volumen real, estabilizar el ciclo del nitrógeno y respetar las necesidades de cada especie evita la mayoría de los problemas desde el primer montaje.
-          </p>
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">Conocer el volumen real, estabilizar el ciclo del nitrógeno y respetar las necesidades de cada especie ayuda a prevenir problemas desde el primer montaje.</p>
         </section>
-
-        {/* 2. TRES PILARES VISUALES: CALIDAD DEL AGUA, BIENESTAR ANIMAL Y EQUILIBRIO DEL ECOSISTEMA */}
-        <section aria-label="Pilares fundamentales de la acuariofilia" className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-20">
-          <article className="relative overflow-hidden rounded-[2rem] bg-white border border-slate-200/80 p-8 shadow-sm hover:shadow-xl hover:shadow-blue-500/10 transition-all flex flex-col">
-            <div className="absolute top-0 inset-x-0 h-1 bg-linear-to-r from-blue-600 to-cyan-400" aria-hidden="true" />
-            <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
-              <Droplets className="w-7 h-7" aria-hidden="true" />
-            </div>
-            <h3 className="text-2xl font-black text-slate-900 tracking-tight mb-3">
-              Calidad del agua
-            </h3>
-            <p className="text-slate-600 text-sm leading-relaxed flex-1">
-              El volumen real de agua determina la estabilidad térmica, la dilución de desechos y la dosificación segura de acondicionadores.
-            </p>
-            <Link
-              href="/#calculadora-litraje"
-              className="mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-blue-600 hover:text-blue-800 transition-colors"
-            >
-              <span>Calcular litraje arriba</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </article>
-
-          <article className="relative overflow-hidden rounded-[2rem] bg-white border border-slate-200/80 p-8 shadow-sm hover:shadow-xl hover:shadow-cyan-500/10 transition-all flex flex-col">
-            <div className="absolute top-0 inset-x-0 h-1 bg-linear-to-r from-cyan-500 to-sky-400" aria-hidden="true" />
-            <div className="w-14 h-14 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center mb-6">
-              <HeartHandshake className="w-7 h-7" aria-hidden="true" />
-            </div>
-            <h3 className="text-2xl font-black text-slate-900 tracking-tight mb-3">
-              Bienestar animal
-            </h3>
-            <p className="text-slate-600 text-sm leading-relaxed flex-1">
-              Priorizar el espacio de nado, el tamaño de cardumen y la compatibilidad de parámetros reduce el estrés crónico y previene enfermedades.
-            </p>
-          </article>
-
-          <article className="relative overflow-hidden rounded-[2rem] bg-white border border-slate-200/80 p-8 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 transition-all flex flex-col">
-            <div className="absolute top-0 inset-x-0 h-1 bg-linear-to-r from-emerald-500 to-teal-400" aria-hidden="true" />
-            <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6">
-              <Sprout className="w-7 h-7" aria-hidden="true" />
-            </div>
-            <h3 className="text-2xl font-black text-slate-900 tracking-tight mb-3">
-              Equilibrio del ecosistema
-            </h3>
-            <p className="text-slate-600 text-sm leading-relaxed flex-1">
-              Bacterias nitrificantes, filtración constante, plantas naturales y rutinas regulares trabajan juntas para mantener un entorno estable.
-            </p>
-          </article>
-        </section>
-
-        {/* 3. UBICACIÓN PROTAGONISTA PARA EL FUTURO PEZ DEL DÍA
-            (Solo visible como demo diferenciada en desarrollo local; en producción
-            permanece oculto sin huecos hasta publicar el catálogo de Peces) */}
-        <FishOfTheDayCard entries={getApprovedFishOfTheDayEntries()} />
 
         {/* 4. FUNDAMENTOS: CICLADO, FILTRACIÓN, ALIMENTACIÓN Y MANTENIMIENTO */}
         <section aria-labelledby="fundamentos-acuario" className="mb-20">
@@ -372,7 +368,7 @@ export default function HomePage() {
           </div>
         </section>
 
-      </main>
+      </div>
     </div>
   );
 }

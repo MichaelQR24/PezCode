@@ -5,6 +5,8 @@ import {
   PRESERVED_SPECIES_COUNT,
   filterAndSortPeces,
   getApprovedFishOfTheDayEntries,
+  getPreviewFishOfTheDayEntries,
+  getHomeCategoryFilters,
   getPezBySlug,
   type PezCatalogEntry,
 } from './pecesCatalog';
@@ -91,5 +93,23 @@ describe('pecesCatalog (Etapa 02.1)', () => {
 
   it('no expone especies pendientes de fotos/aprobación al Pez del día en producción', () => {
     expect(getApprovedFishOfTheDayEntries(PECES_CATALOG)).toEqual([]);
+  });
+});
+
+describe('Categorías de Inicio 2.0', () => {
+  it.each([
+    ['principiantes', 5],
+    ['comunitarios', 4],
+    ['acuario-60l', 4],
+    ['cuidados-especificos', 2],
+  ] as const)('aplica %s a los filtros reales del catálogo', (category, count) => {
+    expect(filterAndSortPeces(PECES_CATALOG, { ...INITIAL_PECES_FILTERS, ...getHomeCategoryFilters(category) })).toHaveLength(count);
+  });
+  it('rechaza categorías desconocidas y preserva la aprobación de publicación', () => {
+    expect(getHomeCategoryFilters('invalida')).toBeNull();
+    expect(getHomeCategoryFilters(null)).toBeNull();
+    expect(getPreviewFishOfTheDayEntries()).toHaveLength(6);
+    expect(getPreviewFishOfTheDayEntries().every(entry => entry.href?.startsWith('/peces/') && !entry.photoUrl)).toBe(true);
+    expect(getApprovedFishOfTheDayEntries()).toEqual([]);
   });
 });

@@ -109,3 +109,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** Michael seleccionó la referencia visual Ocean Editorial: navbar azul marino, hero en dos columnas con calculadora, transición de olas a fondo claro, pilares compactos y futuro bloque Pez del día/categorías. Adoptar diseño aprobado por etapas; móvil primero, preservar logo y funcionalidad, no publicar fotografías sin aprobación. Búsqueda real limitada a catálogo activo. ChatGPT Web principal; Gemini opcional, agentes locales bajo demanda.
 - **Restricciones:** sin recuperar Cloudinary ni publicar imágenes generadas como fotografías científicas; fondo CSS provisional hasta disponer de fotos reales; no restaurar rutas inactivas; sin dependencias nuevas ni gastos; no tocar main ni configuración de servicios. Mantener pruebas de seis viewports, seguridad y SEO; aprobación visual previa a nuevas etapas/publicación.
+
+## ADR-18 — Descubrimiento Home 2.0 sin imágenes ni categorías ficticias
+- **Fecha:** 2026-12-13.
+- **Decisión:** Franja de cuatro pilares y centro de descubrimiento compacto, responsivo. Mostrar referencias reales del Pez del día solo en Preview mientras no se aprueben para producción; conservar rotación America/Lima y enlace a fichas activas. Usar marcador visual claramente etiquetado. Categorías con filtros existentes: dificultad fácil, grupo comunitario, volumen 60 L y cuidados específicos. Plantados queda como pilar informativo hasta disponer de un campo validado.
+- **Restricciones:** Sin inventar compatibilidad ni aprobación científica/fotográfica; no reactivar Cloudinary ni rutas retiradas. Sin cambios de permisos o de datos remotos. Validar mediante CI y Preview.
