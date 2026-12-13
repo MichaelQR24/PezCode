@@ -149,3 +149,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** Medir la versión inmutable validada 9435b43 con Lighthouse CLI 13.8.0 temporal en GitHub Actions y comprobar cabeceras realmente servidas. Una medición inicial por perfil móvil/escritorio, JSON y resumen recuperables. No añadir dependencias persistentes ni modificar el Quality Gate principal.
 - **Restricciones:** no cambiar noindex, datos científicos, producción, secretos ni facturación. No presentar puntuaciones hasta disponer de los resultados; INP de campo y revisión visual física permanecen independientes.
+
+## ADR-26 — Escaneo histórico previo al cambio de visibilidad
+- **Fecha:** 2026-12-13.
+- **Decisión:** ejecutar Gitleaks CLI 8.30.1 temporal, con checksum SHA-256 fijado, sobre todas las referencias alcanzables del repositorio y PR heads que el servidor entregue. No confiar en el auditor de código vigente para certificar el historial. No aplicar supresiones locales; separar coincidencias de credenciales confirmadas.
+- **Restricciones:** no emitir secretos ni guardar artefactos brutos, no realizar modificaciones destructivas, no cambiar visibilidad ni permisos. Requerir aprobación explícita del propietario tras clasificación, revisión de documentación/licencias, protección de rama y controles administrativos.

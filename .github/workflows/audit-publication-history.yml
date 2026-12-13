@@ -1,0 +1,92 @@
+name: PUB-02 — Auditoría histórica de secretos
+on:
+  push:
+    branches: [feat/pezcode-peces]
+    paths:
+      - '.github/workflows/audit-publication-history.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audit-publication-history
+  cancel-in-progress: true
+
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Descargar historial sin límite de profundidad
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Completar referencias y retirar credenciales de Git
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --quiet --tags origin '+refs/heads/*:refs/remotes/origin/*' '+refs/pull/*/head:refs/remotes/pull/*'
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          test "$(git rev-parse --is-shallow-repository)" = false
+          echo "Ramas remotas: $(git for-each-ref refs/remotes/origin --format='%(refname)' | grep -v '/HEAD$' | wc -l)"
+          echo "Tags: $(git for-each-ref refs/tags --format='%(refname)' | wc -l)"
+          echo "Referencias PR: $(git for-each-ref refs/remotes/pull --format='%(refname)' | wc -l)"
+          echo "Commits únicos alcanzables: $(git rev-list --all --count)"
+      - name: Escáner verificado y auditoría sin salida sensible
+        shell: bash
+        env:
+          GITLEAKS_VERSION: '8.30.1'
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          asset="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          url="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location --max-time 60 "$url/$asset" -o "$tmp/$asset"
+          printf '%s  %s\n' '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb' "$asset" > "$tmp/checksum"
+          (cd "$tmp" && sha256sum --check checksum)
+          tar -xzf "$tmp/$asset" -C "$tmp" gitleaks
+          "$tmp/gitleaks" version
+          printf '[extend]\nuseDefault = true\n' > "$tmp/config.toml"
+          touch "$tmp/.gitleaksignore"
+          # No usar baselines, exclusiones del repo ni anotaciones de excepción.
+          # El reporte bruto y el stdout se destruyen; no se publican artefactos.
+          set +e
+          "$tmp/gitleaks" git --config "$tmp/config.toml" --gitleaks-ignore-path "$tmp/.gitleaksignore" --ignore-gitleaks-allow --log-opts="--all --full-history -m --no-textconv --no-ext-diff" --max-decode-depth 2 --redact=100 --no-banner --exit-code=23 --timeout=360 --report-format=json --report-path="$tmp/history.json" . >"$tmp/scan.log" 2>&1
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ] && [ "$status" -ne 23 ]; then
+            echo "::error::El escáner falló; código $status. No se emiten registros brutos."
+            exit 1
+          fi
+          python3 - "$tmp/history.json" "$status" <<'PY'
+          import json, pathlib, re, sys, collections, os
+          report = pathlib.Path(sys.argv[1])
+          status = int(sys.argv[2])
+          if not report.is_file():
+              raise SystemExit("Reporte ausente: resultado no verificable")
+          findings = json.loads(report.read_text())
+          if not isinstance(findings, list):
+              raise SystemExit("Formato de reporte inesperado")
+          if (status == 23) != bool(findings):
+              raise SystemExit("Inconsistencia entre reporte y código de salida")
+          counts = collections.Counter(
+              f["RuleID"] if re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", str(f.get("RuleID", ""))) else "other"
+              for f in findings
+          )
+          commits = {f.get("Commit") for f in findings if f.get("Commit")}
+          lines = ["## PUB-02: Gitleaks", "", f"Hallazgos potenciales: {len(findings)}", f"Commits con coincidencias: {len(commits)}"]
+          lines += [f"- {rule}: {count}" for rule, count in sorted(counts.items())]
+          lines += ["", "No se muestran secretos, fragmentos, valores, ni metadatos personales.", "Las coincidencias requieren clasificación. Cero coincidencias no demuestra ausencia absoluta de secretos."]
+          summary = "\n".join(lines) + "\n"
+          print(summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write(summary)
+          PY
+          if [ "$status" -eq 23 ]; then
+            echo "::error::Hay coincidencias por clasificar. No autorizar cambio de visibilidad."
+            exit 1
+          fi
