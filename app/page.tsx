@@ -20,7 +20,6 @@ import {
   Utensils,
 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import WaterBackground from '@/components/WaterBackground';
 import WaveSeparator from '@/components/WaveSeparator';
 import HeroVolumeCalculator from '@/components/HeroVolumeCalculator';
 import FishOfTheDayCard from '@/components/FishOfTheDayCard';
@@ -54,8 +53,7 @@ export default function HomePage() {
   const approvedEntries = getApprovedFishOfTheDayEntries();
   const hasDailyFish = approvedEntries.length > 0 || Boolean(previewEntries?.length) || process.env.NODE_ENV === 'development';
   return (
-    <div className="relative min-h-screen font-sans selection:bg-blue-200 overflow-x-hidden">
-      <WaterBackground />
+    <div className="relative min-h-screen bg-slate-50 font-sans selection:bg-blue-200 overflow-x-hidden">
       <Breadcrumbs />
 
       {/* =========================================

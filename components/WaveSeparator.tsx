@@ -22,7 +22,7 @@ const WaveSeparator = ({ position, className = '', color = '#f8fafc' }: WaveSepa
       <svg
         viewBox="0 0 2880 120"
         preserveAspectRatio="none"
-        className="relative block w-[200%] h-[56px] sm:h-[72px] md:h-[88px] -mb-px animate-wave"
+        className="relative block w-[200%] h-[56px] sm:h-[72px] md:h-[88px] -mb-px motion-safe:lg:animate-wave"
       >
         {/* Capa posterior: brillo oceánico cian suave */}
         <path

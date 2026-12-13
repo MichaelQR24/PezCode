@@ -119,3 +119,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** Presentar los fundamentos educativos existentes con cuatro tarjetas de lectura expandible mediante HTML nativo y diagrama de nitrógeno legible en móvil. No reactivar aún páginas de guías. Footer compartido con identidad aprobada, mantener rutas legales, preferencias de cookies, contacto, Facebook y autoría.
 - **Restricciones:** sin dependencias, imágenes ficticias, cambios de datos remotos, permisos, DNS o producción; nuevas guías completas requieren fase editorial posterior.
+
+## ADR-20 — Pulido accesible y rendimiento sin nuevas dependencias
+- **Fecha:** 2026-12-13.
+- **Decisión:** Reducir decoración animada del Home, respetar preferencias de movimiento, mejorar controles táctiles y navegación por teclado, mantener el encabezado noindex existente y comprobar el archivo generado en CI. Medir antes de afirmar mejoras cuantitativas.
+- **Restricciones:** conservar identidad Ocean Editorial, resultados de calculadora y controles de calidad; no modificar producción, datos remotos ni contratar servicios. La revisión en dispositivo físico y medición del sitio desplegado quedan pendientes.

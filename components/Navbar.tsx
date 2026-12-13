@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, Search, X } from 'lucide-react';
 
 function FishSearch() {
@@ -21,6 +21,19 @@ function FishSearch() {
 const Navbar = () => {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [mobileMenuOpen]);
   const isHomeActive = pathname === '/';
   const isPecesActive = pathname === '/peces' || pathname.startsWith('/peces/');
   const items = [
@@ -38,11 +51,11 @@ const Navbar = () => {
         >
           <Link href="/#calculadora-litraje" className="hover:underline flex items-center justify-center gap-1 w-full h-full cursor-pointer px-2">
             <span>🤔 ¿No sabes cuántos litros tiene tu pecera?, aca puedes averiguarlo.</span>
-            <span className="animate-bounce" aria-hidden="true">💧</span>
+            <span aria-hidden="true">💧</span>
           </Link>
         </div>
       )}
-      <nav aria-label="Navegación principal" className="sticky top-0 z-50 bg-[#061525] text-white border-b border-sky-200/10 h-16 sm:h-[72px]">
+      <nav aria-label="Navegación principal" className="font-sans sticky top-0 z-50 bg-[#061525] text-white border-b border-sky-200/10 h-16 sm:h-[72px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-5">
           <Link className="flex items-center shrink-0 gap-2.5 focus-visible:outline-2 focus-visible:outline-cyan-300 rounded-lg" href="/" onClick={() => setMobileMenuOpen(false)}>
             <span className="h-9 w-9 sm:h-10 sm:w-10 rounded-lg bg-white flex items-center justify-center overflow-hidden">
@@ -61,7 +74,7 @@ const Navbar = () => {
           </div>
 
           <div className="hidden xl:block w-[300px]"><FishSearch /></div>
-          <button type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          <button ref={menuButtonRef} type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="xl:hidden w-11 h-11 inline-flex items-center justify-center text-white hover:bg-white/10 rounded-lg focus-visible:outline-2 focus-visible:outline-cyan-300"
             aria-expanded={mobileMenuOpen} aria-controls="mobile-menu" aria-label={mobileMenuOpen ? 'Cerrar menú principal' : 'Abrir menú principal'}>
             {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}

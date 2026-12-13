@@ -376,7 +376,7 @@ export default function HeroVolumeCalculator() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 mb-4 border-b border-white/10">
           <div>
             <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-[10px] sm:text-xs font-bold tracking-[0.16em] uppercase mb-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
               Calculadora de Litraje
             </span>
             <h2 className="text-lg sm:text-xl font-bold tracking-tight leading-tight text-white">
@@ -393,7 +393,7 @@ export default function HeroVolumeCalculator() {
               type="button"
               onClick={() => handleUnitChange('cm')}
               aria-pressed={unit === 'cm'}
-              className={`min-h-11 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`min-h-11 px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-300 ${
                 unit === 'cm'
                   ? 'bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-[0_6px_18px_-4px_rgba(34,211,238,0.55)]'
                   : 'text-blue-100/80 hover:text-white'
@@ -405,7 +405,7 @@ export default function HeroVolumeCalculator() {
               type="button"
               onClick={() => handleUnitChange('in')}
               aria-pressed={unit === 'in'}
-              className={`min-h-11 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`min-h-11 px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-300 ${
                 unit === 'in'
                   ? 'bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-[0_6px_18px_-4px_rgba(34,211,238,0.55)]'
                   : 'text-blue-100/80 hover:text-white'
@@ -542,7 +542,7 @@ export default function HeroVolumeCalculator() {
                   step={1}
                   value={fillPercent}
                   onChange={(e) => setFillPercent(Number(e.target.value))}
-                  className="relative z-10 w-full h-7 appearance-none bg-transparent accent-cyan-400 cursor-pointer"
+                  className="hero-volume-range relative z-10 w-full h-11 appearance-none bg-transparent accent-cyan-400 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
                 />
               </div>
               <div className="flex justify-between text-[10px] text-blue-100/55 mt-1">
@@ -572,7 +572,7 @@ export default function HeroVolumeCalculator() {
                     Capacidad bruta
                   </span>
                   <p
-                    className="text-xl sm:text-2xl font-extrabold text-white tabular-nums leading-none"
+                    className="text-xl sm:text-2xl font-extrabold text-white tabular-nums leading-none break-words"
                     data-testid="gross-liters-value"
                   >
                     {formatVolumeNumber(calculation.grossLiters, 1)}{' '}
@@ -592,7 +592,7 @@ export default function HeroVolumeCalculator() {
                     Agua estimada ({calculation.fillPercent}%)
                   </span>
                   <p
-                    className="text-xl sm:text-2xl font-extrabold text-cyan-200 tabular-nums leading-none"
+                    className="text-xl sm:text-2xl font-extrabold text-cyan-200 tabular-nums leading-none break-words"
                     data-testid="estimated-water-liters-value"
                   >
                     {formatVolumeNumber(calculation.estimatedWaterLiters, 1)}{' '}

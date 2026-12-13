@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 async function acceptCookiesIfVisible(page: Page): Promise<void> {
   const acceptBtn = page.locator('button:has-text("Aceptar todo")');
@@ -318,6 +319,50 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     await footer.getByRole('link', { name: 'Guías esenciales' }).click();
     await expect(page.locator('#fundamentos-acuario')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
+  test('Home 2.0: interacción táctil, teclado y movimiento reducido', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page);
+    const skip = page.getByRole('link', { name: 'Saltar al contenido principal' });
+    await expect(skip).toHaveAttribute('href', '#contenido-principal');
+    await skip.focus();
+    await expect(skip).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main#contenido-principal')).toBeFocused();
+    const slider = page.locator('#calc-llenado');
+    const box = await slider.boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    const animation = await page.locator('svg[class*="animate-wave"]').first().evaluate(el => getComputedStyle(el).animationName);
+    expect(animation).toBe('none');
+    const menu = page.locator('button[aria-controls="mobile-menu"]');
+    if (await menu.isVisible()) {
+      await menu.click();
+      await expect(page.locator('#mobile-menu')).toBeVisible();
+      await page.locator('#mobile-menu input').focus();
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#mobile-menu')).toHaveCount(0);
+      await expect(menu).toBeFocused();
+    }
+    await page.locator('#calc-largo').fill('1000');
+    await page.locator('#calc-ancho').fill('1000');
+    await page.locator('#calc-alto').fill('1000');
+    await expect(page.getByTestId('gross-liters-value')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
+  test('Exportación: cabeceras de seguridad y noindex exclusivamente en Preview', () => {
+    const headers = readFileSync('out/_headers', 'utf8');
+    expect(headers).toContain('X-Content-Type-Options: nosniff');
+    expect(headers).toContain('X-Frame-Options: SAMEORIGIN');
+    const branch = process.env.CF_PAGES_BRANCH || process.env.GITHUB_REF_NAME || '';
+    const isPreview = (Boolean(branch) && branch !== 'main') || process.env.CF_PAGES_ENVIRONMENT === 'preview';
+    if (isPreview) {
+      expect(headers).toContain('X-Robots-Tag: noindex, nofollow');
+    } else {
+      expect(headers).not.toContain('X-Robots-Tag: noindex');
+    }
   });
 
   test('Todos los enlaces internos de Inicio tienen destino válido y cero rutas retiradas expuestas', async ({ page, request }) => {

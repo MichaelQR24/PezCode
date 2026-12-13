@@ -92,3 +92,33 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Respetar la preferencia del sistema, sin desactivar las funciones interactivas. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Control táctil con área de interacción de 44px y pulgar visible. */
+.hero-volume-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #e0f2fe;
+  background: #0891b2;
+  box-shadow: 0 1px 5px #02061780;
+}
+
+.hero-volume-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #e0f2fe;
+  background: #0891b2;
+  box-shadow: 0 1px 5px #02061780;
+}
