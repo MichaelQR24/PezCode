@@ -71,3 +71,8 @@
 3. CI push #49 (run 49059657737) observado en ejecución, resultado todavía no confirmado. Cloudflare Preview y escritura de Gemini pendientes de verificar.
 4. `supabase-health.yml` existe en la rama de desarrollo pero no en `main` al verificar; el cron requiere la rama predeterminada. Pendiente propuesta separada y autorización para integrarla, configurar secretos y probar la consulta real. No garantiza ausencia de pausas en Free. RLS pendiente.
 5. No modificar `main`, producción, DNS, RLS ni generar gastos sin autorización expresa. Nuevas funcionalidades requieren alcance definido por Michael.
+
+## 6. Incidencia CI #49 — adaptación de auditorías (2026-12-12)
+- Evidencia del propietario: 230/230 Vitest, 14/14 archivos, build y Playwright aprobados; auditoría científica falló por exigir la tarjeta Atlas retirada del hero. Pasos posteriores omitidos.
+- Corrección: comprobar presencia de HeroVolumeCalculator y su ancla sin retirar controles de honestidad editorial ni científicos. Adaptar los ensayos de rutas exportadas y canónicos a `/peces`; conservar la inyección de hidratación en su ubicación fuente histórica.
+- Resultado de la nueva ejecución CI pendiente; no declarar Quality Gate aprobado hasta confirmar el nuevo HEAD. No se modifican UI, datos, main ni Supabase.
