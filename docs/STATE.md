@@ -1,6 +1,6 @@
 # PezCode — Estado Operativo Actual (`STATE.md`)
 
-**Última actualización:** 2026-12-06
+**Última actualización:** 2026-12-12
 **Proyecto:** PezCode (`https://pezcode.me`)
 **Objetivo comercial:** Desarrollar progresivamente cada sección sobre el diseño original de PezCode, consolidando tráfico orgánico y futura monetización con Google AdSense con presupuesto adicional **S/ 0**.
 
@@ -8,12 +8,12 @@
 
 ## 1. Estado Git y Etapa Actual
 
-- **Etapa actual:** **Etapa 02.2 — Visibilidad condicional de la barra promocional** (completada en local sobre `feat/pezcode-peces`: oculta en `/` incluyendo anclas/query, visible en `/peces`, `/peces/[slug]` y demás páginas con actualización automática vía `usePathname`).
+- **Etapa actual:** **Etapa 02.2 — Visibilidad condicional de la barra promocional** (implementada y publicada en la rama de desarrollo `feat/pezcode-peces`: oculta en `/` incluyendo anclas/query, visible en `/peces`, `/peces/[slug]` y demás páginas con actualización automática vía `usePathname`).
 - **Rama activa:** `feat/pezcode-peces` (worktree `C:\Users\USER\Desktop\PezCode-original`), conservando intactas `feat/pezcode-inicio` (`a91f1db`) y `restore/pezcode-original` (`28d6a0f`).
 - **Respaldo histórico preservado intacto:**
   - `restore/pezcode-original` @ `28d6a0f` (PezCode original completo antes de Etapa 01).
   - `feat/pezcode-v2-aqua-lab` @ `4e9b2f7` (worktree `C:\Users\USER\Desktop\PezCode`; preserva Fases 25–28A en `1d89054` con las 12 fotografías reales verificadas + 36 WebP + manifiesto de licencias + `sync-supabase-storage.js`).
-  - `main` intacto en `d9f2700` (sin `push`, sin `merge`, sin despliegues, sin cambios en producción ni en Google Search Console).
+  - `main` permaneció en `d9f2700` según el diagnóstico previo; el propietario publicó únicamente la rama de desarrollo en `eeccdf9`. No se autorizó merge ni despliegue de producción.
 
 ---
 
@@ -64,8 +64,10 @@
 
 ---
 
-## 5. Siguiente Acción (Bloqueada hasta Aprobación de Michael)
+## 5. Siguiente acción y flujo vigente
 
-1. Revisar visualmente **Inicio** en local (`C:\Users\USER\Desktop\PezCode-original`) y las capturas Antes vs Después.
-2. **No iniciar Etapa 02 (Peces `/peces`) ni otras secciones** hasta que Michael apruebe Inicio y autorice continuar.
-3. Mantener sin `git push`, sin `git merge` hacia `main` y sin cambios en producción hasta autorización expresa.
+1. Etapas 01, 02.1 y 02.2 implementadas; verificar su estado actual mediante CI y preview antes de ampliar el alcance. Los resultados históricos anteriores no prueban el HEAD actual.
+2. El propietario autorizó continuar la misión documental de migración a agentes web. Usar ChatGPT/Gemini Web y GitHub como flujo principal; agentes locales solo bajo demanda. Base verificada antes de esta edición: `eeccdf9b60a0a95b29f3c062203e8d8bd99af46b`.
+3. CI push #49 (run 49059657737) observado en ejecución, resultado todavía no confirmado. Cloudflare Preview y escritura de Gemini pendientes de verificar.
+4. `supabase-health.yml` existe en la rama de desarrollo pero no en `main` al verificar; el cron requiere la rama predeterminada. Pendiente propuesta separada y autorización para integrarla, configurar secretos y probar la consulta real. No garantiza ausencia de pausas en Free. RLS pendiente.
+5. No modificar `main`, producción, DNS, RLS ni generar gastos sin autorización expresa. Nuevas funcionalidades requieren alcance definido por Michael.
