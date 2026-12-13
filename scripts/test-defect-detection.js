@@ -233,8 +233,8 @@ describe('Defect Injection Hydration', () => {
       <html>
         <head><meta charset="utf-8"></head>
         <body>
-          <a id="valid-link" href="/atlas/betta">Pez Betta Válido</a>
-          <a id="broken-link" href="/atlas/pez-fantasma-inexistente-404">Pez Inexistente</a>
+          <a id="valid-link" href="/peces/betta">Pez Betta Válido</a>
+          <a id="broken-link" href="/peces/pez-fantasma-inexistente-404">Pez Inexistente</a>
         </body>
       </html>
     `);
@@ -247,7 +247,7 @@ describe('Defect Injection Hydration', () => {
 
     const outDir = path.join(ROOT_DIR, 'out');
     const checkedLinks = linkCheck.map(l => {
-      // In Next.js SSG, route /atlas/betta is stored as out/atlas/betta.html or out/atlas/betta/index.html
+      // In Next.js SSG, route /peces/betta is stored as out/peces/betta.html or out/peces/betta/index.html
       const normalizedPath = l.href.startsWith('/') ? l.href.slice(1) : l.href;
       const fileTarget1 = path.join(outDir, `${normalizedPath}.html`);
       const fileTarget2 = path.join(outDir, normalizedPath, 'index.html');
@@ -260,15 +260,15 @@ describe('Defect Injection Hydration', () => {
     const caught = brokenDetected && validPassed;
 
     console.log(`  Detector: Verificador de Rutas Estáticas de Exportación (out/)`);
-    console.log(`  Enlace Válido (/atlas/betta): ${validPassed ? 'Existe en out/' : 'No encontrado'}`);
-    console.log(`  Enlace Inválido (/atlas/pez-fantasma-inexistente-404): ${brokenDetected ? 'Identificado como 404 ausente en out/' : 'No detectado'}`);
+    console.log(`  Enlace Válido (/peces/betta): ${validPassed ? 'Existe en out/' : 'No encontrado'}`);
+    console.log(`  Enlace Inválido (/peces/pez-fantasma-inexistente-404): ${brokenDetected ? 'Identificado como 404 ausente en out/' : 'No detectado'}`);
     console.log(`  Resultado: ${caught ? '✔ DETECTADO Y BLOQUEADO CON ÉXITO' : '✖ NO DETECTADO'}`);
     results.push({
       trial: 5,
       defect: 'Enlace Roto (404)',
       tool: 'Link Integrity Inspector (out/ resolver)',
       caught,
-      evidence: caught ? 'Detectada ausencia de /atlas/pez-fantasma-inexistente-404 en out/' : 'No detectado',
+      evidence: caught ? 'Detectada ausencia de /peces/pez-fantasma-inexistente-404 en out/' : 'No detectado',
     });
   } catch (err) {
     console.error('  Error en ensayo 5:', err.message);
@@ -364,12 +364,12 @@ describe('Defect Injection Hydration', () => {
   // -------------------------------------------------------------------------
   console.log('\n[Ensayo 8/10] Inyección de Referencia Canónica Cruzada en out/ (audit-seo.js)...');
   const { validateExactCanonicals, validateSitemapCorrespondence } = require('./audit-seo');
-  const crossProbe = path.join(ROOT_DIR, 'out', 'atlas', '__defect_cross_probe__.html');
+  const crossProbe = path.join(ROOT_DIR, 'out', 'peces', '__defect_cross_probe__.html');
   try {
-    // Inyectar HTML en /atlas/__defect_cross_probe__ que apunte falsamente a /atlas/guppy
+    // Inyectar HTML en /peces/__defect_cross_probe__ que apunte falsamente a /peces/guppy
     fs.writeFileSync(
       crossProbe,
-      '<!DOCTYPE html><html><head><link rel="canonical" href="https://pezcode.me/atlas/guppy" /></head><body>Test Cross Canonical</body></html>',
+      '<!DOCTYPE html><html><head><link rel="canonical" href="https://pezcode.me/peces/guppy" /></head><body>Test Cross Canonical</body></html>',
       'utf-8'
     );
     const auditRes = validateExactCanonicals(path.join(ROOT_DIR, 'out'));
@@ -379,10 +379,10 @@ describe('Defect Injection Hydration', () => {
     console.log(`  Resultado: ${caught ? '✔ DETECTADO Y BLOQUEADO CON ÉXITO' : '✖ NO DETECTADO'}`);
     results.push({
       trial: 8,
-      defect: 'Canonical Cruzado entre Especies (/atlas/betta -> /atlas/guppy)',
+      defect: 'Canonical Cruzado entre Especies (/peces/betta -> /peces/guppy)',
       tool: 'scripts/audit-seo.js (validateExactCanonicals)',
       caught,
-      evidence: caught ? 'Detectada discrepancia: Obtenido: https://pezcode.me/atlas/guppy | Esperado: https://pezcode.me/atlas/__defect_cross_probe__' : 'No detectado',
+      evidence: caught ? 'Detectada discrepancia: Obtenido: https://pezcode.me/peces/guppy | Esperado: https://pezcode.me/peces/__defect_cross_probe__' : 'No detectado',
     });
   } finally {
     if (fs.existsSync(crossProbe)) {
@@ -394,7 +394,7 @@ describe('Defect Injection Hydration', () => {
   // Ensayo 9: Inyección de Canonical Faltante o Duplicado (audit-seo.js)
   // -------------------------------------------------------------------------
   console.log('\n[Ensayo 9/10] Inyección de Etiqueta Canónica Faltante y Duplicada (audit-seo.js)...');
-  const missingProbe = path.join(ROOT_DIR, 'out', 'atlas', '__defect_missing_probe__.html');
+  const missingProbe = path.join(ROOT_DIR, 'out', 'peces', '__defect_missing_probe__.html');
   try {
     // 1. Probar canonical faltante en página indexable
     fs.writeFileSync(missingProbe, '<!DOCTYPE html><html><head><title>Sin Canonical</title></head><body>Probe</body></html>', 'utf-8');
@@ -404,7 +404,7 @@ describe('Defect Injection Hydration', () => {
     // 2. Probar canonical duplicado en la misma página
     fs.writeFileSync(
       missingProbe,
-      '<!DOCTYPE html><html><head><link rel="canonical" href="https://pezcode.me/atlas/probe1" /><link rel="canonical" href="https://pezcode.me/atlas/probe2" /></head><body>Probe</body></html>',
+      '<!DOCTYPE html><html><head><link rel="canonical" href="https://pezcode.me/peces/probe1" /><link rel="canonical" href="https://pezcode.me/peces/probe2" /></head><body>Probe</body></html>',
       'utf-8'
     );
     const multiRes = validateExactCanonicals(path.join(ROOT_DIR, 'out'));
@@ -439,7 +439,7 @@ describe('Defect Injection Hydration', () => {
       const originalXml = fs.readFileSync(sitemapFile, 'utf-8');
       const corruptedXml = originalXml.replace(
         '</urlset>',
-        '<url><loc>https://pezcode.me/atlas/pez-fantasma-inexistente-404</loc></url></urlset>'
+        '<url><loc>https://pezcode.me/peces/pez-fantasma-inexistente-404</loc></url></urlset>'
       );
       fs.writeFileSync(sitemapFile, corruptedXml, 'utf-8');
 
@@ -453,7 +453,7 @@ describe('Defect Injection Hydration', () => {
         defect: 'URL Huérfana en Sitemap sin Página Indexable en out/',
         tool: 'scripts/audit-seo.js (validateSitemapCorrespondence)',
         caught,
-        evidence: caught ? 'Detectada URL en sitemap.xml sin página indexable: https://pezcode.me/atlas/pez-fantasma-inexistente-404' : 'No detectado',
+        evidence: caught ? 'Detectada URL en sitemap.xml sin página indexable: https://pezcode.me/peces/pez-fantasma-inexistente-404' : 'No detectado',
       });
     } else {
       console.log('  out/sitemap.xml no existe, omitiendo ensayo 10');
