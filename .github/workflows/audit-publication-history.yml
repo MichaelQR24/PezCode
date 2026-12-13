@@ -38,6 +38,8 @@ jobs:
         shell: bash
         env:
           GITLEAKS_VERSION: '8.30.1'
+          PUBLIC_SUPABASE_ANON: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
         run: |
           set -euo pipefail
           umask 077
@@ -53,9 +55,10 @@ jobs:
           printf '[extend]\nuseDefault = true\n' > "$tmp/config.toml"
           touch "$tmp/.gitleaksignore"
           # No usar baselines, exclusiones del repo ni anotaciones de excepción.
-          # El reporte bruto y el stdout se destruyen; no se publican artefactos.
+          # Reporte sin redacción solo dentro de tmp (umask 077) para clasificar JWT.
+          # No se imprime ni se sube; se elimina con trap. Nunca se ejecuta código histórico.
           set +e
-          "$tmp/gitleaks" git --config "$tmp/config.toml" --gitleaks-ignore-path "$tmp/.gitleaksignore" --ignore-gitleaks-allow --log-opts="--all --full-history -m --no-textconv --no-ext-diff" --max-decode-depth 2 --redact=100 --no-banner --exit-code=23 --timeout=360 --report-format=json --report-path="$tmp/history.json" . >"$tmp/scan.log" 2>&1
+          "$tmp/gitleaks" git --config "$tmp/config.toml" --gitleaks-ignore-path "$tmp/.gitleaksignore" --ignore-gitleaks-allow --log-opts="--all --full-history -m --no-textconv --no-ext-diff" --max-decode-depth 2 --redact=0 --no-banner --exit-code=23 --timeout=360 --report-format=json --report-path="$tmp/history.json" . >"$tmp/scan.log" 2>&1
           status=$?
           set -e
           if [ "$status" -ne 0 ] && [ "$status" -ne 23 ]; then
@@ -81,6 +84,66 @@ jobs:
           lines = ["## PUB-02: Gitleaks", "", f"Hallazgos potenciales: {len(findings)}", f"Commits con coincidencias: {len(commits)}"]
           lines += [f"- {rule}: {count}" for rule, count in sorted(counts.items())]
           lines += ["", "No se muestran secretos, fragmentos, valores, ni metadatos personales.", "Las coincidencias requieren clasificación. Cero coincidencias no demuestra ausencia absoluta de secretos."]
+          # Clasificación local; nunca imprimir Secret, Match, Message, Author ni Email.
+          import base64, hmac, time, subprocess, urllib.parse
+          anon = os.environ.get("PUBLIC_SUPABASE_ANON", "").strip()
+          host = urllib.parse.urlparse(os.environ.get("PUBLIC_SUPABASE_URL", "")).hostname or ""
+          project = host.split(".")[0] if host.endswith(".supabase.co") else ""
+          lines += ["", "### PUB-02.1 — metadatos mínimos y clasificación", "Referencia pública configurada: " + ("disponible" if anon and project else "no disponible")]
+          for idx, f in enumerate(findings, 1):
+              rule = str(f.get("RuleID", ""))
+              rule = rule if re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", rule) else "other"
+              secret = str(f.get("Secret", ""))
+              commit = str(f.get("Commit", ""))
+              commit = commit if re.fullmatch(r"[0-9a-f]{40}", commit) else "unknown"
+              path = str(f.get("File", ""))
+              safe_path = bool(re.fullmatch(r"[A-Za-z0-9_./ -]{1,220}", path)) and not (secret and secret in path)
+              path = path if safe_path else "[ruta omitida]"
+              line = f.get("StartLine")
+              line = line if isinstance(line, int) and line > 0 else 0
+              current_anon = bool(anon and secret and hmac.compare_digest(secret.encode(), anon.encode()))
+              classification = "sin_clasificar"
+              jwt_role = "no_aplica"
+              jwt_project = "no_aplica"
+              expired = "no_aplica"
+              if rule == "jwt":
+                  classification = "jwt_no_verificado"
+                  try:
+                      parts = secret.split(".")
+                      if len(parts) != 3:
+                          raise ValueError("not jwt")
+                      payload = json.loads(base64.urlsafe_b64decode(parts[1] + "=" * (-len(parts[1]) % 4)))
+                      if not isinstance(payload, dict):
+                          raise ValueError("payload")
+                      role = payload.get("role")
+                      jwt_role = role if role in ("anon", "authenticated", "service_role") else "otro_o_ausente"
+                      jwt_project = "coincide" if project and payload.get("ref") == project else "no_confirmado"
+                      exp = payload.get("exp")
+                      expired = ("si" if exp <= time.time() else "no") if isinstance(exp, (int, float)) else "desconocido"
+                      if payload.get("iss") == "supabase" and jwt_role == "anon" and jwt_project == "coincide":
+                          classification = "posible_anon_supabase_no_verificado"
+                      if jwt_role == "service_role":
+                          classification = "posible_clave_privilegiada"
+                  except (ValueError, TypeError, UnicodeError, KeyError):
+                      jwt_role = "no_decodificable"
+              if current_anon:
+                  classification = "coincide_exactamente_con_anon_publica_configurada"
+              if rule == "generic-api-key" and not current_anon:
+                  match = str(f.get("Match", "")).lower()
+                  known = [label for label in ("supabase_anon_key", "supabase_service_role_key", "cloudinary_api_secret", "cloudinary_api_key", "openai_api_key", "github_token", "api_key", "apikey") if re.search(r"(?<![a-z0-9_])" + label + r"(?![a-z0-9_])", match)]
+                  if secret.lower() in ("your_api_key", "your_api_key_here", "your-api-key", "replace_me", "placeholder", "example_api_key", "test_api_key"):
+                      classification = "literal_de_ejemplo_requiere_revision"
+                  lines.append(f"- Contexto genérico {idx}: identificadores reconocidos = {','.join(known) if known else 'ninguno'}")
+              in_main = "desconocido"
+              branch_count = "desconocido"
+              if commit != "unknown":
+                  check = subprocess.run(["git", "merge-base", "--is-ancestor", commit, "refs/remotes/origin/main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                  in_main = "si" if check.returncode == 0 else "no" if check.returncode == 1 else "desconocido"
+                  refs = subprocess.run(["git", "for-each-ref", "--contains", commit, "--format=%(refname)", "refs/remotes/origin"], capture_output=True, text=True)
+                  if refs.returncode == 0:
+                      branch_count = sum(not x.endswith("/HEAD") for x in refs.stdout.splitlines() if x)
+              lines.append(f"- Hallazgo {idx}: regla={rule}; commit={commit}; archivo={path}; linea={line}; clasificacion={classification}; rol_JWT={jwt_role}; proyecto_JWT={jwt_project}; expirado_segun_claim={expired}; en_main={in_main}; ramas={branch_count}")
+          lines += ["", "Claims JWT decodificados no equivalen a verificación criptográfica. Solo una igualdad exacta con la clave pública configurada confirma esa coincidencia. No se ha intentado usar ni validar credenciales contra ningún servicio."]
           summary = "\n".join(lines) + "\n"
           print(summary)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:

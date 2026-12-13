@@ -154,3 +154,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** ejecutar Gitleaks CLI 8.30.1 temporal, con checksum SHA-256 fijado, sobre todas las referencias alcanzables del repositorio y PR heads que el servidor entregue. No confiar en el auditor de código vigente para certificar el historial. No aplicar supresiones locales; separar coincidencias de credenciales confirmadas.
 - **Restricciones:** no emitir secretos ni guardar artefactos brutos, no realizar modificaciones destructivas, no cambiar visibilidad ni permisos. Requerir aprobación explícita del propietario tras clasificación, revisión de documentación/licencias, protección de rama y controles administrativos.
+
+## ADR-27 — Clasificación local de hallazgos Gitleaks
+- **Fecha:** 2026-12-13.
+- **Decisión:** conservar el gate estricto; identificar metadatos mínimos de coincidencias y comparar JWT con clave anon pública del proyecto dentro del runner efímero. Claims no verificados no prueban validez. No emitir coincidencias brutas ni artefactos. Cualquier secreto privado o coincidencia no resuelta mantiene el bloqueo.
+- **Restricción:** ninguna revocación, modificación remota de permisos o reescritura de historial sin decisión explícita posterior del propietario.
