@@ -179,3 +179,6 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** Proponer PR #9 aislado desde main para que unit tests y builds de pull_request usen el respaldo canónico de 66 especies sin conexión a Supabase; modo de build explícito CI=true y PEZCODE_CI_OFFLINE=1. Builds normales y push confiables conservan configuración real obligatoria; Health Check programado independiente. No utilizar pull_request_target ni distribuir secretos de Actions a Dependabot o forks. Mantener Quality Gate completo, permisos contents:read y no persistir credenciales de checkout.
 - **Restricciones:** Pendiente CI push/PR y autorización de merge. No modificar RLS, dependencias, producción ni reglas de rama; sincronizar desarrollo una vez autorizada la integración. Pruebas offline no sustituyen la verificación real de salud de Supabase.
+
+### Aclaración ADR-31 — Consistencia del modo offline en el navegador
+- El flag de ejecución CI debe resolverse en next.config.ts e incorporarse al bundle como configuración no sensible; no depender de variables de entorno del runner en el cliente. Mantener errores de configuración normal y pruebas E2E reales. Los fallos de recursos externos se investigan con diagnósticos de solo lectura, sin ocultar resultados, simular fotografías ni reducir Quality Gate.
