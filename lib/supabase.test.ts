@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createCatalogClient, supabase } from './supabase';
 import { fallbackFishList, fallbackFishMap, getAllFish, getFishById } from './fishService';
 
-afterEach(() => vi.unstubAllEnvs());
+afterEach(() => { vi.unstubAllEnvs(); });
 
 describe('Catalog offline isolation', () => {
     it('uses only the curated backup during unit tests', async () => {
