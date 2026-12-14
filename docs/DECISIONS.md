@@ -174,3 +174,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-13.
 - **Decisión:** Añadir NOTICE.md y referencia en README; no conceder licencia general open source. Reservar exclusivamente los derechos que correspondan al titular, preservar términos GitHub y excepciones legales, licencias y avisos de terceros. No afirmar registro marcario ni titularidad exclusiva de recursos ajenos.
 - **Restricciones:** Inventario de activos y lockfile no sustituye acreditación de procedencia ni revisión de obligaciones de distribución. Fotografías históricas pendientes; no cambiar aprobaciones editoriales, contenido visual o producción. No realizar gastos.
+
+## ADR-31 — CI público aislado de Supabase
+- **Fecha:** 2026-12-13.
+- **Decisión:** Proponer PR #9 aislado desde main para que unit tests y builds de pull_request usen el respaldo canónico de 66 especies sin conexión a Supabase; modo de build explícito CI=true y PEZCODE_CI_OFFLINE=1. Builds normales y push confiables conservan configuración real obligatoria; Health Check programado independiente. No utilizar pull_request_target ni distribuir secretos de Actions a Dependabot o forks. Mantener Quality Gate completo, permisos contents:read y no persistir credenciales de checkout.
+- **Restricciones:** Pendiente CI push/PR y autorización de merge. No modificar RLS, dependencias, producción ni reglas de rama; sincronizar desarrollo una vez autorizada la integración. Pruebas offline no sustituyen la verificación real de salud de Supabase.
