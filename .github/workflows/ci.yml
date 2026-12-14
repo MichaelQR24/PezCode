@@ -64,6 +64,10 @@ jobs:
       - name: 🌐 Pruebas de Navegador y Responsividad (Playwright E2E)
         run: npm run test:e2e
 
+      - name: Diagnóstico CDN si falla E2E
+        if: failure()
+        run: node scripts/diagnose-cdn.js
+
       - name: 🧬 Auditoría Científica y Taxonómica
         run: npm run audit:scientific
 

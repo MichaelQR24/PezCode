@@ -4,7 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 // Production and normal local builds still require the real public configuration.
 export function createCatalogClient() {
     if (process.env.NODE_ENV === 'test' ||
-        (process.env.CI === 'true' && process.env.PEZCODE_CI_OFFLINE === '1')) {
+        process.env.PEZCODE_CATALOG_OFFLINE === '1') {
         return null;
     }
 

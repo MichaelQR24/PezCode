@@ -12,28 +12,31 @@ describe('Catalog offline isolation', () => {
         expect(await getFishById('unapproved-id')).toBeNull();
     });
 
-    it('allows an explicit isolated CI build without credentials', () => {
+    it('allows an explicit isolated CI build without credentials in the browser too', () => {
         vi.stubEnv('NODE_ENV', 'production');
-        vi.stubEnv('CI', 'true');
-        vi.stubEnv('PEZCODE_CI_OFFLINE', '1');
+        vi.stubEnv('CI', '');
+        vi.stubEnv('PEZCODE_CI_OFFLINE', '');
+        vi.stubEnv('PEZCODE_CATALOG_OFFLINE', '1');
         vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', '');
         vi.stubEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', '');
         expect(createCatalogClient()).toBeNull();
     });
 
-    it('does not silently disable the real client in normal builds', () => {
-        vi.stubEnv('NODE_ENV', 'production');
-        vi.stubEnv('CI', 'false');
-        vi.stubEnv('PEZCODE_CI_OFFLINE', '1');
-        vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', '');
-        vi.stubEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', '');
-        expect(() => createCatalogClient()).toThrow('Faltan las variables de entorno');
+    it.each([
+        ['false', '1', '0'],
+        ['true', '', '0'],
+        ['true', '1', '1'],
+    ])('resolves the bundled build flag from CI=%s and requested mode=%s', async (ci, requested, expected) => {
+        vi.stubEnv('CI', ci);
+        vi.stubEnv('PEZCODE_CI_OFFLINE', requested);
+        vi.resetModules();
+        const { default: config } = await import('../next.config');
+        expect(config.env?.PEZCODE_CATALOG_OFFLINE).toBe(expected);
     });
 
-    it('requires configuration on trusted CI builds too', () => {
+    it('requires configuration when the resolved build mode is normal', () => {
         vi.stubEnv('NODE_ENV', 'production');
-        vi.stubEnv('CI', 'true');
-        vi.stubEnv('PEZCODE_CI_OFFLINE', '');
+        vi.stubEnv('PEZCODE_CATALOG_OFFLINE', '0');
         vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', '');
         vi.stubEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', '');
         expect(() => createCatalogClient()).toThrow('Faltan las variables de entorno');
