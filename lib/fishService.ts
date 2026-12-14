@@ -189,6 +189,7 @@ export function reconcileFishCatalog(dbData: unknown[], fallbackList: Fish[] = f
 }
 
 export async function getAllFish(): Promise<Fish[]> {
+    if (!supabase) return fallbackFishList;
     try {
         const { data, error } = await supabase
             .from('fish')
@@ -227,6 +228,7 @@ export async function getFishById(id: string): Promise<Fish | null> {
     if (!fallback) {
         return null;
     }
+    if (!supabase) return fallback;
 
     try {
         const { data, error } = await supabase

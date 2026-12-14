@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: 📥 Clonar el repositorio
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: ⚙️ Configurar Entorno Node.js
         uses: actions/setup-node@v4
@@ -40,7 +42,17 @@ jobs:
       - name: 🧪 Pruebas Unitarias y de Hidratación (Vitest)
         run: npm run test -- --run
 
-      - name: 🏗️ Construcción Estática (Next.js Export)
+      # Never supply repository secrets to pull-request builds.
+      - name: 🏗️ Construcción Estática (Next.js Export) — PR sin Supabase
+        if: github.event_name == 'pull_request'
+        run: npm run build
+        env:
+          PEZCODE_CI_OFFLINE: '1'
+          NEXT_PUBLIC_SUPABASE_URL: ''
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ''
+
+      - name: 🏗️ Construcción Estática (Next.js Export) — push confiable
+        if: github.event_name == 'push'
         run: npm run build
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
