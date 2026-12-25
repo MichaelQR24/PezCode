@@ -198,3 +198,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-25.
 - **Decisión:** Michael elimina la sección Atlas. `/peces/[slug]` es la única ficha y la canónica de las 66 entradas; `/atlas/*` redirige con 301. Sustituye la canónica de ADR-32. Se dice «variedad», no «raza».
 - **Restricciones:** conservar las redirecciones mientras `/atlas` figure en buscadores o enlaces externos. No fusionar con `main` sin aprobación explícita de Michael.
+
+## ADR-35 — Fuentes y rótulos de las guías
+- **Fecha:** 2026-12-25.
+- **Decisión:** cada guía cita páginas o artículos concretos en `app/aprende/guideConfig.ts`, nunca portadas genéricas. El tiempo de lectura se calcula con el texto real.
+- **Restricciones:** no mostrar rótulos como «verificado» o «revisado por un veterinario» sin una revisión real. Los parámetros de una guía deben coincidir con los de la ficha de la especie.
