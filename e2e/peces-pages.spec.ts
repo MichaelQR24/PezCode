@@ -539,26 +539,46 @@ test.describe('Componentes Interactivos V2', () => {
   test('Compatibilidad: compañeros de cada pez, motivo y acuario 3D', async ({ page, isMobile }) => {
     await page.goto('/compatibilidad', { waitUntil: 'load' });
     await acceptCookiesIfVisible(page, isMobile);
+    const steps = page.getByTestId('compatibility-steps');
     const result = page.getByTestId('compatibility-result');
-    // Al abrir no hay ningún pez elegido.
-    await expect(result).toHaveAttribute('data-status', 'vacio');
-    await expect(page.locator('main [aria-pressed="true"]')).toHaveCount(0);
-
-    await page.getByPlaceholder('Busca por nombre o variedad').fill('oscar');
+    // Paso 1: no hay ningún pez elegido.
+    await expect(steps).toHaveAttribute('data-step', '1');
+    await expect(result).toHaveCount(0);
+    await page.getByPlaceholder('Escribe el nombre de tu pez').fill('oscar');
     await page.getByTestId('fish-picker').getByRole('button').first().click();
-    await expect(result).toHaveAttribute('data-status', 'vacio');
+
+    // Paso 2: confirma el pez y pide el compañero, sin tener que buscarlo en la página.
+    await expect(steps).toHaveAttribute('data-step', '2');
+    await expect(page.getByRole('heading', { name: 'Ahora elige el compañero de Pez Óscar' })).toBeInViewport();
+    await expect(page.getByTestId('chosen-fish')).toBeInViewport();
+    await expect(page.getByTestId('fish-picker')).toHaveCount(0);
     await page.getByRole('button', { name: /^No los juntes/ }).click();
     await page.getByTestId('mate-list').getByRole('button', { name: /Tetra neón Se lo comería/i }).click();
+
+    // Paso 3: respuesta con su motivo.
     await expect(result).toHaveAttribute('data-status', 'error');
-    await expect(result.getByRole('heading', { name: 'No los juntes' })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: '¿Pueden vivir juntos Pez Óscar y Tetra neón?' })).toBeInViewport();
+    await expect(result.getByText('No, no los juntes')).toBeVisible();
     await expect(result.getByRole('img', { name: 'Acuario en 3D con Pez Óscar y Tetra neón, separados por un cristal.' })).toBeVisible();
     await expect(page).toHaveURL(/pez=oscar&con=neon-tetra/);
 
-    // La dirección guarda la pareja.
+    // El botón «Atrás» vuelve al paso anterior.
+    await page.goBack();
+    await expect(steps).toHaveAttribute('data-step', '2');
+    await page.getByRole('button', { name: 'Cambiar pez' }).click();
+    await expect(steps).toHaveAttribute('data-step', '1');
+
+    // Una pareja que no funciona ofrece otras que sí.
+    await page.getByTestId('pair-examples').getByRole('button', { name: /Betta y Guppy/ }).click();
+    await expect(result).toHaveAttribute('data-status', 'error');
+    await page.getByTestId('alternatives').getByRole('button').first().click();
+    await expect(result).toHaveAttribute('data-status', 'success');
+
+    // La dirección guarda la pareja y se puede compartir.
     await page.goto('/compatibilidad?pez=betta&con=cory', { waitUntil: 'load' });
     await expect(result).toHaveAttribute('data-status', 'success');
     await expect(result.getByRole('img', { name: 'Acuario en 3D con Betta y Corydoras.' })).toBeVisible();
-    await expect(page.getByText('Nunca juntes dos machos')).toBeVisible();
+    await expect(page.getByTestId('next-steps')).toContainText('Usa un acuario de 60 litros o más');
 
     // Al mover el agua se ve cómo está cada pez, y un botón la devuelve a la zona verde.
     const temperature = page.getByTestId('water-temp');
@@ -568,10 +588,10 @@ test.describe('Componentes Interactivos V2', () => {
     await expect(temperature.locator('[data-comfortable="true"]')).toHaveCount(1);
     await temperature.getByRole('button', { name: 'Llevar a la zona verde' }).click();
     await expect(temperature.locator('[data-comfortable="true"]')).toHaveCount(2);
-    await page.getByRole('button', { name: 'Empezar de nuevo' }).click();
-    await expect(result).toHaveAttribute('data-status', 'vacio');
-    await expect(page).toHaveURL(/compatibilidad$/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    await page.getByRole('button', { name: 'Probar otros dos peces' }).click();
+    await expect(steps).toHaveAttribute('data-step', '1');
+    await expect(page).toHaveURL(/compatibilidad$/);
   });
 
   test('Banner de Cookies y Consent Mode: Configuración granular, persistencia y reapertura desde el footer', async ({ page, isMobile }) => {

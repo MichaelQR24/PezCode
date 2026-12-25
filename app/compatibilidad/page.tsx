@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Explanation from '@/components/calculators/Explanation';
 import CompatibilityExplorer from '@/components/compatibility/CompatibilityExplorer';
 import { PECES_CATALOG } from '@/lib/pecesCatalog';
 
@@ -64,7 +63,7 @@ export default function CompatibilidadPage() {
         <div className="relative z-10 max-w-4xl mx-auto">
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-3">Compatibilidad de peces</h1>
           <p className="text-sm sm:text-base text-blue-100/80 max-w-xl mx-auto">
-            Elige tu pez y descubre con quién puede vivir, con quién no y por qué.
+            Elige dos peces y te decimos si pueden vivir en el mismo acuario.
           </p>
         </div>
       </section>
@@ -72,33 +71,22 @@ export default function CompatibilidadPage() {
       <CompatibilityExplorer species={SPECIES} />
 
       <div className="max-w-6xl mx-auto px-4 pb-14">
-        <Explanation sources={SOURCES}>
-          <h3>Qué significa cada resultado</h3>
-          <ul>
-            <li><strong>Pueden vivir juntos.</strong> Comparten el agua y las fichas no señalan peleas. Aun así, cada pez es distinto: obsérvalos los primeros días.</li>
-            <li><strong>Solo con cuidado.</strong> Hay un riesgo concreto. Léelo y decide si puedes evitarlo con espacio, plantas o un grupo más grande.</li>
-            <li><strong>No los juntes.</strong> Uno puede comerse o herir al otro, o necesitan aguas distintas. Más plantas o más litros no lo arreglan.</li>
-          </ul>
-          <h3>Qué comparamos</h3>
-          <p>
-            Usamos los datos de nuestras <Link href="/peces">fichas de Peces</Link>: temperatura, pH, dureza del agua, carácter y si uno
-            cabe en la boca del otro. Un solo problema grave basta para desaconsejar la mezcla, aunque el resto coincida.
-          </p>
-          <p>
-            El resultado sirve para la especie. Alguna variedad puede pedir un agua algo distinta o nadar más lento: mira también su ficha.
-          </p>
-          <h3>Por qué pelean peces compatibles</h3>
-          <ul>
-            <li><strong>Falta espacio.</strong> Comprueba el tuyo en <Link href="/calculadoras?tab=peces">Qué peces caben</Link>.</li>
-            <li><strong>El grupo es pequeño.</strong> Tetras, corydoras o barbos se estresan si son pocos.</li>
-            <li><strong>No hay donde esconderse.</strong> Las plantas, los troncos y las rocas cortan la vista y calman las persecuciones.</li>
-            <li><strong>Hay más de dos especies.</strong> Aquí se comparan de dos en dos. Si vas a juntar tres, prueba cada pareja.</li>
-          </ul>
-          <p>
-            Si un pez se esconde, deja de comer o tiene las aletas rotas, sepáralo y revisa el <Link href="/diagnostico">diagnóstico educativo</Link>.
-            Este comparador orienta, pero no sustituye a un veterinario.
-          </p>
-        </Explanation>
+        <details className="max-w-3xl bg-white border border-[#dce4ef] rounded-2xl px-5 text-slate-700">
+          <summary className="min-h-12 flex items-center font-bold text-slate-900 cursor-pointer">¿De dónde salen estos datos?</summary>
+          <div className="pb-5 leading-relaxed">
+            <p>
+              De nuestras <Link href="/peces" className="font-bold text-[#245fc5] underline underline-offset-2">fichas de Peces</Link> y de
+              estas páginas. El resultado orienta y no sustituye a un veterinario. Alguna variedad puede pedir algo distinto: mira su ficha.
+            </p>
+            <ul className="mt-3 list-disc pl-5 space-y-1.5 text-sm">
+              {SOURCES.map((source) => (
+                <li key={source.url}>
+                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="font-bold text-[#245fc5] underline underline-offset-2">{source.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
       </div>
     </div>
   );

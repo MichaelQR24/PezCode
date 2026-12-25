@@ -407,3 +407,13 @@ export function getWaterComfort(factor: WaterFactor, fish: CompatibilityFish, va
   }
   return { isComfortable: true, short: 'Está bien', text: `Le sirve de ${formatRange(range, rule)}.` };
 }
+
+/** «24 a 26 °C y pH 6 a 7.5», con lo que comparten los dos, o null si no comparten temperatura ni pH. */
+export function getSharedWaterText(f1: CompatibilityFish, f2: CompatibilityFish): string | null {
+  const parts = (['temp', 'ph'] as const).flatMap((factor) => {
+    const rule = WATER_RULES[factor];
+    const shared = getOverlap(rule.read(f1), rule.read(f2));
+    return shared ? [formatRange(shared, rule)] : [];
+  });
+  return parts.length > 0 ? parts.join(' y ') : null;
+}

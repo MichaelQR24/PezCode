@@ -6,9 +6,9 @@ import { getOverlap, getWaterComfort, getWaterRange, type CompatibilityDetail, t
 interface Scale { factor: WaterFactor; label: string; help: string; unit: string; min: number; max: number; step: number }
 
 const WATER_SCALES: readonly Scale[] = [
-  { factor: 'temp', label: 'Temperatura', help: 'Lo caliente que está el agua.', unit: ' °C', min: 10, max: 32, step: 0.5 },
-  { factor: 'ph', label: 'pH', help: 'Menos de 7 es agua ácida; más de 7, alcalina.', unit: '', min: 4, max: 9, step: 0.1 },
-  { factor: 'gh', label: 'Dureza (GH)', help: 'Los minerales del agua: más número, más minerales.', unit: ' dGH', min: 0, max: 30, step: 0.5 },
+  { factor: 'temp', label: 'Temperatura', help: 'Se mide con un termómetro.', unit: ' °C', min: 10, max: 32, step: 0.5 },
+  { factor: 'ph', label: 'pH', help: 'Dice si el agua es ácida (menos de 7) o alcalina (más de 7). Se mide con un test de tienda.', unit: '', min: 4, max: 9, step: 0.1 },
+  { factor: 'gh', label: 'Dureza (GH)', help: 'Dice cuántos minerales tiene el agua. También se mide con un test.', unit: ' dGH', min: 0, max: 30, step: 0.5 },
 ];
 
 type FishPair = readonly [CompatibilityFish, CompatibilityFish];
