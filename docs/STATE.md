@@ -201,3 +201,9 @@
 - Se corrigieron datos erróneos o sin respaldo en las 20 guías: punto blanco (inmunidad, cuarentena de 30 días, desinfección con lejía), enfermedad del guppy, aclimatación tras viajes largos, ajo como antiparasitario, eclosión de cíclidos, incubación de gambas, números L y madera en loricáridos, entre otros. Los parámetros del guppy y los litros mínimos coinciden con sus fichas.
 - Las fuentes genéricas, que enlazaban a portadas o citaban obras no verificables, se sustituyeron por páginas concretas (UF/IFAS, Merck, SRAC, FishBase, Seriously Fish y artículos científicos). Se retiró el rótulo «Protocolo veterinario verificado» porque ningún veterinario revisó las guías.
 - La revisión la hizo Claude contrastando los puntos dudosos con esas fuentes; no es una revisión de un especialista. Prueba nueva: `lib/guides.test.ts`.
+
+## 28. Calculadoras renovadas (2026-12-25)
+- Michael pidió mejorar las calculadoras. `/calculadoras` tiene cinco: litros, grava y peso; calentador y filtro; cambio de agua; qué peces caben; y CO2 (`components/calculators/`, fórmulas en `lib/calculatorUtils.ts`). Los resultados se actualizan al escribir y los litros pasan de una a otra. `?tab=equipo|agua|peces|co2` abre cada una.
+- Correcciones: los litros descuentan la grava y el espacio sin llenar; el calentador depende de la temperatura de la habitación, no de 1 W por litro; el CO2 no deja huecos entre rangos y muestra el margen de error de los tests; se quitaron un enlace a una guía inexistente, marcas de código visibles y afirmaciones de experiencia sin respaldo.
+- La carga biológica se sustituyó por «Qué peces caben», que usa el litraje mínimo de las fichas (ADR-36).
+- La página de preguntas frecuentes ya no anuncia calculadoras que no existen ni «cientos de especies».

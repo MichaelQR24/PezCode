@@ -110,10 +110,10 @@ export default function FAQ() {
         </p>
         <ul className="list-disc pl-6 space-y-4 text-slate-700 mb-8">
           <li>
-            <strong><a href="/peces" className="text-blue-600 hover:underline">Catálogo de Peces</a>:</strong> Nuestra base de datos exhaustiva donde detallamos los parámetros específicos (pH, temperatura, dureza) y el temperamento de cientos de especies. Es la guía definitiva antes de adquirir cualquier ejemplar.
+            <strong><a href="/peces" className="text-blue-600 hover:underline">Catálogo de Peces</a>:</strong> Los parámetros (pH, temperatura, dureza) y el temperamento de 35 especies y sus variedades. Consúltalo antes de comprar un pez.
           </li>
           <li>
-            <strong><a href="/calculadoras" className="text-blue-600 hover:underline">Calculadoras Especializadas</a>:</strong> Herramientas matemáticas de precisión para determinar el volumen real de tu acuario, el grosor del vidrio necesario o los requerimientos lumínicos (PAR/Lúmenes) para tus plantas.
+            <strong><a href="/calculadoras" className="text-blue-600 hover:underline">Calculadoras</a>:</strong> Litros reales, grava, peso, calentador, filtro, cambios de agua, CO2 y qué peces caben en tu acuario.
           </li>
           <li>
             <strong><a href="/diagnostico" className="text-blue-600 hover:underline">Sistema de Diagnóstico</a>:</strong> Una guía interactiva para identificar posibles síntomas de enfermedades o desequilibrios en el agua, ofreciendo recomendaciones de buenas prácticas y prevención.

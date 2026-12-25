@@ -468,6 +468,38 @@ test.describe('Componentes Interactivos V2', () => {
     await expect(page.getByTestId('guide-related').locator('a')).toHaveCount(3);
   });
 
+  test('Calculadoras: litros compartidos, calentador, cambio de agua, peces y CO2', async ({ page, isMobile }) => {
+    await page.goto('/calculadoras', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page, isMobile);
+    await expect(page.getByTestId('tank-water')).toHaveText('52.5 litros');
+    await page.locator('#tank-largo').fill('');
+    await expect(page.getByRole('alert').filter({ hasText: 'Escribe el largo' })).toBeVisible();
+    await page.locator('#tank-largo').fill('100');
+    await page.locator('#tank-ancho').fill('40');
+    await page.locator('#tank-alto').fill('50');
+    await expect(page.getByTestId('tank-water')).toHaveText('176.7 litros');
+
+    await interactWithControl(page.getByRole('tab', { name: 'Calentador y filtro' }), isMobile);
+    await expect(page.locator('#equipo-litros')).toHaveValue('176.7');
+    await expect(page.getByTestId('heater-size')).toHaveText('2 de 150 W');
+
+    await interactWithControl(page.getByRole('tab', { name: 'Cambio de agua' }), isMobile);
+    await page.locator('#cambio-litros').fill('100');
+    await page.locator('#cambio-grifo').fill('0');
+    await expect(page.getByTestId('water-change')).toHaveText('50 litros');
+
+    await interactWithControl(page.getByRole('tab', { name: 'Qué peces caben' }), isMobile);
+    await page.locator('#peces-litros').fill('20');
+    await expect(page.getByTestId('fish-list').locator('a[href="/peces/betta"]')).toBeVisible();
+    await expect(page.getByTestId('fish-list').locator('a[href="/peces/oscar"]')).toHaveCount(0);
+
+    await page.goto('/calculadoras?tab=co2', { waitUntil: 'load' });
+    await page.locator('#co2-ph').fill('6,6');
+    await expect(page.getByTestId('co2-ppm')).toHaveText('30 ppm');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
   test('El buscador ignora tildes y el comparador rechaza Óscar con Tetra Neón sin pedir fotos perdidas', async ({ page, isMobile }) => {
     const cloudinary: string[] = [];
     page.on('request', (req) => { if (req.url().includes('res.cloudinary.com')) cloudinary.push(req.url()); });

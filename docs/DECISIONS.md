@@ -203,3 +203,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-25.
 - **Decisión:** cada guía cita páginas o artículos concretos en `app/aprende/guideConfig.ts`, nunca portadas genéricas. El tiempo de lectura se calcula con el texto real.
 - **Restricciones:** no mostrar rótulos como «verificado» o «revisado por un veterinario» sin una revisión real. Los parámetros de una guía deben coincidir con los de la ficha de la especie.
+
+## ADR-36 — Sustituir la carga biológica por el litraje de las fichas
+- **Fecha:** 2026-12-25.
+- **Decisión:** se retira el porcentaje de «carga biológica». Sus litros por pez no tenían fuente y contradecían los ejemplos de la propia página (10 neones y 4 Corydoras en 60 L daban 150 %, el texto decía 60 %). La pestaña «Qué peces caben» compara los litros con el mínimo de cada ficha. `?tab=poblacion` abre esa pestaña.
+- **Restricciones:** cada constante de una calculadora necesita una fuente o figurar como aproximada en la página.

@@ -1,70 +1,122 @@
-import { describe, it, expect } from 'vitest';
-import { calculateVolume, calculateGravel, calculateHeaterPower, calculateCO2 } from './calculatorUtils';
+import { describe, expect, it } from 'vitest';
+import {
+  calculateCO2,
+  calculateCO2Range,
+  calculateFilterFlow,
+  calculateGravel,
+  calculateHeater,
+  calculateTank,
+  calculateWaterChange,
+  formatAmount,
+  getCO2Level,
+  type TankInput,
+} from './calculatorUtils';
 
-describe('Calculator Utilities', () => {
-    describe('calculateVolume', () => {
-        it('debería calcular el volumen correcto para dimensiones estándar', () => {
-            expect(calculateVolume(100, 40, 50)).toBe(200);
-        });
+const TANK: TankInput = {
+  lengthRaw: '60', widthRaw: '30', heightRaw: '35', unit: 'cm', gapCmRaw: '3', substrateCmRaw: '5', glassMmRaw: '6',
+};
 
-        it('debería retornar 0 si alguna dimensión es 0 o negativa', () => {
-            expect(calculateVolume(0, 40, 50)).toBe(0);
-            expect(calculateVolume(100, -1, 50)).toBe(0);
-        });
-    });
+function tankValue(changes: Partial<TankInput> = {}) {
+  const result = calculateTank({ ...TANK, ...changes });
+  if (!result.ok) throw new Error(result.error);
+  return result.value;
+}
 
-    describe('calculateGravel', () => {
-        it('debería calcular la grava para una capa de 5 cm por defecto', () => {
-            expect(calculateGravel(100, 40)).toBeCloseTo(30, 5);
-            expect(calculateGravel(60, 30)).toBeCloseTo(13.5, 5);
-        });
+describe('Litros y peso', () => {
+  it('calcula capacidad, agua real, grava y peso', () => {
+    const tank = tankValue();
+    expect(tank.grossLiters).toBeCloseTo(63, 5);
+    // 57.6 L hasta la línea de agua menos 13.5 kg de grava / 2.65 kg/L
+    expect(tank.waterLiters).toBeCloseTo(52.51, 2);
+    expect(tank.gravelKg).toBeCloseTo(13.5, 5);
+    // 8100 cm² de vidrio de 6 mm = 4.86 L = 12.15 kg
+    expect(tank.weightKg).toBeCloseTo(52.51 + 13.5 + 12.15, 2);
+  });
 
-        it('debería ajustarse a la profundidad indicada', () => {
-            expect(calculateGravel(100, 40, 10)).toBeCloseTo(60, 5);
-            expect(calculateGravel(100, 40, 0)).toBe(0);
-        });
+  it('sin sustrato ni espacio libre, el agua es igual a la capacidad', () => {
+    const tank = tankValue({ gapCmRaw: '0', substrateCmRaw: '0' });
+    expect(tank.waterLiters).toBeCloseTo(tank.grossLiters, 8);
+  });
 
-        it('debería retornar 0 si alguna dimensión es 0 o negativa', () => {
-            expect(calculateGravel(0, 40)).toBe(0);
-            expect(calculateGravel(100, -5)).toBe(0);
-        });
-    });
+  it('acepta pulgadas y coma decimal', () => {
+    expect(tankValue({ lengthRaw: '10', widthRaw: '10', heightRaw: '10', unit: 'in' }).grossLiters).toBeCloseTo(16.387, 3);
+    expect(tankValue({ lengthRaw: '60,5' }).grossLiters).toBeCloseTo(63.525, 5);
+  });
 
-    describe('calculateHeaterPower', () => {
-        it('debería retornar al menos 5W incluso para volúmenes pequeños', () => {
-            expect(calculateHeaterPower(2)).toBe(5);
-        });
+  it.each([
+    { lengthRaw: '' }, { widthRaw: '-3' }, { heightRaw: 'abc' }, { lengthRaw: '1001' },
+    { gapCmRaw: '' }, { substrateCmRaw: '-1' }, { glassMmRaw: '0' }, { gapCmRaw: '20', substrateCmRaw: '15' },
+  ])('rechaza medidas imposibles: %o', (changes) => {
+    expect(calculateTank({ ...TANK, ...changes }).ok).toBe(false);
+  });
 
-        it('debería retornar el volumen redondeado hacia arriba como Watts', () => {
-            expect(calculateHeaterPower(100.2)).toBe(101);
-        });
+  it('la grava depende de la base y la profundidad', () => {
+    expect(calculateGravel(100, 40)).toBeCloseTo(30, 5);
+    expect(calculateGravel(100, 40, 10)).toBeCloseTo(60, 5);
+    expect(calculateGravel(0, 40)).toBe(0);
+  });
+});
 
-        it('debería retornar 0 para volúmenes de 0 o negativos', () => {
-            expect(calculateHeaterPower(0)).toBe(0);
-            expect(calculateHeaterPower(-10)).toBe(0);
-        });
-    });
+describe('Calentador y filtro', () => {
+  it('reproduce la regla de 5 W por galón para subir 10 °F', () => {
+    expect(calculateHeater(3.785411784 * 20, 20, 20 + 10 / 1.8).watts).toBeCloseTo(100, 5);
+  });
 
-    describe('calculateCO2', () => {
-        it('debería calcular el nivel de CO2 basado en pH y KH', () => {
-            // pH 7, KH 4 -> 3 * 4 * 10^(7-7) = 12 * 1 = 12
-            expect(calculateCO2(7, 4)).toBeCloseTo(12, 1);
+  it('redondea a una potencia comercial y reparte las grandes', () => {
+    expect(calculateHeater(52.5, 20, 25).units).toEqual([75]);
+    expect(calculateHeater(200, 18, 25).units).toEqual([200, 200]);
+    expect(calculateHeater(1000, 15, 25).units.reduce((sum, w) => sum + w, 0)).toBeGreaterThanOrEqual(calculateHeater(1000, 15, 25).watts);
+  });
 
-            // pH 6.7, KH 4 -> 3 * 4 * 10^(7-6.7) = 12 * 10^0.3 = 12 * 1.995 = 23.94
-            expect(calculateCO2(6.7, 4)).toBeCloseTo(23.94, 1);
-        });
+  it('no pide calentador si la habitación ya está a esa temperatura', () => {
+    expect(calculateHeater(100, 26, 25)).toEqual({ watts: 0, units: [] });
+  });
 
-        it('debería retornar 0 si pH o KH son 0 o negativos', () => {
-            expect(calculateCO2(0, 4)).toBe(0);
-            expect(calculateCO2(7, 0)).toBe(0);
-            expect(calculateCO2(-1, 4)).toBe(0);
-        });
+  it('el filtro mueve entre 4 y 6 veces el agua por hora', () => {
+    expect(calculateFilterFlow(60)).toEqual({ min: 240, max: 360 });
+  });
+});
 
-        it('debería manejar valores extremos de pH', () => {
-            // pH muy alto (muy básico) -> CO2 casi 0
-            expect(calculateCO2(10, 4)).toBeLessThan(1);
-            // pH muy bajo (muy ácido) -> CO2 muy alto
-            expect(calculateCO2(4, 4)).toBeGreaterThan(1000);
-        });
-    });
+describe('CO2', () => {
+  it('sigue la tabla de pH y KH', () => {
+    expect(calculateCO2(7, 4)).toBeCloseTo(12, 5);
+    expect(calculateCO2(6.6, 4)).toBeCloseTo(30.14, 2);
+    expect(calculateCO2(0, 4)).toBe(0);
+  });
+
+  it('el margen de lectura rodea al valor', () => {
+    const { min, max } = calculateCO2Range(6.6, 4);
+    expect(min).toBeCloseTo(16.64, 1);
+    expect(max).toBeCloseTo(53.74, 1);
+  });
+
+  it('no deja huecos entre los rangos', () => {
+    expect([14.9, 15, 30, 30.1, 34].map(getCO2Level)).toEqual(['bajo', 'objetivo', 'objetivo', 'alto', 'alto']);
+  });
+});
+
+describe('Cambio de agua', () => {
+  it.each([[40, 20, 0], [40, 20, 5], [100, 20, 10], [160, 10, 0]])('de %i a %i ppm con agua de %i ppm llega al objetivo', (current, target, tap) => {
+    const result = calculateWaterChange(current, target, tap);
+    if (!result.ok) throw new Error(result.error);
+    let nitrate = current;
+    for (let i = 0; i < result.value.changes; i += 1) {
+      nitrate = nitrate * (1 - result.value.fraction) + tap * result.value.fraction;
+    }
+    expect(nitrate).toBeCloseTo(target, 6);
+    expect(result.value.fraction).toBeLessThanOrEqual(0.5 + 1e-9);
+  });
+
+  it('cambia la mitad una sola vez para bajar a la mitad', () => {
+    expect(calculateWaterChange(40, 20, 0)).toEqual({ ok: true, value: { fraction: 0.5, changes: 1 } });
+  });
+
+  it('avisa si ya se cumple o si el agua nueva no lo permite', () => {
+    expect(calculateWaterChange(10, 20, 0)).toEqual({ ok: true, value: { fraction: 0, changes: 0 } });
+    expect(calculateWaterChange(40, 20, 20).ok).toBe(false);
+  });
+});
+
+it('formatea sin ceros sobrantes', () => {
+  expect([formatAmount(63), formatAmount(52.51), formatAmount(0)]).toEqual(['63', '52.5', '0']);
 });

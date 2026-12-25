@@ -12,7 +12,7 @@ export interface GuideConfig {
   /** Imagen de `public/images/home` o identificador de la especie que ilustra la guía. */
   image: { home: 'ciclado' | 'filtracion' | 'alimentacion' | 'mantenimiento' } | { species: string };
   fishIds: readonly string[];
-  tool: { href: '/calculadoras' | '/compatibilidad' | '/diagnostico' | '/peces'; label: string };
+  tool: { href: '/calculadoras' | `/calculadoras?tab=${'equipo' | 'agua' | 'peces' | 'co2'}` | '/compatibilidad' | '/diagnostico' | '/peces'; label: string };
   sources: readonly GuideSource[];
 }
 
@@ -46,7 +46,7 @@ export const GUIDE_CONFIG: Readonly<Record<ArticleId, GuideConfig>> = {
   filtracion: {
     topic: 'Primeros pasos', level: 'Principiante', image: { home: 'filtracion' },
     fishIds: ['ancistrus', 'goldfish', 'oscar'],
-    tool: { href: '/calculadoras', label: 'Calcular los litros de mi acuario' },
+    tool: { href: '/calculadoras?tab=equipo', label: 'Calcular el filtro y el calentador' },
     sources: [UF_AMMONIA, MERCK_CARE],
   },
   'aclimatacion-goteo': {
@@ -143,19 +143,19 @@ export const GUIDE_CONFIG: Readonly<Record<ArticleId, GuideConfig>> = {
   plantado: {
     topic: 'Plantas y algas', level: 'Principiante', image: { species: 'arlequin' },
     fishIds: ['otocinclus', 'cherry', 'arlequin'],
-    tool: { href: '/calculadoras', label: 'Estimar el CO2 del acuario' },
+    tool: { href: '/calculadoras?tab=co2', label: 'Estimar el CO2 del acuario' },
     sources: [PAR_TABLES, LIGHT_HOURS, BLACK_BEARD_ALGAE],
   },
   'iluminacion-led': {
     topic: 'Plantas y algas', level: 'Intermedio', image: { species: 'borrachito' },
     fishIds: ['otocinclus', 'cherry', 'neon-tetra'],
-    tool: { href: '/calculadoras', label: 'Estimar el CO2 del acuario' },
+    tool: { href: '/calculadoras?tab=co2', label: 'Estimar el CO2 del acuario' },
     sources: [PAR_TABLES, LIGHT_HOURS],
   },
   'control-algas': {
     topic: 'Plantas y algas', level: 'Intermedio', image: { species: 'sae' },
     fishIds: ['sae', 'otocinclus', 'ancistrus', 'cherry'],
-    tool: { href: '/calculadoras', label: 'Estimar el CO2 del acuario' },
+    tool: { href: '/calculadoras?tab=co2', label: 'Estimar el CO2 del acuario' },
     sources: [
       BLACK_BEARD_ALGAE,
       LIGHT_HOURS,
