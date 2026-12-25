@@ -108,19 +108,11 @@ describe('imageUtils - Cloudinary optimization & normalization', () => {
     });
 });
 
-const AI_IMAGE_IDS = [
-    'ancistrus', 'arlequin', 'barbo-tigre', 'betta', 'borrachito', 'borrachito-verdadero', 'cherry',
-    'chupa-algas-chino', 'ciclido-limon', 'cory', 'corydoras-panda', 'corydoras-pimienta', 'corydoras-sterbai',
-    'disco', 'escalar', 'falso-zorro-volador', 'goldfish', 'gourami-perla', 'guppy', 'guppy-endler',
-    'killi-payaso', 'kuhli', 'locha-kuhli-negra', 'molly', 'neon-tetra', 'oscar', 'otocinclus',
-    'otocinclus-zebra', 'pez-hacha', 'platy', 'ramirezi', 'sae', 'swordtail', 'zebra',
-];
-
 describe('imageUtils - resolución de imágenes locales', () => {
     const bettaUrl = 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766706766/pezbetta_blvsvx.png';
     const availableBetta = { ...LOCAL_IMAGE_MANIFEST.betta, available: true };
 
-    it('cubre las 66 especies del respaldo con ambas claves y archivos locales de cada imagen disponible', () => {
+    it('cubre las 66 especies del respaldo con ambas claves y sus archivos locales', () => {
         expect(fishBackup).toHaveLength(66);
         expect(Object.keys(LOCAL_IMAGE_MANIFEST)).toHaveLength(66);
         expect(Object.keys(PUBLIC_ID_TO_SPECIES_ID)).toHaveLength(66);
@@ -128,22 +120,20 @@ describe('imageUtils - resolución de imágenes locales', () => {
         for (const { id, image } of fishBackup) {
             const publicId = new URL(image).pathname.split('/upload/')[1]
                 .replace(/^v\d+\//, '').replace(/\.[^/.]+$/, '').toLowerCase();
-            const isReady = AI_IMAGE_IDS.includes(id);
             expect(LOCAL_IMAGE_MANIFEST[id]).toEqual({
                 speciesId: id,
                 cloudinaryPublicId: publicId,
-                available: isReady,
-                ...(isReady && { aiGenerated: true, sourceHash: expect.any(String) }),
+                available: true,
+                aiGenerated: true,
+                sourceHash: expect.any(String),
                 variants: {
                     hero: `/images/species/${id}-hero.webp`,
                     card: `/images/species/${id}-card.webp`,
                     mini: `/images/species/${id}-mini.webp`,
                 },
             });
-            if (isReady) {
-                for (const file of Object.values(LOCAL_IMAGE_MANIFEST[id].variants)) {
-                    expect(existsSync(`public${file}`), file).toBe(true);
-                }
+            for (const file of Object.values(LOCAL_IMAGE_MANIFEST[id].variants)) {
+                expect(existsSync(`public${file}`), file).toBe(true);
             }
             expect(PUBLIC_ID_TO_SPECIES_ID[publicId]).toBe(id);
         }
@@ -215,11 +205,8 @@ describe('imageUtils - resolución de imágenes locales', () => {
 describe('getSpeciesImageSrc', () => {
     it('nunca devuelve una foto perdida de Cloudinary para ninguna especie del catálogo', () => {
         for (const fish of fishBackup) {
-            const isReady = AI_IMAGE_IDS.includes(fish.id);
-            expect(getSpeciesImageSrc(fish.image, 'card'), fish.id).toBe(isReady ? `/images/species/${fish.id}-card.webp` : null);
-            expect(getSpeciesShareImageUrl(fish.image), fish.id).toBe(
-                isReady ? `https://pezcode.me/images/species/${fish.id}-hero.webp` : 'https://pezcode.me/pezcode_banner.png'
-            );
+            expect(getSpeciesImageSrc(fish.image, 'card'), fish.id).toBe(`/images/species/${fish.id}-card.webp`);
+            expect(getSpeciesShareImageUrl(fish.image), fish.id).toBe(`https://pezcode.me/images/species/${fish.id}-hero.webp`);
         }
     });
 

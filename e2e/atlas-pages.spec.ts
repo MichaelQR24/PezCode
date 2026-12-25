@@ -168,19 +168,12 @@ for (const route of TARGET_ROUTES) {
     });
 
     if (route.path.startsWith('/atlas/')) {
-      test('Fotografía hero cargada, o aviso visible de imagen pendiente', async ({ page }) => {
+      test('Imagen hero cargada, sin avisos de imagen pendiente', async ({ page }) => {
         await page.goto(route.path, { waitUntil: 'domcontentloaded' });
         await page.locator('h1').waitFor({ state: 'visible', timeout: 10000 });
 
-        // Mientras la foto no se reponga debe verse el aviso, nunca una imagen rota.
-        const pending = page.getByRole('img', { name: /Imagen pendiente/ }).first();
-        if (await pending.count()) {
-          await expect(pending).toBeVisible();
-          const pendingBox = await pending.boundingBox();
-          expect(pendingBox?.width ?? 0).toBeGreaterThan(120);
-          expect(pendingBox?.height ?? 0).toBeGreaterThan(80);
-          return;
-        }
+        // Las 66 fichas tienen imagen: ninguna debe volver al aviso de pendiente.
+        await expect(page.getByRole('img', { name: /Imagen pendiente/ })).toHaveCount(0);
 
         const heroImg = page.locator('img[alt*="Betta"], img[alt*="Barbo"], img[alt*="Ancistrus"], img[alt*="Tetra"], img[alt*="Guppy"], img[alt*="Corydoras"], img[alt*="Fotografía"]').first();
         await expect(heroImg).toBeVisible({ timeout: 10000 });
