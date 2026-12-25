@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { parseDimensionInput } from '@/lib/volumeCalculator';
 import type { CalculatorSource } from './calculatorSources';
 
 interface NumberFieldProps {
@@ -8,41 +9,80 @@ interface NumberFieldProps {
   onChange: (value: string) => void;
   unit?: string;
   hint?: string;
+  /** Barra para cambiar el valor sin escribir; el campo admite valores fuera de ella. */
+  slider: { min: number; max: number; step: number };
+  /** Color de la medida en la escena 3D. */
+  color?: string;
 }
 
-/** Campo numérico: acepta punto o coma decimal y abre el teclado de números en el móvil. */
-export function NumberField({ id, label, value, onChange, unit, hint }: NumberFieldProps) {
+/** Campo numérico con barra deslizante: acepta punto o coma decimal. */
+export function NumberField({ id, label, value, onChange, unit, hint, slider, color }: NumberFieldProps) {
+  const parsed = parseDimensionInput(value) ?? slider.min;
   return (
     <div className="min-w-0">
-      <label htmlFor={id} className="block text-sm font-bold text-slate-800 mb-1.5">{label}</label>
-      <div className="flex items-center gap-1 sm:gap-2 rounded-xl border border-[#c9d5e6] bg-white px-2 sm:px-3 min-h-12 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-200">
-        <input
-          id={id}
-          type="text"
-          inputMode="decimal"
-          autoComplete="off"
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          aria-describedby={hint ? `${id}-hint` : undefined}
-          className="w-full min-w-0 bg-transparent text-base sm:text-lg font-bold text-slate-900 tabular-nums outline-none"
-        />
-        {unit && <span className="text-sm text-slate-600 shrink-0">{unit}</span>}
+      <div className="flex items-center justify-between gap-3">
+        <label htmlFor={id} className="flex items-center gap-2 text-sm font-bold text-slate-800">
+          {color && <span className="w-3 h-3 rounded-full border border-slate-400/50 shrink-0" style={{ backgroundColor: color }} aria-hidden="true" />}
+          {label}
+        </label>
+        <div className="flex items-center gap-1.5 w-28 shrink-0 rounded-xl border border-[#c9d5e6] bg-white px-2.5 min-h-11 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-200">
+          <input
+            id={id}
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            value={value}
+            onChange={(event) => onChange(event.target.value)}
+            onFocus={(event) => event.target.select()}
+            aria-describedby={hint ? `${id}-hint` : undefined}
+            className="w-full min-w-0 bg-transparent text-base font-bold text-slate-900 tabular-nums outline-none"
+          />
+          {unit && <span className="text-sm text-slate-600 shrink-0">{unit}</span>}
+        </div>
       </div>
-      {hint && <p id={`${id}-hint`} className="mt-1.5 text-xs text-slate-600 leading-relaxed">{hint}</p>}
+      <input
+        type="range"
+        aria-label={`${label}: barra`}
+        min={slider.min}
+        max={slider.max}
+        step={slider.step}
+        value={Math.min(slider.max, Math.max(slider.min, parsed))}
+        onChange={(event) => onChange(event.target.value)}
+        className="block w-full h-11 cursor-pointer accent-[#245fc5] touch-pan-y"
+      />
+      {hint && <p id={`${id}-hint`} className="-mt-1 text-xs text-slate-600 leading-relaxed">{hint}</p>}
     </div>
   );
 }
 
-/** Tarjeta de una calculadora: datos a un lado y resultado al otro. */
-export function CalculatorCard({ title, intro, fields, result }: { title: string; intro: string; fields: ReactNode; result: ReactNode }) {
+interface CalculatorCardProps {
+  title: string;
+  intro: string;
+  fields: ReactNode;
+  /** Escena 3D; se omite mientras la pestaña está cerrada. */
+  scene: ReactNode;
+  /** Resultado principal, escrito sobre la escena. */
+  main: ReactNode;
+  details?: ReactNode;
+}
+
+/** Tarjeta de una calculadora: datos a un lado, acuario 3D al otro y detalles debajo. */
+export function CalculatorCard({ title, intro, fields, scene, main, details }: CalculatorCardProps) {
   return (
-    <section className="bg-white border border-[#dce4ef] rounded-3xl overflow-hidden shadow-[0_4px_18px_rgba(19,40,74,0.05)] grid lg:grid-cols-2">
-      <div className="p-5 sm:p-7">
-        <h2 className="text-2xl font-black tracking-tight text-slate-900">{title}</h2>
-        <p className="mt-1.5 mb-5 text-sm sm:text-base text-slate-600 leading-relaxed">{intro}</p>
-        {fields}
+    <section className="bg-white border border-[#dce4ef] rounded-3xl overflow-hidden shadow-[0_4px_18px_rgba(19,40,74,0.05)]">
+      <div className="grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:grid-rows-[auto_1fr]">
+        <div className="p-5 sm:px-7 sm:pt-7 lg:pb-3">
+          <h2 className="text-2xl font-black tracking-tight text-slate-900">{title}</h2>
+          <p className="mt-1.5 text-sm sm:text-base text-slate-600 leading-relaxed">{intro}</p>
+        </div>
+        <div className="relative h-[400px] sm:h-[480px] lg:h-auto lg:min-h-[540px] lg:col-start-2 lg:row-span-2 lg:row-start-1 text-white bg-[radial-gradient(circle_at_50%_45%,#12508a_0%,#08264a_48%,#03101f_100%)]">
+          {scene}
+          <div aria-live="polite" className="absolute left-4 sm:left-6 top-4 max-w-[calc(100%-11.5rem)] pointer-events-none">{main}</div>
+          <p className="absolute bottom-2.5 inset-x-0 px-4 text-center text-xs text-blue-100/85 pointer-events-none">Arrastra para girarlo. La lata mide 12 cm y sirve para comparar.</p>
+        </div>
+        <div className="p-5 sm:px-7 sm:pb-7 lg:pt-3 min-w-0">{fields}</div>
       </div>
-      <div aria-live="polite" className="bg-[#071a33] text-white p-5 sm:p-7 flex flex-col justify-center">{result}</div>
+      {details && <div className="bg-[#071a33] text-white px-5 sm:px-7 py-5">{details}</div>}
     </section>
   );
 }
@@ -50,9 +90,9 @@ export function CalculatorCard({ title, intro, fields, result }: { title: string
 export function MainResult({ label, value, unit, testId }: { label: string; value: string; unit: string; testId?: string }) {
   return (
     <div>
-      <p className="text-sm text-blue-100/85">{label}</p>
-      <p data-testid={testId} className="mt-1 text-5xl font-black tracking-tight tabular-nums break-words">
-        {value} <span className="text-2xl font-bold text-cyan-200">{unit}</span>
+      <p className="text-sm text-blue-100">{label}</p>
+      <p data-testid={testId} className="mt-0.5 text-3xl sm:text-5xl font-black tracking-tight leading-none tabular-nums">
+        {value} <span className="text-lg sm:text-2xl font-bold text-cyan-200">{unit}</span>
       </p>
     </div>
   );
@@ -60,11 +100,11 @@ export function MainResult({ label, value, unit, testId }: { label: string; valu
 
 export function ResultList({ items }: { items: readonly { label: string; value: string }[] }) {
   return (
-    <dl className="mt-5 divide-y divide-white/15 border-t border-white/15">
+    <dl className="grid sm:auto-cols-fr sm:grid-flow-col divide-y sm:divide-y-0 sm:divide-x divide-white/15">
       {items.map((item) => (
-        <div key={item.label} className="flex items-baseline justify-between gap-4 py-3">
+        <div key={item.label} className="flex sm:block items-baseline justify-between gap-4 py-2.5 sm:py-0 sm:px-5 sm:first:pl-0">
           <dt className="text-sm text-blue-100/85">{item.label}</dt>
-          <dd className="font-bold text-right tabular-nums">{item.value}</dd>
+          <dd className="sm:mt-1 sm:text-xl font-bold text-right sm:text-left tabular-nums">{item.value}</dd>
         </div>
       ))}
     </dl>
@@ -72,12 +112,12 @@ export function ResultList({ items }: { items: readonly { label: string; value: 
 }
 
 export function ResultNote({ children }: { children: ReactNode }) {
-  return <p className="mt-4 text-sm text-blue-100/90 leading-relaxed">{children}</p>;
+  return <p className="mt-4 first:mt-0 text-sm text-blue-100/90 leading-relaxed">{children}</p>;
 }
 
 /** Aviso cuando faltan datos o no son válidos. */
 export function ResultError({ children }: { children: ReactNode }) {
-  return <p role="alert" className="rounded-xl border border-amber-300/50 bg-amber-300/10 px-4 py-3 text-amber-100 leading-relaxed">{children}</p>;
+  return <p role="alert" className="rounded-xl border border-amber-300/60 bg-[#2b2208]/90 px-3 py-2 text-sm text-amber-100 leading-relaxed">{children}</p>;
 }
 
 export function Explanation({ children, sources = [] }: { children: ReactNode; sources?: readonly CalculatorSource[] }) {

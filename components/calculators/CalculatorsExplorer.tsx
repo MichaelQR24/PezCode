@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Droplets, Fish, Leaf, RefreshCw, Thermometer } from 'lucide-react';
 import { GRAVEL_DEPTH_CM, calculateTank, formatAmount, parseInRange, type TankInput } from '@/lib/calculatorUtils';
+import { scaleModelToLiters, type SceneModel } from '@/lib/aquarium3d/sceneModel';
 import CO2Panel from './CO2Panel';
 import EquipmentPanel from './EquipmentPanel';
 import FishPanel, { type CalculatorFish } from './FishPanel';
@@ -11,7 +12,7 @@ import TankPanel from './TankPanel';
 import WaterChangePanel from './WaterChangePanel';
 
 const TABS = [
-  { id: 'volumen', label: 'Litros y peso', Icon: Droplets },
+  { id: 'volumen', label: 'Arma tu acuario', Icon: Droplets },
   { id: 'equipo', label: 'Calentador y filtro', Icon: Thermometer },
   { id: 'agua', label: 'Cambio de agua', Icon: RefreshCw },
   { id: 'peces', label: 'Qué peces caben', Icon: Fish },
@@ -28,6 +29,9 @@ const INITIAL_TANK: TankInput = {
   substrateCmRaw: String(GRAVEL_DEPTH_CM),
   glassMmRaw: '6',
 };
+
+/** Medidas del ejemplo inicial, para seguir mostrando un acuario si los datos no son válidos. */
+const INITIAL_RESULT = calculateTank(INITIAL_TANK);
 
 function findTab(value: string | null): TabId | null {
   // «poblacion» era el nombre de la antigua calculadora de carga biológica.
@@ -50,10 +54,33 @@ export default function CalculatorsExplorer({ species }: { species: readonly Cal
 
   const tankResult = useMemo(() => calculateTank(tank), [tank]);
   const litersRaw = manualLiters ?? (tankResult.ok ? formatAmount(tankResult.value.waterLiters) : '');
+  const liters = parseInRange(litersRaw, 1, 100000);
+  const fromTank = manualLiters === null && tankResult.ok;
+  const tankModel = useMemo<SceneModel | null>(() => {
+    const result = tankResult.ok ? tankResult : INITIAL_RESULT;
+    if (!result.ok) return null;
+    const { lengthCm, widthCm, heightCm, gapCm, substrateCm } = result.value;
+    return {
+      length: lengthCm,
+      width: widthCm,
+      height: heightCm,
+      water: heightCm - gapCm,
+      substrate: substrateCm,
+      dimLabels: tankResult.ok ? [`${tank.lengthRaw} ${tank.unit}`, `${tank.widthRaw} ${tank.unit}`, `${tank.heightRaw} ${tank.unit}`] : null,
+    };
+  }, [tankResult, tank]);
+  /** El acuario con los litros de las demás calculadoras, que se pueden escribir a mano. */
+  const sharedModel = useMemo<SceneModel | null>(() => {
+    if (!tankModel) return null;
+    const baseLiters = tankResult.ok ? tankResult.value.waterLiters : null;
+    if (fromTank || liters === null || baseLiters === null) return { ...tankModel, dimLabels: null };
+    return scaleModelToLiters(tankModel, baseLiters, Math.min(3000, liters));
+  }, [tankModel, tankResult, fromTank, liters]);
+  const modelFor = (id: TabId): SceneModel | null => (activeTab === id ? sharedModel : null);
   const litersProps: LitersProps = {
     litersRaw,
-    liters: parseInRange(litersRaw, 1, 100000),
-    fromTank: manualLiters === null && tankResult.ok,
+    liters,
+    fromTank,
     onLitersChange: setManualLiters,
   };
 
@@ -74,6 +101,7 @@ export default function CalculatorsExplorer({ species }: { species: readonly Cal
   const panels: Record<TabId, React.ReactNode> = {
     volumen: (
       <TankPanel
+        model={activeTab === 'volumen' ? tankModel : null}
         tank={tank}
         result={tankResult}
         onChange={(changes) => {
@@ -82,10 +110,10 @@ export default function CalculatorsExplorer({ species }: { species: readonly Cal
         }}
       />
     ),
-    equipo: <EquipmentPanel {...litersProps} />,
-    agua: <WaterChangePanel {...litersProps} />,
-    peces: <FishPanel showList={activeTab === 'peces'} species={species} {...litersProps} />,
-    co2: <CO2Panel />,
+    equipo: <EquipmentPanel model={modelFor('equipo')} {...litersProps} />,
+    agua: <WaterChangePanel model={modelFor('agua')} {...litersProps} />,
+    peces: <FishPanel model={modelFor('peces')} species={species} {...litersProps} />,
+    co2: <CO2Panel model={modelFor('co2')} />,
   };
 
   return (

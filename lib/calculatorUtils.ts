@@ -45,6 +45,11 @@ export interface TankInput {
 }
 
 export interface TankResult {
+  lengthCm: number;
+  widthCm: number;
+  heightCm: number;
+  gapCm: number;
+  substrateCm: number;
   grossLiters: number;
   waterLiters: number;
   gravelKg: number;
@@ -93,7 +98,10 @@ export function calculateTank(input: TankInput): Calculation<TankResult> {
 
   return {
     ok: true,
-    value: { grossLiters: (base * heightCm) / 1000, waterLiters, gravelKg, weightKg: waterLiters + gravelKg + glassKg },
+    value: {
+      lengthCm, widthCm, heightCm, gapCm: gap, substrateCm: substrate,
+      grossLiters: (base * heightCm) / 1000, waterLiters, gravelKg, weightKg: waterLiters + gravelKg + glassKg,
+    },
   };
 }
 

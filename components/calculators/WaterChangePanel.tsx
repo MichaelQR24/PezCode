@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { calculateWaterChange, formatAmount, parseInRange } from '@/lib/calculatorUtils';
+import type { SceneEffect } from '@/lib/aquarium3d/sceneModel';
+import AquariumScene from './AquariumScene';
 import { WATER_SOURCES } from './calculatorSources';
 import { CalculatorCard, Explanation, Formula, MainResult, NumberField, ResultError, ResultList, ResultNote } from './CalculatorUI';
-import type { LitersProps } from './LitersField';
+import type { PanelProps } from './LitersField';
 import LitersField from './LitersField';
 
-export default function WaterChangePanel(props: LitersProps) {
+export default function WaterChangePanel(props: PanelProps) {
   const [currentRaw, setCurrentRaw] = useState('40');
   const [targetRaw, setTargetRaw] = useState('20');
   const [tapRaw, setTapRaw] = useState('5');
@@ -16,29 +18,19 @@ export default function WaterChangePanel(props: LitersProps) {
   const { liters } = props;
   const change = current !== null && target !== null && tap !== null ? calculateWaterChange(current, target, tap) : null;
 
-  let result = <ResultError>Escribe los litros y los tres valores de nitrato con números.</ResultError>;
-  if (change && !change.ok) result = <ResultError>{change.error}</ResultError>;
-  if (change?.ok && liters !== null) {
-    const { fraction, changes } = change.value;
-    result = changes === 0 ? (
-      <>
-        <MainResult label="Agua que hay que cambiar" value="0" unit="litros" testId="water-change" />
-        <ResultNote>Tu nitrato ya está en el objetivo. Sigue con tus cambios de agua habituales.</ResultNote>
-      </>
-    ) : (
-      <>
-        <MainResult label={changes === 1 ? 'Agua que hay que cambiar' : 'Agua en cada cambio'} value={formatAmount(liters * fraction)} unit="litros" testId="water-change" />
-        <ResultList items={[
-          { label: 'Parte del acuario', value: `${formatAmount(fraction * 100, 0)} %` },
-          { label: 'Número de cambios', value: String(changes) },
-        ]} />
-        <ResultNote>
-          {changes === 1
-            ? 'Usa agua sin cloro y a la misma temperatura que la del acuario.'
-            : 'Hazlos en días distintos, con agua sin cloro y a la misma temperatura. Mide el nitrato entre uno y otro.'}
-        </ResultNote>
-      </>
-    );
+  const plan = change?.ok && liters !== null ? change.value : null;
+  const litersPerChange = plan && liters !== null ? liters * plan.fraction : 0;
+  const fraction = plan?.fraction ?? 0;
+  const before = current ?? 0;
+  const after = before + ((tap ?? 0) - before) * fraction;
+  const effect: SceneEffect = {
+    kind: 'change', fraction, before, after, label: `Saca ${formatAmount(litersPerChange)} L`,
+  };
+
+  let main = <ResultError>Escribe los litros y los tres valores de nitrato con números.</ResultError>;
+  if (change && !change.ok) main = <ResultError>{change.error}</ResultError>;
+  if (plan) {
+    main = <MainResult label={plan.changes > 1 ? 'Agua en cada cambio' : 'Agua que cambias'} value={formatAmount(litersPerChange)} unit="litros" testId="water-change" />;
   }
 
   return (
@@ -49,14 +41,32 @@ export default function WaterChangePanel(props: LitersProps) {
         fields={
           <div className="space-y-4">
             <LitersField id="cambio-litros" {...props} />
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <NumberField id="cambio-actual" label="Nitrato hoy" unit="ppm" value={currentRaw} onChange={setCurrentRaw} />
-              <NumberField id="cambio-objetivo" label="Objetivo" unit="ppm" value={targetRaw} onChange={setTargetRaw} />
-              <NumberField id="cambio-grifo" label="Agua nueva" unit="ppm" hint="Mide también el agua del grifo." value={tapRaw} onChange={setTapRaw} />
+            <div className="space-y-4">
+              <NumberField id="cambio-actual" label="Nitrato hoy" unit="ppm" slider={{ min: 0, max: 160, step: 5 }} value={currentRaw} onChange={setCurrentRaw} />
+              <NumberField id="cambio-objetivo" label="Objetivo" unit="ppm" slider={{ min: 5, max: 50, step: 5 }} value={targetRaw} onChange={setTargetRaw} />
+              <NumberField id="cambio-grifo" label="Agua nueva" unit="ppm" slider={{ min: 0, max: 50, step: 1 }} hint="Mide también el agua del grifo." value={tapRaw} onChange={setTapRaw} />
             </div>
           </div>
         }
-        result={result}
+        scene={props.model && <AquariumScene model={props.model} effect={effect} label="Acuario en 3D que se vacía hasta la línea amarilla y se vuelve a llenar con agua nueva." />}
+        main={main}
+        details={plan && (plan.changes === 0
+          ? <ResultNote>Tu nitrato ya está en el objetivo. Sigue con tus cambios de agua habituales.</ResultNote>
+          : (
+            <>
+              <ResultList items={[
+                { label: 'Parte del agua', value: `${formatAmount(plan.fraction * 100, 0)} %` },
+                { label: 'Número de cambios', value: String(plan.changes) },
+                { label: 'Nitrato tras el primero', value: `${formatAmount(after, 0)} ppm` },
+              ]} />
+              <ResultNote>
+                {plan.changes === 1
+                  ? 'Usa agua sin cloro y a la misma temperatura que la del acuario.'
+                  : 'Hazlos en días distintos, con agua sin cloro y a la misma temperatura. Mide el nitrato entre uno y otro.'}
+                {' '}El color del agua es solo una ayuda visual: el nitrato no se ve.
+              </ResultNote>
+            </>
+          ))}
       />
 
       <Explanation sources={WATER_SOURCES}>

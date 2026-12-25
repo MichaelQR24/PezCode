@@ -1,20 +1,21 @@
+import { useState } from 'react';
 import Link from 'next/link';
 import SpeciesPicture from '@/components/SpeciesPicture';
 import { formatAmount } from '@/lib/calculatorUtils';
 import type { PezCatalogEntry } from '@/lib/pecesFilters';
+import { getFishStyle, type SceneEffect } from '@/lib/aquarium3d/sceneModel';
+import AquariumScene from './AquariumScene';
 import { CalculatorCard, Explanation, MainResult, ResultError, ResultNote } from './CalculatorUI';
-import type { LitersProps } from './LitersField';
+import type { PanelProps } from './LitersField';
 import LitersField from './LitersField';
 
-export type CalculatorFish = Pick<PezCatalogEntry, 'slug' | 'commonName' | 'minLiters' | 'volumeLabel' | 'tempLabel'>;
+export type CalculatorFish = Pick<PezCatalogEntry, 'slug' | 'commonName' | 'minLiters' | 'volumeLabel' | 'tempLabel' | 'behaviors' | 'adultSizeMaxCm' | 'adultSizeLabel'>;
 
-interface FishPanelProps extends LitersProps {
+interface FishPanelProps extends PanelProps {
   species: readonly CalculatorFish[];
-  /** Las fotos solo se cargan cuando la pestaña está abierta. */
-  showList: boolean;
 }
 
-export default function FishPanel({ species, showList, ...props }: FishPanelProps) {
+export default function FishPanel({ species, ...props }: FishPanelProps) {
   const { liters } = props;
   const fitting = liters === null ? [] : species
     .filter((fish) => fish.minLiters !== null && fish.minLiters <= liters)
@@ -23,25 +24,63 @@ export default function FishPanel({ species, showList, ...props }: FishPanelProp
     .filter((fish) => fish.minLiters !== null && fish.minLiters > liters)
     .sort((a, b) => (a.minLiters ?? 0) - (b.minLiters ?? 0))[0];
 
+  const [chosenSlug, setChosenSlug] = useState<string | null>(null);
+  // Si la especie elegida deja de caber, se vuelve al Betta o a la primera de la lista.
+  const chosen = fitting.find((fish) => fish.slug === chosenSlug) ?? fitting.find((fish) => fish.slug === 'betta') ?? fitting[0];
+  const effect: SceneEffect = chosen ? {
+    kind: 'fish',
+    slug: chosen.slug,
+    count: chosen.behaviors.includes('cardumen') ? 8 : chosen.behaviors.includes('comunitario') ? 5 : 1,
+    lengthCm: chosen.adultSizeMaxCm ?? getFishStyle(chosen.slug).drawCm,
+  } : { kind: 'tank' };
+
   return (
     <>
       <CalculatorCard
         title="Qué peces caben"
         intro="Compara tus litros con el mínimo que indica la ficha de cada especie."
-        fields={<LitersField id="peces-litros" {...props} />}
-        result={liters === null ? <ResultError>Escribe los litros de agua de tu acuario.</ResultError> : (
-          <>
-            <MainResult label={`Especies para ${formatAmount(liters)} litros`} value={String(fitting.length)} unit={`de ${species.length}`} testId="fish-count" />
-            <ResultNote>
-              {next
-                ? `La siguiente es ${next.commonName}, que necesita al menos ${formatAmount(next.minLiters ?? 0)} litros.`
-                : 'Tu acuario alcanza el mínimo de todas las especies del catálogo.'}
-            </ResultNote>
-          </>
+        fields={
+          <div className="space-y-4">
+            <LitersField id="peces-litros" {...props} />
+            {props.model && chosen && (
+              <div>
+                <p className="text-sm font-bold text-slate-800 mb-2">Toca un pez para verlo en el acuario</p>
+                <div role="group" aria-label="Pez que se muestra en el acuario" className="grid grid-cols-3 gap-2 max-h-[300px] overflow-y-auto p-1 -m-1">
+                  {fitting.map((fish) => (
+                    <button
+                      key={fish.slug}
+                      type="button"
+                      aria-pressed={chosen.slug === fish.slug}
+                      onClick={() => setChosenSlug(fish.slug)}
+                      className={`rounded-xl overflow-hidden border-2 text-left cursor-pointer bg-white ${chosen.slug === fish.slug ? 'border-[#245fc5]' : 'border-[#dce4ef] hover:border-blue-300'}`}
+                    >
+                      <SpeciesPicture speciesId={fish.slug} speciesName={fish.commonName} preset="card" aspectClass="aspect-[16/10]" />
+                      <span className="block px-1.5 py-1.5 text-xs font-bold text-slate-800 leading-tight">{fish.commonName}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        }
+        scene={props.model && <AquariumScene model={props.model} effect={effect} label={chosen ? `Acuario en 3D con ${chosen.commonName}.` : 'Acuario en 3D.'} />}
+        main={liters === null
+          ? <ResultError>Escribe los litros de agua de tu acuario.</ResultError>
+          : <MainResult label="Especies que caben" value={String(fitting.length)} unit={`de ${species.length}`} testId="fish-count" />}
+        details={liters !== null && (
+          <ResultNote>
+            {chosen && (chosen.adultSizeLabel
+              ? `${chosen.commonName}: de adulto mide ${chosen.adultSizeLabel}, y así de grande se ve en el acuario. `
+              : `${chosen.commonName}: el tamaño del dibujo es orientativo. `)}
+            {next
+              ? `Con más litros, la siguiente especie es ${next.commonName}, desde ${formatAmount(next.minLiters ?? 0)} L.`
+              : 'Tu acuario alcanza el mínimo de todas las especies del catálogo.'}
+            {' '}Los dibujos y la cantidad de peces son orientativos.
+          </ResultNote>
         )}
       />
 
-      {showList && fitting.length > 0 && (
+      {props.model && fitting.length > 0 && (
         <ul data-testid="fish-list" className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
           {fitting.map((fish) => (
             <li key={fish.slug} className="min-w-0">

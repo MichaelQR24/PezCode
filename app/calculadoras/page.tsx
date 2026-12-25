@@ -42,8 +42,8 @@ const jsonLd = {
   url: 'https://pezcode.me/calculadoras',
 };
 
-const SPECIES = PECES_CATALOG.map(({ slug, commonName, minLiters, volumeLabel, tempLabel }) => ({
-  slug, commonName, minLiters, volumeLabel, tempLabel,
+const SPECIES = PECES_CATALOG.map(({ slug, commonName, minLiters, volumeLabel, tempLabel, behaviors, adultSizeMaxCm, adultSizeLabel }) => ({
+  slug, commonName, minLiters, volumeLabel, tempLabel, behaviors, adultSizeMaxCm, adultSizeLabel,
 }));
 
 export default function CalculadorasPage() {
@@ -55,7 +55,7 @@ export default function CalculadorasPage() {
         <div className="relative z-10 max-w-4xl mx-auto">
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-3">Calculadoras de acuario</h1>
           <p className="text-sm sm:text-base text-blue-100/80 max-w-xl mx-auto">
-            Escribe las medidas una sola vez y calcula los litros, los equipos, los cambios de agua y los peces que caben.
+            Arma tu acuario en 3D y descubre sus litros, los equipos, los cambios de agua y los peces que caben.
           </p>
         </div>
       </section>

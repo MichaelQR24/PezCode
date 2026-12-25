@@ -472,6 +472,17 @@ test.describe('Componentes Interactivos V2', () => {
     await page.goto('/calculadoras', { waitUntil: 'load' });
     await acceptCookiesIfVisible(page, isMobile);
     await expect(page.getByTestId('tank-water')).toHaveText('52.5 litros');
+    // El acuario 3D se dibuja y cambia al mover una barra.
+    const scene = page.getByTestId('aquarium-3d');
+    await page.getByRole('button', { name: 'Pausar la animación' }).click();
+    const snapshot = () => scene.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+    await expect.poll(async () => (await snapshot()).length).toBeGreaterThan(20000);
+    const before = await snapshot();
+    await page.getByRole('slider', { name: 'Largo: barra' }).fill('120');
+    await expect(page.locator('#tank-largo')).toHaveValue('120');
+    await expect.poll(snapshot).not.toBe(before);
+    await page.getByRole('button', { name: 'Nano' }).click();
+    await expect(page.locator('#tank-largo')).toHaveValue('30');
     await page.locator('#tank-largo').fill('');
     await expect(page.getByRole('alert').filter({ hasText: 'Escribe el largo' })).toBeVisible();
     await page.locator('#tank-largo').fill('100');
@@ -481,7 +492,7 @@ test.describe('Componentes Interactivos V2', () => {
 
     await interactWithControl(page.getByRole('tab', { name: 'Calentador y filtro' }), isMobile);
     await expect(page.locator('#equipo-litros')).toHaveValue('176.7');
-    await expect(page.getByTestId('heater-size')).toHaveText('2 de 150 W');
+    await expect(page.getByTestId('heater-size')).toHaveText('2 × 150 W');
 
     await interactWithControl(page.getByRole('tab', { name: 'Cambio de agua' }), isMobile);
     await page.locator('#cambio-litros').fill('100');
@@ -490,6 +501,8 @@ test.describe('Componentes Interactivos V2', () => {
 
     await interactWithControl(page.getByRole('tab', { name: 'Qué peces caben' }), isMobile);
     await page.locator('#peces-litros').fill('20');
+    await page.getByRole('button', { name: 'Betta', exact: false }).first().click();
+    await expect(page.getByRole('img', { name: 'Acuario en 3D con Betta.' })).toBeVisible();
     await expect(page.getByTestId('fish-list').locator('a[href="/peces/betta"]')).toBeVisible();
     await expect(page.getByTestId('fish-list').locator('a[href="/peces/oscar"]')).toHaveCount(0);
 

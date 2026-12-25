@@ -1,17 +1,19 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { calculateFilterFlow, calculateHeater, formatAmount, parseInRange, type HeaterResult } from '@/lib/calculatorUtils';
+import type { SceneEffect } from '@/lib/aquarium3d/sceneModel';
+import AquariumScene from './AquariumScene';
 import { FILTER_SOURCES, HEATER_SOURCE } from './calculatorSources';
 import { CalculatorCard, Explanation, Formula, MainResult, NumberField, ResultError, ResultList, ResultNote } from './CalculatorUI';
-import type { LitersProps } from './LitersField';
+import type { PanelProps } from './LitersField';
 import LitersField from './LitersField';
 
 function describeUnits({ units }: HeaterResult): string {
   if (units.length === 0) return 'No hace falta';
-  return units.length === 1 ? `1 de ${units[0]} W` : `${units.length} de ${units[0]} W`;
+  return units.length === 1 ? `${units[0]} W` : `${units.length} × ${units[0]} W`;
 }
 
-export default function EquipmentPanel(props: LitersProps) {
+export default function EquipmentPanel(props: PanelProps) {
   const [roomRaw, setRoomRaw] = useState('20');
   const [targetRaw, setTargetRaw] = useState('25');
   const room = parseInRange(roomRaw, 0, 40);
@@ -19,6 +21,13 @@ export default function EquipmentPanel(props: LitersProps) {
   const { liters } = props;
   const heater = liters !== null && room !== null && target !== null ? calculateHeater(liters, room, target) : null;
   const flow = liters !== null ? calculateFilterFlow(liters) : null;
+  const heaterLabel = heater && heater.units.length > 0 ? `Calentador ${describeUnits(heater)}` : null;
+  // La intensidad depende de los grados que hay que subir; la corriente, de los litros.
+  const heat = room !== null && target !== null ? Math.min(1, Math.max(0, target - room) / 15) : 0;
+  const flowMax = flow ? flow.max : 0;
+  const effect: SceneEffect = {
+    kind: 'equipment', heaterLabel, heat, flowLabel: `Filtro ${formatAmount(flowMax, 0)} L/h`, flow: Math.min(1, flowMax / 2000),
+  };
 
   return (
     <>
@@ -28,15 +37,18 @@ export default function EquipmentPanel(props: LitersProps) {
         fields={
           <div className="space-y-4">
             <LitersField id="equipo-litros" {...props} />
-            <div className="grid grid-cols-2 gap-3">
-              <NumberField id="equipo-ambiente" label="Habitación" unit="°C" hint="La temperatura más baja que alcanza en invierno." value={roomRaw} onChange={setRoomRaw} />
-              <NumberField id="equipo-agua" label="Acuario" unit="°C" hint="La que necesita tu pez. Está en su ficha." value={targetRaw} onChange={setTargetRaw} />
+            <div className="space-y-4">
+              <NumberField id="equipo-ambiente" label="Habitación" unit="°C" slider={{ min: 5, max: 35, step: 1 }} hint="La temperatura más baja que alcanza en invierno." value={roomRaw} onChange={setRoomRaw} />
+              <NumberField id="equipo-agua" label="Acuario" unit="°C" slider={{ min: 15, max: 32, step: 1 }} hint="La que necesita tu pez. Está en su ficha." value={targetRaw} onChange={setTargetRaw} />
             </div>
           </div>
         }
-        result={heater && flow ? (
+        scene={props.model && <AquariumScene model={props.model} effect={effect} label="Acuario en 3D con el calentador y la corriente del filtro." />}
+        main={heater
+          ? <MainResult label="Calentador" value={describeUnits(heater)} unit="" testId="heater-size" />
+          : <ResultError>Escribe los litros, la temperatura de la habitación (0 a 40 °C) y la del agua (10 a 34 °C).</ResultError>}
+        details={heater && flow && (
           <>
-            <MainResult label="Calentador recomendado" value={describeUnits(heater)} unit="" testId="heater-size" />
             <ResultList items={[
               { label: 'Potencia calculada', value: `${formatAmount(heater.watts, 0)} W` },
               { label: 'Caudal del filtro', value: `${formatAmount(flow.min, 0)} a ${formatAmount(flow.max, 0)} L/h` },
@@ -49,7 +61,7 @@ export default function EquipmentPanel(props: LitersProps) {
                   : 'Comprueba siempre la temperatura con un termómetro aparte del calentador.'}
             </ResultNote>
           </>
-        ) : <ResultError>Escribe los litros, la temperatura de la habitación (0 a 40 °C) y la del agua (10 a 34 °C).</ResultError>}
+        )}
       />
 
       <Explanation sources={[HEATER_SOURCE, ...FILTER_SOURCES]}>

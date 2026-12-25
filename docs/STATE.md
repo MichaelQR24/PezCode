@@ -207,3 +207,8 @@
 - Correcciones: los litros descuentan la grava y el espacio sin llenar; el calentador depende de la temperatura de la habitación, no de 1 W por litro; el CO2 no deja huecos entre rangos y muestra el margen de error de los tests; se quitaron un enlace a una guía inexistente, marcas de código visibles y afirmaciones de experiencia sin respaldo.
 - La carga biológica se sustituyó por «Qué peces caben», que usa el litraje mínimo de las fichas (ADR-36).
 - La página de preguntas frecuentes ya no anuncia calculadoras que no existen ni «cientos de especies».
+
+## 29. Acuario 3D en las calculadoras (2026-12-25)
+- Michael pidió una imagen 3D que cambie con los datos. `components/calculators/AquariumScene.tsx` dibuja un acuario en canvas con cámara en perspectiva propia (`lib/aquarium3d/`), sin dependencias nuevas. Se gira arrastrando o con botones, se puede pausar y respeta `prefers-reduced-motion`.
+- Cada dato tiene campo y barra deslizante. La escena responde en las cinco calculadoras: medidas y grava, calentador y filtro, vaciado del cambio de agua, especie elegida y burbujas e indicador de CO2.
+- Los dibujos de los peces (`fishStyles.ts`) son orientativos. Solo se muestran a escala las especies cuya ficha indica el tamaño adulto; la página lo aclara.
