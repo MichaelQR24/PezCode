@@ -234,3 +234,8 @@
 - Michael pidió mejorar Diagnóstico. Son tres pantallas: en qué parte del pez, qué se ve y qué hacer. Cada señal tiene un dibujo (`components/diagnosis/FishDrawing.tsx`) y las elegidas se juntan en el dibujo del pez. Se pueden combinar señales de varias partes, algo que antes no se podía.
 - `lib/diagnosis.ts` ordena los problemas por parecido y urgencia y da pasos concretos, sin dosis de medicamentos. La página recuerda mirar el agua primero y avisa de que no sustituye a un veterinario. Se añadieron falta de oxígeno, mordidas, estrés e infección por bacterias.
 - Fuentes: Merck Veterinary Manual, UF/IFAS y Chewy, enlazadas en la página. No la ha revisado un veterinario.
+
+## 34. Diagnóstico como guía veterinaria (2026-12-25)
+- Michael rechazó los dibujos de §33: la página debe ser profesional e informativa. Se quitó `FishDrawing.tsx`. Cada una de las 28 señales tiene una imagen realista creada con IA (`public/images/diagnostico/`, 440 y 880 px, `scripts/optimize-symptom-images.js`), siempre con aviso visible.
+- Los 20 problemas de `lib/diagnosis.ts` tienen ficha completa: agente, causa, señales, contagio, qué hacer y prevención. El resultado muestra esa ficha y la página incluye la guía entera agrupada por causa, además de los valores del agua, cuándo ir al veterinario y las fuentes.
+- Se mantienen los tres pasos y la dirección `?parte=&senales=&ver=si`. No la ha revisado un veterinario.

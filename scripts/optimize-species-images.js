@@ -419,7 +419,11 @@ async function main() {
   process.exit(1);
 }
 
-main().catch(err => {
-  console.error(`✖ [ERROR] ${err.message}`);
-  process.exit(1);
-});
+module.exports = { AI_XMP };
+
+if (require.main === module) {
+  main().catch(err => {
+    console.error(`✖ [ERROR] ${err.message}`);
+    process.exit(1);
+  });
+}

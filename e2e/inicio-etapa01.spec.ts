@@ -109,6 +109,8 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
       );
       expect(hasOverflow).toBe(false);
 
+      // Los desplegables cerrados no cargan sus imágenes: se abren para comprobarlas también.
+      await page.locator('details').evaluateAll((items: HTMLDetailsElement[]) => items.forEach((item) => { item.open = true; }));
       // Cargar también las imágenes diferidas antes de comprobar su integridad.
       for (const img of await page.locator('img[loading="lazy"]').all()) {
         await img.scrollIntoViewIfNeeded();

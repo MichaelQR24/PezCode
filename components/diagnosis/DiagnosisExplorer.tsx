@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, RotateCcw, X } from 'lucide-react';
 import { findMatches, getSignLabel, parseSigns, SIGNS, ZONES, type SignId, type ZoneId } from '@/lib/diagnosis';
 import DiagnosisResult from './DiagnosisResult';
-import FishDrawing from './FishDrawing';
+import SymptomImage from './SymptomImage';
 
-const STEP_NAMES = ['Dónde', 'Qué ves', 'Qué hacer'] as const;
+const STEP_NAMES = ['Zona afectada', 'Señales', 'Resultado'] as const;
 
 interface Progress { zone: ZoneId | null; signs: readonly SignId[]; isDone: boolean }
 const START: Progress = { zone: null, signs: [], isDone: false };
 
-const CARD = 'w-full h-full flex flex-col rounded-2xl overflow-hidden border-2 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600';
+const CARD = 'w-full h-full flex flex-col rounded-xl overflow-hidden border-2 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600';
 
 function getAddress({ zone, signs, isDone }: Progress): string {
   const params = [zone && `parte=${zone}`, signs.length > 0 && `senales=${signs.join(',')}`, isDone && 'ver=si'].filter(Boolean).join('&');
@@ -66,11 +66,11 @@ export default function DiagnosisExplorer() {
   const goToResult = () => goTo({ ...progress, isDone: true });
   const goToStep = [goToZones, goToSigns];
 
-  const titles = ['¿Dónde ves algo raro?', `${zone?.label ?? ''}, ¿qué ves?`, 'Esto es lo que más se parece'];
+  const titles = ['¿Dónde notas el problema?', `${zone?.label ?? ''}, ¿qué ves?`, 'Resultado orientativo'];
   const helps = [
-    signs.length > 0 ? 'Toca otra parte del pez o mira ya el resultado.' : 'Toca el dibujo que más se parece a lo que le pasa a tu pez.',
-    'Toca todo lo que veas. Puedes elegir más de uno.',
-    'Es una orientación: varios problemas se parecen. Empieza por el primero.',
+    signs.length > 0 ? 'Elige otra zona o mira ya el resultado.' : 'Elige la zona del pez donde ves algo distinto.',
+    'Compara tu pez con las imágenes y marca todo lo que coincida.',
+    'Varios problemas se parecen entre sí. Compara la ficha con tu pez antes de tratarlo.',
   ];
 
   return (
@@ -105,7 +105,7 @@ export default function DiagnosisExplorer() {
           {ZONES.map((item) => (
             <li key={item.id} className="min-w-0">
               <button type="button" onClick={() => goTo({ zone: item.id, signs, isDone: false })} className={`${CARD} border-[#dce4ef] hover:border-[#245fc5] bg-white`}>
-                <FishDrawing signs={[item.preview]} />
+                <SymptomImage sign={item.preview} />
                 <span className="block px-3 py-2.5">
                   <span className="block font-bold text-slate-900 leading-tight">{item.label}</span>
                   <span className="block mt-1 text-sm text-slate-700 leading-snug">{item.help}</span>
@@ -123,7 +123,7 @@ export default function DiagnosisExplorer() {
             return (
               <li key={sign.id} className="min-w-0">
                 <button type="button" aria-pressed={isChosen} onClick={() => toggleSign(sign.id)} className={`${CARD} relative ${isChosen ? 'border-[#245fc5] bg-[#eef4ff] ring-2 ring-[#245fc5]' : 'border-[#dce4ef] bg-white hover:border-[#9bbce9]'}`}>
-                  <FishDrawing signs={[sign.id]} />
+                  <SymptomImage sign={sign.id} />
                   {isChosen && <span className="absolute top-2 right-2 w-9 h-9 rounded-full bg-[#245fc5] text-white flex items-center justify-center"><Check className="w-6 h-6" aria-hidden="true" /></span>}
                   <span className="block px-3 py-2.5 font-bold text-slate-900 leading-tight">{sign.label}</span>
                 </button>
@@ -133,12 +133,12 @@ export default function DiagnosisExplorer() {
         </ul>
       )}
 
+      {step < 2 && <p className="mt-3 text-sm text-slate-600">Imágenes ilustrativas creadas con IA. No son fotografías de casos reales.</p>}
+
       {step < 2 && (signs.length > 0 ? (
-        <section aria-label="Lo que has elegido" data-testid="chosen-signs" className="mt-6 grid sm:grid-cols-[220px_minmax(0,1fr)] gap-4 sm:gap-6 items-center rounded-3xl border-2 border-[#245fc5] bg-[#eef4ff] p-4">
-          <div className="rounded-2xl overflow-hidden max-w-[260px] sm:max-w-none"><FishDrawing signs={signs} label="Dibujo de tu pez con lo que has elegido" /></div>
-          <div>
-            <h3 className="text-xl font-black text-slate-900">Así está tu pez</h3>
-            <ul className="mt-2 flex flex-wrap gap-2">
+        <section aria-label="Lo que has elegido" data-testid="chosen-signs" className="mt-6 rounded-xl border border-[#9bbce9] bg-[#eef4ff] p-4">
+          <h3 className="text-lg font-bold text-slate-900">Señales elegidas</h3>
+          <ul className="mt-2 flex flex-wrap gap-2">
               {signs.map((id) => (
                 <li key={id}>
                   <button type="button" onClick={() => toggleSign(id)} aria-label={`Quitar: ${getSignLabel(id)}`} className="flex items-center gap-1.5 text-left text-sm rounded-full bg-white border border-[#9bbce9] text-slate-900 pl-3 pr-2 min-h-11 cursor-pointer hover:border-[#245fc5]">
@@ -148,20 +148,19 @@ export default function DiagnosisExplorer() {
               ))}
             </ul>
             {step === 1 && <button type="button" onClick={goToZones} className="mt-4 px-5 min-h-12 rounded-full border border-[#9bbce9] bg-white text-[#1d4fa6] font-bold cursor-pointer hover:border-[#245fc5]">Veo algo más en otra parte</button>}
-          </div>
         </section>
       ) : step === 1 && (
         <button type="button" onClick={goToZones} className="mt-5 px-5 min-h-12 rounded-full border border-[#9bbce9] bg-white text-[#1d4fa6] font-bold cursor-pointer hover:border-[#245fc5]">No veo nada de esto, volver</button>
       ))}
 
-      {/* El botón queda a la vista mientras se eligen dibujos, para no tener que buscarlo. */}
+      {/* El botón queda a la vista mientras se eligen señales, para no tener que buscarlo. */}
       {step < 2 && signs.length > 0 && (
         <button type="button" onClick={goToResult} className="sticky bottom-3 z-20 mt-4 w-full sm:w-auto px-8 min-h-14 rounded-full bg-[#245fc5] hover:bg-[#1d4fa6] text-white text-lg font-bold shadow-lg cursor-pointer">Ver qué puede ser</button>
       )}
 
       {step === 2 && (
         <>
-          <DiagnosisResult signs={signs} matches={findMatches(signs)} />
+          <DiagnosisResult matches={findMatches(signs)} />
           <div className="mt-6 flex flex-wrap gap-3">
             <button type="button" onClick={goToZones} className="px-5 min-h-12 rounded-full border border-[#9bbce9] bg-white text-[#1d4fa6] font-bold cursor-pointer hover:border-[#245fc5]">Añadir otra señal</button>
             <button type="button" onClick={() => goTo(START)} className="inline-flex items-center gap-2 px-5 min-h-12 rounded-full bg-[#245fc5] hover:bg-[#1d4fa6] text-white font-bold cursor-pointer">

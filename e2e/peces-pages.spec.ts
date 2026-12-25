@@ -615,6 +615,7 @@ test.describe('Componentes Interactivos V2', () => {
     const steps = page.getByTestId('diagnosis-steps');
     await expect(steps).toHaveAttribute('data-step', '1');
     await expect(page.getByTestId('chosen-signs')).toHaveCount(0);
+    await expect(page.getByTestId('disease')).toHaveCount(20);
     await page.getByTestId('zone-picker').getByRole('button', { name: /En la piel/ }).click();
 
     await expect(page.getByRole('heading', { name: 'En la piel, ¿qué ves?' })).toBeInViewport();
@@ -627,6 +628,8 @@ test.describe('Componentes Interactivos V2', () => {
     await expect(steps).toHaveAttribute('data-step', '3');
     await expect(page.getByTestId('main-match')).toContainText('Punto blanco (Ich)');
     await expect(page.getByTestId('main-match')).toContainText('Actúa hoy');
+    await expect(page.getByTestId('main-match')).toContainText('Ichthyophthirius multifiliis');
+    await expect(page.getByTestId('main-match')).toContainText('Cómo prevenirlo');
     await expect(page.getByTestId('other-match').first()).toBeVisible();
     await expect(page).toHaveURL(/senales=puntos-blancos,se-frota&ver=si/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);

@@ -218,3 +218,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-25.
 - **Decisión:** las variedades que solo cambian de color o forma se guardan en `scripts/short-varieties.json` y se muestran en la página de su especie. No se crea una página por cada una, para no publicar fichas casi iguales. En Compatibilidad heredan los datos y las reglas de su especie (ADR-37).
 - **Restricciones:** cada variedad necesita imagen rotulada como IA y un rasgo comprobado. Una variedad con cuidados distintos debe tener ficha completa.
+
+## ADR-39 — Imágenes de síntomas creadas con IA
+- **Fecha:** 2026-12-25.
+- **Decisión:** Diagnóstico usa imágenes realistas creadas con IA en lugar de dibujos. Ilustran una señal, no un caso real.
+- **Restricciones:** el aviso de IA debe verse junto a las imágenes y nunca se llaman fotografías. No se dan dosis de medicamentos. Cada dato de una ficha debe salir de una fuente enlazada en la página o de una guía del sitio.
