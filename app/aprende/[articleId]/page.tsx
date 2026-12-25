@@ -6,7 +6,7 @@ import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ArticleAuthor from '@/components/ArticleAuthor';
 import { getAllFish, getFishByCategory } from '@/lib/fishService';
-import type { Fish } from '@/app/atlas/fishData';
+import type { Fish } from '@/app/peces/fishData';
 
 // Mapa semántico: Artículos → Categorías, Especies destacadas y Herramientas recomendadas
 interface RelatedConfig {
@@ -51,8 +51,8 @@ const ARTICLE_RELATED_CONFIG: Partial<Record<ArticleId, RelatedConfig>> = {
   },
   'nutricion': {
     specificFishIds: ['betta', 'disco', 'ancistrus'],
-    toolHref: '/atlas',
-    toolLabel: 'Consultar Dietas Especializadas en el Atlas',
+    toolHref: '/peces',
+    toolLabel: 'Consultar Dietas Especializadas en Peces',
     toolBadge: 'Catálogo de Peces'
   },
   'quimica': {
@@ -81,9 +81,9 @@ const ARTICLE_RELATED_CONFIG: Partial<Record<ArticleId, RelatedConfig>> = {
   },
   'aclimatacion-goteo': {
     specificFishIds: ['cherry', 'ramirezi', 'disco'],
-    toolHref: '/atlas',
+    toolHref: '/peces',
     toolLabel: 'Fichas de Especies Sensibles a la Dureza',
-    toolBadge: 'Atlas de Peces'
+    toolBadge: 'Catálogo de Peces'
   },
   'gambas-neocaridinas': {
     category: 'Invertebrados',
@@ -108,7 +108,7 @@ const ARTICLE_RELATED_CONFIG: Partial<Record<ArticleId, RelatedConfig>> = {
   'acuario-latino': {
     category: 'Cíclidos',
     specificFishIds: ['corydoras-panda', 'apistogramma-cacatuoides', 'borrachito'],
-    toolHref: '/atlas',
+    toolHref: '/peces',
     toolLabel: 'Explorar Especies de la Cuenca Amazónica',
     toolBadge: 'Biotopo Sudamericano'
   },
@@ -321,18 +321,18 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
                                 </div>
                             )}
 
-                            {/* Bloque: Fichas del Atlas Relacionadas */}
+                            {/* Bloque: Fichas de Peces Relacionadas */}
                             {relatedFish.length > 0 && (
                                 <div className="bg-white/80 backdrop-blur-xl p-6 rounded-[2.5rem] border border-white shadow-xl">
                                     <h4 className="font-black text-slate-900 mb-4 flex items-center gap-2 text-base">
                                         <FishIcon size={18} className="text-blue-500" />
-                                        Fichas del Atlas Relacionadas
+                                        Fichas de Peces Relacionadas
                                     </h4>
                                     <div className="space-y-2">
                                         {relatedFish.slice(0, 6).map(fish => (
                                             <Link
                                                 key={fish.id}
-                                                href={`/atlas/${fish.id}`}
+                                                href={`/peces/${fish.id}`}
                                                 className="group flex items-center justify-between p-3 rounded-2xl hover:bg-blue-50 transition-all border border-transparent hover:border-blue-100"
                                             >
                                                 <div>
@@ -354,8 +354,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ articl
                                             </Link>
                                         ))}
                                     </div>
-                                    <Link href="/atlas" className="mt-4 flex items-center justify-center w-full py-3 rounded-2xl bg-blue-50 text-blue-600 font-bold hover:bg-blue-100 transition-all text-sm border border-blue-100">
-                                        Ver todo el Atlas →
+                                    <Link href="/peces" className="mt-4 flex items-center justify-center w-full py-3 rounded-2xl bg-blue-50 text-blue-600 font-bold hover:bg-blue-100 transition-all text-sm border border-blue-100">
+                                        Ver todos los peces →
                                     </Link>
                                 </div>
                             )}

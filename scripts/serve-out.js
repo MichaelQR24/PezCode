@@ -17,6 +17,33 @@ const path = require('path');
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const OUT_DIR = path.resolve(__dirname, '..', 'out');
 
+/** Reglas simples de out/_redirects (`/origen /destino código`, con `*` final y `:splat`), como en Cloudflare Pages. */
+function loadRedirects() {
+  const file = path.join(OUT_DIR, '_redirects');
+  if (!fs.existsSync(file)) return [];
+  return fs.readFileSync(file, 'utf8').split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'))
+    .map((line) => {
+      const [from, to, status] = line.split(/\s+/);
+      return { from, to, status: Number(status) || 302 };
+    });
+}
+
+const REDIRECTS = loadRedirects();
+
+function findRedirect(requestUrl) {
+  const [pathname, query] = requestUrl.split('?');
+  for (const { from, to, status } of REDIRECTS) {
+    const isWildcard = from.endsWith('/*');
+    const matches = isWildcard ? pathname.startsWith(from.slice(0, -1)) : pathname === from;
+    if (!matches) continue;
+    const target = to.replace(':splat', isWildcard ? pathname.slice(from.length - 1) : '');
+    return { status, location: query ? `${target}?${query}` : target };
+  }
+  return null;
+}
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -76,7 +103,7 @@ function resolveSafePath(urlPath) {
     }
   }
 
-  // 2. Next.js export: route.html (e.g. /atlas/betta -> out/atlas/betta.html)
+  // 2. Next.js export: route.html (e.g. /peces/betta -> out/peces/betta.html)
   const htmlPath = candidatePath + '.html';
   if (fs.existsSync(htmlPath) && fs.statSync(htmlPath).isFile()) {
     return { filePath: htmlPath, is404: false };
@@ -106,6 +133,13 @@ const server = http.createServer((req, res) => {
       'X-Content-Type-Options': 'nosniff',
     });
     res.end('405 Method Not Allowed');
+    return;
+  }
+
+  const redirect = findRedirect(req.url || '/');
+  if (redirect) {
+    res.writeHead(redirect.status, { Location: redirect.location });
+    res.end();
     return;
   }
 

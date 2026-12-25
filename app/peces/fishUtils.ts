@@ -1,4 +1,4 @@
-// app/atlas/fishUtils.ts
+// app/peces/fishUtils.ts
 import { getAllFish } from '@/lib/fishService';
 import { Fish } from './fishData';
 

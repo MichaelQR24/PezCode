@@ -193,3 +193,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-25.
 - **Decisión:** Michael hará las imágenes de las especies con Google Gemini. Sustituye la prohibición anterior de usar imágenes de IA en las fichas y la espera de fotografías con licencia (ADR-32).
 - **Condiciones:** importar con `node scripts/optimize-species-images.js --input <carpeta> --ai`, que marca `aiGenerated` y guarda el metadato IPTC `trainedAlgorithmicMedia`. El sitio indica que la imagen está creada con IA y no la llama fotografía. Revisar los rasgos de cada especie antes de importarla.
+
+## ADR-34 — Unir el Atlas con Peces
+- **Fecha:** 2026-12-25.
+- **Decisión:** Michael elimina la sección Atlas. `/peces/[slug]` es la única ficha y la canónica de las 66 entradas; `/atlas/*` redirige con 301. Sustituye la canónica de ADR-32. Se dice «variedad», no «raza».
+- **Restricciones:** conservar las redirecciones mientras `/atlas` figure en buscadores o enlaces externos. No fusionar con `main` sin aprobación explícita de Michael.

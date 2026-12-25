@@ -22,7 +22,7 @@ export interface CloudinaryTransformOptions {
 export const CLOUDINARY_PRESETS = {
   /** Miniaturas compactas: Buscador, tarjetas de comparación y navegación */
   thumbnail: { width: 360, quality: 'auto' },
-  /** Cuadrícula del Atlas: Tarjetas de catálogo en móvil (340px) y escritorio (380px) */
+  /** Cuadrícula de Peces: Tarjetas de catálogo en móvil (340px) y escritorio (380px) */
   card: { width: 440, quality: 'auto' },
   /** Hero principal: Fichas técnicas (estándar y V2) y pez destacado en portada */
   hero: { width: 800, quality: 'auto' },

@@ -1,13 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Fish } from '../atlas/fishData';
+import { Fish } from '../peces/fishData';
 import { getAllFish } from '@/lib/fishService';
 import Link from 'next/link';
 import { Search, Fish as FishIcon, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import { getSpeciesImageAlt, getSpeciesImageSrc } from '@/lib/imageUtils';
-import { normalizeSearchText } from '@/lib/pecesCatalog';
+import { normalizeSearchText } from '@/lib/pecesFilters';
 import WaterBackground from '@/components/WaterBackground';
 
 export default function BuscadorContent() {
@@ -35,7 +35,7 @@ export default function BuscadorContent() {
                     <div className="inline-block p-5 glass rounded-[2rem] mb-6 shadow-xl animate-float">
                         <Search size={48} className="text-blue-600" />
                     </div>
-                    <h1 className="text-5xl md:text-7xl font-black text-slate-900 mb-6 tracking-tight">Buscar en el Atlas</h1>
+                    <h1 className="text-5xl md:text-7xl font-black text-slate-900 mb-6 tracking-tight">Buscar peces</h1>
                     <p className="text-xl text-slate-600 font-light max-w-xl mx-auto leading-relaxed">
                         Accede a la base de datos técnica de especies y parámetros con solo una palabra.
                     </p>
@@ -69,7 +69,7 @@ export default function BuscadorContent() {
                     {filteredFish.map((fish, index) => (
                         <Link
                             key={fish.id}
-                            href={`/atlas/${fish.id}`}
+                            href={`/peces/${fish.id}`}
                             className="group flex items-center p-4 glass rounded-[2.5rem] border-white/50 hover:shadow-cyan-200/20 hover:scale-[1.01] transition-all duration-500 shadow-xl overflow-hidden"
                         >
                             <div className="relative h-28 w-28 md:h-32 md:w-32 rounded-3xl overflow-hidden border border-white/50 shadow-inner shrink-0 scale-95 group-hover:scale-100 transition-transform duration-500">

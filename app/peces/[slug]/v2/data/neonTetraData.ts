@@ -123,28 +123,28 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
   interactiveType: 'neon-school-simulator',
   varietiesSection: {
     title: 'Especies y Variedades Relacionadas del Catálogo',
-    subtitle: 'Compara al Neón común con parientes amazónicos disponibles en el Atlas',
+    subtitle: 'Compara al Neón común con parientes amazónicos disponibles en PezCode',
     items: [
       {
         id: 'tetra-neon-diamante',
         name: 'Tetra Neón Diamante',
         badge: 'Variedad Cromática',
         description: 'Mutación seleccionada con una placa dorsal plateada brillante que resalta bajo iluminación LED.',
-        href: '/atlas/tetra-neon-diamante',
+        href: '/peces/tetra-neon-diamante',
       },
       {
         id: 'neon-verde',
         name: 'Neón Verde (Paracheirodon simulans)',
         badge: 'Especie Hermana',
         description: 'Especie amazónica más estilizada y adaptada a aguas aún más ácidas (pH 4.5–6.0) y cálidas.',
-        href: '/atlas/neon-verde',
+        href: '/peces/neon-verde',
       },
       {
         id: 'borrachito',
         name: 'Borrachito (Petitella rhodostoma)',
         badge: 'Compañero Amazónico',
         description: 'Excelente bioindicador de agua blanda que forma el cardumen más compacto y disciplinado del acuario.',
-        href: '/atlas/borrachito',
+        href: '/peces/borrachito',
       },
     ],
   },

@@ -4,13 +4,13 @@ const { chromium } = require(path.join(__dirname, '../node_modules/@playwright/t
 
 const TARGET_PAGES = [
   '/',
-  '/atlas',
-  '/atlas/betta',
-  '/atlas/cory',
-  '/atlas/neon-tetra',
+  '/peces',
+  '/peces/betta',
+  '/peces/cory',
+  '/peces/neon-tetra',
   '/aprende/ciclado',
   '/compatibilidad',
-  '/atlas/guppy', // Legacy representative profile verified to exist
+  '/peces/guppy', // Legacy representative profile verified to exist
 ];
 
 async function measurePage(browser, url, isMobile) {

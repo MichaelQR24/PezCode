@@ -48,17 +48,17 @@ vi.mock('@/components/MoreArticles', () => ({
   ),
 }));
 
-import FishDetailPage from './[fishId]/page';
+import FishDetailPage from './[slug]/page';
 
 describe('React 19 Hydration & Responsive DOM Integrity Suite', () => {
   const targetSpecies = ['betta', 'barbo-tigre', 'ancistrus', 'neon-tetra', 'guppy', 'cory'];
 
   for (const fishId of targetSpecies) {
-    it(`garantiza hidratación 100% limpia sin hydration mismatch para /atlas/${fishId}`, async () => {
+    it(`garantiza hidratación 100% limpia sin hydration mismatch para /peces/${fishId}`, async () => {
       const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
       // 1. SSR / Server HTML generation
-      const jsx = await FishDetailPage({ params: Promise.resolve({ fishId }) });
+      const jsx = await FishDetailPage({ params: Promise.resolve({ slug: fishId }) });
       const serverHtml = renderToString(jsx);
 
       // 2. Client DOM mounting
@@ -93,15 +93,15 @@ describe('React 19 Hydration & Responsive DOM Integrity Suite', () => {
       consoleErrorSpy.mockRestore();
     });
 
-    it(`confirma ausencia total de bloques <ins> publicitarios en el DOM de /atlas/${fishId}`, async () => {
-      const jsx = await FishDetailPage({ params: Promise.resolve({ fishId }) });
+    it(`confirma ausencia total de bloques <ins> publicitarios en el DOM de /peces/${fishId}`, async () => {
+      const jsx = await FishDetailPage({ params: Promise.resolve({ slug: fishId }) });
       const html = renderToString(jsx);
       expect(html).not.toContain('<ins');
       expect(html).not.toContain('adsbygoogle');
     });
 
-    it(`confirma que la imagen hero en /atlas/${fishId} tiene contenedor responsive sin desbordamiento`, async () => {
-      const jsx = await FishDetailPage({ params: Promise.resolve({ fishId }) });
+    it(`confirma que la imagen hero en /peces/${fishId} tiene contenedor responsive sin desbordamiento`, async () => {
+      const jsx = await FishDetailPage({ params: Promise.resolve({ slug: fishId }) });
       const html = renderToString(jsx);
       expect(html).toMatch(/aspect-video/);
       expect(html).toContain('w-full lg:w-1/2');

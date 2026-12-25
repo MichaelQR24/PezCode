@@ -4,7 +4,7 @@ import { render, fireEvent } from '@testing-library/react';
 import fishBackupData from '../../scripts/fish-data-backup.json';
 import { fishUniqueContent } from './fishUniqueContent';
 import { articlesDatabase } from '../aprende/articlesData';
-import { v2SpeciesMap } from './[fishId]/v2/data';
+import { v2SpeciesMap } from './[slug]/v2/data';
 import type { Fish } from './fishData';
 
 const allFish = (fishBackupData as unknown as Fish[]).filter((f) => Boolean(f.id));
@@ -58,15 +58,15 @@ import HomePage from '@/app/page';
 import FishDetailPage, {
   generateStaticParams,
   generateMetadata,
-} from './[fishId]/page';
+} from './[slug]/page';
 
 async function renderFishPage(fishId: string) {
-  const jsx = await FishDetailPage({ params: Promise.resolve({ fishId }) });
+  const jsx = await FishDetailPage({ params: Promise.resolve({ slug: fishId }) });
   return render(jsx);
 }
 
-describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
-  it('confirma que los 66 IDs válidos del Atlas tienen correspondencia completa en fishUniqueContent sin claves faltantes ni sobrantes', () => {
+describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
+  it('confirma que los 66 IDs válidos de Peces tienen correspondencia completa en fishUniqueContent sin claves faltantes ni sobrantes', () => {
     expect(allFish).toHaveLength(66);
 
     const validIds = allFish.map((f) => f.id);
@@ -285,10 +285,10 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(text).toContain('Fisiología del Órgano Laberinto y el Mito del Agua Fría');
       expect(text).toContain('Comprobador de Preparación del Hábitat para Betta');
       expect(html).toContain('id="checklist-montaje-betta"');
-      expect(html).toContain('href="/atlas/betta-halfmoon"');
-      expect(html).toContain('href="/atlas/betta-crowntail"');
-      expect(html).toContain('href="/atlas/betta-plakat"');
-      expect(html).toContain('href="/atlas/betta-dumbo"');
+      expect(html).toContain('href="/peces/betta-halfmoon"');
+      expect(html).toContain('href="/peces/betta-crowntail"');
+      expect(html).toContain('href="/peces/betta-plakat"');
+      expect(html).toContain('href="/peces/betta-dumbo"');
       expect(html).toContain('href="https://www.fishbase.se/summary/4768"');
       unmount();
     }
@@ -306,9 +306,9 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(text).toContain('Calculador de Agresividad y Matriz de Convivencia');
       expect(text).toContain('inclinados hacia abajo a 45 grados');
       expect(html).toContain('id="analizador-cardumen-barbo"');
-      expect(html).toContain('href="/atlas/barbo-tigre-verde"');
-      expect(html).toContain('href="/atlas/barbo-tigre-albino"');
-      expect(html).toContain('href="/atlas/barbo-tigre-glofish"');
+      expect(html).toContain('href="/peces/barbo-tigre-verde"');
+      expect(html).toContain('href="/peces/barbo-tigre-albino"');
+      expect(html).toContain('href="/peces/barbo-tigre-glofish"');
       expect(html).toContain('href="https://www.fishbase.se/summary/4766"');
       unmount();
     }
@@ -330,7 +330,7 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(text).not.toContain('Necesitan celulosa de la madera para digerir');
       expect(text).not.toContain('xilófagas como Ancistrus');
       expect(html).toContain('id="comparativa-ancistrus-pleco"');
-      expect(html).toContain('href="/atlas/otocinclus"');
+      expect(html).toContain('href="/peces/otocinclus"');
       expect(text).toContain('Ancistrus Kner, 1854');
       unmount();
     }
@@ -346,8 +346,8 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(text).toContain('Simulador de Cardumen y Espacio de Nado');
       expect(text).toContain('Myers, G. S. (1936)');
       expect(html).toContain('id="simulador-cardumen"');
-      expect(html).toContain('href="/atlas/tetra-neon-diamante"');
-      expect(html).toContain('href="/atlas/neon-verde"');
+      expect(html).toContain('href="/peces/tetra-neon-diamante"');
+      expect(html).toContain('href="/peces/neon-verde"');
       unmount();
     }
 
@@ -362,8 +362,8 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(text).toContain('Calculadora de Ratio Sexual y Población de Guppys');
       expect(text).toContain('Peters, W. (1859)');
       expect(html).toContain('id="calculadora-ratio-guppy"');
-      expect(html).toContain('href="/atlas/guppy-endler"');
-      expect(html).toContain('href="/atlas/guppy-mosaico"');
+      expect(html).toContain('href="/peces/guppy-endler"');
+      expect(html).toContain('href="/peces/guppy-mosaico"');
       unmount();
     }
 
@@ -378,9 +378,9 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(text).toContain('Evaluador de Sustrato y Seguridad de Barbillones');
       expect(text).toContain('Lacépède, B. G. E. (1803)');
       expect(html).toContain('id="guia-sustrato-corydoras"');
-      expect(html).toContain('href="/atlas/corydoras-panda"');
-      expect(html).toContain('href="/atlas/corydoras-pimienta"');
-      expect(html).toContain('href="/atlas/corydoras-sterbai"');
+      expect(html).toContain('href="/peces/corydoras-panda"');
+      expect(html).toContain('href="/peces/corydoras-pimienta"');
+      expect(html).toContain('href="/peces/corydoras-sterbai"');
       unmount();
     }
   });
@@ -406,47 +406,47 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
     const staticParams = await generateStaticParams();
     expect(staticParams).toHaveLength(66);
 
-    const generatedSlugs = staticParams.map((p) => p.fishId);
+    const generatedSlugs = staticParams.map((p) => p.slug);
     const uniqueSlugs = new Set(generatedSlugs);
     expect(uniqueSlugs.size).toBe(66);
   });
 
   it('4. Integridad de los metadatos SEO específicos de V2 y del resto de fichas', async () => {
     // Betta V2 metadata
-    const bettaMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'betta' }) });
+    const bettaMeta = await generateMetadata({ params: Promise.resolve({ slug: 'betta' }) });
     expect(bettaMeta.title).toBe(v2SpeciesMap['betta'].seoTitle);
     expect(bettaMeta.description).toBe(v2SpeciesMap['betta'].seoDescription);
-    expect(bettaMeta.alternates?.canonical).toBe('https://pezcode.me/atlas/betta');
+    expect(bettaMeta.alternates?.canonical).toBe('https://pezcode.me/peces/betta');
 
     // Barbo Tigre V2 metadata
-    const barboMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'barbo-tigre' }) });
+    const barboMeta = await generateMetadata({ params: Promise.resolve({ slug: 'barbo-tigre' }) });
     expect(barboMeta.title).toBe(v2SpeciesMap['barbo-tigre'].seoTitle);
     expect(barboMeta.description).toBe(v2SpeciesMap['barbo-tigre'].seoDescription);
-    expect(barboMeta.alternates?.canonical).toBe('https://pezcode.me/atlas/barbo-tigre');
+    expect(barboMeta.alternates?.canonical).toBe('https://pezcode.me/peces/barbo-tigre');
 
     // Ancistrus V2 metadata
-    const ancistrusMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'ancistrus' }) });
+    const ancistrusMeta = await generateMetadata({ params: Promise.resolve({ slug: 'ancistrus' }) });
     expect(ancistrusMeta.title).toBe(v2SpeciesMap['ancistrus'].seoTitle);
     expect(ancistrusMeta.description).toBe(v2SpeciesMap['ancistrus'].seoDescription);
-    expect(ancistrusMeta.alternates?.canonical).toBe('https://pezcode.me/atlas/ancistrus');
+    expect(ancistrusMeta.alternates?.canonical).toBe('https://pezcode.me/peces/ancistrus');
 
     // Neón Tetra V2 metadata
-    const neonMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'neon-tetra' }) });
+    const neonMeta = await generateMetadata({ params: Promise.resolve({ slug: 'neon-tetra' }) });
     expect(neonMeta.title).toBe(v2SpeciesMap['neon-tetra'].seoTitle);
-    expect(neonMeta.alternates?.canonical).toBe('https://pezcode.me/atlas/neon-tetra');
+    expect(neonMeta.alternates?.canonical).toBe('https://pezcode.me/peces/neon-tetra');
 
     // Guppy V2 metadata
-    const guppyMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'guppy' }) });
+    const guppyMeta = await generateMetadata({ params: Promise.resolve({ slug: 'guppy' }) });
     expect(guppyMeta.title).toBe(v2SpeciesMap['guppy'].seoTitle);
 
     // Corydoras V2 metadata
-    const coryMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'cory' }) });
+    const coryMeta = await generateMetadata({ params: Promise.resolve({ slug: 'cory' }) });
     expect(coryMeta.title).toBe(v2SpeciesMap['cory'].seoTitle);
 
     // Ficha legacy no V2
-    const escalarMeta = await generateMetadata({ params: Promise.resolve({ fishId: 'escalar' }) });
+    const escalarMeta = await generateMetadata({ params: Promise.resolve({ slug: 'escalar' }) });
     expect(escalarMeta.title).toContain('Pterophyllum scalare');
-    expect(escalarMeta.alternates?.canonical).toBe('https://pezcode.me/atlas/escalar');
+    expect(escalarMeta.alternates?.canonical).toBe('https://pezcode.me/peces/escalar');
   });
 
   it('5. Funcionamiento y reactividad de los módulos interactivos V2 en el DOM', async () => {
@@ -553,7 +553,7 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
 
     const validStaticRoutes = new Set([
       '/',
-      '/atlas',
+      '/peces',
       '/aprende',
       '/calculadoras',
       '/compatibilidad',
@@ -591,8 +591,8 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
           continue;
         }
 
-        if (cleanPath.startsWith('/atlas/')) {
-          const slug = cleanPath.replace('/atlas/', '');
+        if (cleanPath.startsWith('/peces/')) {
+          const slug = cleanPath.replace('/peces/', '');
           expect(
             validFishIds.has(slug),
             `Enlace a ficha inexistente ${cleanPath} en ficha ${fish.id}`

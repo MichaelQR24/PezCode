@@ -1,3 +1,5 @@
 # PezCode — Redirecciones de Cloudflare Pages
-# Sin reglas activas: /atlas y sus 66 fichas conservan sus direcciones originales.
-# Al migrar a /peces, añadir aquí redirecciones 301 una a una hacia su equivalente.
+# La sección /atlas se unió a /peces (ADR-34). Cada ficha conserva su identificador.
+/atlas /peces 301
+/atlas/ /peces 301
+/atlas/* /peces/:splat 301

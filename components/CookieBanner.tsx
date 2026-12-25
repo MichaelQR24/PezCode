@@ -260,7 +260,7 @@ export default function CookieBanner() {
         </div>
 
         <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
-          En Pezcode respetamos tu autonomía digital. Empleamos cookies técnicas esenciales para el funcionamiento seguro de la plataforma y, con tu autorización expresa, cookies de análisis (Google Analytics 4) y de publicidad (Google AdSense) para evaluar el uso del sitio y mantener el acceso libre a nuestras calculadoras y atlas. Puedes aceptar todas, rechazarlas o configurar tus preferencias. Conoce más en nuestra{' '}
+          En Pezcode respetamos tu autonomía digital. Empleamos cookies técnicas esenciales para el funcionamiento seguro de la plataforma y, con tu autorización expresa, cookies de análisis (Google Analytics 4) y de publicidad (Google AdSense) para evaluar el uso del sitio y mantener el acceso libre a nuestras calculadoras y fichas de peces. Puedes aceptar todas, rechazarlas o configurar tus preferencias. Conoce más en nuestra{' '}
           <Link href="/cookies" className="text-cyan-400 hover:underline font-medium">
             Política de Cookies
           </Link>{' '}

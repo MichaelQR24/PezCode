@@ -39,7 +39,6 @@ const Navbar = () => {
   const items = [
     { label: 'Inicio', href: '/', active: isHomeActive },
     { label: 'Peces', href: '/peces', active: isActive('/peces') },
-    { label: 'Atlas', href: '/atlas', active: isActive('/atlas') },
     { label: 'Guías', href: '/aprende', active: isActive('/aprende') },
     { label: 'Calculadoras', href: '/calculadoras', active: isActive('/calculadoras') },
     { label: 'Compatibilidad', href: '/compatibilidad', active: isActive('/compatibilidad') },

@@ -1,9 +1,9 @@
 // components/DynamicFishHero.tsx
 'use client';
 
-import { getFishOfTheDay } from '@/app/atlas/fishUtils';
+import { getFishOfTheDay } from '@/app/peces/fishUtils';
 import { useEffect, useState } from 'react';
-import { Fish } from '@/app/atlas/fishData';
+import { Fish } from '@/app/peces/fishData';
 import Image from 'next/image';
 import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
 

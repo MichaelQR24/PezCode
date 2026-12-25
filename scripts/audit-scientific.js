@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const uniqueContentPath = path.join(ROOT_DIR, 'app', 'atlas', 'fishUniqueContent.ts');
+const uniqueContentPath = path.join(ROOT_DIR, 'app', 'peces', 'fishUniqueContent.ts');
 const homePagePath = path.join(ROOT_DIR, 'app', 'page.tsx');
 const backupPath = path.join(ROOT_DIR, 'scripts', 'fish-data-backup.json');
 
@@ -158,7 +158,7 @@ check('Honestidad Institucional y Rigor Editorial en app/page.tsx', () => {
   if (homeCode.includes('Algoritmo predictivo diseñado para asegurar la')) {
     return 'Se detectó claim pseudocientífico de algoritmo predictivo garantizado en app/page.tsx.';
   }
-  // Etapa 02: el hero conserva la calculadora aprobada, no la antigua tarjeta Atlas.
+  // Etapa 02: el hero conserva la calculadora aprobada, no la antigua tarjeta de ficha.
   if (!/<HeroVolumeCalculator\s*\/>/.test(homeCode)) {
     return 'Falta la calculadora de litraje integrada en app/page.tsx.';
   }

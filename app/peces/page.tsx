@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
 import PecesExplorer from '@/components/PecesExplorer';
-import { PECES_CATALOG, PRESERVED_SPECIES_COUNT } from '@/lib/pecesCatalog';
+import { PECES_CATALOG } from '@/lib/pecesCatalog';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
-  title: 'Peces de Agua Dulce — Catálogo y Explorador | Pezcode',
+  title: 'Peces de Agua Dulce: Especies y Variedades | Pezcode',
   description:
-    'Explora especies de peces de agua dulce por familia, litraje orientativo, temperatura, tamaño adulto y comportamiento en Pezcode.',
+    'Catálogo de 35 peces e invertebrados de agua dulce y sus 31 variedades: parámetros de agua, litraje, compatibilidad y cuidados en Pezcode.',
   alternates: {
     canonical: 'https://pezcode.me/peces',
   },
   openGraph: {
-    title: 'Peces de Agua Dulce — Catálogo y Explorador | Pezcode',
+    title: 'Peces de Agua Dulce: Especies y Variedades | Pezcode',
     description:
-      'Explora especies de peces de agua dulce por familia, litraje orientativo, temperatura, tamaño adulto y comportamiento en Pezcode.',
+      'Catálogo de 35 peces e invertebrados de agua dulce y sus 31 variedades: parámetros de agua, litraje, compatibilidad y cuidados en Pezcode.',
     url: 'https://pezcode.me/peces',
     siteName: 'Pezcode',
     locale: 'es_ES',
@@ -22,5 +22,5 @@ export const metadata: Metadata = {
 };
 
 export default function PecesPage() {
-  return <PecesExplorer species={PECES_CATALOG} preservedCount={PRESERVED_SPECIES_COUNT} />;
+  return <PecesExplorer species={PECES_CATALOG} />;
 }

@@ -53,7 +53,7 @@ const Breadcrumbs = () => {
     let name = decodedSegment;
 
     // Si es un ID de pez, obtener el nombre del pez
-    if (pathSegments[index - 1] === 'atlas' && index > 0) {
+    if (pathSegments[index - 1] === 'peces' && index > 0) {
       // Aquí iría la lógica para obtener el nombre del pez si estuviéramos en una página específica
       // Por ahora, usamos un nombre más legible
       name = decodedSegment
@@ -63,8 +63,8 @@ const Breadcrumbs = () => {
     } else {
       // Convertir rutas comunes a nombres legibles
       switch (decodedSegment) {
-        case 'atlas':
-          name = 'Atlas de Peces';
+        case 'peces':
+          name = 'Peces';
           break;
         case 'calculadoras':
           name = 'Calculadoras';

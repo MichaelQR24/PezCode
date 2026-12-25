@@ -109,7 +109,7 @@ export const ancistrusV2Data: SpeciesEditorialV2 = {
         badge: 'Género Ancistrus',
         description:
           'Loricárido acorazado de hocico barbado (10-15 cm). Excelente raspador de biofilm e idóneo para acuarios comunitarios medianos.',
-        href: '/atlas/ancistrus',
+        href: '/peces/ancistrus',
       },
       {
         id: 'otocinclus',
@@ -117,7 +117,7 @@ export const ancistrusV2Data: SpeciesEditorialV2 = {
         badge: 'Género Otocinclus',
         description:
           'Loricárido enano (3-4 cm, Hypoptopomatinae). Come-algas especializado en superficies de hojas y cristales; requiere grupo de 6+.',
-        href: '/atlas/otocinclus',
+        href: '/peces/otocinclus',
       },
       {
         id: 'otocinclus-zebra',
@@ -125,7 +125,7 @@ export const ancistrusV2Data: SpeciesEditorialV2 = {
         badge: 'Otocinclus cocama',
         description:
           'Especie amazónica enana con patrón blanco y negro. Requiere acuarios plantados maduros y estables con abundante perifiton.',
-        href: '/atlas/otocinclus-zebra',
+        href: '/peces/otocinclus-zebra',
       },
     ],
   },

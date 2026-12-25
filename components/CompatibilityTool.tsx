@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Heart, Search, ChevronRight, AlertCircle, CheckCircle2, XCircle, RotateCcw, Fish as FishIcon, Thermometer, Droplets, Info, Swords, Maximize2 } from 'lucide-react';
-import { Fish } from '@/app/atlas/fishData';
+import { Fish } from '@/app/peces/fishData';
 import { getAllFish } from '@/lib/fishService';
 import Image from 'next/image';
 import { getSpeciesImageAlt, getSpeciesImageSrc } from '@/lib/imageUtils';

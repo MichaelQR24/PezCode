@@ -1,92 +1,36 @@
-import type { SpeciesEditorialV2 } from '@/app/atlas/[fishId]/v2/types';
-import { v2SpeciesMap } from '@/app/atlas/[fishId]/v2/data';
-import type { Fish } from '@/app/atlas/fishData';
-import type { FishDifficultyLevel, FishOfTheDayEntry } from '@/lib/fishOfTheDay';
+import type { Fish } from '@/app/peces/fishData';
+import type { FishOfTheDayEntry } from '@/lib/fishOfTheDay';
+import type {
+  PecesBehaviorFilter,
+  PecesCareGroup,
+  PecesGroup,
+  PecesSizeCategory,
+  PezCatalogEntry,
+} from '@/lib/pecesFilters';
+import { getShortTitle } from '@/lib/shortTitle';
+import { groupBySpecies } from '@/lib/speciesGroups';
 import fishBackupData from '@/scripts/fish-data-backup.json';
 
-export type PecesSizeCategory = 'pequeno' | 'mediano' | 'grande';
-export type PecesCareGroup = 'Comunitarios' | 'Cuidados específicos';
-export type PecesBehaviorFilter = 'comunitario' | 'cardumen' | 'fondo' | 'territorial';
-export type PecesSortOption = 'default' | 'az' | 'za' | 'volume-asc';
-export type TaxonomicScope = 'especie' | 'genero' | 'subfamilia';
+/** Datos de una especie contrastados con su guía especializada; el grupo y las variedades salen del catálogo. */
+type VerifiedEntry = Omit<PezCatalogEntry, 'group' | 'varieties'>;
 
-export interface PezCatalogEntry {
-  slug: string;
-  commonName: string;
-  scientificName: string;
-  taxonomicScope: TaxonomicScope;
-  taxonomicNote?: string;
-  family: string;
+interface EditorialTraits {
   careGroup: PecesCareGroup;
   behaviors: readonly PecesBehaviorFilter[];
-  shortDescription: string;
-  /** Datos numéricos estructurados (null cuando no estén verificados; jamás se confunden con 0). */
-  minLiters: number | null;
-  tempMinC: number | null;
-  tempMaxC: number | null;
-  adultSizeMaxCm: number | null;
-  sizeCategory: PecesSizeCategory | null;
-  difficulty: FishDifficultyLevel | null;
-  /** Textos verificados visibles en ficha y tarjetas. */
-  volumeLabel: string;
-  tempLabel: string;
-  phLabel: string;
-  ghLabel: string;
-  adultSizeLabel: string;
-  dietLabel: string;
-  socialBehaviorLabel: string;
-  swimmingZoneLabel: string;
-  /** Estado editorial de publicación (actualmente pendiente de fotografías reales aprobadas). */
-  approvedForProduction: boolean;
-  photoStatus: 'pending';
-  photoCreditNote: string;
-  feedingNote?: string;
-  compatibilityNote?: string;
-  editorialV2: SpeciesEditorialV2;
+  /** Tamaño adulto solo cuando la propia ficha lo indica. */
+  size?: { maxCm: number; label: string };
 }
-
-export interface PecesFilterState {
-  query: string;
-  family: string;
-  careGroup: '' | PecesCareGroup;
-  volumeLitersRaw: string;
-  temperatureCRaw: string;
-  sizeCategory: '' | PecesSizeCategory;
-  behavior: '' | PecesBehaviorFilter;
-  difficulty: '' | FishDifficultyLevel;
-  sort: PecesSortOption;
-}
-
-export const INITIAL_PECES_FILTERS: PecesFilterState = {
-  query: '',
-  family: '',
-  careGroup: '',
-  volumeLitersRaw: '',
-  temperatureCRaw: '',
-  sizeCategory: '',
-  behavior: '',
-  difficulty: '',
-  sort: 'default',
-};
-
-const backupById = new Map<string, Fish>(
-  (fishBackupData as Fish[]).filter((f) => Boolean(f?.id)).map((f) => [f.id, f])
-);
-
-/** Total de especies preservadas en el respaldo local (66). */
-export const PRESERVED_SPECIES_COUNT = backupById.size;
 
 /**
- * Seis especies de referencia para Etapa 02.1, respaldadas por el contenido
- * científico verificado de Editorial V2 (sin historias ficticias ni datos inventados).
+ * Seis especies de referencia, respaldadas por el contenido científico de su
+ * guía especializada (`app/peces/[slug]/v2/data`).
  */
-export const PECES_CATALOG: readonly PezCatalogEntry[] = [
+const REFERENCE_PECES: readonly VerifiedEntry[] = [
   {
     slug: 'betta',
     commonName: 'Betta',
     scientificName: 'Betta splendens',
     taxonomicScope: 'especie',
-    family: 'Osphronemidae',
     careGroup: 'Cuidados específicos',
     behaviors: ['territorial'],
     shortDescription:
@@ -102,22 +46,12 @@ export const PECES_CATALOG: readonly PezCatalogEntry[] = [
     phLabel: '6.0–7.5',
     ghLabel: '5–15 dGH',
     adultSizeLabel: '6–7 cm',
-    dietLabel: v2SpeciesMap.betta.verifiedParams.dietCategory,
-    socialBehaviorLabel: v2SpeciesMap.betta.verifiedParams.socialBehavior,
-    swimmingZoneLabel: v2SpeciesMap.betta.verifiedParams.swimmingZone,
-    approvedForProduction: false,
-    photoStatus: 'pending',
-    photoCreditNote: 'La imagen de esta ficha es ilustrativa y se creó con IA (Google Gemini). No es una fotografía del animal.',
-    editorialV2: v2SpeciesMap.betta,
-    feedingNote: backupById.get('betta')?.feeding,
-    compatibilityNote: backupById.get('betta')?.compatibility,
   },
   {
     slug: 'guppy',
     commonName: 'Guppy',
     scientificName: 'Poecilia reticulata',
     taxonomicScope: 'especie',
-    family: 'Poeciliidae',
     careGroup: 'Comunitarios',
     behaviors: ['comunitario'],
     shortDescription:
@@ -133,22 +67,12 @@ export const PECES_CATALOG: readonly PezCatalogEntry[] = [
     phLabel: '7.0–8.2',
     ghLabel: '10–25 dGH',
     adultSizeLabel: '3–6.5 cm',
-    dietLabel: v2SpeciesMap.guppy.verifiedParams.dietCategory,
-    socialBehaviorLabel: v2SpeciesMap.guppy.verifiedParams.socialBehavior,
-    swimmingZoneLabel: v2SpeciesMap.guppy.verifiedParams.swimmingZone,
-    approvedForProduction: false,
-    photoStatus: 'pending',
-    photoCreditNote: 'La imagen de esta ficha es ilustrativa y se creó con IA (Google Gemini). No es una fotografía del animal.',
-    editorialV2: v2SpeciesMap.guppy,
-    feedingNote: backupById.get('guppy')?.feeding,
-    compatibilityNote: backupById.get('guppy')?.compatibility,
   },
   {
     slug: 'neon-tetra',
     commonName: 'Tetra neón',
     scientificName: 'Paracheirodon innesi',
     taxonomicScope: 'especie',
-    family: 'Characidae',
     careGroup: 'Comunitarios',
     behaviors: ['comunitario', 'cardumen'],
     shortDescription:
@@ -164,22 +88,12 @@ export const PECES_CATALOG: readonly PezCatalogEntry[] = [
     phLabel: '6.0–7.2',
     ghLabel: '3–8 dGH',
     adultSizeLabel: '3.5–4 cm',
-    dietLabel: v2SpeciesMap['neon-tetra'].verifiedParams.dietCategory,
-    socialBehaviorLabel: v2SpeciesMap['neon-tetra'].verifiedParams.socialBehavior,
-    swimmingZoneLabel: v2SpeciesMap['neon-tetra'].verifiedParams.swimmingZone,
-    approvedForProduction: false,
-    photoStatus: 'pending',
-    photoCreditNote: 'La imagen de esta ficha es ilustrativa y se creó con IA (Google Gemini). No es una fotografía del animal.',
-    editorialV2: v2SpeciesMap['neon-tetra'],
-    feedingNote: backupById.get('neon-tetra')?.feeding,
-    compatibilityNote: backupById.get('neon-tetra')?.compatibility,
   },
   {
     slug: 'barbo-tigre',
     commonName: 'Barbo tigre',
     scientificName: 'Puntigrus tetrazona',
     taxonomicScope: 'especie',
-    family: 'Cyprinidae',
     careGroup: 'Cuidados específicos',
     behaviors: ['cardumen', 'territorial'],
     shortDescription:
@@ -195,23 +109,12 @@ export const PECES_CATALOG: readonly PezCatalogEntry[] = [
     phLabel: '6.0–8.0',
     ghLabel: '5–19 dGH',
     adultSizeLabel: '6–7 cm',
-    dietLabel: v2SpeciesMap['barbo-tigre'].verifiedParams.dietCategory,
-    socialBehaviorLabel: v2SpeciesMap['barbo-tigre'].verifiedParams.socialBehavior,
-    swimmingZoneLabel: v2SpeciesMap['barbo-tigre'].verifiedParams.swimmingZone,
-    approvedForProduction: false,
-    photoStatus: 'pending',
-    photoCreditNote: 'La imagen de esta ficha es ilustrativa y se creó con IA (Google Gemini). No es una fotografía del animal.',
-    editorialV2: v2SpeciesMap['barbo-tigre'],
-    feedingNote: backupById.get('barbo-tigre')?.feeding,
-    compatibilityNote: backupById.get('barbo-tigre')?.compatibility,
   },
   {
     slug: 'ancistrus',
     commonName: 'Ancistrus',
     scientificName: 'Ancistrus sp.',
     taxonomicScope: 'genero',
-    taxonomicNote: 'Ficha a nivel de género (Ancistrus sp., loricáridos de porte contenido).',
-    family: 'Loricariidae',
     careGroup: 'Comunitarios',
     behaviors: ['comunitario', 'fondo'],
     shortDescription:
@@ -227,24 +130,12 @@ export const PECES_CATALOG: readonly PezCatalogEntry[] = [
     phLabel: '6.5–7.5',
     ghLabel: '5–15 dGH',
     adultSizeLabel: '10–15 cm',
-    dietLabel: v2SpeciesMap.ancistrus.verifiedParams.dietCategory,
-    socialBehaviorLabel: v2SpeciesMap.ancistrus.verifiedParams.socialBehavior,
-    swimmingZoneLabel: v2SpeciesMap.ancistrus.verifiedParams.swimmingZone,
-    approvedForProduction: false,
-    photoStatus: 'pending',
-    photoCreditNote: 'La imagen de esta ficha es ilustrativa y se creó con IA (Google Gemini). No es una fotografía del animal.',
-    editorialV2: v2SpeciesMap.ancistrus,
-    feedingNote: backupById.get('ancistrus')?.feeding,
-    compatibilityNote: backupById.get('ancistrus')?.compatibility,
   },
   {
     slug: 'cory',
     commonName: 'Corydoras',
     scientificName: 'Corydoradinae',
     taxonomicScope: 'subfamilia',
-    taxonomicNote:
-      'Ficha de grupo/subfamilia (Corydoradinae; revisión filogenética Dias et al. 2024: Hoplisoma, Osteogaster y Brochis).',
-    family: 'Callichthyidae',
     careGroup: 'Comunitarios',
     behaviors: ['comunitario', 'cardumen', 'fondo'],
     shortDescription:
@@ -260,150 +151,143 @@ export const PECES_CATALOG: readonly PezCatalogEntry[] = [
     phLabel: '6.0–7.5',
     ghLabel: '3–12 dGH',
     adultSizeLabel: '4.5–7 cm',
-    dietLabel: v2SpeciesMap.cory.verifiedParams.dietCategory,
-    socialBehaviorLabel: v2SpeciesMap.cory.verifiedParams.socialBehavior,
-    swimmingZoneLabel: v2SpeciesMap.cory.verifiedParams.swimmingZone,
-    approvedForProduction: false,
-    photoStatus: 'pending',
-    photoCreditNote: 'La imagen de esta ficha es ilustrativa y se creó con IA (Google Gemini). No es una fotografía del animal.',
-    editorialV2: v2SpeciesMap.cory,
-    feedingNote: backupById.get('cory')?.feeding,
-    compatibilityNote: backupById.get('cory')?.compatibility,
   },
 ];
 
-export function getPezBySlug(slug: string): PezCatalogEntry | undefined {
-  return PECES_CATALOG.find((item) => item.slug === slug);
+const GROUP_BY_CATEGORY: Readonly<Record<string, PecesGroup>> = {
+  Laberíntidos: 'Bettas y gouramis',
+  Vivíparos: 'Vivíparos',
+  Tetras: 'Tetras y afines',
+  Carácidos: 'Tetras y afines',
+  Cíclidos: 'Cíclidos',
+  'Cíclidos Enanos': 'Cíclidos',
+  Ciprínidos: 'Barbos, rasboras y cebras',
+  'Agua Fría': 'Agua fría',
+  Siluriformes: 'Fondo y algas',
+  Loricáridos: 'Fondo y algas',
+  Lochas: 'Fondo y algas',
+  Gyrinocheilids: 'Fondo y algas',
+  Killis: 'Killis',
+  Invertebrados: 'Gambas',
+};
+
+/** Clasificación de las demás especies según el comportamiento, la convivencia y el tamaño que indica su ficha. */
+const EDITORIAL_TRAITS: Readonly<Record<string, EditorialTraits>> = {
+  arlequin: { careGroup: 'Comunitarios', behaviors: ['comunitario'] },
+  borrachito: { careGroup: 'Comunitarios', behaviors: ['comunitario', 'cardumen'] },
+  'borrachito-verdadero': { careGroup: 'Comunitarios', behaviors: ['comunitario', 'cardumen'] },
+  cherry: { careGroup: 'Cuidados específicos', behaviors: ['comunitario'] },
+  'chupa-algas-chino': { careGroup: 'Cuidados específicos', behaviors: ['territorial'], size: { maxCm: 25, label: '15–25 cm' } },
+  'ciclido-limon': { careGroup: 'Cuidados específicos', behaviors: ['territorial'] },
+  'corydoras-panda': { careGroup: 'Comunitarios', behaviors: ['comunitario', 'cardumen', 'fondo'] },
+  'corydoras-pimienta': { careGroup: 'Comunitarios', behaviors: ['comunitario', 'cardumen', 'fondo'] },
+  'corydoras-sterbai': { careGroup: 'Comunitarios', behaviors: ['comunitario', 'cardumen', 'fondo'] },
+  disco: { careGroup: 'Cuidados específicos', behaviors: ['cardumen'] },
+  escalar: { careGroup: 'Cuidados específicos', behaviors: ['territorial'] },
+  'falso-zorro-volador': { careGroup: 'Cuidados específicos', behaviors: ['territorial', 'fondo'] },
+  goldfish: { careGroup: 'Cuidados específicos', behaviors: [] },
+  'gourami-perla': { careGroup: 'Comunitarios', behaviors: ['comunitario'] },
+  'guppy-endler': { careGroup: 'Comunitarios', behaviors: ['comunitario'], size: { maxCm: 3, label: '2–3 cm' } },
+  'killi-payaso': { careGroup: 'Cuidados específicos', behaviors: [], size: { maxCm: 4, label: '3–4 cm' } },
+  kuhli: { careGroup: 'Comunitarios', behaviors: ['comunitario', 'fondo'] },
+  'locha-kuhli-negra': { careGroup: 'Comunitarios', behaviors: ['comunitario', 'fondo'] },
+  molly: { careGroup: 'Comunitarios', behaviors: ['comunitario'] },
+  'neon-verde': { careGroup: 'Cuidados específicos', behaviors: ['cardumen'], size: { maxCm: 2.5, label: '2–2.5 cm' } },
+  oscar: { careGroup: 'Cuidados específicos', behaviors: ['territorial'], size: { maxCm: 35, label: '30–35 cm' } },
+  otocinclus: { careGroup: 'Comunitarios', behaviors: ['comunitario'], size: { maxCm: 4, label: '3–4 cm' } },
+  'otocinclus-zebra': { careGroup: 'Comunitarios', behaviors: ['cardumen'] },
+  'pez-hacha': { careGroup: 'Comunitarios', behaviors: ['comunitario', 'cardumen'] },
+  platy: { careGroup: 'Comunitarios', behaviors: ['comunitario'] },
+  ramirezi: { careGroup: 'Cuidados específicos', behaviors: ['territorial'], size: { maxCm: 7, label: '5–7 cm' } },
+  sae: { careGroup: 'Comunitarios', behaviors: ['comunitario'], size: { maxCm: 15, label: '8–15 cm' } },
+  swordtail: { careGroup: 'Comunitarios', behaviors: ['comunitario', 'territorial'] },
+  zebra: { careGroup: 'Comunitarios', behaviors: ['comunitario', 'cardumen'] },
+};
+
+/** Las especies más buscadas abren el catálogo; después van las que tienen más variedades. */
+const FIRST_SPECIES = [
+  'betta', 'guppy', 'goldfish', 'neon-tetra', 'escalar', 'platy',
+  'molly', 'oscar', 'barbo-tigre', 'ramirezi', 'disco', 'cory',
+];
+
+const allFish = fishBackupData as Fish[];
+
+function getSizeCategory(maxCm: number): PecesSizeCategory {
+  if (maxCm <= 5) return 'pequeno';
+  return maxCm <= 15 ? 'mediano' : 'grande';
 }
 
-export function getPecesFamilies(items: readonly PezCatalogEntry[] = PECES_CATALOG): string[] {
-  return [...new Set(items.map((item) => item.family))].sort((a, b) => a.localeCompare(b, 'es'));
+function toCatalogEntry(fish: Fish): VerifiedEntry {
+  const traits = EDITORIAL_TRAITS[fish.id];
+  if (!traits) throw new Error(`Falta la clasificación editorial de "${fish.id}" en el catálogo de Peces`);
+
+  const volume = fish.aquarium.match(/Mínimo (\d+)(?:-\d+)? ?L(?:itros)?( por pez)?/);
+  const temperature = fish.params.temp.match(/(\d+)-(\d+)/);
+  return {
+    slug: fish.id,
+    commonName: getShortTitle(fish.title),
+    scientificName: fish.scientific,
+    taxonomicScope: 'especie',
+    careGroup: traits.careGroup,
+    behaviors: traits.behaviors,
+    shortDescription: fish.popularity,
+    minLiters: volume ? Number(volume[1]) : null,
+    tempMinC: temperature ? Number(temperature[1]) : null,
+    tempMaxC: temperature ? Number(temperature[2]) : null,
+    adultSizeMaxCm: traits.size?.maxCm ?? null,
+    sizeCategory: traits.size ? getSizeCategory(traits.size.maxCm) : null,
+    difficulty: fish.difficulty,
+    volumeLabel: volume ? `Desde ${volume[1]} L${volume[2] ?? ''}` : fish.aquarium,
+    tempLabel: temperature ? `${temperature[1]}–${temperature[2]} °C` : fish.params.temp,
+    phLabel: fish.params.ph.replace(' - ', '–'),
+    ghLabel: fish.params.gh.replace(' - ', '–'),
+    adultSizeLabel: traits.size?.label ?? null,
+  };
 }
 
-export function normalizeSearchText(input: string): string {
-  return input
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
+function getStartPosition(slug: string): number {
+  const position = FIRST_SPECIES.indexOf(slug);
+  return position === -1 ? FIRST_SPECIES.length : position;
 }
 
-function parseOptionalPositiveNumber(raw: string): number | null {
-  const trimmed = raw.trim().replace(',', '.');
-  if (!trimmed) return null;
-  const parsed = Number(trimmed);
-  if (!Number.isFinite(parsed) || parsed <= 0) return null;
-  return parsed;
-}
+/** Las 35 especies del catálogo, cada una con sus variedades. */
+export const PECES_CATALOG: readonly PezCatalogEntry[] = groupBySpecies(allFish)
+  .map(({ species, varieties }) => ({
+    ...(REFERENCE_PECES.find((entry) => entry.slug === species.id) ?? toCatalogEntry(species)),
+    group: GROUP_BY_CATEGORY[species.category],
+    varieties: varieties.map((fish) => ({ slug: fish.id, name: getShortTitle(fish.title) })),
+  }))
+  .sort((a, b) =>
+    getStartPosition(a.slug) - getStartPosition(b.slug)
+    || b.varieties.length - a.varieties.length
+    || a.commonName.localeCompare(b.commonName, 'es')
+  );
 
-/**
- * Filtra y ordena el catálogo de Peces diferenciando estrictamente los valores
- * desconocidos (`null`) de los valores reales: una especie sin dato verificado
- * no coincide con un filtro numérico activo.
- */
-export function filterAndSortPeces(
-  items: readonly PezCatalogEntry[],
-  filters: PecesFilterState
-): PezCatalogEntry[] {
-  const q = normalizeSearchText(filters.query);
-  const volumeFilter = parseOptionalPositiveNumber(filters.volumeLitersRaw);
-  const tempFilter = parseOptionalPositiveNumber(filters.temperatureCRaw);
-
-  const filtered = items.filter((item) => {
-    if (q) {
-      const searchable = normalizeSearchText(
-        `${item.commonName} ${item.scientificName} ${item.family} ${item.shortDescription}`
-      );
-      if (!searchable.includes(q)) return false;
-    }
-
-    if (filters.family && item.family !== filters.family) return false;
-    if (filters.careGroup && item.careGroup !== filters.careGroup) return false;
-    if (filters.behavior && !item.behaviors.includes(filters.behavior)) return false;
-
-    if (filters.sizeCategory) {
-      if (item.sizeCategory === null || item.sizeCategory !== filters.sizeCategory) return false;
-    }
-
-    if (filters.difficulty) {
-      if (item.difficulty === null || item.difficulty !== filters.difficulty) return false;
-    }
-
-    if (volumeFilter !== null) {
-      if (item.minLiters === null || volumeFilter < item.minLiters) return false;
-    }
-
-    if (tempFilter !== null) {
-      if (item.tempMinC === null || item.tempMaxC === null) return false;
-      if (tempFilter < item.tempMinC || tempFilter > item.tempMaxC) return false;
-    }
-
-    return true;
-  });
-
-  if (filters.sort === 'az') {
-    return [...filtered].sort((a, b) => a.commonName.localeCompare(b.commonName, 'es'));
-  }
-  if (filters.sort === 'za') {
-    return [...filtered].sort((a, b) => b.commonName.localeCompare(a.commonName, 'es'));
-  }
-  if (filters.sort === 'volume-asc') {
-    return [...filtered].sort((a, b) => {
-      const va = a.minLiters ?? Number.POSITIVE_INFINITY;
-      const vb = b.minLiters ?? Number.POSITIVE_INFINITY;
-      return va - vb || a.commonName.localeCompare(b.commonName, 'es');
-    });
-  }
-
-  return filtered;
-}
-
-/**
- * Conecta el catálogo de Peces con `FishOfTheDayCard` usando exclusivamente
- * especies aprobadas para publicación comercial. Mientras `approvedForProduction`
- * sea `false`, devuelve `[]` (cero publicación prematura).
- */
-export function getApprovedFishOfTheDayEntries(
-  items: readonly PezCatalogEntry[] = PECES_CATALOG
-): FishOfTheDayEntry[] {
-  return items
-    .filter((item) => item.approvedForProduction)
-    .map((item) => ({
-      id: item.slug,
-      commonName: item.commonName,
-      scientificName: item.scientificName,
-      shortDescription: item.shortDescription,
-      temperature: item.tempLabel,
-      waterParameters: `pH ${item.phLabel} · ${item.ghLabel}`,
-      adultSize: item.adultSizeLabel,
-      difficulty: item.difficulty ?? undefined,
-      href: `/peces/${item.slug}`,
-    }));
-}
-
-
-/** Categorías de Inicio respaldadas por los filtros existentes; no infiere compatibilidad. */
-export function getHomeCategoryFilters(category: string | null): Partial<PecesFilterState> | null {
-  switch (category) {
-    case 'principiantes': return { difficulty: 'Fácil' };
-    case 'comunitarios': return { careGroup: 'Comunitarios' };
-    case 'acuario-60l': return { volumeLitersRaw: '60' };
-    case 'cuidados-especificos': return { careGroup: 'Cuidados específicos' };
-    default: return null;
-  }
-}
-
-/** Datos reales de referencia para revisión visual; no cambia la aprobación editorial. */
-export function getPreviewFishOfTheDayEntries(items: readonly PezCatalogEntry[] = PECES_CATALOG): FishOfTheDayEntry[] {
-  return items.map(item => ({
+function toFishOfTheDayEntry(item: VerifiedEntry): FishOfTheDayEntry {
+  return {
     id: item.slug,
     commonName: item.commonName,
     scientificName: item.scientificName,
     shortDescription: item.shortDescription,
     temperature: item.tempLabel,
     waterParameters: `pH ${item.phLabel} · ${item.ghLabel}`,
-    adultSize: item.adultSizeLabel,
+    adultSize: item.adultSizeLabel ?? '',
     difficulty: item.difficulty ?? undefined,
     href: `/peces/${item.slug}`,
-  }));
+  };
+}
+
+/**
+ * Especies de referencia aprobadas para el Pez del día en producción.
+ * Mientras Michael no apruebe ninguna, devuelve `[]` (cero publicación prematura).
+ */
+const APPROVED_FISH_OF_THE_DAY: readonly string[] = [];
+
+export function getApprovedFishOfTheDayEntries(): FishOfTheDayEntry[] {
+  return REFERENCE_PECES.filter((item) => APPROVED_FISH_OF_THE_DAY.includes(item.slug)).map(toFishOfTheDayEntry);
+}
+
+/** Datos reales de referencia para revisión visual; no cambia la aprobación editorial. */
+export function getPreviewFishOfTheDayEntries(): FishOfTheDayEntry[] {
+  return REFERENCE_PECES.map(toFishOfTheDayEntry);
 }

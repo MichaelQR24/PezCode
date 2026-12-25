@@ -41,14 +41,14 @@ const fishData = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'scripts/fish-da
 const fishIds = fishData.map(f => f.id);
 
 const staticRoots = [
-  '/', '/aprende', '/atlas', '/avisos', '/buscador', '/calculadoras',
+  '/', '/aprende', '/peces', '/avisos', '/buscador', '/calculadoras',
   '/compatibilidad', '/contacto', '/cookies', '/diagnostico', '/faq',
   '/glosario', '/privacidad', '/seguridad', '/sobre-nosotros', '/terminos', '/trucos-y-ahorro'
 ];
 
 const allPlannedUrls = [
   ...staticRoots.map(r => ({ url: r === '/' ? 'https://pezcode.me' : `https://pezcode.me${r}`, path: r, category: 'Root / Tool / Legal' })),
-  ...fishIds.map(id => ({ url: `https://pezcode.me/atlas/${id}`, path: `/atlas/${id}`, category: 'Atlas Fish Profile' })),
+  ...fishIds.map(id => ({ url: `https://pezcode.me/peces/${id}`, path: `/peces/${id}`, category: 'Fish Profile' })),
   ...articleIds.map(id => ({ url: `https://pezcode.me/aprende/${id}`, path: `/aprende/${id}`, category: 'Aprende Guide' }))
 ];
 
@@ -209,7 +209,7 @@ const summary = {
   pagesWithIssues: results.filter(r => r.issues.length > 0).length,
   categories: {
     roots: results.filter(r => r.category === 'Root / Tool / Legal').length,
-    atlas: results.filter(r => r.category === 'Atlas Fish Profile').length,
+    peces: results.filter(r => r.category === 'Fish Profile').length,
     aprende: results.filter(r => r.category === 'Aprende Guide').length,
   }
 };

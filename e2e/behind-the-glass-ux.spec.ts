@@ -14,7 +14,7 @@ test.describe('UX y Visual Inspection: Detrás del Cristal', () => {
   ];
 
   for (const pageInfo of testPages) {
-    test(`Renderizado, sin scroll horizontal e interactividad en /atlas/${pageInfo.slug} (${pageInfo.type})`, async ({ page, viewport, isMobile }) => {
+    test(`Renderizado, sin scroll horizontal e interactividad en /peces/${pageInfo.slug} (${pageInfo.type})`, async ({ page, viewport, isMobile }) => {
       // 1. Pre-configurar consentimiento válido para que el CookieBanner nunca interfiera
       await page.addInitScript(() => {
         try {
@@ -29,7 +29,7 @@ test.describe('UX y Visual Inspection: Detrás del Cristal', () => {
       });
 
       // 2. Navegar a la ficha
-      await page.goto(`/atlas/${pageInfo.slug}`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`/peces/${pageInfo.slug}`, { waitUntil: 'domcontentloaded' });
 
       // 3. Localizar la sección Detrás del Cristal
       const section = page.locator('#detras-del-cristal');
@@ -99,7 +99,7 @@ test.describe('UX y Visual Inspection: Detrás del Cristal', () => {
     });
   }
 
-  test('Navegación fluida desde Índice de Contenido (TOC) en Ficha V2 (/atlas/betta)', async ({ page }) => {
+  test('Navegación fluida desde Índice de Contenido (TOC) en Ficha V2 (/peces/betta)', async ({ page }) => {
     // 1. Pre-configurar consentimiento válido para evitar que el CookieBanner bloquee la vista
     await page.addInitScript(() => {
       try {
@@ -113,7 +113,7 @@ test.describe('UX y Visual Inspection: Detrás del Cristal', () => {
       } catch {}
     });
 
-    await page.goto('/atlas/betta', { waitUntil: 'domcontentloaded' });
+    await page.goto('/peces/betta', { waitUntil: 'domcontentloaded' });
 
     // Aceptar cookies si aún estuvieran visibles
     const cookieBtn = page.locator('button:has-text("Aceptar todo")');

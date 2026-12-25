@@ -74,7 +74,7 @@ Debido a que `output: 'export'` no permite el servidor de optimización dinámic
 
 ## 4. RESPONSIVIDAD Y AUSENCIA DE OVERFLOW EN 6 VIEWPORTS
 
-La suite de pruebas E2E de Playwright (`e2e/atlas-pages.spec.ts` y `e2e/behind-the-glass-ux.spec.ts`) validó automáticamente la navegación en 6 viewports representativos del mercado:
+La suite de pruebas E2E de Playwright (`e2e/peces-pages.spec.ts` y `e2e/behind-the-glass-ux.spec.ts`) validó automáticamente la navegación en 6 viewports representativos del mercado:
 
 | Viewport Evaluado | Dispositivo de Referencia | Desbordamiento Horizontal (`scrollWidth <= clientWidth`) | Interactividad y Carga |
 | :---: | :--- | :---: | :---: |

@@ -84,7 +84,7 @@ export default function CompatibilidadPage() {
             </div>
 
             <div className="p-6 bg-slate-900 rounded-3xl text-slate-300 text-base italic border border-slate-800 shadow-xl">
-              "Te recomendamos consultar nuestro <a href="/atlas" className="text-blue-400 font-bold hover:text-blue-300 underline decoration-blue-500/30">Atlas de Peces</a> para profundizar en cada ficha técnica, o utilizar nuestras <a href="/calculadoras" className="text-blue-400 font-bold hover:text-blue-300 underline decoration-blue-500/30">Calculadoras</a> para verificar el volumen de tu tanque."
+              "Te recomendamos consultar nuestro <a href="/peces" className="text-blue-400 font-bold hover:text-blue-300 underline decoration-blue-500/30">catálogo de Peces</a> para profundizar en cada ficha técnica, o utilizar nuestras <a href="/calculadoras" className="text-blue-400 font-bold hover:text-blue-300 underline decoration-blue-500/30">Calculadoras</a> para verificar el volumen de tu tanque."
             </div>
           </div>
         </article>

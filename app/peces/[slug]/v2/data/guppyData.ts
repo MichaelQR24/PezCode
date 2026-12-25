@@ -114,7 +114,7 @@ export const guppyV2Data: SpeciesEditorialV2 = {
   ],
   interactiveType: 'guppy-ratio-calculator',
   varietiesSection: {
-    title: 'Vivíparos y Parientes Cercanos en el Atlas',
+    title: 'Vivíparos y Parientes Cercanos en PezCode',
     subtitle: 'Explora especies vivíparas afines con requerimientos de agua dura similares',
     items: [
       {
@@ -122,21 +122,21 @@ export const guppyV2Data: SpeciesEditorialV2 = {
         name: 'Guppy Endler (Poecilia wingei)',
         badge: 'Especie Hermana',
         description: 'Pariente más pequeño, rústico y estilizado con patrones cromáticos metálicos salvajes.',
-        href: '/atlas/guppy-endler',
+        href: '/peces/guppy-endler',
       },
       {
         id: 'guppy-mosaico',
         name: 'Guppy Mosaico',
         badge: 'Variedad Selectiva',
         description: 'Morfología ornamental famosa por su aleta caudal con retícula y manchas punteadas regulares.',
-        href: '/atlas/guppy-mosaico',
+        href: '/peces/guppy-mosaico',
       },
       {
         id: 'molly-negro',
         name: 'Black Molly (Poecilia sphenops)',
         badge: 'Vivíparo Compatible',
         description: 'Vivíparo robusto de color negro azabache que también exige aguas duras y dieta vegetal.',
-        href: '/atlas/molly-negro',
+        href: '/peces/molly-negro',
       },
     ],
   },

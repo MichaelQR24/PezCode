@@ -29,9 +29,7 @@ const ACTIVE_ROUTES = [
   { path: '/terminos', titleKeyword: 'Términos' },
   { path: '/cookies', titleKeyword: 'Cookies' },
   { path: '/avisos', titleKeyword: 'Avisos' },
-  { path: '/atlas', titleKeyword: 'Atlas' },
-  { path: '/atlas/betta', titleKeyword: 'Betta' },
-  { path: '/atlas/oscar', titleKeyword: 'Óscar' },
+  { path: '/peces/oscar', titleKeyword: 'Óscar' },
   { path: '/aprende', titleKeyword: 'Pezcode' },
   { path: '/calculadoras', titleKeyword: 'Calculadora' },
   { path: '/compatibilidad', titleKeyword: 'Compatib' },
@@ -43,8 +41,8 @@ const ACTIVE_ROUTES = [
 ];
 
 const RECOVERED_ROUTES = [
-  '/atlas',
-  '/atlas/betta',
+  '/peces',
+  '/peces/betta',
   '/aprende',
   '/calculadoras',
   '/compatibilidad',
@@ -55,7 +53,7 @@ const RECOVERED_ROUTES = [
   '/trucos-y-ahorro',
 ];
 
-const NAV_LABELS = ['Inicio', 'Peces', 'Atlas', 'Guías', 'Calculadoras', 'Compatibilidad', 'Diagnóstico'];
+const NAV_LABELS = ['Inicio', 'Peces', 'Guías', 'Calculadoras', 'Compatibilidad', 'Diagnóstico'];
 
 test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
   for (const route of ACTIVE_ROUTES) {
@@ -201,7 +199,7 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     await page.getByRole('button', { name: 'Ir a resultados de peces' }).click();
     await page.waitForURL(url => (url.pathname === '/peces' || url.pathname === '/peces/') && url.searchParams.get('q') === 'guppy');
     await expect(page.locator('#peces-search')).toHaveValue('guppy');
-    await expect(page.getByTestId('peces-result-count')).toContainText('1 de 6 especies');
+    await expect(page.getByTestId('peces-result-count')).toContainText('2 peces y 1 variedad');
   });
 
   test('Home 2.0: cuatro pilares y categorías enlazadas a filtros reales', async ({ page }) => {
@@ -210,12 +208,12 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     await expect(page.getByTestId('home-pillars').locator('article')).toHaveCount(4);
     await expect(page.getByTestId('home-category-grid').locator('a')).toHaveCount(4);
     const categories = [
-      ['principiantes', 5], ['comunitarios', 4], ['acuario-60l', 4], ['cuidados-especificos', 2],
+      ['principiantes', 18], ['comunitarios', 22], ['acuario-60l', 19], ['cuidados-especificos', 13],
     ] as const;
     for (const [category, count] of categories) {
       await page.getByTestId(`home-category-${category}`).click();
       await page.waitForURL(url => url.searchParams.get('categoria') === category);
-      await expect(page.getByTestId('peces-result-count')).toContainText(`${count} de 6 especies`);
+      await expect(page.getByTestId('peces-result-count')).toContainText(`${count} peces`);
       await expect(page.getByTestId('transferred-volume-banner')).toHaveCount(0);
       await page.goto('/', { waitUntil: 'load' });
     }
@@ -232,26 +230,25 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
 
     await page.waitForURL('**/peces**');
     await expect(page.getByTestId('transferred-volume-banner')).toContainText('56.7 L');
-    await expect(page.getByTestId('peces-result-count')).toContainText('2 de 6 especies');
+    await expect(page.getByTestId('peces-result-count')).toContainText('7 peces');
 
-    // Quitar filtro de volumen -> 6 de 6 especies
+    // Quitar filtro de volumen -> todos los peces
     await page.getByRole('button', { name: /Quitar filtro de volumen/i }).click();
-    await expect(page.getByTestId('peces-result-count')).toContainText('6 de 6 especies');
+    await expect(page.getByTestId('peces-result-count')).toContainText('35 peces y 31 variedades');
 
     // Buscador + combinación de filtros
-    await page.locator('#peces-search').fill('neon');
-    await expect(page.getByTestId('peces-result-count')).toContainText('1 de 6 especies');
-    await expect(page.getByTestId('pez-card-neon-tetra')).toBeVisible();
+    await page.locator('#peces-search').fill('Puntigrus');
+    await expect(page.getByTestId('peces-result-count')).toContainText('1 pez y 3 variedades');
+    await expect(page.getByTestId('pez-card-barbo-tigre')).toBeVisible();
 
     // Limpiar y abrir ficha individual de Betta
     await page.getByRole('button', { name: 'Limpiar', exact: true }).click();
-    await expect(page.getByTestId('peces-result-count')).toContainText('6 de 6 especies');
-    await page.getByTestId('pez-card-betta').locator('a').click();
+    await expect(page.getByTestId('peces-result-count')).toContainText('35 peces y 31 variedades');
+    await page.getByTestId('pez-card-betta').click();
 
     await page.waitForURL('**/peces/betta**');
     await expect(page.locator('h1')).toContainText('Betta');
-    await page.getByRole('tab', { name: /Alimentación/i }).click();
-    await expect(page.getByRole('tabpanel')).toContainText('Dieta y alimentación');
+    await expect(page.getByTestId('species-varieties').locator('a')).toHaveCount(4);
   });
 
   test('Calculadora interactiva en portada azul: cálculo exacto, cambio de unidad, llenado y validación', async ({ page }) => {

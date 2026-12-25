@@ -14,7 +14,7 @@ import {
   ShieldCheck,
   Stethoscope
 } from 'lucide-react';
-import type { BehindTheGlassStory } from '@/app/atlas/stories/types';
+import type { BehindTheGlassStory } from '@/app/peces/stories/types';
 
 interface BehindTheGlassProps {
   story: BehindTheGlassStory;

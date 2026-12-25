@@ -29,7 +29,7 @@ export default function FAQ() {
   const faqs = [
     {
       question: "¿Es seguro seguir los consejos de cuidado de peces de este sitio?",
-      answer: "Absolutamente. En Pezcode, nos comprometemos con la veracidad y el rigor técnico. Toda nuestra base de datos, incluyendo el Atlas y las guías de mantenimiento, se construye a partir de fuentes científicas confiables y la experiencia de expertos en acuarismo. Nuestro objetivo es filtrar los mitos comunes que circulan en internet para ofrecerte solo prácticas probadas.\n\nNo obstante, en Pezcode siempre guardamos una postura de responsabilidad: cada pez es un ser vivo único. Aunque nuestras recomendaciones son generales para cada especie, recomendamos encarecidamente la observación diaria de tus ejemplares. Para problemas de salud específicos o síntomas agudos, siempre sugerimos consultar con un veterinario especializado en animales exóticos, ya que la medicina de peces requiere diagnósticos presenciales."
+      answer: "Absolutamente. En Pezcode, nos comprometemos con la veracidad y el rigor técnico. Toda nuestra base de datos, incluyendo el catálogo de peces y las guías de mantenimiento, se construye a partir de fuentes científicas confiables y la experiencia de expertos en acuarismo. Nuestro objetivo es filtrar los mitos comunes que circulan en internet para ofrecerte solo prácticas probadas.\n\nNo obstante, en Pezcode siempre guardamos una postura de responsabilidad: cada pez es un ser vivo único. Aunque nuestras recomendaciones son generales para cada especie, recomendamos encarecidamente la observación diaria de tus ejemplares. Para problemas de salud específicos o síntomas agudos, siempre sugerimos consultar con un veterinario especializado en animales exóticos, ya que la medicina de peces requiere diagnósticos presenciales."
     },
     {
       question: "¿Los peces de colores brillantes requieren cuidados especiales?",
@@ -37,7 +37,7 @@ export default function FAQ() {
     },
     {
       question: "¿Cuál es la temperatura ideal para la mayoría de los peces tropicales?",
-      answer: "Aunque el rango general que solemos recomendar en Pezcode es de 24°C a 28°C, es fundamental entender que pequeñas variaciones pueden tener grandes efectos en el metabolismo de los peces. La temperatura no es solo un número; afecta la cantidad de oxígeno disuelto en el agua y la velocidad a la que el sistema inmunológico del pez responde ante patógenos.\n\nEn nuestro Atlas de Peces, podrás encontrar el rango térmico exacto para cada especie. Por ejemplo, mientras que un Betta se siente cómodo a 26°C, un Goldfish prefiere aguas mucho más frías. Mantener una temperatura constante es incluso más importante que el valor exacto, ya que los cambios bruscos debilitan las defensas de los peces. Te sugerimos usar calentadores de calidad y termómetros de precisión para evitar sorpresas desagradables."
+      answer: "Aunque el rango general que solemos recomendar en Pezcode es de 24°C a 28°C, es fundamental entender que pequeñas variaciones pueden tener grandes efectos en el metabolismo de los peces. La temperatura no es solo un número; afecta la cantidad de oxígeno disuelto en el agua y la velocidad a la que el sistema inmunológico del pez responde ante patógenos.\n\nEn nuestro catálogo de Peces, podrás encontrar el rango térmico exacto para cada especie. Por ejemplo, mientras que un Betta se siente cómodo a 26°C, un Goldfish prefiere aguas mucho más frías. Mantener una temperatura constante es incluso más importante que el valor exacto, ya que los cambios bruscos debilitan las defensas de los peces. Te sugerimos usar calentadores de calidad y termómetros de precisión para evitar sorpresas desagradables."
     },
     {
       question: "¿Cómo puedo determinar si mis peces están estresados?",
@@ -49,7 +49,7 @@ export default function FAQ() {
     },
     {
       question: "¿Puedo mezclar diferentes especies de peces en un solo acuario?",
-      answer: "Es posible y muy gratificante, pero requiere una planificación meticulosa que en Pezcode llamamos 'diseño de comunidad'. No basta con que los peces sean hermosos; deben compartir requisitos similares de agua (pH y dureza) y niveles de actividad. Mezclar un pez agresivo y territorial con especies lentas o de aletas largas es una receta para el desastre.\n\nAntes de añadir un nuevo integrante, te invitamos a consultar nuestro Atlas. Es crucial considerar las diferentes zonas de nado: algunos peces ocupan el fondo, otros la zona media y otros la superficie. Un acuario equilibrado aprovecha todas estas zonas sin sobrepoblar ninguna. La clave de una comunidad exitosa es el espacio; a mayor volumen de agua, más fácil será disipar las tensiones territoriales entre las especies."
+      answer: "Es posible y muy gratificante, pero requiere una planificación meticulosa que en Pezcode llamamos 'diseño de comunidad'. No basta con que los peces sean hermosos; deben compartir requisitos similares de agua (pH y dureza) y niveles de actividad. Mezclar un pez agresivo y territorial con especies lentas o de aletas largas es una receta para el desastre.\n\nAntes de añadir un nuevo integrante, te invitamos a consultar nuestro catálogo de Peces. Es crucial considerar las diferentes zonas de nado: algunos peces ocupan el fondo, otros la zona media y otros la superficie. Un acuario equilibrado aprovecha todas estas zonas sin sobrepoblar ninguna. La clave de una comunidad exitosa es el espacio; a mayor volumen de agua, más fácil será disipar las tensiones territoriales entre las especies."
     },
     {
       question: "¿Cómo puedo ciclar mi acuario de forma segura?",
@@ -110,7 +110,7 @@ export default function FAQ() {
         </p>
         <ul className="list-disc pl-6 space-y-4 text-slate-700 mb-8">
           <li>
-            <strong><a href="/atlas" className="text-blue-600 hover:underline">Atlas de Peces</a>:</strong> Nuestra base de datos exhaustiva donde detallamos los parámetros específicos (pH, temperatura, dureza) y el temperamento de cientos de especies. Es la guía definitiva antes de adquirir cualquier ejemplar.
+            <strong><a href="/peces" className="text-blue-600 hover:underline">Catálogo de Peces</a>:</strong> Nuestra base de datos exhaustiva donde detallamos los parámetros específicos (pH, temperatura, dureza) y el temperamento de cientos de especies. Es la guía definitiva antes de adquirir cualquier ejemplar.
           </li>
           <li>
             <strong><a href="/calculadoras" className="text-blue-600 hover:underline">Calculadoras Especializadas</a>:</strong> Herramientas matemáticas de precisión para determinar el volumen real de tu acuario, el grosor del vidrio necesario o los requerimientos lumínicos (PAR/Lúmenes) para tus plantas.
@@ -142,14 +142,14 @@ export default function FAQ() {
         <h2 className="text-xl font-bold text-blue-800 mb-4">¿No encontraste tu pregunta?</h2>
         <p className="text-blue-700 mb-4">
           Si tienes una pregunta específica que no está cubierta aquí, puedes explorar más información
-          en nuestro Atlas de Peces o ponerte en contacto con nosotros.
+          en nuestro catálogo de Peces o ponerte en contacto con nosotros.
         </p>
         <div className="flex flex-wrap gap-4">
           <a
-            href="/atlas"
+            href="/peces"
             className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
-            Explorar Atlas
+            Explorar peces
           </a>
           <a
             href="/contacto"

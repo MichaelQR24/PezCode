@@ -115,7 +115,7 @@ export const bettaV2Data: SpeciesEditorialV2 = {
         badge: 'Cola 180°',
         description:
           'Aleta caudal en abanico perfecto de 180 grados. Requiere una corriente de agua prácticamente nula para evitar desgarros y agotamiento.',
-        href: '/atlas/betta-halfmoon',
+        href: '/peces/betta-halfmoon',
       },
       {
         id: 'betta-crowntail',
@@ -123,7 +123,7 @@ export const bettaV2Data: SpeciesEditorialV2 = {
         badge: 'Radios en Corona',
         description:
           'Membrana interradial reducida hasta dos tercios, dejando radios sobresalientes en corona. Sensible a enganches en decoración rugosa.',
-        href: '/atlas/betta-crowntail',
+        href: '/peces/betta-crowntail',
       },
       {
         id: 'betta-plakat',
@@ -131,7 +131,7 @@ export const bettaV2Data: SpeciesEditorialV2 = {
         badge: 'Aleta Corta',
         description:
           'Morfología cercana al fenotipo silvestre. Nado ágil y menor riesgo de roturas en aletas; tolera corrientes ligeramente mayores.',
-        href: '/atlas/betta-plakat',
+        href: '/peces/betta-plakat',
       },
       {
         id: 'betta-dumbo',
@@ -139,7 +139,7 @@ export const bettaV2Data: SpeciesEditorialV2 = {
         badge: 'Pectorales Gigantes',
         description:
           'Aletas pectorales hipertrofiadas como orejas de elefante. Requiere vegetación muy suave para no frenar su propulsión pectoral.',
-        href: '/atlas/betta-dumbo',
+        href: '/peces/betta-dumbo',
       },
     ],
   },

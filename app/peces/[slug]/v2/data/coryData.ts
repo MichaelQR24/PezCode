@@ -122,28 +122,28 @@ export const coryV2Data: SpeciesEditorialV2 = {
   interactiveType: 'corydoras-substrate-guide',
   varietiesSection: {
     title: 'Especies y Linajes de Corydoradinae en el Catálogo',
-    subtitle: 'Conoce las especies del grupo presentes en el Atlas según su clasificación moderna',
+    subtitle: 'Conoce las especies del grupo presentes en Peces según su clasificación moderna',
     items: [
       {
         id: 'corydoras-pimienta',
         name: 'Corydoras Pimienta (Hoplisoma paleatum)',
         badge: 'Agua Templada',
         description: 'Especie clásica de la cuenca del Plata (reubicada en Hoplisoma), idónea para acuarios sin calentador (18–23°C).',
-        href: '/atlas/corydoras-pimienta',
+        href: '/peces/corydoras-pimienta',
       },
       {
         id: 'corydoras-panda',
         name: 'Corydoras Panda (Hoplisoma panda)',
         badge: 'Ríos Claros',
         description: 'Especie peruana de aguas frescas y oxigenadas con característico antifaz negro en los ojos (reubicada en Hoplisoma).',
-        href: '/atlas/corydoras-panda',
+        href: '/peces/corydoras-panda',
       },
       {
         id: 'corydoras-sterbai',
         name: 'Corydoras Sterbai (Hoplisoma sterbai)',
         badge: 'Tolerante al Calor',
         description: 'Especie amazónica con aletas pectorales anaranjadas (reubicada en Hoplisoma según Dias et al. 2024 y Eschmeyer) capaz de tolerar 26–28°C.',
-        href: '/atlas/corydoras-sterbai',
+        href: '/peces/corydoras-sterbai',
       },
     ],
   },

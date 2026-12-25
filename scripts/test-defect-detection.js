@@ -83,7 +83,7 @@ async function runDefectTrials() {
       </html>
     `);
 
-    // Run geometric detector function used by e2e/atlas-pages.spec.ts
+    // Run geometric detector function used by e2e/peces-pages.spec.ts
     const detection = await page.evaluate(() => {
       const vw = window.innerWidth;
       const elements = Array.from(document.querySelectorAll('*'));
@@ -174,7 +174,7 @@ async function runDefectTrials() {
   // Ensayo 4: Error de Hidratación en React 19 (Vitest Suite)
   // -------------------------------------------------------------------------
   console.log('\n[Ensayo 4/7] Inyección Real de Discrepancia de Hidratación en React 19...');
-  const tempTestFile = path.join(ROOT_DIR, 'app', 'atlas', '__defect_hydration__.test.tsx');
+  const tempTestFile = path.join(ROOT_DIR, 'app', 'peces', '__defect_hydration__.test.tsx');
   try {
     fs.writeFileSync(
       tempTestFile,
@@ -198,7 +198,7 @@ describe('Defect Injection Hydration', () => {
       'utf-8'
     );
 
-    const res = spawnSync(npmCmd, ['run', 'test', '--', 'app/atlas/__defect_hydration__.test.tsx', '--run'], {
+    const res = spawnSync(npmCmd, ['run', 'test', '--', 'app/peces/__defect_hydration__.test.tsx', '--run'], {
       cwd: ROOT_DIR,
       shell: true,
       encoding: 'utf-8',

@@ -31,14 +31,14 @@ reports.forEach(r => {
 const backupPath = path.join(__dirname, '..', 'scripts', 'fish-data-backup.json');
 const fishBackup = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
 const fishIds = fishBackup.map(f => f.id);
-console.log(`\n▶ [2. CATÁLOGO DEL ATLAS]`);
+console.log(`\n▶ [2. CATÁLOGO DE PECES]`);
 console.log(`  Especies en catálogo de referencia (fish-data-backup.json): ${fishIds.length} especies`);
 
-// 3. Verificación de los 66 relatos en app/atlas/stories
+// 3. Verificación de los 66 relatos en app/peces/stories
 console.log('\n▶ [3. COLECCIÓN «DETRÁS DEL CRISTAL» — 66 RELATOS Y MÉTRICAS]');
-const storiesDir = path.join(__dirname, '..', 'app', 'atlas', 'stories');
+const storiesDir = path.join(__dirname, '..', 'app', 'peces', 'stories');
 const storyFiles = fs.readdirSync(storiesDir).filter(f => f.endsWith('.ts') && f !== 'index.ts' && f !== 'types.ts');
-console.log(`  Módulos temáticos en app/atlas/stories/: ${storyFiles.length} módulos`);
+console.log(`  Módulos temáticos en app/peces/stories/: ${storyFiles.length} módulos`);
 
 let totalStories = 0;
 let totalStoryWords = 0;

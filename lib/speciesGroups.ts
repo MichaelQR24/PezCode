@@ -1,4 +1,4 @@
-import type { Fish } from '@/app/atlas/fishData';
+import type { Fish } from '@/app/peces/fishData';
 import fishBackup from '@/scripts/fish-data-backup.json';
 
 export interface SpeciesGroup {

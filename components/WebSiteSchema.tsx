@@ -11,7 +11,6 @@ export default function WebSiteSchema() {
   const sections = [
     ['Inicio', '/'],
     ['Peces', '/peces'],
-    ['Atlas de especies', '/atlas'],
     ['Biblioteca de guías', '/aprende'],
     ['Calculadoras', '/calculadoras'],
     ['Compatibilidad', '/compatibilidad'],

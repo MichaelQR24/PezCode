@@ -102,7 +102,7 @@ export const barboTigreV2Data: SpeciesEditorialV2 = {
         badge: 'Mutación Melánica',
         description:
           'Selección donde las bandas negras se expanden cubriendo el cuerpo con un tono verde esmeralda brillante. Se integra a la perfección en el cardumen estándar.',
-        href: '/atlas/barbo-tigre-verde',
+        href: '/peces/barbo-tigre-verde',
       },
       {
         id: 'barbo-tigre-albino',
@@ -110,7 +110,7 @@ export const barboTigreV2Data: SpeciesEditorialV2 = {
         badge: 'Sin Melanina',
         description:
           'Cuerpo dorado con bandas de color blanco nacarado y ojos rosados. Misma velocidad y voracidad, con ligera fotosensibilidad a luces extremas.',
-        href: '/atlas/barbo-tigre-albino',
+        href: '/peces/barbo-tigre-albino',
       },
       {
         id: 'barbo-tigre-glofish',
@@ -118,7 +118,7 @@ export const barboTigreV2Data: SpeciesEditorialV2 = {
         badge: 'Fluorescente',
         description:
           'Variedad con proteína fluorescente integrada genéticamente. Su etología de nado, agresividad y tamaño de grupo necesario son idénticos a la variedad salvaje.',
-        href: '/atlas/barbo-tigre-glofish',
+        href: '/peces/barbo-tigre-glofish',
       },
     ],
   },

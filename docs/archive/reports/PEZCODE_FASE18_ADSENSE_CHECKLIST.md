@@ -80,7 +80,7 @@ Uno de los problemas más graves que sufren los sitios Next.js 16 / React 19 mod
     />
     ```
   - **Cero bloques `<ins>` en el código fuente:** Se delega el 100% de la colocación publicitaria a **Google Auto Ads** (Anuncios automáticos de AdSense), cuyo motor ubica los anuncios en espacios dinámicos sin desestabilizar el Virtual DOM de React.
-  - La suite de pruebas `e2e/atlas-pages.spec.ts` y el script `scripts/audit-seo.js` verifican automáticamente que `out/` no contenga etiquetas `<ins>` con `data-ad-slot="auto"`.
+  - La suite de pruebas `e2e/peces-pages.spec.ts` y el script `scripts/audit-seo.js` verifican automáticamente que `out/` no contenga etiquetas `<ins>` con `data-ad-slot="auto"`.
 
 ---
 

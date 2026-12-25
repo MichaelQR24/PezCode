@@ -1,9 +1,9 @@
-import type { Fish } from '@/app/atlas/fishData';
+import type { Fish } from '@/app/peces/fishData';
 
 /**
  * Motor de reglas del Laboratorio de Compatibilidad.
  *
- * Los grupos de especies se declaran por ID y proceden de lo que advierten las propias fichas del Atlas
+ * Los grupos de especies se declaran por ID y proceden de lo que advierten las propias fichas de Peces
  * (campos `behavior` y `compatibility`, y `fishUniqueContent.ts`), no de coincidencias en el nombre.
  */
 

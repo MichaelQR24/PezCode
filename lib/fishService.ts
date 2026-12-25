@@ -1,5 +1,5 @@
 import { supabase } from './supabase';
-import { Fish } from '@/app/atlas/fishData';
+import { Fish } from '@/app/peces/fishData';
 import fishBackupData from '@/scripts/fish-data-backup.json';
 
 export const fallbackFishList: Fish[] = (fishBackupData as unknown as Fish[]).filter((f) => Boolean(f && f.id && f.id.trim()));

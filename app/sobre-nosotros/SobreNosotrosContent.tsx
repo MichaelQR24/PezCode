@@ -82,7 +82,7 @@ export default function SobreNosotrosContent() {
                         Fuentes de Autoridad Científica
                     </h2>
                     <p className="text-slate-600 leading-relaxed mb-10 text-lg">
-                        En Pezcode, la veracidad técnica es nuestra prioridad. Nuestro software y atlas se fundamentan en la obra y hallazgos de investigadores, ictiólogos y pioneros reconocidos mundialmente.
+                        En Pezcode, la veracidad técnica es nuestra prioridad. Nuestro software y catálogo de peces se fundamentan en la obra y hallazgos de investigadores, ictiólogos y pioneros reconocidos mundialmente.
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

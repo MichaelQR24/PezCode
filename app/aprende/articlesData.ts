@@ -866,7 +866,7 @@ export const articlesDatabase: Article[] = [
         <ul class="text-xs text-blue-600 space-y-1">
           <li><a href="https://fishbase.se" target="_blank">FishBase - Trophic ecology of freshwater fishes</a></li>
           <li>Lim, L.C. & Webster, C.D. - "Nutrition and Fish Health" (CRC Press, 2006)</li>
-          <li><a href="/atlas">Atlas Pezcode - Consulta la dieta de cada especie</a></li>
+          <li><a href="/peces">Peces de Pezcode – Consulta la dieta de cada especie</a></li>
         </ul>
       </div>
     `
@@ -1270,7 +1270,7 @@ export const articlesDatabase: Article[] = [
           <li><a href="https://www.seriouslyfish.com" target="_blank">SeriouslyFish.com - Species Database</a></li>
           <li><a href="https://fishbase.se" target="_blank">FishBase.org - Biological parameters</a></li>
           <li>Farmer, C. - "The Art of the Planted Aquarium" (TFH Publications, 2013)</li>
-          <li><a href="/atlas">Atlas Pezcode - Encuentra especies para tu nano</a></li>
+          <li><a href="/peces">Peces de Pezcode – Encuentra especies para tu nano</a></li>
         </ul>
       </div>
     `
@@ -1784,7 +1784,7 @@ export const articlesDatabase: Article[] = [
           <li><a href="https://www.cichlid-forum.com" target="_blank">Cichlid-Forum - Breeding Guides</a></li>
           <li><a href="https://seriouslyfish.com" target="_blank">Seriously Fish - Symphysodon aequifasciatus</a></li>
           <li>Loiselle, P.V. - "The Cichlid Aquarium" (Tetra Press, 1994)</li>
-          <li><a href="/atlas">Atlas Pezcode - Busca Escalares y Discos</a></li>
+          <li><a href="/peces">Peces de Pezcode – Busca Escalares y Discos</a></li>
         </ul>
       </div>
     `
@@ -2046,7 +2046,7 @@ export const articlesDatabase: Article[] = [
           <li><a href="https://fishbase.se" target="_blank">FishBase.se - Neotropical Database</a></li>
           <li><a href="https://www.seriouslyfish.com" target="_blank">Seriously Fish - South American Characiforms</a></li>
           <li>Bleher, H. - "Bleher's Biotopes" (Aquapress, 2006)</li>
-          <li><a href="/atlas">Atlas Pezcode - Explora todas las especies</a></li>
+          <li><a href="/peces">Peces de Pezcode – Explora todas las especies</a></li>
         </ul>
       </div>
     `
@@ -2164,7 +2164,7 @@ export const articlesDatabase: Article[] = [
           <li><a href="https://www.seriouslyfish.com" target="_blank">Seriously Fish – Characiformes profiles</a></li>
           <li><a href="https://fishbase.se" target="_blank">FishBase – Paracheirodon innesi and axelrodi</a></li>
           <li>Géry, J. – «Characoids of the World» (T.F.H. Publications, 1977)</li>
-          <li><a href="/atlas">Atlas Pezcode – Ver todas las especies de Tetras</a></li>
+          <li><a href="/peces">Peces de Pezcode – Ver todas las especies de Tetras</a></li>
         </ul>
       </div>
     `
@@ -2247,7 +2247,7 @@ export const articlesDatabase: Article[] = [
           <li><a href="https://seriouslyfish.com" target="_blank">SeriouslyFish – Poeciliidae profiles</a></li>
           <li><a href="https://fishbase.se" target="_blank">FishBase – Poecilia reticulata, Xiphophorus spp.</a></li>
           <li>Kempkes, M. & Staeck, W. – «Guppies» (Barron's Educational Series, 2004)</li>
-          <li><a href="/atlas">Atlas Pezcode – Fichas individuales de Guppy, Molly, Platy y Espada</a></li>
+          <li><a href="/peces">Peces de Pezcode – Fichas individuales de Guppy, Molly, Platy y Espada</a></li>
         </ul>
       </div>
     `
@@ -2325,7 +2325,7 @@ export const articlesDatabase: Article[] = [
           <li><a href="https://seriouslyfish.com" target="_blank">Seriously Fish – Cichlidae profiles</a></li>
           <li><a href="https://fishbase.se" target="_blank">FishBase – Symphysodon, Pterophyllum, Mikrogeophagus</a></li>
           <li>Kullander, S.O. – «Cichlid Fishes of the Amazon River Drainage of Peru» (1986)</li>
-          <li><a href="/atlas">Atlas Pezcode – Fichas de Disco, Escalar, Ramirezi y Oscar</a></li>
+          <li><a href="/peces">Peces de Pezcode – Fichas de Disco, Escalar, Ramirezi y Oscar</a></li>
         </ul>
       </div>
     `
@@ -2405,7 +2405,7 @@ export const articlesDatabase: Article[] = [
           <li><a href="https://seriouslyfish.com" target="_blank">Seriously Fish – Corydoradinae profiles</a></li>
           <li><a href="https://www.planetcatfish.com" target="_blank">Planet Catfish – Corydoras database</a></li>
           <li>Fuller, I. & Evers, H.G. – «Identifying Corydoradinae Catfish» (2011)</li>
-          <li><a href="/atlas">Atlas Pezcode – Fichas individuales de Corydoras</a></li>
+          <li><a href="/peces">Peces de Pezcode – Fichas individuales de Corydoras</a></li>
         </ul>
       </div>
     `
@@ -2699,7 +2699,7 @@ export const articlesDatabase: Article[] = [
           <li><a href="https://fishbase.se" target="_blank">FishBase – Loricariidae taxonomy</a></li>
           <li>Evers, H.G. & Seidel, I. – «Baensch Catfish Atlas Vol. 1» (Mergus, 2002)</li>
           <li>Seidel, I. – «Back to Nature Guide to L-catfishes» (Fohrman Aquaristik, 1996)</li>
-          <li><a href="/atlas">Atlas Pezcode – Fichas de Ancistrus y Otocinclus</a></li>
+          <li><a href="/peces">Peces de Pezcode – Fichas de Ancistrus y Otocinclus</a></li>
         </ul>
       </div>
     `

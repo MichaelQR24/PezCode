@@ -19,11 +19,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/atlas`,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
       url: `${baseUrl}/peces`,
       changeFrequency: 'weekly',
       priority: 0.9,
@@ -105,9 +100,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Rutas dinámicas de peces (66 especies). /peces/[slug] no se incluye: su canonical es /atlas/[fishId].
+  // Rutas dinámicas de peces (66 especies).
   const fishRoutes: MetadataRoute.Sitemap = fishDatabase.map((fish) => ({
-    url: `${baseUrl}/atlas/${fish.id}`,
+    url: `${baseUrl}/peces/${fish.id}`,
     changeFrequency: 'weekly',
     priority: 0.8,
   }));

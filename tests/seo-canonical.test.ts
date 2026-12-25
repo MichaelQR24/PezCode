@@ -16,8 +16,8 @@ import { articlesDatabase } from '@/app/aprende/articlesData';
 import { validateExactCanonicals, validateSitemapCorrespondence } from '@/scripts/audit-seo';
 
 const RECOVERED_ROUTE_FILES = [
-  'app/atlas/page.tsx',
-  'app/atlas/[fishId]/page.tsx',
+  'app/peces/page.tsx',
+  'app/peces/[slug]/page.tsx',
   'app/aprende/page.tsx',
   'app/aprende/[articleId]/page.tsx',
   'app/calculadoras/page.tsx',
@@ -30,7 +30,7 @@ const RECOVERED_ROUTE_FILES = [
 ];
 
 const RECOVERED_SECTIONS = [
-  '/atlas',
+  '/peces',
   '/aprende',
   '/calculadoras',
   '/compatibilidad',
@@ -41,19 +41,17 @@ const RECOVERED_SECTIONS = [
   '/trucos-y-ahorro',
 ];
 
-const PECES_SLUGS = ['betta', 'guppy', 'neon-tetra', 'barbo-tigre', 'ancistrus', 'cory'];
-
-/** 9 páginas propias + 9 secciones recuperadas + 66 fichas del Atlas + 20 guías. */
-const EXPECTED_INDEXABLE = 104;
+/** 8 páginas propias + 9 secciones + 66 fichas de Peces + 20 guías. */
+const EXPECTED_INDEXABLE = 103;
 
 describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Recovered Routes', () => {
   describe('Sitemap integrity (Etapa 02.1)', () => {
-    it('debe generar exactamente las 104 URLs indexables únicas y válidas', async () => {
+    it('debe generar exactamente las 103 URLs indexables únicas y válidas', async () => {
       const urls = (await sitemap()).map((i) => i.url);
       const expected = [
-        '/', '/peces', '/sobre-nosotros', '/contacto', '/seguridad', '/privacidad', '/terminos', '/cookies', '/avisos',
+        '/', '/sobre-nosotros', '/contacto', '/seguridad', '/privacidad', '/terminos', '/cookies', '/avisos',
         ...RECOVERED_SECTIONS,
-        ...fishBackup.map((fish) => `/atlas/${fish.id}`),
+        ...fishBackup.map((fish) => `/peces/${fish.id}`),
         ...articlesDatabase.map((article) => `/aprende/${article.id}`),
       ].map((route) => `https://pezcode.me${route}`);
 
@@ -62,14 +60,18 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Recovered Route
       expect([...urls].sort()).toEqual(expected.sort());
     });
 
-    it('las fichas de /peces quedan fuera del sitemap y declaran la ficha del Atlas como canónica', async () => {
-      const urls = (await sitemap()).map((i) => i.url);
+    it('las fichas de /peces, de especie o de variedad, se declaran canónicas a sí mismas', async () => {
       const { generateMetadata } = await import('@/app/peces/[slug]/page');
-      for (const slug of PECES_SLUGS) {
-        expect(urls).not.toContain(`https://pezcode.me/peces/${slug}`);
+      for (const slug of ['betta', 'betta-halfmoon', 'cory', 'oscar']) {
         const metadata = await generateMetadata({ params: Promise.resolve({ slug }) });
-        expect(metadata.alternates?.canonical).toBe(`https://pezcode.me/atlas/${slug}`);
+        expect(metadata.alternates?.canonical).toBe(`https://pezcode.me/peces/${slug}`);
       }
+    });
+
+    it('el antiguo Atlas ya no existe y sus direcciones llevan a Peces', () => {
+      expect(fs.existsSync(path.join(process.cwd(), 'app/atlas'))).toBe(false);
+      const rules = fs.readFileSync(path.join(process.cwd(), 'public/_redirects'), 'utf8').split('\n');
+      expect(rules).toEqual(expect.arrayContaining(['/atlas /peces 301', '/atlas/ /peces 301', '/atlas/* /peces/:splat 301']));
     });
 
     it('todas las rutas recuperadas están activas y ninguna redirección las oculta', () => {
@@ -109,15 +111,15 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Recovered Route
     it('validateExactCanonicals debe validar fixtures limpios y detectar canónicos cruzados o faltantes', () => {
       const tempDir = path.join(process.cwd(), '.qa', '__test_canonical_fixtures__');
       try {
-        fs.mkdirSync(path.join(tempDir, 'atlas'), { recursive: true });
+        fs.mkdirSync(path.join(tempDir, 'peces'), { recursive: true });
 
         fs.writeFileSync(
           path.join(tempDir, 'index.html'),
           '<html><head><link rel="canonical" href="https://pezcode.me/" /></head></html>'
         );
         fs.writeFileSync(
-          path.join(tempDir, 'atlas', 'betta.html'),
-          '<html><head><link rel="canonical" href="https://pezcode.me/atlas/betta" /></head></html>'
+          path.join(tempDir, 'peces', 'betta.html'),
+          '<html><head><link rel="canonical" href="https://pezcode.me/peces/betta" /></head></html>'
         );
         fs.writeFileSync(
           path.join(tempDir, '404.html'),
@@ -130,8 +132,8 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Recovered Route
         expect(validRes.indexableCount).toBe(2);
 
         fs.writeFileSync(
-          path.join(tempDir, 'atlas', 'guppy.html'),
-          '<html><head><link rel="canonical" href="https://pezcode.me/atlas/betta" /></head></html>'
+          path.join(tempDir, 'peces', 'guppy.html'),
+          '<html><head><link rel="canonical" href="https://pezcode.me/peces/betta" /></head></html>'
         );
         const crossRes = validateExactCanonicals(tempDir);
         expect(crossRes.valid).toBe(false);
@@ -142,7 +144,7 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Recovered Route
         ).toBe(true);
 
         fs.writeFileSync(
-          path.join(tempDir, 'atlas', 'cory.html'),
+          path.join(tempDir, 'peces', 'cory.html'),
           '<html><head><title>Sin canonical</title></head></html>'
         );
         const missingRes = validateExactCanonicals(tempDir);
@@ -157,45 +159,22 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Recovered Route
       }
     });
 
-    it('validateExactCanonicals solo admite /peces/x → /atlas/x cuando la ficha del Atlas existe', () => {
-      const tempDir = path.join(process.cwd(), '.qa', '__test_twin_fixtures__');
-      const page = (href: string) => `<html><head><link rel="canonical" href="https://pezcode.me${href}" /></head></html>`;
-      try {
-        fs.mkdirSync(path.join(tempDir, 'atlas'), { recursive: true });
-        fs.mkdirSync(path.join(tempDir, 'peces'), { recursive: true });
-        fs.writeFileSync(path.join(tempDir, 'atlas', 'betta.html'), page('/atlas/betta'));
-        fs.writeFileSync(path.join(tempDir, 'peces', 'betta.html'), page('/atlas/betta'));
-        const twin = validateExactCanonicals(tempDir);
-        expect(twin.errors).toEqual([]);
-        expect(twin.indexableCount).toBe(1);
-
-        fs.writeFileSync(path.join(tempDir, 'peces', 'betta.html'), page('/peces/betta'));
-        expect(validateExactCanonicals(tempDir).valid).toBe(false);
-
-        fs.writeFileSync(path.join(tempDir, 'peces', 'betta.html'), page('/atlas/betta'));
-        fs.writeFileSync(path.join(tempDir, 'peces', 'fantasma.html'), page('/atlas/fantasma'));
-        expect(validateExactCanonicals(tempDir).valid).toBe(false);
-      } finally {
-        fs.rmSync(tempDir, { recursive: true, force: true });
-      }
-    });
-
     it('validateSitemapCorrespondence debe validar correspondencia con fixtures y detectar URLs huérfanas', () => {
       const tempDir = path.join(process.cwd(), '.qa', '__test_sitemap_fixtures__');
       try {
-        fs.mkdirSync(path.join(tempDir, 'atlas'), { recursive: true });
+        fs.mkdirSync(path.join(tempDir, 'peces'), { recursive: true });
 
         fs.writeFileSync(
           path.join(tempDir, 'index.html'),
           '<html><head><link rel="canonical" href="https://pezcode.me/" /></head></html>'
         );
         fs.writeFileSync(
-          path.join(tempDir, 'atlas', 'betta.html'),
-          '<html><head><link rel="canonical" href="https://pezcode.me/atlas/betta" /></head></html>'
+          path.join(tempDir, 'peces', 'betta.html'),
+          '<html><head><link rel="canonical" href="https://pezcode.me/peces/betta" /></head></html>'
         );
 
         const validSitemap =
-          '<urlset><url><loc>https://pezcode.me/</loc></url><url><loc>https://pezcode.me/atlas/betta</loc></url></urlset>';
+          '<urlset><url><loc>https://pezcode.me/</loc></url><url><loc>https://pezcode.me/peces/betta</loc></url></urlset>';
         fs.writeFileSync(path.join(tempDir, 'sitemap.xml'), validSitemap);
 
         const validRes = validateSitemapCorrespondence(tempDir);
@@ -203,7 +182,7 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Recovered Route
         expect(validRes.errors).toEqual([]);
 
         const orphanSitemap =
-          '<urlset><url><loc>https://pezcode.me/</loc></url><url><loc>https://pezcode.me/atlas/betta</loc></url><url><loc>https://pezcode.me/atlas/404-fantasma</loc></url></urlset>';
+          '<urlset><url><loc>https://pezcode.me/</loc></url><url><loc>https://pezcode.me/peces/betta</loc></url><url><loc>https://pezcode.me/peces/404-fantasma</loc></url></urlset>';
         fs.writeFileSync(path.join(tempDir, 'sitemap.xml'), orphanSitemap);
 
         const orphanRes = validateSitemapCorrespondence(tempDir);

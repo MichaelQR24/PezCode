@@ -80,7 +80,7 @@ b32db60  test(editorial): validate pilot IDs and fiction disclosure
 | **Auditoría Seguridad** | `npm run audit:security` | 0 secretos expuestos, solo SELECT | **APROBADO** |
 | **Auditoría de Rutas (103)** | `node scripts/audit-fase18-routes.js` | **103/103 CORRECTAS (0 rotas)** | **APROBADO** |
 | **Playwright E2E (Stories)** | `npx playwright test e2e/behind-the-glass-ux.spec.ts` | **30 de 30 aprobadas en 6 viewports** | **APROBADO** |
-| **Playwright E2E (Atlas)** | `npx playwright test e2e/atlas-pages.spec.ts` | **174 de 174 aprobadas en 6 viewports** | **APROBADO** |
+| **Playwright E2E (Atlas)** | `npx playwright test e2e/peces-pages.spec.ts` | **174 de 174 aprobadas en 6 viewports** | **APROBADO** |
 | **Quality Gate Completo** | `npm run quality` | **4/4 pasos aprobados (SHA-256 verificado)** | **APROBADO** |
 
 ---

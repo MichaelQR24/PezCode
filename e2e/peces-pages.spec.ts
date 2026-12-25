@@ -2,11 +2,11 @@ import { test, expect, type Locator, type Page } from '@playwright/test';
 
 const TARGET_ROUTES = [
   { path: '/', titleKeyword: 'Pezcode' },
-  { path: '/atlas', titleKeyword: 'Atlas' },
-  { path: '/atlas/betta', titleKeyword: 'Betta' },
-  { path: '/atlas/barbo-tigre', titleKeyword: 'Barbo' },
-  { path: '/atlas/ancistrus', titleKeyword: 'Ancistrus' },
-  { path: '/atlas/neon-tetra', titleKeyword: 'Neón' },
+  { path: '/peces', titleKeyword: 'Peces' },
+  { path: '/peces/betta', titleKeyword: 'Betta' },
+  { path: '/peces/barbo-tigre', titleKeyword: 'Barbo' },
+  { path: '/peces/ancistrus', titleKeyword: 'Ancistrus' },
+  { path: '/peces/neon-tetra', titleKeyword: 'Neón' },
 ];
 
 async function acceptCookiesIfVisible(page: Page, isMobile?: boolean): Promise<void> {
@@ -167,7 +167,7 @@ for (const route of TARGET_ROUTES) {
       ).toEqual([]);
     });
 
-    if (route.path.startsWith('/atlas/')) {
+    if (route.path.startsWith('/peces/')) {
       test('Imagen hero cargada, sin avisos de imagen pendiente', async ({ page }) => {
         await page.goto(route.path, { waitUntil: 'domcontentloaded' });
         await page.locator('h1').waitFor({ state: 'visible', timeout: 10000 });
@@ -202,7 +202,7 @@ for (const route of TARGET_ROUTES) {
 
 test.describe('Componentes Interactivos V2', () => {
   test('Betta: Interacción real con el Checklist de Ciclado y Montaje', async ({ page, isMobile }) => {
-    await page.goto('/atlas/betta', { waitUntil: 'domcontentloaded' });
+    await page.goto('/peces/betta', { waitUntil: 'domcontentloaded' });
     await acceptCookiesIfVisible(page, isMobile);
 
     const checklistSection = page.locator('#checklist-montaje-betta');
@@ -222,7 +222,7 @@ test.describe('Componentes Interactivos V2', () => {
   });
 
   test('Barbo Tigre: Selección real en el selector dinámico de tamaño de cardumen', async ({ page, isMobile }) => {
-    await page.goto('/atlas/barbo-tigre', { waitUntil: 'domcontentloaded' });
+    await page.goto('/peces/barbo-tigre', { waitUntil: 'domcontentloaded' });
     await acceptCookiesIfVisible(page, isMobile);
 
     const selectorSection = page.locator('#analizador-cardumen-barbo');
@@ -244,7 +244,7 @@ test.describe('Componentes Interactivos V2', () => {
   });
 
   test('Ancistrus: Alternancia real de pestañas comparativas Ancistrus vs Pleco', async ({ page, isMobile }) => {
-    await page.goto('/atlas/ancistrus', { waitUntil: 'domcontentloaded' });
+    await page.goto('/peces/ancistrus', { waitUntil: 'domcontentloaded' });
     await acceptCookiesIfVisible(page, isMobile);
 
     const compSection = page.locator('#comparativa-ancistrus-pleco');
@@ -268,7 +268,7 @@ test.describe('Componentes Interactivos V2', () => {
   });
 
   test('Neón Tetra: Interacción real con el Simulador de Cardumen y Espacio de Nado', async ({ page, isMobile }) => {
-    await page.goto('/atlas/neon-tetra', { waitUntil: 'domcontentloaded' });
+    await page.goto('/peces/neon-tetra', { waitUntil: 'domcontentloaded' });
     await acceptCookiesIfVisible(page, isMobile);
 
     const simulator = page.locator('#simulador-cardumen');
@@ -284,7 +284,7 @@ test.describe('Componentes Interactivos V2', () => {
   });
 
   test('Guppy: Interacción real con la Calculadora de Ratio Sexual y Población', async ({ page, isMobile }) => {
-    await page.goto('/atlas/guppy', { waitUntil: 'domcontentloaded' });
+    await page.goto('/peces/guppy', { waitUntil: 'domcontentloaded' });
     await acceptCookiesIfVisible(page, isMobile);
 
     const calc = page.locator('#calculadora-ratio-guppy');
@@ -306,7 +306,7 @@ test.describe('Componentes Interactivos V2', () => {
   });
 
   test('Corydoras: Interacción real con el Evaluador de Sustrato y Barbillones', async ({ page, isMobile }) => {
-    await page.goto('/atlas/cory', { waitUntil: 'domcontentloaded' });
+    await page.goto('/peces/cory', { waitUntil: 'domcontentloaded' });
     await acceptCookiesIfVisible(page, isMobile);
 
     const guide = page.locator('#guia-sustrato-corydoras');
@@ -324,7 +324,7 @@ test.describe('Componentes Interactivos V2', () => {
   });
 
   test('Regresión: Un elemento flotante superpuesto impide legítimamente click() y demuestra por qué se prohíbe dispatchEvent', async ({ page }) => {
-    await page.goto('/atlas/betta', { waitUntil: 'domcontentloaded' });
+    await page.goto('/peces/betta', { waitUntil: 'domcontentloaded' });
     const targetButton = page.locator('#checklist-montaje-betta button').first();
     await targetButton.scrollIntoViewIfNeeded();
     await expect(targetButton).toBeVisible();
@@ -370,22 +370,27 @@ test.describe('Componentes Interactivos V2', () => {
     });
   });
 
-  test('AtlasGrid: Accesibilidad semántica y control del acordeón de filtros', async ({ page, isMobile }) => {
-    await page.goto('/atlas', { waitUntil: 'domcontentloaded' });
+  test('Peces: filtros plegables y accesibles en pantallas pequeñas', async ({ page, isMobile }) => {
+    await page.goto('/peces', { waitUntil: 'domcontentloaded' });
     await acceptCookiesIfVisible(page, isMobile);
 
-    const toggleButton = page.locator('#catalog-filters-toggle');
+    const toggleButton = page.locator('#peces-filters-toggle');
+    if ((page.viewportSize()?.width ?? 1280) >= 1024) {
+      await expect(toggleButton).toBeHidden();
+      await expect(page.locator('#peces-filters')).toBeVisible();
+      return;
+    }
     await expect(toggleButton).toBeVisible();
 
     // Comprobar atributos ARIA obligatorios para WCAG 2.2
-    await expect(toggleButton).toHaveAttribute('aria-controls', 'catalog-filters-content');
+    await expect(toggleButton).toHaveAttribute('aria-controls', 'peces-filters');
     const initialExpanded = await toggleButton.getAttribute('aria-expanded');
     expect(initialExpanded).toBe('false');
 
     // Interacción accesible (click/tap) para desplegar filtros
     await interactWithControl(toggleButton, isMobile);
     await expect(toggleButton).toHaveAttribute('aria-expanded', 'true');
-    const filterContent = page.locator('#catalog-filters-content');
+    const filterContent = page.locator('#peces-filters');
     await expect(filterContent).toBeVisible();
 
     // Comprobar interacción por teclado (Enter / Space) en desktop
@@ -399,28 +404,44 @@ test.describe('Componentes Interactivos V2', () => {
     }
   });
 
-  test('Inicio enlaza al Atlas, agrupado en 35 especies con sus variedades', async ({ page, isMobile }) => {
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+  test('Peces: 35 especies, y al tocar una aparecen sus variedades', async ({ page, isMobile }) => {
+    await page.goto('/peces', { waitUntil: 'load' });
     await acceptCookiesIfVisible(page, isMobile);
+    await expect(page.locator('[data-testid^="pez-card-"]')).toHaveCount(35);
+    await expect(page.getByTestId('peces-result-count')).toHaveText('35 peces y 31 variedades');
 
-    const atlasLink = page.getByTestId('site-footer').getByRole('link', { name: 'Atlas de especies' });
-    await interactWithControl(atlasLink, isMobile);
-    await page.waitForURL('**/atlas', { timeout: 15000 });
-    await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('a[href^="/atlas/"]:has-text("Analizar Especie")')).toHaveCount(35);
-    await expect(page.getByTestId('atlas-result-count')).toHaveText('35 especies y 31 variedades');
+    await interactWithControl(page.getByRole('button', { name: 'Con variedades' }), isMobile);
+    await expect(page.locator('[data-testid^="pez-card-"]')).toHaveCount(16);
+    await interactWithControl(page.getByRole('button', { name: 'Todos', exact: true }), isMobile);
 
-    await page.goto('/atlas/oscar', { waitUntil: 'load' });
+    await page.locator('#peces-search').fill('halfmoon');
+    await expect(page.getByTestId('pez-card-betta')).toContainText('Incluye Betta Halfmoon');
+
+    await page.locator('#peces-search').fill('oscar');
+    await expect(page.getByTestId('pez-card-oscar')).toContainText('Ver sus 2 variedades');
+    await interactWithControl(page.getByTestId('pez-card-oscar'), isMobile);
+    await page.waitForURL('**/peces/oscar', { timeout: 15000 });
     const gallery = page.getByTestId('species-varieties');
     await expect(gallery.locator('a')).toHaveCount(2);
-    await interactWithControl(gallery.locator('a[href="/atlas/oscar-tigre"]'), isMobile);
-    await page.waitForURL('**/atlas/oscar-tigre', { timeout: 15000 });
-    await expect(page.getByTestId('species-varieties').locator('a[href="/atlas/oscar"]')).toBeVisible();
+    await interactWithControl(gallery.locator('a[href="/peces/oscar-tigre"]'), isMobile);
+    await page.waitForURL('**/peces/oscar-tigre', { timeout: 15000 });
+    await interactWithControl(page.getByRole('link', { name: 'Volver a Pez Óscar' }), isMobile);
+    await page.waitForURL('**/peces/oscar', { timeout: 15000 });
+    await expect(page.getByRole('link', { name: 'Volver a Peces' })).toBeVisible();
 
-    await page.goto('/atlas/guppy', { waitUntil: 'load' });
-    await expect(page.getByTestId('species-varieties').locator('a[href="/atlas/guppy-mosaico"]')).toBeVisible();
-    await expect(page.getByTestId('species-varieties').locator('a[href="/atlas/guppy-endler"]')).toHaveCount(0);
-    await expect(page.getByTestId('species-relatives').locator('a[href="/atlas/guppy-endler"]')).toBeVisible();
+    await page.goto('/peces/guppy', { waitUntil: 'load' });
+    await expect(page.getByTestId('species-varieties').locator('a[href="/peces/guppy-mosaico"]')).toBeVisible();
+    await expect(page.getByTestId('species-varieties').locator('a[href="/peces/guppy-endler"]')).toHaveCount(0);
+    await expect(page.getByTestId('species-relatives').locator('a[href="/peces/guppy-endler"]')).toBeVisible();
+  });
+
+  test('Las direcciones del antiguo Atlas llevan a su ficha en Peces', async ({ page, request }) => {
+    const redirect = await request.get('/atlas/betta-halfmoon', { maxRedirects: 0 });
+    expect(redirect.status()).toBe(301);
+    expect(redirect.headers().location).toBe('/peces/betta-halfmoon');
+    await page.goto('/atlas', { waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveURL(/\/peces$/);
+    await expect(page.locator('a[href^="/atlas"]')).toHaveCount(0);
   });
 
   test('El buscador ignora tildes y el comparador rechaza Óscar con Tetra Neón sin pedir fotos perdidas', async ({ page, isMobile }) => {
@@ -430,7 +451,7 @@ test.describe('Componentes Interactivos V2', () => {
     await page.goto('/buscador', { waitUntil: 'load' });
     await acceptCookiesIfVisible(page, isMobile);
     await page.getByPlaceholder('Nombre, origen o características...').fill('oscar');
-    await expect(page.locator('main a[href="/atlas/oscar"]')).toBeVisible();
+    await expect(page.locator('main a[href="/peces/oscar"]')).toBeVisible();
 
     await page.goto('/compatibilidad', { waitUntil: 'load' });
     const selects = page.locator('main select');
@@ -550,8 +571,8 @@ test.describe('Componentes Interactivos V2', () => {
     expect(parsed.analytics).toBe(true);
     expect(parsed.marketing).toBe(false);
 
-    // 4. Navegar a /atlas y comprobar persistencia (el banner no debe reaparecer)
-    await page.goto('/atlas', { waitUntil: 'domcontentloaded' });
+    // 4. Navegar a /peces y comprobar persistencia (el banner no debe reaparecer)
+    await page.goto('/peces', { waitUntil: 'domcontentloaded' });
     await expect(banner).not.toBeVisible();
 
     // 5. Navegar a /cookies y abrir panel interactivo para revocación

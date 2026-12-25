@@ -181,10 +181,17 @@
 - Se retiró de `/peces/[slug]` la galería de tres espacios vacíos.
 - Originales nuevos: 16:9, 1536 × 864 px o más, con el ID de la especie como nombre de archivo.
 
-## 25. Atlas agrupado por especie (2026-12-25)
+## 25. Atlas agrupado por especie (2026-12-25) — sustituido por la sección 26
 - Michael aprobó agrupar el Atlas: 35 especies y 31 variedades (`lib/speciesGroups.ts`, según el nombre científico del catálogo). `/atlas` muestra una tarjeta por especie; cada ficha tiene arriba la galería de sus variedades y, aparte, las especies cercanas (`components/AtlasVarietyNav.tsx`).
 - Las 66 direcciones y el sitemap no cambian. Las variedades nuevas empiezan dentro de la ficha de su especie; solo tendrán página propia con contenido suficiente.
 - Orden de las imágenes: primero las especies y después las variedades. Completas: 66 de 66.
 - 2026-12-25: colocada la tanda 1 de Gemini (12 especies). Después, 16 de la tanda 2. Hay 34 de 66 imágenes, todas rotuladas como IA (ADR-33). La de `neon-verde` no se colocó: su franja no llegaba a la base de la cola.
 - 2026-12-25: colocadas las 32 restantes (`neon-verde` corregida y las 31 variedades), generadas con Google Flow desde la cuenta del propietario. Hay 66 de 66 imágenes, todas rotuladas como IA. La revisión de rasgos fue visual, no de un especialista. Las pruebas exigen ahora que ninguna ficha muestre "Imagen pendiente".
 - Las fichas muestran la imagen principal en 16:9 para no recortar la cola de los peces largos.
+
+## 26. El Atlas se une a Peces (2026-12-25)
+- Michael pidió eliminar el Atlas y aprobó el boceto. `/peces` muestra 35 especies; cada ficha de especie enseña sus variedades (31 en total) y cada variedad vuelve a su especie (`components/VarietyNav.tsx`, `components/FichaBackLink.tsx`).
+- Las 66 fichas completas están en `/peces/[slug]` y sus datos, relatos y guías V2 en `app/peces/`. La ficha breve anterior de `/peces` se retiró. `public/_redirects` envía `/atlas` y `/atlas/x` a Peces con 301. Hay 103 direcciones indexables (antes 104, por `/atlas`).
+- El catálogo (`lib/pecesCatalog.ts`) se genera desde el respaldo. Las seis especies de referencia conservan sus datos contrastados; los filtros viven en `lib/pecesFilters.ts`, sin datos, para no cargar el respaldo en el navegador. El tamaño adulto solo se muestra si la ficha lo indica.
+- Verificación: 271 pruebas unitarias, las tres auditorías y 414 pruebas e2e en seis tamaños; una (`/buscador` a 320 px, carga de imágenes) pasó al segundo intento.
+- Pendiente: aprobación de Michael para fusionar con `main`; después, revisión de AdSense.

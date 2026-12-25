@@ -1,32 +1,49 @@
 import { describe, it, expect } from 'vitest';
+import fishBackup from '@/scripts/fish-data-backup.json';
+import { getApprovedFishOfTheDayEntries, getPreviewFishOfTheDayEntries, PECES_CATALOG } from './pecesCatalog';
 import {
   INITIAL_PECES_FILTERS,
-  PECES_CATALOG,
-  PRESERVED_SPECIES_COUNT,
+  PECES_GROUPS,
   filterAndSortPeces,
-  getApprovedFishOfTheDayEntries,
-  getPreviewFishOfTheDayEntries,
   getHomeCategoryFilters,
-  getPezBySlug,
+  getMatchingVarieties,
   type PezCatalogEntry,
-} from './pecesCatalog';
+} from './pecesFilters';
 
-describe('pecesCatalog (Etapa 02.1)', () => {
-  it('incluye exactamente las 6 especies de referencia y preserva las 66 especies del respaldo local', () => {
-    expect(PECES_CATALOG.map((p) => p.slug)).toEqual([
-      'betta',
-      'guppy',
-      'neon-tetra',
-      'barbo-tigre',
-      'ancistrus',
-      'cory',
-    ]);
-    expect(PRESERVED_SPECIES_COUNT).toBe(66);
+const getPez = (slug: string) => PECES_CATALOG.find((item) => item.slug === slug);
+
+describe('pecesCatalog', () => {
+  it('incluye las 35 especies y sus 31 variedades, sin repetir ni perder ninguna de las 66 fichas', () => {
+    const varieties = PECES_CATALOG.flatMap((item) => item.varieties);
+    expect(PECES_CATALOG).toHaveLength(35);
+    expect(varieties).toHaveLength(31);
+    expect([...PECES_CATALOG, ...varieties].map((item) => item.slug).sort())
+      .toEqual(fishBackup.map((fish) => fish.id).sort());
+  });
+
+  it('cada especie tiene grupo, litraje y temperatura, y cada grupo tiene especies', () => {
+    for (const item of PECES_CATALOG) {
+      expect(PECES_GROUPS, item.slug).toContain(item.group);
+      expect(item.minLiters, item.slug).toBeGreaterThan(0);
+      expect(item.tempMinC, item.slug).not.toBeNull();
+      expect(item.tempMaxC, item.slug).toBeGreaterThan(item.tempMinC ?? Infinity);
+    }
+    for (const group of PECES_GROUPS) {
+      expect(filterAndSortPeces(PECES_CATALOG, { ...INITIAL_PECES_FILTERS, group }).length, group).toBeGreaterThan(0);
+    }
+    expect(filterAndSortPeces(PECES_CATALOG, { ...INITIAL_PECES_FILTERS, onlyWithVarieties: true })).toHaveLength(16);
+  });
+
+  it('encuentra una especie al buscar el nombre de una de sus variedades', () => {
+    const result = filterAndSortPeces(PECES_CATALOG, { ...INITIAL_PECES_FILTERS, query: 'halfmoon' });
+    expect(result.map((item) => item.slug)).toEqual(['betta']);
+    expect(getMatchingVarieties(result[0], 'halfmoon').map((item) => item.slug)).toEqual(['betta-halfmoon']);
+    expect(getMatchingVarieties(result[0], '')).toEqual([]);
   });
 
   it('respeta el alcance taxonómico de género y subfamilia en Ancistrus y Corydoras', () => {
-    const ancistrus = getPezBySlug('ancistrus');
-    const cory = getPezBySlug('cory');
+    const ancistrus = getPez('ancistrus');
+    const cory = getPez('cory');
 
     expect(ancistrus?.scientificName).toBe('Ancistrus sp.');
     expect(ancistrus?.taxonomicScope).toBe('genero');
@@ -34,12 +51,12 @@ describe('pecesCatalog (Etapa 02.1)', () => {
     expect(cory?.taxonomicScope).toBe('subfamilia');
   });
 
-  it('busca instantáneamente por nombre común, científico y familia ignorando tildes', () => {
+  it('busca instantáneamente por nombre común, científico y grupo ignorando tildes', () => {
     const byCommon = filterAndSortPeces(PECES_CATALOG, {
       ...INITIAL_PECES_FILTERS,
       query: 'neon',
     });
-    expect(byCommon.map((p) => p.slug)).toEqual(['neon-tetra']);
+    expect(byCommon.map((p) => p.slug)).toEqual(['neon-tetra', 'guppy-endler', 'neon-verde']);
 
     const byScientific = filterAndSortPeces(PECES_CATALOG, {
       ...INITIAL_PECES_FILTERS,
@@ -53,8 +70,9 @@ describe('pecesCatalog (Etapa 02.1)', () => {
       ...INITIAL_PECES_FILTERS,
       volumeLitersRaw: '56.7',
     });
-    // Con 56.7 L estimados solo cumplen orientativamente Betta (20 L) y Guppy (40 L)
-    expect(for56L.map((p) => p.slug)).toEqual(['betta', 'guppy']);
+    expect(for56L.map((p) => p.slug)).toEqual([
+      'betta', 'guppy', 'goldfish', 'cherry', 'guppy-endler', 'killi-payaso', 'otocinclus',
+    ]);
 
     const combined = filterAndSortPeces(PECES_CATALOG, {
       ...INITIAL_PECES_FILTERS,
@@ -63,7 +81,7 @@ describe('pecesCatalog (Etapa 02.1)', () => {
       behavior: 'fondo',
       difficulty: 'Fácil',
     });
-    expect(combined.map((p) => p.slug)).toEqual(['ancistrus', 'cory']);
+    expect(combined.map((p) => p.slug)).toEqual(['cory', 'ancistrus', 'corydoras-sterbai', 'locha-kuhli-negra']);
   });
 
   it('diferencia estrictamente datos desconocidos (null) de valores reales en filtros numéricos', () => {
@@ -92,16 +110,16 @@ describe('pecesCatalog (Etapa 02.1)', () => {
   });
 
   it('no expone especies pendientes de fotos/aprobación al Pez del día en producción', () => {
-    expect(getApprovedFishOfTheDayEntries(PECES_CATALOG)).toEqual([]);
+    expect(getApprovedFishOfTheDayEntries()).toEqual([]);
   });
 });
 
 describe('Categorías de Inicio 2.0', () => {
   it.each([
-    ['principiantes', 5],
-    ['comunitarios', 4],
-    ['acuario-60l', 4],
-    ['cuidados-especificos', 2],
+    ['principiantes', 18],
+    ['comunitarios', 22],
+    ['acuario-60l', 19],
+    ['cuidados-especificos', 13],
   ] as const)('aplica %s a los filtros reales del catálogo', (category, count) => {
     expect(filterAndSortPeces(PECES_CATALOG, { ...INITIAL_PECES_FILTERS, ...getHomeCategoryFilters(category) })).toHaveLength(count);
   });

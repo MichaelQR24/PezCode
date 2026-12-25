@@ -25,10 +25,10 @@ async function verifyPreview() {
 
   // 2. Comprobación de rutas clave
   const routes = [
-    '/atlas',
-    '/atlas/betta',
-    '/atlas/ancistrus',
-    '/atlas/neon-tetra',
+    '/peces',
+    '/peces/betta',
+    '/peces/ancistrus',
+    '/peces/neon-tetra',
     '/aprende',
     '/aprende/ciclado',
     '/aprende/ich',
@@ -44,7 +44,7 @@ async function verifyPreview() {
     const res = await fetch(previewUrl + r);
     const text = await res.text();
     const hasStory = text.includes('detras-del-cristal') || text.includes('Detrás del Cristal');
-    const isFishDetail = r.startsWith('/atlas/') && r !== '/atlas';
+    const isFishDetail = r.startsWith('/peces/') && r !== '/peces';
     console.log(
       r.padEnd(24),
       '-> Status:', res.status,

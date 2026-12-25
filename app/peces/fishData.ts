@@ -1,4 +1,4 @@
-// app/atlas/fishData.ts
+// app/peces/fishData.ts
 
 export interface Fish {
   id: string;

@@ -1,6 +1,6 @@
 export const FISH_OF_THE_DAY_TIMEZONE = 'America/Lima';
 
-export type FishDifficultyLevel = 'Fácil' | 'Intermedio' | 'Avanzado';
+export type FishDifficultyLevel = 'Fácil' | 'Intermedio' | 'Avanzado' | 'Experto';
 
 export interface FishPhotoCredit {
   author: string;

@@ -16,32 +16,52 @@ import WaveSeparator from '@/components/WaveSeparator';
 import SpeciesPicture from '@/components/SpeciesPicture';
 import {
   INITIAL_PECES_FILTERS,
+  PECES_GROUPS,
   filterAndSortPeces,
-  getPecesFamilies,
   getHomeCategoryFilters,
+  getMatchingVarieties,
   type PecesBehaviorFilter,
   type PecesCareGroup,
   type PecesFilterState,
   type PecesSizeCategory,
   type PecesSortOption,
   type PezCatalogEntry,
-} from '@/lib/pecesCatalog';
+} from '@/lib/pecesFilters';
 import type { FishDifficultyLevel } from '@/lib/fishOfTheDay';
 import { clearTransferredVolume, readTransferredVolume } from '@/lib/volumeTransfer';
 
 interface PecesExplorerProps {
   species: readonly PezCatalogEntry[];
-  preservedCount: number;
 }
 
-const CARE_CHIPS: readonly { label: string; value: '' | PecesCareGroup }[] = [
-  { label: 'Todos', value: '' },
-  { label: 'Comunitarios', value: 'Comunitarios' },
-  { label: 'Cuidados específicos', value: 'Cuidados específicos' },
+type PecesChip = Pick<PecesFilterState, 'group' | 'onlyWithVarieties'> & { label: string };
+
+const CHIPS: readonly PecesChip[] = [
+  { label: 'Todos', group: '', onlyWithVarieties: false },
+  { label: 'Con variedades', group: '', onlyWithVarieties: true },
+  ...PECES_GROUPS.map((group) => ({ label: group, group, onlyWithVarieties: false })),
 ];
 
-export default function PecesExplorer({ species, preservedCount }: PecesExplorerProps) {
+function countVarieties(species: readonly PezCatalogEntry[]): number {
+  return species.reduce((total, fish) => total + fish.varieties.length, 0);
+}
+
+function pluralize(count: number, singular: string, plural: string): string {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
+
+function getCardAction(fish: PezCatalogEntry, query: string): string {
+  const matches = getMatchingVarieties(fish, query);
+  if (matches.length > 0 && matches.length < fish.varieties.length) {
+    return `Incluye ${matches.map((variety) => variety.name).join(', ')}`;
+  }
+  if (fish.varieties.length === 0) return 'Ver ficha';
+  return fish.varieties.length === 1 ? 'Ver su variedad' : `Ver sus ${fish.varieties.length} variedades`;
+}
+
+export default function PecesExplorer({ species }: PecesExplorerProps) {
   const [filters, setFilters] = useState<PecesFilterState>(INITIAL_PECES_FILTERS);
+  const [showFilters, setShowFilters] = useState(false);
   const [transferredFromHome, setTransferredFromHome] = useState<string | null>(null);
 
   // Hidratación segura: leer volumen transferido desde Inicio (?litros=... o sessionStorage) solo en cliente
@@ -79,12 +99,12 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
     }
   }, []);
 
-  const families = useMemo(() => getPecesFamilies(species), [species]);
   const filteredSpecies = useMemo(() => filterAndSortPeces(species, filters), [species, filters]);
 
   const hasActiveFilters =
     Boolean(filters.query.trim()) ||
-    Boolean(filters.family) ||
+    Boolean(filters.group) ||
+    filters.onlyWithVarieties ||
     Boolean(filters.careGroup) ||
     Boolean(filters.volumeLitersRaw.trim()) ||
     Boolean(filters.temperatureCRaw.trim()) ||
@@ -132,7 +152,7 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
             Descubre el mundo de los peces
           </h1>
           <p className="text-sm sm:text-base text-blue-100/80 max-w-xl mx-auto mb-6">
-            Explora especies de agua dulce y conoce sus parámetros, comportamiento y necesidades para un acuario saludable.
+            Elige un pez para ver su ficha general, sus cuidados y todas sus variedades.
           </p>
 
           {/* Buscador instantáneo del prototipo */}
@@ -143,8 +163,8 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
               type="search"
               value={filters.query}
               onChange={(e) => setFilters((prev) => ({ ...prev, query: e.target.value }))}
-              placeholder="Busca un pez por su nombre común o científico..."
-              aria-label="Buscar peces por nombre común o científico"
+              placeholder="Busca un pez o una variedad..."
+              aria-label="Buscar peces y variedades por nombre común o científico"
               className="w-full min-w-0 py-3.5 bg-transparent text-sm sm:text-base outline-none placeholder:text-slate-400"
             />
             {filters.query && (
@@ -168,7 +188,7 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
         {/* Aviso discreto de etapa y origen de las imágenes */}
         <div className="rounded-xl bg-[#eef3f9] border border-[#dce6f2] text-slate-600 text-xs px-4 py-2.5 mb-6 flex flex-wrap items-center justify-between gap-2">
           <span>
-            Catálogo en construcción progresiva: <strong>{species.length} especies de referencia</strong> activas. Las {preservedCount} fichas completas están en el <Link href="/atlas" className="text-blue-700 font-bold hover:underline">Atlas de especies</Link>. Las imágenes son ilustrativas y están creadas con IA.
+            Las imágenes de los peces son ilustrativas y están creadas con IA. No son fotografías.
           </span>
           <Link href="/#calculadora-litraje" className="text-blue-700 font-bold hover:underline">
             Calcular litraje en Inicio →
@@ -205,7 +225,7 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
               Explorar peces
             </h2>
             <p className="text-sm text-slate-500">
-              Filtra por familia, litraje orientativo, temperatura, tamaño, comportamiento o dificultad.
+              Toca un pez para ver su ficha general y sus variedades.
             </p>
           </div>
           <span
@@ -214,7 +234,7 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
             aria-live="polite"
             className="text-sm font-semibold text-slate-500"
           >
-            {filteredSpecies.length} de {species.length} especies
+            {pluralize(filteredSpecies.length, 'pez', 'peces')} y {pluralize(countVarieties(filteredSpecies), 'variedad', 'variedades')}
           </span>
         </div>
 
@@ -223,13 +243,24 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
           {/* BARRA LATERAL DE FILTROS */}
           <aside
             aria-label="Filtros del catálogo de peces"
-            className="bg-white border border-[#dce4ef] rounded-2xl p-5 lg:sticky lg:top-24"
+            className="bg-white border border-[#dce4ef] rounded-2xl px-5 py-2 lg:py-5 lg:sticky lg:top-24"
           >
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-              <span className="inline-flex items-center gap-2 font-extrabold text-sm text-slate-900">
+            <div className="flex items-center justify-between lg:pb-3 lg:mb-4 lg:border-b border-slate-100">
+              <span className="hidden lg:inline-flex items-center gap-2 font-extrabold text-sm text-slate-900">
                 <SlidersHorizontal className="w-4 h-4 text-blue-600" aria-hidden="true" />
                 Filtros
               </span>
+              <button
+                type="button"
+                id="peces-filters-toggle"
+                aria-expanded={showFilters}
+                aria-controls="peces-filters"
+                onClick={() => setShowFilters((prev) => !prev)}
+                className="lg:hidden inline-flex items-center gap-2 min-h-11 font-extrabold text-sm text-slate-900 cursor-pointer"
+              >
+                <SlidersHorizontal className="w-4 h-4 text-blue-600" aria-hidden="true" />
+                {showFilters ? 'Ocultar filtros' : 'Mostrar filtros'}
+              </button>
               <button
                 type="button"
                 onClick={handleReset}
@@ -240,148 +271,152 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
-              <div>
-                <label htmlFor="filter-family" className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Familia o grupo
-                </label>
-                <select
-                  id="filter-family"
-                  value={filters.family}
-                  onChange={(e) => setFilters((prev) => ({ ...prev, family: e.target.value }))}
-                  className="w-full rounded-lg border border-[#dce4ef] bg-[#f9fbfd] px-3 py-2 text-sm text-slate-800 outline-none focus:border-cyan-500"
-                >
-                  <option value="">Todas</option>
-                  {families.map((fam) => (
-                    <option key={fam} value={fam}>
-                      {fam}
-                    </option>
-                  ))}
-                </select>
+            <div id="peces-filters" className={showFilters ? 'pt-3 pb-3 lg:p-0' : 'hidden lg:block'}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+                <div>
+                  <label htmlFor="filter-care" className="block text-xs font-bold text-slate-700 mb-1.5">
+                    Tipo de cuidado
+                  </label>
+                  <select
+                    id="filter-care"
+                    value={filters.careGroup}
+                    onChange={(e) => setFilters((prev) => ({ ...prev, careGroup: e.target.value as '' | PecesCareGroup }))}
+                    className="w-full rounded-lg border border-[#dce4ef] bg-[#f9fbfd] px-3 py-2 text-sm text-slate-800 outline-none focus:border-cyan-500"
+                  >
+                    <option value="">Cualquiera</option>
+                    <option value="Comunitarios">Comunitarios</option>
+                    <option value="Cuidados específicos">Cuidados específicos</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="filter-volume" className="block text-xs font-bold text-slate-700 mb-1.5">
+                    Litraje orientativo (L)
+                  </label>
+                  <input
+                    id="filter-volume"
+                    type="number"
+                    min="1"
+                    step="any"
+                    value={filters.volumeLitersRaw}
+                    onChange={(e) => handleVolumeChange(e.target.value)}
+                    placeholder="Ej. 60"
+                    className="w-full rounded-lg border border-[#dce4ef] bg-[#f9fbfd] px-3 py-2 text-sm text-slate-800 outline-none focus:border-cyan-500"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="filter-temp" className="block text-xs font-bold text-slate-700 mb-1.5">
+                    Temperatura (°C)
+                  </label>
+                  <input
+                    id="filter-temp"
+                    type="number"
+                    step="0.5"
+                    value={filters.temperatureCRaw}
+                    onChange={(e) => setFilters((prev) => ({ ...prev, temperatureCRaw: e.target.value }))}
+                    placeholder="Ej. 25"
+                    className="w-full rounded-lg border border-[#dce4ef] bg-[#f9fbfd] px-3 py-2 text-sm text-slate-800 outline-none focus:border-cyan-500"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="filter-size" className="block text-xs font-bold text-slate-700 mb-1.5">
+                    Tamaño adulto
+                  </label>
+                  <select
+                    id="filter-size"
+                    value={filters.sizeCategory}
+                    onChange={(e) =>
+                      setFilters((prev) => ({
+                        ...prev,
+                        sizeCategory: e.target.value as '' | PecesSizeCategory,
+                      }))
+                    }
+                    className="w-full rounded-lg border border-[#dce4ef] bg-[#f9fbfd] px-3 py-2 text-sm text-slate-800 outline-none focus:border-cyan-500"
+                  >
+                    <option value="">Cualquiera</option>
+                    <option value="pequeno">Pequeño (≤ 5 cm)</option>
+                    <option value="mediano">Mediano (5–15 cm)</option>
+                    <option value="grande">Grande (más de 15 cm)</option>
+                  </select>
+                  {filters.sizeCategory && (
+                    <p className="mt-1.5 text-xs text-slate-600">Solo aparecen los peces cuya ficha indica el tamaño.</p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="filter-behavior" className="block text-xs font-bold text-slate-700 mb-1.5">
+                    Comportamiento
+                  </label>
+                  <select
+                    id="filter-behavior"
+                    value={filters.behavior}
+                    onChange={(e) =>
+                      setFilters((prev) => ({
+                        ...prev,
+                        behavior: e.target.value as '' | PecesBehaviorFilter,
+                      }))
+                    }
+                    className="w-full rounded-lg border border-[#dce4ef] bg-[#f9fbfd] px-3 py-2 text-sm text-slate-800 outline-none focus:border-cyan-500"
+                  >
+                    <option value="">Cualquiera</option>
+                    <option value="comunitario">Comunitario</option>
+                    <option value="cardumen">Cardumen</option>
+                    <option value="fondo">De fondo</option>
+                    <option value="territorial">Territorial / activo</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="filter-difficulty" className="block text-xs font-bold text-slate-700 mb-1.5">
+                    Dificultad
+                  </label>
+                  <select
+                    id="filter-difficulty"
+                    value={filters.difficulty}
+                    onChange={(e) =>
+                      setFilters((prev) => ({
+                        ...prev,
+                        difficulty: e.target.value as '' | FishDifficultyLevel,
+                      }))
+                    }
+                    className="w-full rounded-lg border border-[#dce4ef] bg-[#f9fbfd] px-3 py-2 text-sm text-slate-800 outline-none focus:border-cyan-500"
+                  >
+                    <option value="">Cualquiera</option>
+                    <option value="Fácil">Fácil</option>
+                    <option value="Intermedio">Intermedio</option>
+                    <option value="Experto">Experto</option>
+                  </select>
+                </div>
               </div>
 
-              <div>
-                <label htmlFor="filter-volume" className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Litraje orientativo (L)
-                </label>
-                <input
-                  id="filter-volume"
-                  type="number"
-                  min="1"
-                  step="any"
-                  value={filters.volumeLitersRaw}
-                  onChange={(e) => handleVolumeChange(e.target.value)}
-                  placeholder="Ej. 60"
-                  className="w-full rounded-lg border border-[#dce4ef] bg-[#f9fbfd] px-3 py-2 text-sm text-slate-800 outline-none focus:border-cyan-500"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="filter-temp" className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Temperatura (°C)
-                </label>
-                <input
-                  id="filter-temp"
-                  type="number"
-                  step="0.5"
-                  value={filters.temperatureCRaw}
-                  onChange={(e) => setFilters((prev) => ({ ...prev, temperatureCRaw: e.target.value }))}
-                  placeholder="Ej. 25"
-                  className="w-full rounded-lg border border-[#dce4ef] bg-[#f9fbfd] px-3 py-2 text-sm text-slate-800 outline-none focus:border-cyan-500"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="filter-size" className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Tamaño adulto
-                </label>
-                <select
-                  id="filter-size"
-                  value={filters.sizeCategory}
-                  onChange={(e) =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      sizeCategory: e.target.value as '' | PecesSizeCategory,
-                    }))
-                  }
-                  className="w-full rounded-lg border border-[#dce4ef] bg-[#f9fbfd] px-3 py-2 text-sm text-slate-800 outline-none focus:border-cyan-500"
-                >
-                  <option value="">Cualquiera</option>
-                  <option value="pequeno">Pequeño (≤ 5 cm)</option>
-                  <option value="mediano">Mediano (6–15 cm)</option>
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="filter-behavior" className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Comportamiento
-                </label>
-                <select
-                  id="filter-behavior"
-                  value={filters.behavior}
-                  onChange={(e) =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      behavior: e.target.value as '' | PecesBehaviorFilter,
-                    }))
-                  }
-                  className="w-full rounded-lg border border-[#dce4ef] bg-[#f9fbfd] px-3 py-2 text-sm text-slate-800 outline-none focus:border-cyan-500"
-                >
-                  <option value="">Cualquiera</option>
-                  <option value="comunitario">Comunitario</option>
-                  <option value="cardumen">Cardumen</option>
-                  <option value="fondo">De fondo</option>
-                  <option value="territorial">Territorial / activo</option>
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="filter-difficulty" className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Dificultad respaldada
-                </label>
-                <select
-                  id="filter-difficulty"
-                  value={filters.difficulty}
-                  onChange={(e) =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      difficulty: e.target.value as '' | FishDifficultyLevel,
-                    }))
-                  }
-                  className="w-full rounded-lg border border-[#dce4ef] bg-[#f9fbfd] px-3 py-2 text-sm text-slate-800 outline-none focus:border-cyan-500"
-                >
-                  <option value="">Cualquiera</option>
-                  <option value="Fácil">Fácil</option>
-                  <option value="Intermedio">Intermedio</option>
-                </select>
-              </div>
+              <p className="text-[11px] text-slate-500 leading-relaxed mt-4 pt-3 border-t border-slate-100">
+                Los filtros son orientativos: una coincidencia no garantiza compatibilidad ni bienestar animal por sí sola.
+              </p>
             </div>
-
-            <p className="text-[11px] text-slate-500 leading-relaxed mt-4 pt-3 border-t border-slate-100">
-              Los filtros son orientativos: una coincidencia no garantiza compatibilidad ni bienestar animal por sí sola.
-            </p>
           </aside>
 
           {/* COLUMNA DE RESULTADOS */}
           <section aria-label="Resultados de especies">
             {/* Barra superior: chips + orden */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por tipo de cuidado">
-                {CARE_CHIPS.map((chip) => {
-                  const active = filters.careGroup === chip.value;
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por grupo de peces">
+                {CHIPS.map(({ label, group, onlyWithVarieties }) => {
+                  const active = filters.group === group && filters.onlyWithVarieties === onlyWithVarieties;
                   return (
                     <button
-                      key={chip.label}
+                      key={label}
                       type="button"
-                      onClick={() => setFilters((prev) => ({ ...prev, careGroup: chip.value }))}
+                      onClick={() => setFilters((prev) => ({ ...prev, group, onlyWithVarieties }))}
                       aria-pressed={active}
-                      className={`px-3.5 py-1.5 rounded-full text-xs border transition-colors cursor-pointer ${
+                      className={`px-3.5 min-h-10 rounded-full text-sm border transition-colors cursor-pointer ${
                         active
                           ? 'bg-[#e8f1ff] border-[#c3d9fa] text-[#2058b9] font-bold'
-                          : 'bg-white border-[#dce4ef] text-slate-600 hover:border-blue-300'
+                          : 'bg-white border-[#dce4ef] text-slate-700 hover:border-blue-300'
                       }`}
                     >
-                      {chip.label}
+                      {label}
                     </button>
                   );
                 })}
@@ -396,7 +431,7 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
                 }
                 className="bg-white border border-[#dce4ef] rounded-lg px-3 py-2 text-xs font-semibold text-slate-700 outline-none focus:border-cyan-500"
               >
-                <option value="default">Orden original</option>
+                <option value="default">Más conocidos</option>
                 <option value="az">Nombre A–Z</option>
                 <option value="za">Nombre Z–A</option>
                 <option value="volume-asc">Menor litraje orientativo</option>
@@ -419,19 +454,15 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
                 >
                   Limpiar filtros
                 </button>
-                <p className="mt-4 text-sm">
-                  <Link href="/atlas" className="inline-flex items-center min-h-11 font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900">
-                    Buscar en el Atlas completo
-                  </Link>
-                </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                 {filteredSpecies.map((fish, idx) => (
-                  <article
+                  <Link
                     key={fish.slug}
+                    href={`/peces/${fish.slug}`}
                     data-testid={`pez-card-${fish.slug}`}
-                    className="bg-white border border-[#dce4ef] hover:border-[#9bbce9] rounded-2xl overflow-hidden shadow-[0_4px_18px_rgba(19,40,74,0.04)] hover:-translate-y-0.5 transition-all flex flex-col"
+                    className="bg-white border border-[#dce4ef] hover:border-[#9bbce9] rounded-2xl overflow-hidden shadow-[0_4px_18px_rgba(19,40,74,0.04)] hover:-translate-y-0.5 transition-all flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                   >
                     <SpeciesPicture
                       speciesId={fish.slug}
@@ -442,27 +473,10 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
                     />
 
                     <div className="p-4 flex flex-col flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#52749a]">
-                          {fish.family}
-                        </span>
-                        {fish.taxonomicScope !== 'especie' && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                            {fish.taxonomicScope === 'genero' ? 'Género' : 'Grupo'}
-                          </span>
-                        )}
-                      </div>
+                      <h3 className="text-xl font-black text-slate-900 tracking-tight">{fish.commonName}</h3>
+                      <p className="text-sm italic text-slate-600">{fish.scientificName}</p>
 
-                      <h3 className="text-xl font-black text-slate-900 tracking-tight mt-1">
-                        {fish.commonName}
-                      </h3>
-                      <p className="text-xs italic text-slate-500">{fish.scientificName}</p>
-
-                      <p className="text-xs text-slate-600 leading-relaxed my-3 flex-1">
-                        {fish.shortDescription}
-                      </p>
-
-                      <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-600 border-t border-slate-100 pt-3 mb-3">
+                      <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-slate-600 my-3">
                         <span className="inline-flex items-center gap-1">
                           <Droplets className="w-3.5 h-3.5 text-blue-600" aria-hidden="true" />
                           {fish.volumeLabel}
@@ -471,21 +485,20 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
                           <Thermometer className="w-3.5 h-3.5 text-cyan-600" aria-hidden="true" />
                           {fish.tempLabel}
                         </span>
-                        <span className="inline-flex items-center gap-1">
-                          <Ruler className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-                          {fish.adultSizeLabel}
-                        </span>
+                        {fish.adultSizeLabel && (
+                          <span className="inline-flex items-center gap-1">
+                            <Ruler className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                            {fish.adultSizeLabel}
+                          </span>
+                        )}
                       </div>
 
-                      <Link
-                        href={`/peces/${fish.slug}`}
-                        className="flex items-center justify-between w-full rounded-xl bg-[#edf4ff] hover:bg-[#dceaff] text-[#245fc5] text-xs font-extrabold px-3.5 py-2.5 transition-colors"
-                      >
-                        <span>Conocer especie</span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </Link>
+                      <span className="mt-auto flex items-center justify-between gap-2 w-full rounded-xl bg-[#edf4ff] text-[#245fc5] text-sm font-bold px-3.5 py-2.5">
+                        <span>{getCardAction(fish, filters.query)}</span>
+                        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      </span>
                     </div>
-                  </article>
+                  </Link>
                 ))}
               </div>
             )}

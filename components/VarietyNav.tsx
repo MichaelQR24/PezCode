@@ -2,7 +2,7 @@ import Link from 'next/link';
 import SpeciesPicture from '@/components/SpeciesPicture';
 import { getShortTitle } from '@/lib/shortTitle';
 import { getSpeciesGroup, groupBySpecies } from '@/lib/speciesGroups';
-import type { Fish } from '@/app/atlas/fishData';
+import type { Fish } from '@/app/peces/fishData';
 
 /** Especies distintas que suelen confundirse o compararse; nunca se presentan como variedades. */
 const RELATED_SPECIES: readonly (readonly string[])[] = [
@@ -14,7 +14,7 @@ const RELATED_SPECIES: readonly (readonly string[])[] = [
   ['borrachito', 'borrachito-verdadero'],
 ];
 
-interface AtlasVarietyNavProps {
+interface VarietyNavProps {
   currentFishId: string;
   allFish: Fish[];
 }
@@ -36,18 +36,19 @@ function FishTile({ fish, label, isCurrent }: { fish: Fish; label: string; isCur
   return isCurrent ? (
     <div aria-current="page" className={`${frame} border-blue-500 ring-1 ring-blue-500`}>{content}</div>
   ) : (
-    <Link href={`/atlas/${fish.id}`} className={`${frame} border-slate-200 hover:border-blue-400 transition-colors focus-visible:outline-2 focus-visible:outline-blue-600`}>
+    <Link href={`/peces/${fish.id}`} className={`${frame} border-slate-200 hover:border-blue-400 transition-colors focus-visible:outline-2 focus-visible:outline-blue-600`}>
       {content}
     </Link>
   );
 }
 
 /** Galería de la especie con sus variedades y, aparte, las especies cercanas que no son variedades. */
-export function AtlasVarietyNav({ currentFishId, allFish }: AtlasVarietyNavProps) {
+export function VarietyNav({ currentFishId, allFish }: VarietyNavProps) {
   const group = getSpeciesGroup(currentFishId, allFish);
   if (!group) return null;
 
   const { species, varieties } = group;
+  const isSpecies = species.id === currentFishId;
   const relatedIds = RELATED_SPECIES.find((ids) => ids.includes(species.id)) ?? [];
   const relatives = groupBySpecies(allFish)
     .map((item) => item.species)
@@ -59,13 +60,13 @@ export function AtlasVarietyNav({ currentFishId, allFish }: AtlasVarietyNavProps
       {varieties.length > 0 && (
         <div data-testid="species-varieties">
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
-            Variedades de {getShortTitle(species.title)}
+            {isSpecies ? 'Variedades de' : 'Más variedades de'} {getShortTitle(species.title)}
           </h2>
           <p className="mt-1 mb-5 text-slate-600">
-            Todas pertenecen a la misma especie, <em>{species.scientific}</em>.
+            Todas pertenecen a la misma especie, <em>{species.scientific}</em>. Toca una para ver su ficha.
           </p>
           <div className={GRID}>
-            <FishTile fish={species} label="Ficha de la especie" isCurrent={species.id === currentFishId} />
+            {!isSpecies && <FishTile fish={species} label="Ficha general" isCurrent={false} />}
             {varieties.map((fish) => (
               <FishTile key={fish.id} fish={fish} label="Variedad" isCurrent={fish.id === currentFishId} />
             ))}

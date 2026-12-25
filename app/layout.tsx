@@ -146,7 +146,7 @@ export default function RootLayout({
                 <h2 className="text-white font-semibold text-base mb-3">Especies y herramientas</h2>
                 <ul className="text-sm">
                   {[
-                    ['Atlas de especies', '/atlas'], ['Buscador del Atlas', '/buscador'], ['Biblioteca de guías', '/aprende'],
+                    ['Buscador de peces', '/buscador'], ['Biblioteca de guías', '/aprende'],
                     ['Calculadoras', '/calculadoras'], ['Compatibilidad', '/compatibilidad'], ['Diagnóstico educativo', '/diagnostico'],
                     ['Trucos y ahorro', '/trucos-y-ahorro'], ['Glosario', '/glosario'], ['Preguntas frecuentes', '/faq'],
                   ].map(([label, href]) => (

@@ -1,5 +1,6 @@
 import React from 'react';
-import { AtlasVarietyNav } from '@/components/AtlasVarietyNav';
+import FichaBackLink from '@/components/FichaBackLink';
+import { VarietyNav } from '@/components/VarietyNav';
 import AiImageNote from '@/components/AiImageNote';
 import { getSpeciesImageAlt, getSpeciesImageSrc, getSpeciesShareImageUrl } from '@/lib/imageUtils';
 import Link from 'next/link';
@@ -9,7 +10,6 @@ import {
   Droplet,
   Waves,
   Navigation,
-  ArrowLeft,
   Activity,
 
   HelpCircle,
@@ -24,7 +24,7 @@ import {
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import MoreArticles from '@/components/MoreArticles';
-import type { Fish } from '@/app/atlas/fishData';
+import type { Fish } from '@/app/peces/fishData';
 import type { SpeciesEditorialV2 } from '../types';
 import { TableOfContents } from './TableOfContents';
 import { BettaSetupChecklist } from './BettaSetupChecklist';
@@ -34,7 +34,7 @@ import { NeonSchoolSimulator } from './NeonSchoolSimulator';
 import { GuppyRatioCalculator } from './GuppyRatioCalculator';
 import { CorydorasSubstrateGuide } from './CorydorasSubstrateGuide';
 import { RelatedVarietiesNav } from './RelatedVarietiesNav';
-import { getStoryByFishId } from '@/app/atlas/stories';
+import { getStoryByFishId } from '@/app/peces/stories';
 import { BehindTheGlass } from '@/components/BehindTheGlass';
 
 interface FishDetailV2Props {
@@ -52,8 +52,8 @@ export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
     '@graph': [
       {
         '@type': 'WebPage',
-        '@id': `https://pezcode.me/atlas/${fish.id}#webpage`,
-        url: `https://pezcode.me/atlas/${fish.id}`,
+        '@id': `https://pezcode.me/peces/${fish.id}#webpage`,
+        url: `https://pezcode.me/peces/${fish.id}`,
         name: v2.seoTitle,
         description: v2.seoDescription,
         inLanguage: 'es',
@@ -119,15 +119,7 @@ export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
 
         {/* Encabezado Principal */}
         <div className="mb-10 animate-in fade-in slide-in-from-top-4 duration-700">
-          <Link
-            href="/atlas"
-            className="inline-flex items-center text-blue-600 font-bold hover:text-blue-800 transition-colors gap-2 mb-8 group"
-          >
-            <div className="p-2 bg-blue-50 rounded-xl group-hover:-translate-x-1 transition-transform">
-              <ArrowLeft size={18} />
-            </div>
-            Volver al Atlas
-          </Link>
+          <FichaBackLink currentFishId={fish.id} allFish={allFish} />
 
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
             <div className="w-full lg:w-1/2 lg:flex-1 min-w-0 relative mb-4 lg:mb-0">
@@ -217,7 +209,7 @@ export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
           </div>
         </div>
 
-        <AtlasVarietyNav currentFishId={fish.id} allFish={allFish} />
+        <VarietyNav currentFishId={fish.id} allFish={allFish} />
 
         {/* Resumen Inicial / Lead */}
         <section className="mb-10 p-6 md:p-8 rounded-3xl bg-linear-to-r from-blue-900 to-indigo-900 text-white shadow-xl">
