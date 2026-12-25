@@ -4,7 +4,14 @@ export interface Vec3 { x: number; y: number; z: number }
 export interface ScreenPoint { x: number; y: number; scale: number; depth: number }
 export interface TankDims { length: number; width: number; height: number }
 /** `top` y `bottom` son las franjas que ocupan el resultado y la ayuda (px). */
-export interface Viewport { width: number; height: number; top: number; bottom: number }
+export interface Viewport {
+  width: number;
+  height: number;
+  top: number;
+  bottom: number;
+  /** Aprovecha todo el espacio, sin mostrar más pequeños los acuarios pequeños. */
+  fill?: boolean;
+}
 
 export interface Camera {
   position: Vec3;
@@ -32,7 +39,7 @@ export function createCamera(dims: TankDims, yaw: number, pitch: number, view: V
     (usableHeight * 0.88) / (dims.height * Math.cos(pitch) + 2 * radius * Math.sin(pitch)),
   );
   // Un acuario pequeño se ve más pequeño, aunque no a escala real para que no desaparezca.
-  const relative = Math.min(1, Math.max(0.66, Math.pow(Math.cbrt(dims.length * dims.width * dims.height) / 58, 0.28)));
+  const relative = view.fill ? 1 : Math.min(1, Math.max(0.66, Math.pow(Math.cbrt(dims.length * dims.width * dims.height) / 58, 0.28)));
   const focal = fit * relative * distance;
   const centerX = view.width / 2;
   const centerY = view.top + usableHeight * 0.5;

@@ -540,11 +540,13 @@ test.describe('Componentes Interactivos V2', () => {
     await page.goto('/compatibilidad', { waitUntil: 'load' });
     await acceptCookiesIfVisible(page, isMobile);
     const result = page.getByTestId('compatibility-result');
-    await expect(result).toHaveAttribute('data-status', 'success');
+    // Al abrir no hay ningún pez elegido.
+    await expect(result).toHaveAttribute('data-status', 'vacio');
+    await expect(page.locator('main [aria-pressed="true"]')).toHaveCount(0);
 
     await page.getByPlaceholder('Busca por nombre o variedad').fill('oscar');
     await page.getByTestId('fish-picker').getByRole('button').first().click();
-    await expect(result).toHaveAttribute('data-status', 'warning');
+    await expect(result).toHaveAttribute('data-status', 'vacio');
     await page.getByRole('button', { name: /^No los juntes/ }).click();
     await page.getByTestId('mate-list').getByRole('button', { name: /Tetra neón Se lo comería/i }).click();
     await expect(result).toHaveAttribute('data-status', 'error');
@@ -557,6 +559,18 @@ test.describe('Componentes Interactivos V2', () => {
     await expect(result).toHaveAttribute('data-status', 'success');
     await expect(result.getByRole('img', { name: 'Acuario en 3D con Betta y Corydoras.' })).toBeVisible();
     await expect(page.getByText('Nunca juntes dos machos')).toBeVisible();
+
+    // Al mover el agua se ve cómo está cada pez, y un botón la devuelve a la zona verde.
+    const temperature = page.getByTestId('water-temp');
+    await expect(temperature.locator('[data-comfortable="true"]')).toHaveCount(2);
+    await temperature.getByRole('slider').fill('20');
+    await expect(temperature.getByText('Tiene frío')).toBeVisible();
+    await expect(temperature.locator('[data-comfortable="true"]')).toHaveCount(1);
+    await temperature.getByRole('button', { name: 'Llevar a la zona verde' }).click();
+    await expect(temperature.locator('[data-comfortable="true"]')).toHaveCount(2);
+    await page.getByRole('button', { name: 'Empezar de nuevo' }).click();
+    await expect(result).toHaveAttribute('data-status', 'vacio');
+    await expect(page).toHaveURL(/compatibilidad$/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   });
 

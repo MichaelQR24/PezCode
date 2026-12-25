@@ -9,6 +9,8 @@ const START_YAW = 0.5;
 const START_PITCH = 0.27;
 /** Franja superior reservada al resultado, que se escribe encima de la escena (px). */
 const RESULT_SPACE = 84;
+/** Franja superior cuando solo están los botones (px). */
+const BUTTON_SPACE = 48;
 /** Franja inferior con la ayuda para girarlo (px). */
 const HELP_SPACE = 26;
 const SMOOTHED = ['length', 'width', 'height', 'water', 'substrate'] as const;
@@ -76,7 +78,9 @@ export default function AquariumScene({ model, effect, label }: AquariumScenePro
           yaw: shownYaw,
           pitch: shownPitch,
           time: still ? 1.6 : time + 1.6,
-          view: { width, height, top: RESULT_SPACE, bottom: HELP_SPACE },
+          view: target.effect.kind === 'pair'
+            ? { width, height, top: BUTTON_SPACE, bottom: HELP_SPACE, fill: true }
+            : { width, height, top: RESULT_SPACE, bottom: HELP_SPACE },
         });
       }
       if (!still && visible) schedule();

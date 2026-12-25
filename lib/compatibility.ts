@@ -382,3 +382,28 @@ export function getOwnKindNote(slug: string): OwnKindNote {
 export function getSharedMinLiters(f1: CompatibilityFish, f2: CompatibilityFish): number {
   return Math.max(f1.minLiters ?? 0, f2.minLiters ?? 0);
 }
+
+export type WaterFactor = 'temp' | 'ph' | 'gh';
+export interface WaterComfort { isComfortable: boolean; /** Etiqueta corta para el acuario. */ short: string; text: string }
+
+const COMFORT_TEXT: Record<WaterFactor, { low: string; high: string }> = {
+  temp: { low: 'Tiene frío', high: 'Tiene calor' },
+  ph: { low: 'Agua demasiado ácida', high: 'Agua demasiado alcalina' },
+  gh: { low: 'Agua demasiado blanda', high: 'Agua demasiado dura' },
+};
+
+export const getWaterRange = (factor: WaterFactor, fish: CompatibilityFish): Range | null => WATER_RULES[factor].read(fish);
+
+/** Cómo está un pez con el valor de agua que marca el usuario. */
+export function getWaterComfort(factor: WaterFactor, fish: CompatibilityFish, value: number): WaterComfort {
+  const rule = WATER_RULES[factor];
+  const range = rule.read(fish);
+  if (!range) return { isComfortable: true, short: 'Sin dato', text: 'Su ficha no indica este dato.' };
+  if (value < range.min) {
+    return { isComfortable: false, short: COMFORT_TEXT[factor].low, text: `Necesita ${rule.prefix}${formatNumber(range.min)}${rule.unit} o más.` };
+  }
+  if (value > range.max) {
+    return { isComfortable: false, short: COMFORT_TEXT[factor].high, text: `Necesita ${rule.prefix}${formatNumber(range.max)}${rule.unit} o menos.` };
+  }
+  return { isComfortable: true, short: 'Está bien', text: `Le sirve de ${formatRange(range, rule)}.` };
+}

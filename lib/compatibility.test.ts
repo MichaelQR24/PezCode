@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluateCompatibility, getGhRange, getOwnKindNote, getPhRange, getSharedMinLiters, getTempRange, SPECIES_GROUPS } from './compatibility';
+import { evaluateCompatibility, getGhRange, getOwnKindNote, getPhRange, getSharedMinLiters, getTempRange, getWaterComfort, SPECIES_GROUPS } from './compatibility';
 import { PECES_CATALOG } from './pecesCatalog';
 
 const find = (slug: string) => {
@@ -73,5 +73,11 @@ describe('Datos de apoyo', () => {
     expect(getOwnKindNote('betta').status).toBe('error');
     expect(getOwnKindNote('neon-tetra').text).toContain('10 o más');
     expect(getSharedMinLiters(find('betta'), find('cory'))).toBe(60);
+  });
+
+  it('dice cómo está cada pez con el agua que marca el usuario', () => {
+    expect(getWaterComfort('temp', find('betta'), 18)).toMatchObject({ isComfortable: false, short: 'Tiene frío', text: 'Necesita 24 °C o más.' });
+    expect(getWaterComfort('temp', find('betta'), 26).isComfortable).toBe(true);
+    expect(getWaterComfort('ph', find('betta'), 8.5).text).toBe('Necesita pH 7.5 o menos.');
   });
 });

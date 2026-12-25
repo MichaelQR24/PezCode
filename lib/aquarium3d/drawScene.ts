@@ -225,17 +225,32 @@ function getFishPath(index: number, model: SceneModel, water: number, lengthCm: 
   };
 }
 
-interface PlacedGroup { style: FishStyle; count: number; lengthCm: number; /** Parte del acuario que ocupa. */ half: -1 | 0 | 1 }
+interface PlacedGroup {
+  style: FishStyle;
+  count: number;
+  lengthCm: number;
+  /** Parte del acuario que ocupa. */
+  half: -1 | 0 | 1;
+  tag?: { text: string; color: string };
+}
+
+/** Las parejas se dibujan ampliadas para que se distingan, conservando la proporción entre los dos peces. */
+function getPairZoom(groups: readonly { lengthCm: number }[], model: SceneModel): number {
+  const longest = Math.max(1, ...groups.map((group) => group.lengthCm));
+  return Math.min(1.8, Math.max(1, (model.length * 0.3) / longest));
+}
 
 function getFishGroups(effect: SceneEffect, model: SceneModel): PlacedGroup[] {
   if (effect.kind === 'fish') {
     return [{ style: getFishStyle(effect.slug), count: effect.count, lengthCm: effect.lengthCm, half: 0 }];
   }
   if (effect.kind === 'pair') {
+    const zoom = getPairZoom(effect.groups, model);
     return effect.groups.map((group, index) => ({
       style: getFishStyle(group.slug),
       count: group.count,
-      lengthCm: group.lengthCm,
+      lengthCm: group.lengthCm * zoom,
+      tag: { text: group.label, color: group.isUncomfortable ? '#fda4af' : index === 0 ? '#93c5fd' : '#fdba74' },
       half: !effect.separated ? 0 : index === 0 ? -1 : 1,
     }));
   }
@@ -440,7 +455,8 @@ export function drawScene(ctx: Ctx, { model, effect, yaw, pitch, time, view }: S
 
   drawShadow(ctx, camera, model);
   const canIsBehind = camera.position.x > -model.length / 2;
-  if (canIsBehind) drawCan(ctx, camera, model);
+  const hasCan = effect.kind !== 'pair'; // con los peces ampliados, la lata engañaría
+  if (hasCan && canIsBehind) drawCan(ctx, camera, model);
   drawGlass(ctx, camera, model, false);
   for (const wall of walls) {
     if (!wall.isFront) fillWall(ctx, wallPolygon(camera, wall.corners, 0, water), rgba(color, 0.42), 'rgba(4, 44, 92, 0.78)');
@@ -470,12 +486,14 @@ export function drawScene(ctx: Ctx, { model, effect, yaw, pitch, time, view }: S
     add(center, () => drawStone(ctx, camera, center, stone * scale));
   });
 
+  const tags: { text: string; color: string; point: Vec3 }[] = [];
   let fishIndex = 0;
-  for (const { style, count, lengthCm, half } of getFishGroups(effect, model)) {
+  for (const { style, count, lengthCm, half, tag } of getFishGroups(effect, model)) {
     const room = half === 0 ? model : { ...model, length: model.length / 2 };
     for (let i = 0; i < count; i += 1) {
       const path = getFishPath(fishIndex, room, water, lengthCm, style.zone, time);
       const position = vec(path.position.x + (half * model.length) / 4, path.position.y, path.position.z);
+      if (tag && i === 0) tags.push({ ...tag, point: vec(position.x, position.y + lengthCm * (style.deep / 2 + 0.22), position.z) });
       const swim = time * 7 + fishIndex * 1.7;
       add(position, () => drawFish(ctx, camera, style, { position, heading: path.heading, lengthCm, swim }));
       fishIndex += 1;
@@ -504,7 +522,7 @@ export function drawScene(ctx: Ctx, { model, effect, yaw, pitch, time, view }: S
   }
   drawSurface(ctx, camera, model, water, color, time);
   drawGlass(ctx, camera, model, true);
-  if (!canIsBehind) drawCan(ctx, camera, model);
+  if (hasCan && !canIsBehind) drawCan(ctx, camera, model);
 
   if (effect.kind === 'change' && effect.fraction > 0) {
     const cut = model.substrate + depthCm * (1 - effect.fraction);
@@ -526,6 +544,10 @@ export function drawScene(ctx: Ctx, { model, effect, yaw, pitch, time, view }: S
     }
     const mark = camera.project(vec(-model.length * 0.4, model.height * 1.06, -model.width * 0.3));
     drawPill(ctx, effect.flowLabel, mark.x, mark.y, '#a5f3fc', view);
+  }
+  for (const { text, color, point } of tags) {
+    const { x, y } = camera.project(point);
+    drawPill(ctx, text, x, y - 10, color, view);
   }
   drawDimensions(ctx, camera, model, view);
 }
