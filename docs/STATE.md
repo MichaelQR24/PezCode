@@ -195,3 +195,9 @@
 - El catálogo (`lib/pecesCatalog.ts`) se genera desde el respaldo. Las seis especies de referencia conservan sus datos contrastados; los filtros viven en `lib/pecesFilters.ts`, sin datos, para no cargar el respaldo en el navegador. El tamaño adulto solo se muestra si la ficha lo indica.
 - Verificación: 271 pruebas unitarias, las tres auditorías y 414 pruebas e2e en seis tamaños; una (`/buscador` a 320 px, carga de imágenes) pasó al segundo intento.
 - Pendiente: aprobación de Michael para fusionar con `main`; después, revisión de AdSense.
+
+## 27. Guías renovadas (2026-12-25)
+- Michael pidió arreglar las guías. `/aprende` tiene temas, buscador e imágenes (`components/GuidesExplorer.tsx`); cada guía tiene índice, tiempo de lectura calculado con su texto, fichas y guías relacionadas (`lib/guides.ts`, `app/aprende/guideConfig.ts`).
+- Se corrigieron datos erróneos o sin respaldo en las 20 guías: punto blanco (inmunidad, cuarentena de 30 días, desinfección con lejía), enfermedad del guppy, aclimatación tras viajes largos, ajo como antiparasitario, eclosión de cíclidos, incubación de gambas, números L y madera en loricáridos, entre otros. Los parámetros del guppy y los litros mínimos coinciden con sus fichas.
+- Las fuentes genéricas, que enlazaban a portadas o citaban obras no verificables, se sustituyeron por páginas concretas (UF/IFAS, Merck, SRAC, FishBase, Seriously Fish y artículos científicos). Se retiró el rótulo «Protocolo veterinario verificado» porque ningún veterinario revisó las guías.
+- La revisión la hizo Claude contrastando los puntos dudosos con esas fuentes; no es una revisión de un especialista. Prueba nueva: `lib/guides.test.ts`.

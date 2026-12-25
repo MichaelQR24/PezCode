@@ -24,6 +24,7 @@ import {
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import MoreArticles from '@/components/MoreArticles';
+import { getSpeciesGroup } from '@/lib/speciesGroups';
 import type { Fish } from '@/app/peces/fishData';
 import type { SpeciesEditorialV2 } from '../types';
 import { TableOfContents } from './TableOfContents';
@@ -522,7 +523,7 @@ export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
 
         {/* Artículos Relacionados */}
         <div className="mt-14 border-t border-slate-200 pt-16">
-          <MoreArticles currentFishCategory={fish.category} />
+          <MoreArticles speciesId={getSpeciesGroup(fish.id, allFish)?.species.id ?? fish.id} />
         </div>
       </div>
     </div>

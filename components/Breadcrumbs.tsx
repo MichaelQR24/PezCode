@@ -82,7 +82,7 @@ const Breadcrumbs = () => {
           name = 'Preguntas Frecuentes';
           break;
         case 'aprende':
-          name = 'Aprende';
+          name = 'Guías';
           break;
         case 'buscador':
           name = 'Buscador';

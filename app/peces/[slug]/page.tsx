@@ -27,6 +27,7 @@ import PezPhotoPlaceholder from '@/components/PezPhotoPlaceholder';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import MoreArticles from '@/components/MoreArticles';
+import { getSpeciesGroup } from '@/lib/speciesGroups';
 import FichaBackLink from '@/components/FichaBackLink';
 import { VarietyNav } from '@/components/VarietyNav';
 import { getStoryByFishId } from '../stories';
@@ -1043,7 +1044,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ slu
         </div>
 
         <div className="mt-8 border-t border-slate-200 pt-16">
-          <MoreArticles currentFishCategory={fish.category} />
+          <MoreArticles speciesId={getSpeciesGroup(fish.id, allFish)?.species.id ?? fish.id} />
         </div>
       </div>
     </div>

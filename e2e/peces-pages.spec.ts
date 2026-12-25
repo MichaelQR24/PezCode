@@ -7,6 +7,8 @@ const TARGET_ROUTES = [
   { path: '/peces/barbo-tigre', titleKeyword: 'Barbo' },
   { path: '/peces/ancistrus', titleKeyword: 'Ancistrus' },
   { path: '/peces/neon-tetra', titleKeyword: 'Neón' },
+  { path: '/aprende', titleKeyword: 'Guías' },
+  { path: '/aprende/guia-loricariidos', titleKeyword: 'Loricáridos' },
 ];
 
 async function acceptCookiesIfVisible(page: Page, isMobile?: boolean): Promise<void> {
@@ -442,6 +444,28 @@ test.describe('Componentes Interactivos V2', () => {
     await page.goto('/atlas', { waitUntil: 'domcontentloaded' });
     await expect(page).toHaveURL(/\/peces$/);
     await expect(page.locator('a[href^="/atlas"]')).toHaveCount(0);
+  });
+
+  test('Guías: temas, buscador, índice y fichas relacionadas', async ({ page, isMobile }) => {
+    await page.goto('/aprende', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page, isMobile);
+    await expect(page.getByTestId('guides-result-count')).toHaveText('20 guías');
+    await interactWithControl(page.getByRole('button', { name: 'Salud' }), isMobile);
+    await expect(page.getByTestId('guides-result-count')).toHaveText('2 guías');
+    await interactWithControl(page.getByRole('button', { name: 'Todas' }), isMobile);
+    await page.locator('#guides-search').fill('quimica');
+    await interactWithControl(page.getByTestId('guide-card-quimica'), isMobile);
+    await page.waitForURL('**/aprende/quimica', { timeout: 15000 });
+
+    if ((page.viewportSize()?.width ?? 1280) < 1024) {
+      await interactWithControl(page.getByTestId('guide-toc-mobile').locator('summary'), isMobile);
+    }
+    const tocLink = page.getByRole('navigation', { name: 'Índice de la guía' }).filter({ visible: true }).getByRole('link').first();
+    const target = await tocLink.getAttribute('href');
+    await interactWithControl(tocLink, isMobile);
+    await expect(page.locator(target ?? '')).toBeInViewport();
+    await expect(page.getByTestId('guide-fish').locator('a')).toHaveCount(3);
+    await expect(page.getByTestId('guide-related').locator('a')).toHaveCount(3);
   });
 
   test('El buscador ignora tildes y el comparador rechaza Óscar con Tetra Neón sin pedir fotos perdidas', async ({ page, isMobile }) => {

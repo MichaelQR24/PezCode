@@ -174,3 +174,34 @@ body {
     background: linear-gradient(180deg, #061525 0%, #061525d9 17%, #06152555 34%, #0615250a 55%, #06152544 76%, #061525 100%);
   }
 }
+
+/* Contenido de las guías: el HTML viene de articlesData y no lleva clases propias en párrafos y títulos. */
+.guide-content {
+  color: #334155;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.guide-content h2 {
+  margin: 2.75rem 0 1rem;
+  scroll-margin-top: 6rem;
+  color: #0f172a;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.guide-content > p,
+.guide-content > ul,
+.guide-content > ol {
+  margin-bottom: 1rem;
+}
+.guide-content .text-sm {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.guide-content a {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
