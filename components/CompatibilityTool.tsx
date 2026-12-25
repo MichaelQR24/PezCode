@@ -6,18 +6,12 @@ import { Fish } from '@/app/atlas/fishData';
 import { getAllFish } from '@/lib/fishService';
 import Image from 'next/image';
 import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
+import { evaluateCompatibility, type CompatibilityResult } from '@/lib/compatibility';
 import WaterBackground from '@/components/WaterBackground';
 
-type AnalysisResult = {
-  score: 'success' | 'warning' | 'error';
+type AnalysisResult = CompatibilityResult & {
   title: string;
   summary: string;
-  details: {
-    temp: { status: 'success' | 'warning' | 'error'; text: string };
-    ph: { status: 'success' | 'warning' | 'error'; text: string };
-    behavior: { status: 'success' | 'warning' | 'error'; text: string };
-    size: { status: 'success' | 'warning' | 'error'; text: string };
-  };
 };
 
 export default function CompatibilityTool() {
@@ -30,85 +24,24 @@ export default function CompatibilityTool() {
     getAllFish().then(setFishList);
   }, []);
 
-  const getRange = (rangeStr: string) => {
-    const parts = rangeStr.split('-').map(p => parseFloat(p.replace(',', '.')));
-    return { min: parts[0], max: parts[1] };
-  };
-
-  const getOverlap = (r1: { min: number, max: number }, r2: { min: number, max: number }) => {
-    const min = Math.max(r1.min, r2.min);
-    const max = Math.min(r1.max, r2.max);
-    return max >= min ? { min, max } : null;
-  };
-
   const calculateCompatibility = () => {
     if (!fish1Id || !fish2Id) return;
     const f1 = fishList.find(f => f.id === fish1Id);
     const f2 = fishList.find(f => f.id === fish2Id);
     if (!f1 || !f2) return;
 
-    const temp1 = getRange(f1.params.temp);
-    const temp2 = getRange(f2.params.temp);
-    const ph1 = getRange(f1.params.ph);
-    const ph2 = getRange(f2.params.ph);
-
-    const tempOverlap = getOverlap(temp1, temp2);
-    const phOverlap = getOverlap(ph1, ph2);
-
-    const details: AnalysisResult['details'] = {
-      temp: { status: 'success', text: '' },
-      ph: { status: 'success', text: '' },
-      behavior: { status: 'success', text: '' },
-      size: { status: 'success', text: '' },
-    };
-
-    if (!tempOverlap) {
-      details.temp = { status: 'error', text: `Incompatible: ${f1.title} (${f1.params.temp}°C) vs ${f2.title} (${f2.params.temp}°C). No hay solapamiento térmico.` };
-    } else if ((tempOverlap.max - tempOverlap.min) < 2) {
-      details.temp = { status: 'warning', text: 'Riesgo: El margen de temperatura común es muy estrecho. Difícil de estabilizar.' };
-    } else {
-      details.temp = { status: 'success', text: `Óptimo: Rango compartido de ${tempOverlap.min}-${tempOverlap.max}°C.` };
-    }
-
-    if (!phOverlap) {
-      details.ph = { status: 'error', text: `Incompatible: ${f1.title} prefiere pH ${f1.params.ph}, mientras que ${f2.title} requiere ${f2.params.ph}.` };
-    } else if ((phOverlap.max - phOverlap.min) < 0.5) {
-      details.ph = { status: 'warning', text: 'Riesgo: Los requisitos de acidez son muy distintos. Requiere monitoreo constante y aclimatación precisa.' };
-    } else {
-      details.ph = { status: 'success', text: `Óptimo: Ambos toleran un pH en torno a ${((phOverlap.min + phOverlap.max) / 2).toFixed(1)}.` };
-    }
-
-    if (f1.id === f2.id && f1.id === 'betta') {
-      details.behavior = { status: 'error', text: 'CRÍTICO: Los Bettas machos pelearán hasta la muerte. Prohibido tener más de uno.' };
-    } else if (f1.behavior.toLowerCase().includes('agresivo') || f2.behavior.toLowerCase().includes('agresivo') || f1.behavior.toLowerCase().includes('territorial') || f2.behavior.toLowerCase().includes('territorial')) {
-      details.behavior = { status: 'warning', text: 'Alerta: Al menos una especie es territorial. Necesitarás muchos escondites y plantas.' };
-    } else {
-      details.behavior = { status: 'success', text: 'Pacíficos: Ambas especies tienen un temperamento compatible para comunitarios.' };
-    }
-
-    const isBig = (f: Fish) => f.behavior.toLowerCase().includes('grande') || f.title.toLowerCase().includes('escalar') || f.title.toLowerCase().includes('disco');
-    const isSmall = (f: Fish) => f.title.toLowerCase().includes('neon') || f.title.toLowerCase().includes('guppy') || f.title.toLowerCase().includes('cebra');
-
-    if (isBig(f1) && isSmall(f2) || isBig(f2) && isSmall(f1)) {
-      details.size = { status: 'warning', text: 'Riesgo de Depredación: El pez más grande podría ver al más pequeño como comida si cabe en su boca.' };
-    } else {
-      details.size = { status: 'success', text: 'Equilibrados: Los tamaños adultos de ambos no representan un peligro mutuo activo.' };
-    }
-
-    let finalScore: AnalysisResult['score'] = 'success';
-    if (Object.values(details).some(d => d.status === 'error')) finalScore = 'error';
-    else if (Object.values(details).some(d => d.status === 'warning')) finalScore = 'warning';
+    const { score, details } = evaluateCompatibility(f1, f2);
 
     const scores = {
-      success: { title: '¡Compatibilidad Total!', summary: 'Estas especies pueden prosperar juntas siempre que el acuario tenga el tamaño adecuado.' },
+      success: { title: 'Compatibles en Principio', summary: 'Nuestras fichas no señalan conflictos. Confirma que el acuario tenga el litraje adecuado para ambas.' },
       warning: { title: 'Convivencia con Riesgos', summary: 'Se requiere experiencia y un acuario bien estructurado para mantener el equilibrio.' },
-      error: { title: 'Incompatibilidad Letal', summary: 'No se recomienda bajo ninguna circunstancia mantener estas especies en el mismo tanque.' }
+      error: { title: 'No Compatibles', summary: 'No se recomienda bajo ninguna circunstancia mantener estas especies en el mismo tanque.' }
     };
 
     setAnalysis({
-      score: finalScore,
-      title: scores[finalScore].title,
-      summary: scores[finalScore].summary,
+      score,
+      title: scores[score].title,
+      summary: scores[score].summary,
       details
     });
   };
@@ -319,10 +252,10 @@ const DetailedResultCard = ({ analysis, fish1Id, fish2Id, fishList }: { analysis
             </h4>
             <p className="text-slate-700 text-sm font-medium leading-relaxed italic">
               {analysis.score === 'success' ?
-                `Puedes introducir al ${fish2.title} con total tranquilidad. El ${fish1.title} no se sentirá amenazado ni estresado por su presencia.` :
+                `${fish1.title} y ${fish2.title} pueden convivir. Revisa el litraje y el tamaño de grupo de cada ficha, y observa su conducta durante los primeros días.` :
                 analysis.score === 'warning' ?
-                  `Vigila especialmente al ${fish1.behavior.toLowerCase().includes('agresivo') ? fish1.title : fish2.title}. Asegúrate de que ambos tengan sus propios territorios y escondites.` :
-                  `Atención: Esta combinación causará niveles de estrés extremos o peleas directas. Es fundamental optar por otra variedad compatible.`}
+                  `Revisa los apartados marcados en amarillo antes de juntar a ${fish1.title} y ${fish2.title}, y ten un plan para separarlos si surgen problemas.` :
+                  `No mezcles estas especies. Los apartados marcados en rojo explican el motivo; elige otro compañero.`}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-4">
