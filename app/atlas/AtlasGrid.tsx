@@ -9,53 +9,32 @@ import { Fish as FishIcon, MapPin, ArrowRight, Compass, Filter, Sparkles, X, Che
 import Image from 'next/image';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import { Fish } from './fishData';
+import { getShortTitle } from '@/lib/shortTitle';
+import type { SpeciesGroup } from '@/lib/speciesGroups';
 
 interface AtlasClientViewProps {
-    initialFish: Fish[];
+    groups: SpeciesGroup[];
     categories: string[];
 }
 
-const getBaseSpecies = (title: string) => {
-    const name = title.replace(/^(Pez|Tetra|Gamba|Cíclido)\s+/i, '');
-    const lowerName = name.toLowerCase();
-
-    if (lowerName.includes('barbo tigre')) return 'Barbo Tigre';
-    if (lowerName.includes('zorro volador')) return 'Zorro Volador';
-    if (lowerName.includes('espada')) return 'Espada';
-    if (lowerName.includes('hacha')) return 'Hacha';
-    if (lowerName.includes('escalar')) return 'Escalar';
-    if (lowerName.includes('disco')) return 'Disco';
-    if (lowerName.includes('ramirezi')) return 'Ramirezi';
-    if (lowerName.includes('guppy')) return 'Guppy';
-    if (lowerName.includes('oscar')) return 'Óscar';
-    if (lowerName.includes('molly')) return 'Molly';
-    if (lowerName.includes('platy')) return 'Platy';
-    if (lowerName.includes('corydoras')) return 'Corydoras';
-    if (lowerName.includes('arlequín')) return 'Arlequín';
-    if (lowerName.includes('neón')) return 'Neón';
-    if (lowerName.includes('cebra')) return 'Cebra';
-    if (lowerName.includes('goldfish')) return 'Goldfish';
-    if (lowerName.includes('otocinclus')) return 'Otocinclus';
-
-    return name.split(' ')[0].split('(')[0].trim();
-};
-
-export default function AtlasGrid({ initialFish, categories }: AtlasClientViewProps) {
+export default function AtlasGrid({ groups, categories }: AtlasClientViewProps) {
     const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all');
     const [selectedCategory, setSelectedCategory] = useState<string>('all');
     const [selectedSpecies, setSelectedSpecies] = useState<string>('all');
     const [isExpanded, setIsExpanded] = useState<boolean>(false);
 
     const difficulties = ['Fácil', 'Intermedio', 'Experto'];
-    const speciesList = Array.from(new Set(initialFish.map(f => getBaseSpecies(f.title)))).sort();
+    const speciesList = groups.map(({ species }) => species.title).sort((a, b) => a.localeCompare(b, 'es'));
 
-    const filteredFish = initialFish.filter(fish => {
-        const diffMatch = selectedDifficulty === 'all' || fish.difficulty === selectedDifficulty;
-        const catMatch = selectedCategory === 'all' || fish.category === selectedCategory;
-        const speciesMatch = selectedSpecies === 'all' || getBaseSpecies(fish.title) === selectedSpecies;
-        return diffMatch && catMatch && speciesMatch;
+    // Una especie aparece si ella o alguna de sus variedades cumple los filtros.
+    const filteredGroups = groups.filter(({ species, varieties }) => {
+        const speciesMatch = selectedSpecies === 'all' || species.title === selectedSpecies;
+        return speciesMatch && [species, ...varieties].some(fish =>
+            (selectedDifficulty === 'all' || fish.difficulty === selectedDifficulty) &&
+            (selectedCategory === 'all' || fish.category === selectedCategory)
+        );
     });
+    const varietyCount = filteredGroups.reduce((total, group) => total + group.varieties.length, 0);
 
     return (
         <div className="relative min-h-screen py-12 px-4 selection:bg-blue-200 overflow-x-hidden">
@@ -221,14 +200,16 @@ export default function AtlasGrid({ initialFish, categories }: AtlasClientViewPr
 
                         <div className="p-4 bg-slate-50/50 border-t border-slate-100 flex items-center justify-center gap-3 text-slate-400 text-xs font-medium">
                             <Sparkles size={14} className="text-amber-400" />
-                            Mostrando <span className="text-slate-900 font-black">{filteredFish.length}</span> resultados de la base de datos
+                            <span data-testid="atlas-result-count">
+                                <span className="text-slate-900 font-black">{filteredGroups.length}</span> {filteredGroups.length === 1 ? 'especie' : 'especies'} y <span className="text-slate-900 font-black">{varietyCount}</span> {varietyCount === 1 ? 'variedad' : 'variedades'}
+                            </span>
                         </div>
                     </div>
                 </div>
 
                 {/* Grid de Tarjetas */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {filteredFish.map((fish, index) => (
+                    {filteredGroups.map(({ species: fish, varieties }, index) => (
                         <div key={fish.id} className="group glass rounded-[2.5rem] shadow-xl overflow-hidden hover:shadow-cyan-400/20 hover:-translate-y-2 transition-all duration-700 flex flex-col border border-white/60 relative animate-in zoom-in-95 duration-500">
                             <div className={`absolute top-6 right-6 z-30 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg backdrop-blur-md border ${fish.difficulty === 'Fácil' ? 'bg-emerald-500/80 text-white border-emerald-400/50' :
                                 fish.difficulty === 'Intermedio' ? 'bg-blue-500/80 text-white border-blue-400/50' :
@@ -285,6 +266,17 @@ export default function AtlasGrid({ initialFish, categories }: AtlasClientViewPr
                                             pH {fish.params.ph}
                                         </div>
                                     </div>
+
+                                    {varieties.length > 0 && (
+                                        <div>
+                                            <p className="text-sm font-bold text-slate-900">
+                                                {varieties.length} {varieties.length === 1 ? 'variedad' : 'variedades'}
+                                            </p>
+                                            <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+                                                {varieties.map(variety => getShortTitle(variety.title)).join(', ')}
+                                            </p>
+                                        </div>
+                                    )}
                                 </div>
 
                                 <Link

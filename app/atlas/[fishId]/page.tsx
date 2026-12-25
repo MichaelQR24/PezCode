@@ -166,7 +166,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
 
   const v2Data = v2SpeciesMap[fishId];
   if (v2Data) {
-    return <FishDetailV2 fish={fish} v2={v2Data} />;
+    return <FishDetailV2 fish={fish} v2={v2Data} allFish={allFish} />;
   }
 
   const isInvertebrate = fish.category === 'Invertebrados';
@@ -279,6 +279,8 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
             </div>
           </div>
         </div>
+
+        <AtlasVarietyNav currentFishId={fish.id} allFish={allFish} />
 
         {/* Grid de Parámetros */}
         <div className="flex flex-col gap-6 mb-16 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
@@ -1047,8 +1049,6 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
             </div>
           </section>
         </div>
-
-        <AtlasVarietyNav currentFishId={fish.id} allFish={allFish} />
 
         <div className="mt-8 border-t border-slate-200 pt-16">
           <MoreArticles currentFishCategory={fish.category} />

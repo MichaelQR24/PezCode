@@ -1,4 +1,5 @@
 import React from 'react';
+import { AtlasVarietyNav } from '@/components/AtlasVarietyNav';
 import AiImageNote from '@/components/AiImageNote';
 import { getSpeciesImageAlt, getSpeciesImageSrc, getSpeciesShareImageUrl } from '@/lib/imageUtils';
 import Link from 'next/link';
@@ -39,9 +40,10 @@ import { BehindTheGlass } from '@/components/BehindTheGlass';
 interface FishDetailV2Props {
   fish: Fish;
   v2: SpeciesEditorialV2;
+  allFish: Fish[];
 }
 
-export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
+export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
   const heroImage = getSpeciesImageSrc(fish.image, 'hero');
   const behindStory = getStoryByFishId(fish.id);
   // Schema JSON-LD con tipos oficiales de Schema.org: WebPage + Taxon + FAQPage
@@ -214,6 +216,8 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
             </div>
           </div>
         </div>
+
+        <AtlasVarietyNav currentFishId={fish.id} allFish={allFish} />
 
         {/* Resumen Inicial / Lead */}
         <section className="mb-10 p-6 md:p-8 rounded-3xl bg-linear-to-r from-blue-900 to-indigo-900 text-white shadow-xl">

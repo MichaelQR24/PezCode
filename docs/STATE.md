@@ -180,3 +180,8 @@
 - Los textos que anunciaban fotografías reales ahora indican imágenes ilustrativas creadas con IA. El marcador dice «Imagen pendiente».
 - Se retiró de `/peces/[slug]` la galería de tres espacios vacíos.
 - Originales nuevos: 16:9, 1536 × 864 px o más, con el ID de la especie como nombre de archivo.
+
+## 25. Atlas agrupado por especie (2026-12-25)
+- Michael aprobó agrupar el Atlas: 35 especies y 31 variedades (`lib/speciesGroups.ts`, según el nombre científico del catálogo). `/atlas` muestra una tarjeta por especie; cada ficha tiene arriba la galería de sus variedades y, aparte, las especies cercanas (`components/AtlasVarietyNav.tsx`).
+- Las 66 direcciones y el sitemap no cambian. Las variedades nuevas empiezan dentro de la ficha de su especie; solo tendrán página propia con contenido suficiente.
+- Orden de las imágenes: primero las especies (faltan 29) y después las variedades (faltan 31).

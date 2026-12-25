@@ -406,7 +406,7 @@ test.describe('Componentes Interactivos V2', () => {
     }
   });
 
-  test('Inicio enlaza al Atlas y el catálogo muestra las 66 especies', async ({ page, isMobile }) => {
+  test('Inicio enlaza al Atlas, agrupado en 35 especies con sus variedades', async ({ page, isMobile }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await acceptCookiesIfVisible(page, isMobile);
 
@@ -414,7 +414,20 @@ test.describe('Componentes Interactivos V2', () => {
     await interactWithControl(atlasLink, isMobile);
     await page.waitForURL('**/atlas', { timeout: 15000 });
     await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('a[href^="/atlas/"]:has-text("Analizar Especie")')).toHaveCount(66);
+    await expect(page.locator('a[href^="/atlas/"]:has-text("Analizar Especie")')).toHaveCount(35);
+    await expect(page.getByTestId('atlas-result-count')).toHaveText('35 especies y 31 variedades');
+
+    await page.goto('/atlas/oscar', { waitUntil: 'load' });
+    const gallery = page.getByTestId('species-varieties');
+    await expect(gallery.locator('a')).toHaveCount(2);
+    await interactWithControl(gallery.locator('a[href="/atlas/oscar-tigre"]'), isMobile);
+    await page.waitForURL('**/atlas/oscar-tigre', { timeout: 15000 });
+    await expect(page.getByTestId('species-varieties').locator('a[href="/atlas/oscar"]')).toBeVisible();
+
+    await page.goto('/atlas/guppy', { waitUntil: 'load' });
+    await expect(page.getByTestId('species-varieties').locator('a[href="/atlas/guppy-mosaico"]')).toBeVisible();
+    await expect(page.getByTestId('species-varieties').locator('a[href="/atlas/guppy-endler"]')).toHaveCount(0);
+    await expect(page.getByTestId('species-relatives').locator('a[href="/atlas/guppy-endler"]')).toBeVisible();
   });
 
   test('El buscador ignora tildes y el comparador rechaza Óscar con Tetra Neón sin pedir fotos perdidas', async ({ page, isMobile }) => {
