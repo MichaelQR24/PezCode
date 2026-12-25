@@ -11,6 +11,7 @@
  *   node scripts/optimize-species-images.js --status
  *   node scripts/optimize-species-images.js --input <carpeta-con-originales> [--force]
  *   node scripts/optimize-species-images.js --species <speciesId> --file <ruta-imagen> [--force]
+ *   (añadir --ai si los originales se crearon con IA: marca `aiGenerated` y conserva la etiqueta IPTC en los WebP)
  *   node scripts/optimize-species-images.js --self-test   (prueba determinista en os.tmpdir sin tocar public/)
  */
 const crypto = require('crypto');
@@ -30,6 +31,9 @@ const VARIANTS = [
   { name: 'card', width: 440, quality: 80 },
   { name: 'mini', width: 160, quality: 78 },
 ];
+
+// Metadato IPTC DigitalSourceType con el que se identifica una imagen creada con IA.
+const AI_XMP = `<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"/></rdf:RDF></x:xmpmeta><?xpacket end="w"?>`;
 
 const SUPPORTED_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.tiff']);
 
@@ -79,6 +83,7 @@ function parseManifestAvailability(manifestPath) {
       existing[id] = {
         available: availMatch[1] === 'true',
         sourceHash: hashMatch ? hashMatch[1] : undefined,
+        aiGenerated: /aiGenerated:\s*true/.test(body),
       };
     }
   }
@@ -100,6 +105,8 @@ function writeManifestFile(manifestPath, catalog, stateById) {
     '  cloudinaryPublicId: string;',
     '  available: boolean;',
     '  sourceHash?: string;',
+    '  /** Creada con IA: el sitio debe indicarlo y nunca llamarla fotografía. */',
+    '  aiGenerated?: boolean;',
     '  variants: Record<LocalImageVariant, string>;',
     '}',
     '',
@@ -115,6 +122,9 @@ function writeManifestFile(manifestPath, catalog, stateById) {
     lines.push(`    available: ${st.available ? 'true' : 'false'},`);
     if (st.available && st.sourceHash) {
       lines.push(`    sourceHash: '${st.sourceHash}',`);
+    }
+    if (st.available && st.aiGenerated) {
+      lines.push('    aiGenerated: true,');
     }
     lines.push('    variants: {');
     lines.push(`      hero: '/images/species/${item.id}-hero.webp',`);
@@ -140,7 +150,7 @@ function writeManifestFile(manifestPath, catalog, stateById) {
   fs.writeFileSync(manifestPath, lines.join('\n'), 'utf8');
 }
 
-async function processSpeciesImage({ speciesId, inputFile, outputDir, existingState, force = false }) {
+async function processSpeciesImage({ speciesId, inputFile, outputDir, existingState, force = false, aiGenerated = false }) {
   const absInput = path.resolve(inputFile);
   if (!fs.existsSync(absInput)) {
     throw new Error(`Archivo origen no encontrado: ${absInput}`);
@@ -170,11 +180,12 @@ async function processSpeciesImage({ speciesId, inputFile, outputDir, existingSt
   let bytesOut = 0;
   for (const variant of VARIANTS) {
     const outPath = path.join(outputDir, `${speciesId}-${variant.name}.webp`);
-    await sharp(absInput)
+    const pipeline = sharp(absInput)
       .rotate()
       .resize({ width: variant.width, withoutEnlargement: true })
-      .webp({ quality: variant.quality, effort: 5 })
-      .toFile(outPath);
+      .webp({ quality: variant.quality, effort: 5 });
+    if (aiGenerated) pipeline.withXmp(AI_XMP);
+    await pipeline.toFile(outPath);
 
     // Verify generated WebP is decodable
     const outMeta = await sharp(outPath).metadata();
@@ -289,6 +300,7 @@ async function main() {
     return idx !== -1 && idx + 1 < args.length ? args[idx + 1] : null;
   };
   const force = args.includes('--force');
+  const aiGenerated = args.includes('--ai');
 
   if (args.includes('--self-test')) {
     await runSelfTest();
@@ -327,8 +339,9 @@ async function main() {
       outputDir: DEFAULT_OUTPUT_DIR,
       existingState: existingState[match.id],
       force,
+      aiGenerated,
     });
-    nextState[match.id] = { available: true, sourceHash: res.sourceHash };
+    nextState[match.id] = { available: true, sourceHash: res.sourceHash, aiGenerated };
     writeManifestFile(DEFAULT_MANIFEST_FILE, catalog, nextState);
     console.log(
       res.skipped
@@ -381,8 +394,9 @@ async function main() {
         outputDir: DEFAULT_OUTPUT_DIR,
         existingState: existingState[target.id],
         force,
+        aiGenerated,
       });
-      nextState[target.id] = { available: true, sourceHash: res.sourceHash };
+      nextState[target.id] = { available: true, sourceHash: res.sourceHash, aiGenerated };
       if (res.skipped) skipped++;
       else processed++;
     }

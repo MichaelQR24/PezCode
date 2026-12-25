@@ -188,3 +188,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Decisión:** Michael aprueba recuperar las 95 rutas retiradas con sus direcciones originales. Sustituye la retirada temporal de la Etapa 01. Mientras coexistan `/peces/[slug]` y `/atlas/[fishId]`, la canónica es `/atlas`, que es la dirección ya publicada.
 - **Fotografías:** no solicitar las fotos perdidas de Cloudinary; mostrar «Fotografía pendiente» y usar solo archivos locales con licencia verificada.
 - **Restricciones:** no fusionar con `main` sin aprobación explícita de Michael. Una futura migración a `/peces` requiere redirecciones 301 una a una.
+
+## ADR-33 — Imágenes de especies creadas con IA y rotuladas
+- **Fecha:** 2026-12-25.
+- **Decisión:** Michael hará las imágenes de las especies con Google Gemini. Sustituye la prohibición anterior de usar imágenes de IA en las fichas y la espera de fotografías con licencia (ADR-32).
+- **Condiciones:** importar con `node scripts/optimize-species-images.js --input <carpeta> --ai`, que marca `aiGenerated` y guarda el metadato IPTC `trainedAlgorithmicMedia`. El sitio indica que la imagen está creada con IA y no la llama fotografía. Revisar los rasgos de cada especie antes de importarla.

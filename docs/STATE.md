@@ -173,4 +173,10 @@
 - Las 6 fichas `/peces/[slug]` siguen visibles, pero declaran como canónica la ficha equivalente de `/atlas` y salen del sitemap.
 - Fotos: las 66 de Cloudinary responden HTTP 401. `getSpeciesImageSrc` ya no las solicita; se muestra «Fotografía pendiente» hasta marcar `available: true` en `lib/localImageManifest.ts` con los WebP locales. La prueba E2E de foto principal acepta ahora la foto cargada o ese aviso visible; una imagen rota sigue fallando.
 - Corregido el buscador del Atlas: ignora tildes («oscar» y «neon» no devolvían resultados).
-- Pendiente: 66 fotos con licencia que permita uso comercial, y aprobación de Michael antes de fusionar con `main`.
+- Las imágenes pendientes se tratan en la sección 24. Falta la aprobación de Michael antes de fusionar con `main`.
+
+## 24. Imágenes de especies creadas con IA (2026-12-25)
+- Michael decidió hacer las imágenes con Gemini (ADR-33). Las seis que ya estaban en `public/images/peces/ilustraciones/` se usan ahora en `/atlas` y `/peces`: betta, guppy, neon-tetra, barbo-tigre, cory y ancistrus. Faltan 60.
+- Los textos que anunciaban fotografías reales ahora indican imágenes ilustrativas creadas con IA. El marcador dice «Imagen pendiente».
+- Se retiró de `/peces/[slug]` la galería de tres espacios vacíos.
+- Originales nuevos: 16:9, 1536 × 864 px o más, con el ID de la especie como nombre de archivo.

@@ -5,7 +5,7 @@ import { Heart, Search, ChevronRight, AlertCircle, CheckCircle2, XCircle, Rotate
 import { Fish } from '@/app/atlas/fishData';
 import { getAllFish } from '@/lib/fishService';
 import Image from 'next/image';
-import { getSpeciesImageSrc } from '@/lib/imageUtils';
+import { getSpeciesImageAlt, getSpeciesImageSrc } from '@/lib/imageUtils';
 import { evaluateCompatibility, type CompatibilityResult } from '@/lib/compatibility';
 import WaterBackground from '@/components/WaterBackground';
 
@@ -147,7 +147,7 @@ const FishSelector = ({ label, selectedId, onChange, fishList }: { label: string
             {selectedImage ? (
               <Image
                 src={selectedImage}
-                alt={selectedFish.title}
+                alt={getSpeciesImageAlt(selectedFish.id, selectedFish.title)}
                 fill
                 sizes="(max-width: 640px) 100vw, 400px"
                 className="object-cover animate-in fade-in zoom-in duration-700"
@@ -293,7 +293,7 @@ const MiniComparisonCard = ({ fish }: { fish: Fish }) => {
       {image ? (
         <Image
           src={image}
-          alt={fish.title}
+          alt={getSpeciesImageAlt(fish.id, fish.title)}
           fill
           sizes="56px"
           loading="lazy"

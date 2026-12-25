@@ -1,5 +1,6 @@
 import React from 'react';
-import { getSpeciesImageSrc, getSpeciesShareImageUrl } from '@/lib/imageUtils';
+import AiImageNote from '@/components/AiImageNote';
+import { getSpeciesImageAlt, getSpeciesImageSrc, getSpeciesShareImageUrl } from '@/lib/imageUtils';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -133,7 +134,7 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
                   <>
                     <Image
                       src={heroImage}
-                      alt={`Fotografía representativa de ${fish.title} (${fish.scientific})`}
+                      alt={getSpeciesImageAlt(fish.id, fish.title, fish.scientific)}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
                       className="object-cover object-center transition-transform duration-700 hover:scale-105"
@@ -142,9 +143,9 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/15 to-transparent pointer-events-none"></div>
                   </>
                 ) : (
-                  <div role="img" aria-label={`${fish.title} — Fotografía pendiente`} className="w-full h-full bg-gradient-to-br from-blue-600 to-slate-900 flex flex-col items-center justify-center p-6 text-center text-white/80">
+                  <div role="img" aria-label={`${fish.title} — Imagen pendiente`} className="w-full h-full bg-gradient-to-br from-blue-600 to-slate-900 flex flex-col items-center justify-center p-6 text-center text-white/80">
                     <Activity size={80} className="text-white/30 mb-3 animate-pulse" />
-                    <p className="text-xs font-bold uppercase tracking-wider text-white/60">Fotografía pendiente</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-white/60">Imagen pendiente</p>
                   </div>
                 )}
 
@@ -166,6 +167,7 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
                   {fish.difficulty}
                 </div>
               </div>
+              <AiImageNote speciesId={fish.id} />
             </div>
 
             <div className="w-full lg:w-1/2 lg:flex-1 min-w-0 space-y-4 sm:space-y-5">

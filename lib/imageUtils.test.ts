@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest';
+import { existsSync } from 'node:fs';
 import fishBackup from '../scripts/fish-data-backup.json';
 import {
+    getSpeciesImageAlt,
     getSpeciesImageSrc,
+    isAiSpeciesImage,
     getSpeciesShareImageUrl,
     extractCloudinaryPublicId,
     getAbsoluteImageUrl,
@@ -60,15 +63,15 @@ describe('imageUtils - Cloudinary optimization & normalization', () => {
         });
 
         it('debe normalizar URLs con segmentos múltiples encadenados', () => {
-            const multiSegmentUrl = 'https://res.cloudinary.com/duzblxx5e/image/upload/w_500/c_limit/f_auto/v1766699106/pezancistrus_h9u5pu.png';
+            const multiSegmentUrl = 'https://res.cloudinary.com/duzblxx5e/image/upload/w_500/c_limit/f_auto/v1766699106/pez_de_prueba.png';
             const normalized = getOptimizedCloudinaryUrl(multiSegmentUrl, 'card');
-            expect(normalized).toBe('https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_440,c_limit/v1766699106/pezancistrus_h9u5pu.png');
+            expect(normalized).toBe('https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_440,c_limit/v1766699106/pez_de_prueba.png');
         });
 
         it('debe eliminar parámetros de efectos obsoletos como e_blur o e_sharpen al normalizar', () => {
-            const blurredUrl = 'https://res.cloudinary.com/duzblxx5e/image/upload/e_blur:1000,q_1,f_auto,w_50/v1766627618/pezguppy_kbotgb.png';
+            const blurredUrl = 'https://res.cloudinary.com/duzblxx5e/image/upload/e_blur:1000,q_1,f_auto,w_50/v1766627618/pez_de_prueba.png';
             const normalizedHero = getOptimizedCloudinaryUrl(blurredUrl, 'hero');
-            expect(normalizedHero).toBe('https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_800,c_limit/v1766627618/pezguppy_kbotgb.png');
+            expect(normalizedHero).toBe('https://res.cloudinary.com/duzblxx5e/image/upload/f_auto,q_auto,w_800,c_limit/v1766627618/pez_de_prueba.png');
 
             const sharpenUrl = 'https://res.cloudinary.com/duzblxx5e/image/upload/e_sharpen,c_fill,w_300,h_200/v12345/barbo.jpg';
             const normalizedThumb = getOptimizedCloudinaryUrl(sharpenUrl, 'thumbnail');
@@ -105,11 +108,13 @@ describe('imageUtils - Cloudinary optimization & normalization', () => {
     });
 });
 
+const AI_IMAGE_IDS = ['ancistrus', 'barbo-tigre', 'betta', 'cory', 'guppy', 'neon-tetra'];
+
 describe('imageUtils - resolución de imágenes locales', () => {
     const bettaUrl = 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766706766/pezbetta_blvsvx.png';
     const availableBetta = { ...LOCAL_IMAGE_MANIFEST.betta, available: true };
 
-    it('cubre las 66 especies del respaldo con ambas claves y disponibilidad desactivada', () => {
+    it('cubre las 66 especies del respaldo con ambas claves y archivos locales de cada imagen disponible', () => {
         expect(fishBackup).toHaveLength(66);
         expect(Object.keys(LOCAL_IMAGE_MANIFEST)).toHaveLength(66);
         expect(Object.keys(PUBLIC_ID_TO_SPECIES_ID)).toHaveLength(66);
@@ -117,16 +122,23 @@ describe('imageUtils - resolución de imágenes locales', () => {
         for (const { id, image } of fishBackup) {
             const publicId = new URL(image).pathname.split('/upload/')[1]
                 .replace(/^v\d+\//, '').replace(/\.[^/.]+$/, '').toLowerCase();
+            const isReady = AI_IMAGE_IDS.includes(id);
             expect(LOCAL_IMAGE_MANIFEST[id]).toEqual({
                 speciesId: id,
                 cloudinaryPublicId: publicId,
-                available: false,
+                available: isReady,
+                ...(isReady && { aiGenerated: true, sourceHash: expect.any(String) }),
                 variants: {
                     hero: `/images/species/${id}-hero.webp`,
                     card: `/images/species/${id}-card.webp`,
                     mini: `/images/species/${id}-mini.webp`,
                 },
             });
+            if (isReady) {
+                for (const file of Object.values(LOCAL_IMAGE_MANIFEST[id].variants)) {
+                    expect(existsSync(`public${file}`), file).toBe(true);
+                }
+            }
             expect(PUBLIC_ID_TO_SPECIES_ID[publicId]).toBe(id);
         }
     });
@@ -170,7 +182,7 @@ describe('imageUtils - resolución de imágenes locales', () => {
     it('devuelve null para imágenes ausentes o no disponibles', () => {
         expect(resolveLocalSpeciesImage(null)).toBeNull();
         expect(resolveLocalSpeciesImage('desconocida')).toBeNull();
-        expect(resolveLocalSpeciesImage(bettaUrl)).toBeNull();
+        expect(resolveLocalSpeciesImage('oscar')).toBeNull();
         expect(resolveLocalSpeciesImage(bettaUrl, 'hero', {})).toBeNull();
     });
 
@@ -190,15 +202,18 @@ describe('imageUtils - resolución de imágenes locales', () => {
             .toBe('https://preview.example/images/species/betta-hero.webp');
         expect(getAbsoluteImageUrl(null)).toBe('https://pezcode.me/pezcode_banner.png');
         expect(getAbsoluteImageUrl('https://example.com/fish.png')).toBe('https://example.com/fish.png');
-        expect(getAbsoluteImageUrl(bettaUrl, 'hero')).toBe(getOptimizedCloudinaryUrl(bettaUrl, 'hero'));
+        expect(getAbsoluteImageUrl(bettaUrl, 'hero')).toBe('https://pezcode.me/images/species/betta-hero.webp');
     });
 });
 
 describe('getSpeciesImageSrc', () => {
     it('nunca devuelve una foto perdida de Cloudinary para ninguna especie del catálogo', () => {
         for (const fish of fishBackup) {
-            expect(getSpeciesImageSrc(fish.image, 'card'), fish.id).toBeNull();
-            expect(getSpeciesShareImageUrl(fish.image), fish.id).toBe('https://pezcode.me/pezcode_banner.png');
+            const isReady = AI_IMAGE_IDS.includes(fish.id);
+            expect(getSpeciesImageSrc(fish.image, 'card'), fish.id).toBe(isReady ? `/images/species/${fish.id}-card.webp` : null);
+            expect(getSpeciesShareImageUrl(fish.image), fish.id).toBe(
+                isReady ? `https://pezcode.me/images/species/${fish.id}-hero.webp` : 'https://pezcode.me/pezcode_banner.png'
+            );
         }
     });
 
@@ -212,6 +227,13 @@ describe('getSpeciesImageSrc', () => {
         } finally {
             LOCAL_IMAGE_MANIFEST.betta = original;
         }
+    });
+
+    it('rotula como IA solo las imágenes publicadas creadas con IA', () => {
+        expect(isAiSpeciesImage('betta')).toBe(true);
+        expect(isAiSpeciesImage('oscar')).toBe(false);
+        expect(getSpeciesImageAlt('betta', 'Betta Splendens')).toBe('Betta Splendens, imagen creada con IA');
+        expect(getSpeciesImageAlt('oscar', 'Pez Óscar')).toBe('Pez Óscar');
     });
 
     it('conserva otras imágenes y tolera valores vacíos', () => {

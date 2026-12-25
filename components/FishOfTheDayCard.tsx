@@ -84,18 +84,18 @@ export default function FishOfTheDayCard({
         <h2 id="fish-of-the-day-heading" className="text-xl sm:text-2xl font-bold tracking-tight">Pez del día</h2>
       </div>
       {isDemo && <p className="text-xs text-amber-200 mb-3">Vista previa de desarrollo local · Rotación America/Lima: {dateKey}</p>}
-      {isPreview && <p className="text-xs text-sky-200 mb-3">{fish.illustrationUrl ? 'Ilustración de referencia · aprobación final pendiente.' : 'Vista previa editorial · Fotografías y aprobación final pendientes.'}</p>}
+      {isPreview && <p className="text-xs text-sky-200 mb-3">{fish.illustrationUrl ? 'Imagen ilustrativa creada con IA · aprobación final pendiente.' : 'Vista previa editorial · Imágenes y aprobación final pendientes.'}</p>}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
         <div className="min-w-0">
           <div className="relative overflow-hidden rounded-xl bg-slate-800">
             {isPreview && fish.illustrationUrl ? (
-              <img src={fish.illustrationUrl} alt={`Ilustración de referencia: ${fish.commonName}`}
+              <img src={fish.illustrationUrl} alt={`${fish.commonName}, imagen creada con IA`}
                 width={960} height={540} loading="lazy" decoding="async" className="block w-full aspect-video object-cover" />
             ) : fish.photoUrl && !isDemo && !isPreview ? (
               <img src={fish.photoUrl} alt={fish.photoAlt || `${fish.commonName} (${fish.scientificName})`}
                 width={800} height={500} loading="lazy" className="w-full aspect-[16/10] object-cover" />
             ) : (
-              <PezPhotoPlaceholder speciesName={fish.commonName} label="Fotografía pendiente" />
+              <PezPhotoPlaceholder speciesName={fish.commonName} label="Imagen pendiente" />
             )}
           </div>
           {fish.photoUrl && fish.photoCredit && !isDemo && !isPreview && (

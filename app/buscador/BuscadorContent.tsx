@@ -6,7 +6,7 @@ import { getAllFish } from '@/lib/fishService';
 import Link from 'next/link';
 import { Search, Fish as FishIcon, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
-import { getSpeciesImageSrc } from '@/lib/imageUtils';
+import { getSpeciesImageAlt, getSpeciesImageSrc } from '@/lib/imageUtils';
 import { normalizeSearchText } from '@/lib/pecesCatalog';
 import WaterBackground from '@/components/WaterBackground';
 
@@ -76,7 +76,7 @@ export default function BuscadorContent() {
                                 {fish.image ? (
                                     <Image
                                         src={fish.image}
-                                        alt={fish.title}
+                                        alt={getSpeciesImageAlt(fish.id, fish.title)}
                                         fill
                                         sizes="(max-width: 640px) 112px, 128px"
                                         className="object-cover group-hover:scale-110 transition-transform duration-700"

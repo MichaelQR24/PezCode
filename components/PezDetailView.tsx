@@ -15,7 +15,7 @@ import {
   Utensils,
   Users,
 } from 'lucide-react';
-import PezPhotoPlaceholder from '@/components/PezPhotoPlaceholder';
+import SpeciesPicture from '@/components/SpeciesPicture';
 import type { PezCatalogEntry } from '@/lib/pecesCatalog';
 
 interface PezDetailViewProps {
@@ -47,44 +47,26 @@ export default function PezDetailView({ fish }: PezDetailViewProps) {
           <span>Volver a Peces</span>
         </Link>
 
-        {/* Aviso de fotografías provisionales */}
+        {/* Aviso sobre el origen de las imágenes */}
         <div className="rounded-xl bg-[#eef3f9] border border-[#dce6f2] text-slate-600 text-xs px-4 py-2.5 mb-6 flex items-center gap-2">
           <Camera className="w-4 h-4 text-blue-600 shrink-0" aria-hidden="true" />
           <span>
-            Ficha técnica basada en contenido científico Editorial V2. Las fotografías reales y sus licencias se incorporarán en la siguiente subetapa antes de cualquier publicación comercial.
+            Ficha técnica basada en contenido científico Editorial V2. La imagen es ilustrativa y está creada con IA.
           </span>
         </div>
 
-        {/* Cabecera 2 columnas: Foto + Galería / Identificación + Parámetros */}
+        {/* Cabecera 2 columnas: Imagen / Identificación + Parámetros */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-10">
-          {/* Columna izquierda: espacio fotografía principal + galería */}
+          {/* Columna izquierda: imagen principal */}
           <div>
             <div className="rounded-2xl overflow-hidden border border-[#dce4ef] shadow-sm">
-              <PezPhotoPlaceholder
+              <SpeciesPicture
+                speciesId={fish.slug}
                 speciesName={fish.commonName}
-                label="Fotografía principal pendiente"
+                preset="hero"
                 aspectClass="aspect-[4/3]"
-                variant={0}
+                priority
               />
-            </div>
-
-            <div
-              className="grid grid-cols-3 gap-2.5 mt-3"
-              aria-label="Espacio reservado para galería fotográfica"
-            >
-              {[1, 2, 0].map((v, i) => (
-                <div
-                  key={i}
-                  className="rounded-xl overflow-hidden border border-[#dce4ef]"
-                >
-                  <PezPhotoPlaceholder
-                    speciesName={`${fish.commonName} vista ${i + 2}`}
-                    variant={v as 0 | 1 | 2}
-                    aspectClass="aspect-[16/10]"
-                    compact
-                  />
-                </div>
-              ))}
             </div>
           </div>
 

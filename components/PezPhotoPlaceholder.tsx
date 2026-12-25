@@ -15,7 +15,7 @@ const VARIANT_BG: Record<0 | 1 | 2, string> = {
 };
 
 export default function PezPhotoPlaceholder({
-  label = 'Fotografía pendiente',
+  label = 'Imagen pendiente',
   speciesName,
   variant = 0,
   aspectClass = 'aspect-[16/10]',

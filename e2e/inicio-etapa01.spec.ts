@@ -432,7 +432,7 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
       await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
     } else {
       await expect(img).toHaveCount(0);
-      await expect(daily.getByRole('img', { name: /Fotografía pendiente/ })).toBeVisible();
+      await expect(daily.getByRole('img', { name: /Imagen pendiente/ })).toBeVisible();
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });

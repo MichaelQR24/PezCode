@@ -98,7 +98,7 @@ it('muestra una especie de referencia en Preview con marcador honesto y enlace a
     <FishOfTheDayCard entries={[]} previewEntries={entries} isLocalDevelopment={false} />
   );
   await waitFor(() => expect(getByTestId('fish-of-the-day-preview')).toBeInTheDocument());
-  expect(container.textContent).toContain('Fotografía pendiente');
+  expect(container.textContent).toContain('Imagen pendiente');
   expect(container.textContent).toContain('aprobación final pendiente');
   expect(container.querySelector('img')).toBeNull();
   expect(container.innerHTML).toContain('href="/peces/guppy"');
@@ -116,7 +116,7 @@ it('usa una ilustración solo en Preview sin atribuir créditos fotográficos fa
   );
   await waitFor(() => expect(getByTestId('fish-of-the-day-preview')).toBeInTheDocument());
   expect(container.querySelector('img')?.getAttribute('src')).toBe(entry.illustrationUrl);
-  expect(container.textContent).toContain('Ilustración de referencia');
+  expect(container.textContent).toContain('Imagen ilustrativa creada con IA');
   rerender(<FishOfTheDayCard entries={[]} isLocalDevelopment={false} />);
   expect(container.innerHTML).toBe('');
 });

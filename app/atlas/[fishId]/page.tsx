@@ -22,7 +22,8 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { getSpeciesImageSrc, getSpeciesShareImageUrl } from '@/lib/imageUtils';
+import AiImageNote from '@/components/AiImageNote';
+import { getSpeciesImageAlt, getSpeciesImageSrc, getSpeciesShareImageUrl } from '@/lib/imageUtils';
 import PezPhotoPlaceholder from '@/components/PezPhotoPlaceholder';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -225,7 +226,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                   <>
                     <Image
                       src={heroImage}
-                      alt={fish.title}
+                      alt={getSpeciesImageAlt(fish.id, fish.title, fish.scientific)}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
                       className="object-cover object-center"
@@ -245,6 +246,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                   {fish.difficulty}
                 </div>
               </div>
+              <AiImageNote speciesId={fish.id} />
             </div>
 
             <div className="w-full lg:w-1/2 space-y-4 sm:space-y-6">

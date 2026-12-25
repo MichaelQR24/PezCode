@@ -181,6 +181,19 @@ export function getSpeciesImageSrc(
   return getOptimizedCloudinaryUrl(url, optionsOrPreset);
 }
 
+/** Indica si la imagen publicada de la especie se creó con IA, para rotularla siempre como tal. */
+export function isAiSpeciesImage(speciesId: string): boolean {
+  if (!Object.prototype.hasOwnProperty.call(LOCAL_IMAGE_MANIFEST, speciesId)) return false;
+  const entry = LOCAL_IMAGE_MANIFEST[speciesId];
+  return entry.available && entry.aiGenerated === true;
+}
+
+/** Texto alternativo que no presenta como fotografía una imagen creada con IA. */
+export function getSpeciesImageAlt(speciesId: string, title: string, scientific?: string): string {
+  const name = scientific ? `${title} (${scientific})` : title;
+  return isAiSpeciesImage(speciesId) ? `${name}, imagen creada con IA` : name;
+}
+
 /** URL absoluta para Open Graph y JSON-LD; usa el banner de PezCode mientras la foto esté pendiente. */
 export function getSpeciesShareImageUrl(url: string | undefined | null): string {
   return getAbsoluteImageUrl(getSpeciesImageSrc(url, 'hero'));

@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import WaveSeparator from '@/components/WaveSeparator';
-import PezPhotoPlaceholder from '@/components/PezPhotoPlaceholder';
+import SpeciesPicture from '@/components/SpeciesPicture';
 import {
   INITIAL_PECES_FILTERS,
   filterAndSortPeces,
@@ -165,10 +165,10 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
 
       {/* CONTENIDO PRINCIPAL DEL EXPLORADOR */}
       <div className="max-w-[1200px] mx-auto px-4 sm:px-7 py-7 sm:py-10">
-        {/* Aviso discreto de etapa y fotografías provisionales */}
+        {/* Aviso discreto de etapa y origen de las imágenes */}
         <div className="rounded-xl bg-[#eef3f9] border border-[#dce6f2] text-slate-600 text-xs px-4 py-2.5 mb-6 flex flex-wrap items-center justify-between gap-2">
           <span>
-            Catálogo en construcción progresiva: <strong>{species.length} especies de referencia</strong> activas. Las {preservedCount} fichas completas están en el <Link href="/atlas" className="text-blue-700 font-bold hover:underline">Atlas de especies</Link>. Las fotografías reales se integrarán tras revisión visual.
+            Catálogo en construcción progresiva: <strong>{species.length} especies de referencia</strong> activas. Las {preservedCount} fichas completas están en el <Link href="/atlas" className="text-blue-700 font-bold hover:underline">Atlas de especies</Link>. Las imágenes son ilustrativas y están creadas con IA.
           </span>
           <Link href="/#calculadora-litraje" className="text-blue-700 font-bold hover:underline">
             Calcular litraje en Inicio →
@@ -433,8 +433,11 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
                     data-testid={`pez-card-${fish.slug}`}
                     className="bg-white border border-[#dce4ef] hover:border-[#9bbce9] rounded-2xl overflow-hidden shadow-[0_4px_18px_rgba(19,40,74,0.04)] hover:-translate-y-0.5 transition-all flex flex-col"
                   >
-                    <PezPhotoPlaceholder
+                    <SpeciesPicture
+                      speciesId={fish.slug}
                       speciesName={fish.commonName}
+                      preset="card"
+                      aspectClass="aspect-[16/10]"
                       variant={(idx % 3) as 0 | 1 | 2}
                     />
 

@@ -1,3 +1,9 @@
+/**
+ * Manifiesto centralizado de imágenes estáticas locales de especies (Cloudflare Pages).
+ * Actualizado automáticamente por `scripts/optimize-species-images.js`.
+ * Solo marca `available: true` cuando las 3 variantes WebP verificadas existen en `public/images/species/`.
+ */
+
 export type LocalImageVariant = 'hero' | 'card' | 'mini';
 
 export interface LocalImageEntry {
@@ -5,99 +11,691 @@ export interface LocalImageEntry {
   cloudinaryPublicId: string;
   available: boolean;
   sourceHash?: string;
+  /** Creada con IA: el sitio debe indicarlo y nunca llamarla fotografía. */
+  aiGenerated?: boolean;
   variants: Record<LocalImageVariant, string>;
 }
 
-// Derived from scripts/fish-data-backup.json. Public IDs are lowercase,
-// with the Cloudinary version and file extension removed.
-const speciesPublicIds = {
-  'ancistrus': 'pezancistrus_h9u5pu',
-  'barbo-tigre': 'pezbarbo_tigre_nqjq32',
-  'barbo-tigre-albino': 'pez_barbo_tigre_albino-gold_ymhxe3',
-  'barbo-tigre-glofish': 'pez_barbo_tigre_glofish_jewsx6',
-  'barbo-tigre-verde': 'pez_barbo_tigre_verde_zgqkow',
-  'betta-crowntail': 'pez_betta_crowntail_cola_de_corona_jgqmor',
-  'betta-dumbo': 'pez_betta_dumbo_-_elephant_ear_gxdmjh',
-  'betta-halfmoon': 'pez_betta_halfmoon_media_luna_q5gvir',
-  'betta-plakat': 'pez_betta_plakat_pk_fphlau',
-  'betta': 'pezbetta_blvsvx',
-  'molly-negro': 'pez_black_molly_jahorn',
-  'chupa-algas-chino': 'pez_chupa_algas_chino_cae_fgiuyp',
-  'ciclido-limon-white': 'pez_c%c3%adclido_blanco_white_lab_mizxom',
-  'ciclido-limon': 'pez_c%c3%adclido_lim%c3%b3n_pp0xjb',
-  'cory': 'pez_coridora_q9muy7',
-  'corydoras-panda': 'pez_corydoras_panda_ticwvz',
-  'corydoras-pimienta': 'pez_corydoras_pimienta_vwe5tf',
-  'corydoras-sterbai': 'pez_corydoras_sterbai_haq10b',
-  'escalar-azul': 'pez_escalar_azul_philippine_blue_puyc4q',
-  'falso-zorro-volador': 'pez_falso_zorro_volador_epalzeorhynchos_kalopterus_qkozqx',
-  'gamba-blue-velvet': 'pez_gamba_blue_velvet_cfb64i',
-  'cherry': 'gamba_red_cherry_d124pp',
-  'gamba-red-fire': 'pez_gamba_red_fire_-_painted_fire_red_neocaridina_davidi_var._fire_red_qylxoa',
-  'goldfish': 'pezgoldfish_lem4yf',
-  'goldfish-fantail': 'pez_goldfish_fantail_carassius_auratus_var._fantail_mprj8v',
-  'goldfish-ranchu': 'pez_goldfish_ranchu_hgdxnq',
-  'goldfish-telescopio': 'pez_goldfish_telescopio_black_moor_carassius_auratus_var._telescopio_fxr7ji',
-  'gourami-perla': 'pez_gourami_perla_f6qkb7',
-  'guppy': 'pezguppy_kbotgb',
-  'guppy-endler': 'pez_guppy_endler_poecilia_wingei_poecilia_wingei_h%c3%adbridos_zhopas',
-  'guppy-mosaico': 'pez_guppy_mosaico_poecilia_reticulata_var._mosaic_ujb6ta',
-  'killi-payaso': 'pezkilli_payaso_rcu78o',
-  'locha-kuhli-negra': 'pez_kuhli_negra_chocolate_pangio_oblonga_tm5d3m',
-  'kuhli': 'pezlocha_kuhli_s8kytx',
-  'molly': 'pezmolly_vj4u02',
-  'otocinclus': 'pez_otocinclus_nageke',
-  'otocinclus-zebra': 'pez_otocinclus_zebra_otocinclus_cocama_z3l4nc',
-  'escalar': 'pez_%c3%81ngel_-_escalar_yvoawr',
-  'zebra': 'pezcebra_nqosmf',
-  'cebra-glofish': 'pez_pez_cebra_glofish_danio_rerio_var._glofish_yyytpe',
-  'swordtail': 'pez_cola_de_espada_hlbzkv',
-  'disco': 'pezdisco_nlgttf',
-  'disco-pigeon-blood': 'pez_pez_disco_pigeon_blood_dko79r',
-  'disco-turquesa': 'pez_pez_disco_turquesa_oubffa',
-  'escalar-marmol': 'pez_pez_escalar_m%c3%a1rmol_pterophyllum_scalare_var._marble_cwgiiu',
-  'espada-kohaku': 'pez_pez_espada_kohaku_koi_xiphophorus_hellerii_var._kohaku_qz6nur',
-  'pez-hacha': 'pez_hacha_lene9i',
-  'oscar': 'pezoscar_gic9ye',
-  'oscar-albino': 'pez_pez_%c3%93scar_albino_lutino_nphli7',
-  'oscar-tigre': 'pez_oscar_tigre_xc9sgw',
-  'platy': 'pezplaty_sohkt7',
-  'platy-mickey-mouse': 'pez_platy_mickey_mouse_ggafkq',
-  'platy-sunset': 'pez_platy_sunset_marigold_b1clbk',
-  'ramirezi': 'pezciclidoramierez_zurpto',
-  'ramirezi-balon': 'pez_ramirezi_bal%c3%b3n_mikrogeophagus_ramirezi_var._balloon_hhsjfa',
-  'ramirezi-electric-blue': 'pez_ramirezi_electric_blue_jnsgdv',
-  'ramirezi-golden': 'pez_ramirezi_golden_wlnssi',
-  'ramirezi-black': 'pez_ramirezi_negro_qenj0m',
-  'arlequin': 'pezrasbora_arlequ%c3%adn_oor85i',
-  'arlequin-negro': 'pez_rasbora_arlequ%c3%adn_negra_p%c3%barpura_uq67xb',
-  'borrachito': 'peztetraborrachito_dvhvi0',
-  'borrachito-verdadero': 'pez_tetra_borrachito_verdadero_hemigrammus_bleheri_u5sqem',
-  'neon-tetra': 'peztetraneon_jzxfv0',
-  'tetra-neon-diamante': 'pez_tetra_ne%c3%b3n_diamante_gwxxhb',
-  'neon-verde': 'pez_tetra_ne%c3%b3n_verde_u2o7uv',
-  'sae': 'pez_zorro_volador_siam%c3%a9s_bsrsla',
+export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
+  'ancistrus': {
+    speciesId: 'ancistrus',
+    cloudinaryPublicId: 'pezancistrus_h9u5pu',
+    available: true,
+    sourceHash: 'b7ed27e880906e4b18af10c243280cc58d12bd517d533b59fc62df83d1f68211',
+    aiGenerated: true,
+    variants: {
+      hero: '/images/species/ancistrus-hero.webp',
+      card: '/images/species/ancistrus-card.webp',
+      mini: '/images/species/ancistrus-mini.webp',
+    },
+  },
+  'arlequin': {
+    speciesId: 'arlequin',
+    cloudinaryPublicId: 'pezrasbora_arlequ%c3%adn_oor85i',
+    available: false,
+    variants: {
+      hero: '/images/species/arlequin-hero.webp',
+      card: '/images/species/arlequin-card.webp',
+      mini: '/images/species/arlequin-mini.webp',
+    },
+  },
+  'arlequin-negro': {
+    speciesId: 'arlequin-negro',
+    cloudinaryPublicId: 'pez_rasbora_arlequ%c3%adn_negra_p%c3%barpura_uq67xb',
+    available: false,
+    variants: {
+      hero: '/images/species/arlequin-negro-hero.webp',
+      card: '/images/species/arlequin-negro-card.webp',
+      mini: '/images/species/arlequin-negro-mini.webp',
+    },
+  },
+  'barbo-tigre': {
+    speciesId: 'barbo-tigre',
+    cloudinaryPublicId: 'pezbarbo_tigre_nqjq32',
+    available: true,
+    sourceHash: '7d3b62f1745702a21f49ea26e680e4baf7b8ed7a82e58e05323e956125f5594a',
+    aiGenerated: true,
+    variants: {
+      hero: '/images/species/barbo-tigre-hero.webp',
+      card: '/images/species/barbo-tigre-card.webp',
+      mini: '/images/species/barbo-tigre-mini.webp',
+    },
+  },
+  'barbo-tigre-albino': {
+    speciesId: 'barbo-tigre-albino',
+    cloudinaryPublicId: 'pez_barbo_tigre_albino-gold_ymhxe3',
+    available: false,
+    variants: {
+      hero: '/images/species/barbo-tigre-albino-hero.webp',
+      card: '/images/species/barbo-tigre-albino-card.webp',
+      mini: '/images/species/barbo-tigre-albino-mini.webp',
+    },
+  },
+  'barbo-tigre-glofish': {
+    speciesId: 'barbo-tigre-glofish',
+    cloudinaryPublicId: 'pez_barbo_tigre_glofish_jewsx6',
+    available: false,
+    variants: {
+      hero: '/images/species/barbo-tigre-glofish-hero.webp',
+      card: '/images/species/barbo-tigre-glofish-card.webp',
+      mini: '/images/species/barbo-tigre-glofish-mini.webp',
+    },
+  },
+  'barbo-tigre-verde': {
+    speciesId: 'barbo-tigre-verde',
+    cloudinaryPublicId: 'pez_barbo_tigre_verde_zgqkow',
+    available: false,
+    variants: {
+      hero: '/images/species/barbo-tigre-verde-hero.webp',
+      card: '/images/species/barbo-tigre-verde-card.webp',
+      mini: '/images/species/barbo-tigre-verde-mini.webp',
+    },
+  },
+  'betta': {
+    speciesId: 'betta',
+    cloudinaryPublicId: 'pezbetta_blvsvx',
+    available: true,
+    sourceHash: '1b6980b2e19a63f854fb3981362f57677f622fd376d7117f1fa790f1d0d03c58',
+    aiGenerated: true,
+    variants: {
+      hero: '/images/species/betta-hero.webp',
+      card: '/images/species/betta-card.webp',
+      mini: '/images/species/betta-mini.webp',
+    },
+  },
+  'betta-crowntail': {
+    speciesId: 'betta-crowntail',
+    cloudinaryPublicId: 'pez_betta_crowntail_cola_de_corona_jgqmor',
+    available: false,
+    variants: {
+      hero: '/images/species/betta-crowntail-hero.webp',
+      card: '/images/species/betta-crowntail-card.webp',
+      mini: '/images/species/betta-crowntail-mini.webp',
+    },
+  },
+  'betta-dumbo': {
+    speciesId: 'betta-dumbo',
+    cloudinaryPublicId: 'pez_betta_dumbo_-_elephant_ear_gxdmjh',
+    available: false,
+    variants: {
+      hero: '/images/species/betta-dumbo-hero.webp',
+      card: '/images/species/betta-dumbo-card.webp',
+      mini: '/images/species/betta-dumbo-mini.webp',
+    },
+  },
+  'betta-halfmoon': {
+    speciesId: 'betta-halfmoon',
+    cloudinaryPublicId: 'pez_betta_halfmoon_media_luna_q5gvir',
+    available: false,
+    variants: {
+      hero: '/images/species/betta-halfmoon-hero.webp',
+      card: '/images/species/betta-halfmoon-card.webp',
+      mini: '/images/species/betta-halfmoon-mini.webp',
+    },
+  },
+  'betta-plakat': {
+    speciesId: 'betta-plakat',
+    cloudinaryPublicId: 'pez_betta_plakat_pk_fphlau',
+    available: false,
+    variants: {
+      hero: '/images/species/betta-plakat-hero.webp',
+      card: '/images/species/betta-plakat-card.webp',
+      mini: '/images/species/betta-plakat-mini.webp',
+    },
+  },
+  'borrachito': {
+    speciesId: 'borrachito',
+    cloudinaryPublicId: 'peztetraborrachito_dvhvi0',
+    available: false,
+    variants: {
+      hero: '/images/species/borrachito-hero.webp',
+      card: '/images/species/borrachito-card.webp',
+      mini: '/images/species/borrachito-mini.webp',
+    },
+  },
+  'borrachito-verdadero': {
+    speciesId: 'borrachito-verdadero',
+    cloudinaryPublicId: 'pez_tetra_borrachito_verdadero_hemigrammus_bleheri_u5sqem',
+    available: false,
+    variants: {
+      hero: '/images/species/borrachito-verdadero-hero.webp',
+      card: '/images/species/borrachito-verdadero-card.webp',
+      mini: '/images/species/borrachito-verdadero-mini.webp',
+    },
+  },
+  'cebra-glofish': {
+    speciesId: 'cebra-glofish',
+    cloudinaryPublicId: 'pez_pez_cebra_glofish_danio_rerio_var._glofish_yyytpe',
+    available: false,
+    variants: {
+      hero: '/images/species/cebra-glofish-hero.webp',
+      card: '/images/species/cebra-glofish-card.webp',
+      mini: '/images/species/cebra-glofish-mini.webp',
+    },
+  },
+  'cherry': {
+    speciesId: 'cherry',
+    cloudinaryPublicId: 'gamba_red_cherry_d124pp',
+    available: false,
+    variants: {
+      hero: '/images/species/cherry-hero.webp',
+      card: '/images/species/cherry-card.webp',
+      mini: '/images/species/cherry-mini.webp',
+    },
+  },
+  'chupa-algas-chino': {
+    speciesId: 'chupa-algas-chino',
+    cloudinaryPublicId: 'pez_chupa_algas_chino_cae_fgiuyp',
+    available: false,
+    variants: {
+      hero: '/images/species/chupa-algas-chino-hero.webp',
+      card: '/images/species/chupa-algas-chino-card.webp',
+      mini: '/images/species/chupa-algas-chino-mini.webp',
+    },
+  },
+  'ciclido-limon': {
+    speciesId: 'ciclido-limon',
+    cloudinaryPublicId: 'pez_c%c3%adclido_lim%c3%b3n_pp0xjb',
+    available: false,
+    variants: {
+      hero: '/images/species/ciclido-limon-hero.webp',
+      card: '/images/species/ciclido-limon-card.webp',
+      mini: '/images/species/ciclido-limon-mini.webp',
+    },
+  },
+  'ciclido-limon-white': {
+    speciesId: 'ciclido-limon-white',
+    cloudinaryPublicId: 'pez_c%c3%adclido_blanco_white_lab_mizxom',
+    available: false,
+    variants: {
+      hero: '/images/species/ciclido-limon-white-hero.webp',
+      card: '/images/species/ciclido-limon-white-card.webp',
+      mini: '/images/species/ciclido-limon-white-mini.webp',
+    },
+  },
+  'cory': {
+    speciesId: 'cory',
+    cloudinaryPublicId: 'pez_coridora_q9muy7',
+    available: true,
+    sourceHash: '04b2b78f10e5a3d69bcda042d46a7ac9eb6918596472d55ab54a40c6c47cd21d',
+    aiGenerated: true,
+    variants: {
+      hero: '/images/species/cory-hero.webp',
+      card: '/images/species/cory-card.webp',
+      mini: '/images/species/cory-mini.webp',
+    },
+  },
+  'corydoras-panda': {
+    speciesId: 'corydoras-panda',
+    cloudinaryPublicId: 'pez_corydoras_panda_ticwvz',
+    available: false,
+    variants: {
+      hero: '/images/species/corydoras-panda-hero.webp',
+      card: '/images/species/corydoras-panda-card.webp',
+      mini: '/images/species/corydoras-panda-mini.webp',
+    },
+  },
+  'corydoras-pimienta': {
+    speciesId: 'corydoras-pimienta',
+    cloudinaryPublicId: 'pez_corydoras_pimienta_vwe5tf',
+    available: false,
+    variants: {
+      hero: '/images/species/corydoras-pimienta-hero.webp',
+      card: '/images/species/corydoras-pimienta-card.webp',
+      mini: '/images/species/corydoras-pimienta-mini.webp',
+    },
+  },
+  'corydoras-sterbai': {
+    speciesId: 'corydoras-sterbai',
+    cloudinaryPublicId: 'pez_corydoras_sterbai_haq10b',
+    available: false,
+    variants: {
+      hero: '/images/species/corydoras-sterbai-hero.webp',
+      card: '/images/species/corydoras-sterbai-card.webp',
+      mini: '/images/species/corydoras-sterbai-mini.webp',
+    },
+  },
+  'disco': {
+    speciesId: 'disco',
+    cloudinaryPublicId: 'pezdisco_nlgttf',
+    available: false,
+    variants: {
+      hero: '/images/species/disco-hero.webp',
+      card: '/images/species/disco-card.webp',
+      mini: '/images/species/disco-mini.webp',
+    },
+  },
+  'disco-pigeon-blood': {
+    speciesId: 'disco-pigeon-blood',
+    cloudinaryPublicId: 'pez_pez_disco_pigeon_blood_dko79r',
+    available: false,
+    variants: {
+      hero: '/images/species/disco-pigeon-blood-hero.webp',
+      card: '/images/species/disco-pigeon-blood-card.webp',
+      mini: '/images/species/disco-pigeon-blood-mini.webp',
+    },
+  },
+  'disco-turquesa': {
+    speciesId: 'disco-turquesa',
+    cloudinaryPublicId: 'pez_pez_disco_turquesa_oubffa',
+    available: false,
+    variants: {
+      hero: '/images/species/disco-turquesa-hero.webp',
+      card: '/images/species/disco-turquesa-card.webp',
+      mini: '/images/species/disco-turquesa-mini.webp',
+    },
+  },
+  'escalar': {
+    speciesId: 'escalar',
+    cloudinaryPublicId: 'pez_%c3%81ngel_-_escalar_yvoawr',
+    available: false,
+    variants: {
+      hero: '/images/species/escalar-hero.webp',
+      card: '/images/species/escalar-card.webp',
+      mini: '/images/species/escalar-mini.webp',
+    },
+  },
+  'escalar-azul': {
+    speciesId: 'escalar-azul',
+    cloudinaryPublicId: 'pez_escalar_azul_philippine_blue_puyc4q',
+    available: false,
+    variants: {
+      hero: '/images/species/escalar-azul-hero.webp',
+      card: '/images/species/escalar-azul-card.webp',
+      mini: '/images/species/escalar-azul-mini.webp',
+    },
+  },
+  'escalar-marmol': {
+    speciesId: 'escalar-marmol',
+    cloudinaryPublicId: 'pez_pez_escalar_m%c3%a1rmol_pterophyllum_scalare_var._marble_cwgiiu',
+    available: false,
+    variants: {
+      hero: '/images/species/escalar-marmol-hero.webp',
+      card: '/images/species/escalar-marmol-card.webp',
+      mini: '/images/species/escalar-marmol-mini.webp',
+    },
+  },
+  'espada-kohaku': {
+    speciesId: 'espada-kohaku',
+    cloudinaryPublicId: 'pez_pez_espada_kohaku_koi_xiphophorus_hellerii_var._kohaku_qz6nur',
+    available: false,
+    variants: {
+      hero: '/images/species/espada-kohaku-hero.webp',
+      card: '/images/species/espada-kohaku-card.webp',
+      mini: '/images/species/espada-kohaku-mini.webp',
+    },
+  },
+  'falso-zorro-volador': {
+    speciesId: 'falso-zorro-volador',
+    cloudinaryPublicId: 'pez_falso_zorro_volador_epalzeorhynchos_kalopterus_qkozqx',
+    available: false,
+    variants: {
+      hero: '/images/species/falso-zorro-volador-hero.webp',
+      card: '/images/species/falso-zorro-volador-card.webp',
+      mini: '/images/species/falso-zorro-volador-mini.webp',
+    },
+  },
+  'gamba-blue-velvet': {
+    speciesId: 'gamba-blue-velvet',
+    cloudinaryPublicId: 'pez_gamba_blue_velvet_cfb64i',
+    available: false,
+    variants: {
+      hero: '/images/species/gamba-blue-velvet-hero.webp',
+      card: '/images/species/gamba-blue-velvet-card.webp',
+      mini: '/images/species/gamba-blue-velvet-mini.webp',
+    },
+  },
+  'gamba-red-fire': {
+    speciesId: 'gamba-red-fire',
+    cloudinaryPublicId: 'pez_gamba_red_fire_-_painted_fire_red_neocaridina_davidi_var._fire_red_qylxoa',
+    available: false,
+    variants: {
+      hero: '/images/species/gamba-red-fire-hero.webp',
+      card: '/images/species/gamba-red-fire-card.webp',
+      mini: '/images/species/gamba-red-fire-mini.webp',
+    },
+  },
+  'goldfish': {
+    speciesId: 'goldfish',
+    cloudinaryPublicId: 'pezgoldfish_lem4yf',
+    available: false,
+    variants: {
+      hero: '/images/species/goldfish-hero.webp',
+      card: '/images/species/goldfish-card.webp',
+      mini: '/images/species/goldfish-mini.webp',
+    },
+  },
+  'goldfish-fantail': {
+    speciesId: 'goldfish-fantail',
+    cloudinaryPublicId: 'pez_goldfish_fantail_carassius_auratus_var._fantail_mprj8v',
+    available: false,
+    variants: {
+      hero: '/images/species/goldfish-fantail-hero.webp',
+      card: '/images/species/goldfish-fantail-card.webp',
+      mini: '/images/species/goldfish-fantail-mini.webp',
+    },
+  },
+  'goldfish-ranchu': {
+    speciesId: 'goldfish-ranchu',
+    cloudinaryPublicId: 'pez_goldfish_ranchu_hgdxnq',
+    available: false,
+    variants: {
+      hero: '/images/species/goldfish-ranchu-hero.webp',
+      card: '/images/species/goldfish-ranchu-card.webp',
+      mini: '/images/species/goldfish-ranchu-mini.webp',
+    },
+  },
+  'goldfish-telescopio': {
+    speciesId: 'goldfish-telescopio',
+    cloudinaryPublicId: 'pez_goldfish_telescopio_black_moor_carassius_auratus_var._telescopio_fxr7ji',
+    available: false,
+    variants: {
+      hero: '/images/species/goldfish-telescopio-hero.webp',
+      card: '/images/species/goldfish-telescopio-card.webp',
+      mini: '/images/species/goldfish-telescopio-mini.webp',
+    },
+  },
+  'gourami-perla': {
+    speciesId: 'gourami-perla',
+    cloudinaryPublicId: 'pez_gourami_perla_f6qkb7',
+    available: false,
+    variants: {
+      hero: '/images/species/gourami-perla-hero.webp',
+      card: '/images/species/gourami-perla-card.webp',
+      mini: '/images/species/gourami-perla-mini.webp',
+    },
+  },
+  'guppy': {
+    speciesId: 'guppy',
+    cloudinaryPublicId: 'pezguppy_kbotgb',
+    available: true,
+    sourceHash: '82b29f5f15846fc959f4fcc1526adad5c12694806eb6fca2bb6e8a555384dfca',
+    aiGenerated: true,
+    variants: {
+      hero: '/images/species/guppy-hero.webp',
+      card: '/images/species/guppy-card.webp',
+      mini: '/images/species/guppy-mini.webp',
+    },
+  },
+  'guppy-endler': {
+    speciesId: 'guppy-endler',
+    cloudinaryPublicId: 'pez_guppy_endler_poecilia_wingei_poecilia_wingei_h%c3%adbridos_zhopas',
+    available: false,
+    variants: {
+      hero: '/images/species/guppy-endler-hero.webp',
+      card: '/images/species/guppy-endler-card.webp',
+      mini: '/images/species/guppy-endler-mini.webp',
+    },
+  },
+  'guppy-mosaico': {
+    speciesId: 'guppy-mosaico',
+    cloudinaryPublicId: 'pez_guppy_mosaico_poecilia_reticulata_var._mosaic_ujb6ta',
+    available: false,
+    variants: {
+      hero: '/images/species/guppy-mosaico-hero.webp',
+      card: '/images/species/guppy-mosaico-card.webp',
+      mini: '/images/species/guppy-mosaico-mini.webp',
+    },
+  },
+  'killi-payaso': {
+    speciesId: 'killi-payaso',
+    cloudinaryPublicId: 'pezkilli_payaso_rcu78o',
+    available: false,
+    variants: {
+      hero: '/images/species/killi-payaso-hero.webp',
+      card: '/images/species/killi-payaso-card.webp',
+      mini: '/images/species/killi-payaso-mini.webp',
+    },
+  },
+  'kuhli': {
+    speciesId: 'kuhli',
+    cloudinaryPublicId: 'pezlocha_kuhli_s8kytx',
+    available: false,
+    variants: {
+      hero: '/images/species/kuhli-hero.webp',
+      card: '/images/species/kuhli-card.webp',
+      mini: '/images/species/kuhli-mini.webp',
+    },
+  },
+  'locha-kuhli-negra': {
+    speciesId: 'locha-kuhli-negra',
+    cloudinaryPublicId: 'pez_kuhli_negra_chocolate_pangio_oblonga_tm5d3m',
+    available: false,
+    variants: {
+      hero: '/images/species/locha-kuhli-negra-hero.webp',
+      card: '/images/species/locha-kuhli-negra-card.webp',
+      mini: '/images/species/locha-kuhli-negra-mini.webp',
+    },
+  },
+  'molly': {
+    speciesId: 'molly',
+    cloudinaryPublicId: 'pezmolly_vj4u02',
+    available: false,
+    variants: {
+      hero: '/images/species/molly-hero.webp',
+      card: '/images/species/molly-card.webp',
+      mini: '/images/species/molly-mini.webp',
+    },
+  },
+  'molly-negro': {
+    speciesId: 'molly-negro',
+    cloudinaryPublicId: 'pez_black_molly_jahorn',
+    available: false,
+    variants: {
+      hero: '/images/species/molly-negro-hero.webp',
+      card: '/images/species/molly-negro-card.webp',
+      mini: '/images/species/molly-negro-mini.webp',
+    },
+  },
+  'neon-tetra': {
+    speciesId: 'neon-tetra',
+    cloudinaryPublicId: 'peztetraneon_jzxfv0',
+    available: true,
+    sourceHash: 'b6d31c8e240e39143d1d68fecab627e818f5f496439e5ee5f3ad09e1e6c77ce8',
+    aiGenerated: true,
+    variants: {
+      hero: '/images/species/neon-tetra-hero.webp',
+      card: '/images/species/neon-tetra-card.webp',
+      mini: '/images/species/neon-tetra-mini.webp',
+    },
+  },
+  'neon-verde': {
+    speciesId: 'neon-verde',
+    cloudinaryPublicId: 'pez_tetra_ne%c3%b3n_verde_u2o7uv',
+    available: false,
+    variants: {
+      hero: '/images/species/neon-verde-hero.webp',
+      card: '/images/species/neon-verde-card.webp',
+      mini: '/images/species/neon-verde-mini.webp',
+    },
+  },
+  'oscar': {
+    speciesId: 'oscar',
+    cloudinaryPublicId: 'pezoscar_gic9ye',
+    available: false,
+    variants: {
+      hero: '/images/species/oscar-hero.webp',
+      card: '/images/species/oscar-card.webp',
+      mini: '/images/species/oscar-mini.webp',
+    },
+  },
+  'oscar-albino': {
+    speciesId: 'oscar-albino',
+    cloudinaryPublicId: 'pez_pez_%c3%93scar_albino_lutino_nphli7',
+    available: false,
+    variants: {
+      hero: '/images/species/oscar-albino-hero.webp',
+      card: '/images/species/oscar-albino-card.webp',
+      mini: '/images/species/oscar-albino-mini.webp',
+    },
+  },
+  'oscar-tigre': {
+    speciesId: 'oscar-tigre',
+    cloudinaryPublicId: 'pez_oscar_tigre_xc9sgw',
+    available: false,
+    variants: {
+      hero: '/images/species/oscar-tigre-hero.webp',
+      card: '/images/species/oscar-tigre-card.webp',
+      mini: '/images/species/oscar-tigre-mini.webp',
+    },
+  },
+  'otocinclus': {
+    speciesId: 'otocinclus',
+    cloudinaryPublicId: 'pez_otocinclus_nageke',
+    available: false,
+    variants: {
+      hero: '/images/species/otocinclus-hero.webp',
+      card: '/images/species/otocinclus-card.webp',
+      mini: '/images/species/otocinclus-mini.webp',
+    },
+  },
+  'otocinclus-zebra': {
+    speciesId: 'otocinclus-zebra',
+    cloudinaryPublicId: 'pez_otocinclus_zebra_otocinclus_cocama_z3l4nc',
+    available: false,
+    variants: {
+      hero: '/images/species/otocinclus-zebra-hero.webp',
+      card: '/images/species/otocinclus-zebra-card.webp',
+      mini: '/images/species/otocinclus-zebra-mini.webp',
+    },
+  },
+  'pez-hacha': {
+    speciesId: 'pez-hacha',
+    cloudinaryPublicId: 'pez_hacha_lene9i',
+    available: false,
+    variants: {
+      hero: '/images/species/pez-hacha-hero.webp',
+      card: '/images/species/pez-hacha-card.webp',
+      mini: '/images/species/pez-hacha-mini.webp',
+    },
+  },
+  'platy': {
+    speciesId: 'platy',
+    cloudinaryPublicId: 'pezplaty_sohkt7',
+    available: false,
+    variants: {
+      hero: '/images/species/platy-hero.webp',
+      card: '/images/species/platy-card.webp',
+      mini: '/images/species/platy-mini.webp',
+    },
+  },
+  'platy-mickey-mouse': {
+    speciesId: 'platy-mickey-mouse',
+    cloudinaryPublicId: 'pez_platy_mickey_mouse_ggafkq',
+    available: false,
+    variants: {
+      hero: '/images/species/platy-mickey-mouse-hero.webp',
+      card: '/images/species/platy-mickey-mouse-card.webp',
+      mini: '/images/species/platy-mickey-mouse-mini.webp',
+    },
+  },
+  'platy-sunset': {
+    speciesId: 'platy-sunset',
+    cloudinaryPublicId: 'pez_platy_sunset_marigold_b1clbk',
+    available: false,
+    variants: {
+      hero: '/images/species/platy-sunset-hero.webp',
+      card: '/images/species/platy-sunset-card.webp',
+      mini: '/images/species/platy-sunset-mini.webp',
+    },
+  },
+  'ramirezi': {
+    speciesId: 'ramirezi',
+    cloudinaryPublicId: 'pezciclidoramierez_zurpto',
+    available: false,
+    variants: {
+      hero: '/images/species/ramirezi-hero.webp',
+      card: '/images/species/ramirezi-card.webp',
+      mini: '/images/species/ramirezi-mini.webp',
+    },
+  },
+  'ramirezi-balon': {
+    speciesId: 'ramirezi-balon',
+    cloudinaryPublicId: 'pez_ramirezi_bal%c3%b3n_mikrogeophagus_ramirezi_var._balloon_hhsjfa',
+    available: false,
+    variants: {
+      hero: '/images/species/ramirezi-balon-hero.webp',
+      card: '/images/species/ramirezi-balon-card.webp',
+      mini: '/images/species/ramirezi-balon-mini.webp',
+    },
+  },
+  'ramirezi-black': {
+    speciesId: 'ramirezi-black',
+    cloudinaryPublicId: 'pez_ramirezi_negro_qenj0m',
+    available: false,
+    variants: {
+      hero: '/images/species/ramirezi-black-hero.webp',
+      card: '/images/species/ramirezi-black-card.webp',
+      mini: '/images/species/ramirezi-black-mini.webp',
+    },
+  },
+  'ramirezi-electric-blue': {
+    speciesId: 'ramirezi-electric-blue',
+    cloudinaryPublicId: 'pez_ramirezi_electric_blue_jnsgdv',
+    available: false,
+    variants: {
+      hero: '/images/species/ramirezi-electric-blue-hero.webp',
+      card: '/images/species/ramirezi-electric-blue-card.webp',
+      mini: '/images/species/ramirezi-electric-blue-mini.webp',
+    },
+  },
+  'ramirezi-golden': {
+    speciesId: 'ramirezi-golden',
+    cloudinaryPublicId: 'pez_ramirezi_golden_wlnssi',
+    available: false,
+    variants: {
+      hero: '/images/species/ramirezi-golden-hero.webp',
+      card: '/images/species/ramirezi-golden-card.webp',
+      mini: '/images/species/ramirezi-golden-mini.webp',
+    },
+  },
+  'sae': {
+    speciesId: 'sae',
+    cloudinaryPublicId: 'pez_zorro_volador_siam%c3%a9s_bsrsla',
+    available: false,
+    variants: {
+      hero: '/images/species/sae-hero.webp',
+      card: '/images/species/sae-card.webp',
+      mini: '/images/species/sae-mini.webp',
+    },
+  },
+  'swordtail': {
+    speciesId: 'swordtail',
+    cloudinaryPublicId: 'pez_cola_de_espada_hlbzkv',
+    available: false,
+    variants: {
+      hero: '/images/species/swordtail-hero.webp',
+      card: '/images/species/swordtail-card.webp',
+      mini: '/images/species/swordtail-mini.webp',
+    },
+  },
+  'tetra-neon-diamante': {
+    speciesId: 'tetra-neon-diamante',
+    cloudinaryPublicId: 'pez_tetra_ne%c3%b3n_diamante_gwxxhb',
+    available: false,
+    variants: {
+      hero: '/images/species/tetra-neon-diamante-hero.webp',
+      card: '/images/species/tetra-neon-diamante-card.webp',
+      mini: '/images/species/tetra-neon-diamante-mini.webp',
+    },
+  },
+  'zebra': {
+    speciesId: 'zebra',
+    cloudinaryPublicId: 'pezcebra_nqosmf',
+    available: false,
+    variants: {
+      hero: '/images/species/zebra-hero.webp',
+      card: '/images/species/zebra-card.webp',
+      mini: '/images/species/zebra-mini.webp',
+    },
+  },
 };
 
-export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = Object.fromEntries(
-  Object.entries(speciesPublicIds).map(([speciesId, cloudinaryPublicId]) => [
-    speciesId,
-    {
-      speciesId,
-      cloudinaryPublicId,
-      available: false,
-      variants: {
-        hero: `/images/species/${speciesId}-hero.webp`,
-        card: `/images/species/${speciesId}-card.webp`,
-        mini: `/images/species/${speciesId}-mini.webp`,
-      },
-    },
-  ])
-);
-
-export const PUBLIC_ID_TO_SPECIES_ID: Record<string, string> = Object.fromEntries(
-  Object.entries(LOCAL_IMAGE_MANIFEST).map(([speciesId, entry]) => [
-    entry.cloudinaryPublicId,
-    speciesId,
-  ])
-);
+export const PUBLIC_ID_TO_SPECIES_ID: Record<string, string> = Object.values(
+  LOCAL_IMAGE_MANIFEST
+).reduce<Record<string, string>>((acc, entry) => {
+  if (entry.cloudinaryPublicId) {
+    acc[entry.cloudinaryPublicId.toLowerCase()] = entry.speciesId;
+  }
+  return acc;
+}, {});

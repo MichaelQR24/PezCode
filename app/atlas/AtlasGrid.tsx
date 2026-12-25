@@ -3,6 +3,7 @@
 
 
 import { useState } from 'react';
+import { getSpeciesImageAlt } from '@/lib/imageUtils';
 import Link from 'next/link';
 import { Fish as FishIcon, MapPin, ArrowRight, Compass, Filter, Sparkles, X, ChevronDown } from 'lucide-react';
 import Image from 'next/image';
@@ -242,7 +243,7 @@ export default function AtlasGrid({ initialFish, categories }: AtlasClientViewPr
                                 <div className="relative h-56 overflow-hidden">
                                     <Image
                                         src={fish.image}
-                                        alt={`Fotografía de ${fish.title} (${fish.scientific})`}
+                                        alt={getSpeciesImageAlt(fish.id, fish.title, fish.scientific)}
                                         fill
                                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                                         className="object-cover group-hover:scale-110 transition-transform duration-1000 ease-out"

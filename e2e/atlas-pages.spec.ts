@@ -168,12 +168,12 @@ for (const route of TARGET_ROUTES) {
     });
 
     if (route.path.startsWith('/atlas/')) {
-      test('Fotografía hero cargada, o aviso visible de fotografía pendiente', async ({ page }) => {
+      test('Fotografía hero cargada, o aviso visible de imagen pendiente', async ({ page }) => {
         await page.goto(route.path, { waitUntil: 'domcontentloaded' });
         await page.locator('h1').waitFor({ state: 'visible', timeout: 10000 });
 
         // Mientras la foto no se reponga debe verse el aviso, nunca una imagen rota.
-        const pending = page.getByRole('img', { name: /Fotografía pendiente/ }).first();
+        const pending = page.getByRole('img', { name: /Imagen pendiente/ }).first();
         if (await pending.count()) {
           await expect(pending).toBeVisible();
           const pendingBox = await pending.boundingBox();
@@ -201,6 +201,7 @@ for (const route of TARGET_ROUTES) {
         expect(boundingBox).not.toBeNull();
         expect(boundingBox!.width).toBeGreaterThan(120);
         expect(boundingBox!.height).toBeGreaterThan(80);
+        await expect(page.getByText('Imagen ilustrativa creada con IA. No es una fotografía del animal.')).toBeVisible();
       });
     }
   });

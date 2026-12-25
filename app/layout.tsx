@@ -169,6 +169,7 @@ export default function RootLayout({
             </div>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-8">
               <div className="pt-5 border-t border-sky-200/15 flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-400">
+                <p>Las imágenes de peces indicadas como creadas con IA son ilustrativas.</p>
                 <p>© 2026 Pezcode. Todos los derechos reservados.</p>
                 <p>Creado por Michael Q.</p>
               </div>
