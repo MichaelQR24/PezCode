@@ -9,13 +9,14 @@ description: >-
 # Release Review Skill — PezCode
 
 ## Propósito y Cuándo Usar
-Esta habilidad se activa antes de dar por terminada una rama de trabajo (`feat/*`, `fix/*`) y presentar el informe final para revisión humana. Garantiza que el código esté verificado, que no haya cambios accidentales y que el árbol de Git esté en perfecto estado.
+Esta habilidad se activa antes de dar por terminada una rama de trabajo (`feat/*`, `fix/*`, `chore/*`, `seo/*`, `perf/*`) y presentar el informe final para revisión humana. Garantiza que el código esté verificado, que la memoria (`docs/STATE.md`) esté actualizada y que el árbol de Git esté en perfecto estado.
 
 ## Puntos de Control Obligatorios
 
-### 1. Integridad del Historial de Git
+### 1. Integridad del Historial de Git y Memoria
 - Comprobar que la rama activa es la rama de trabajo correcta (no `main`).
-- Verificar que los commits sean atómicos, tengan mensajes semánticos convencionales (`feat:`, `fix:`, `ci:`, `docs:`) y no contengan archivos generados o carpetas temporales (`out/`, `.next/`, `node_modules/`).
+- Verificar que los commits sean atómicos, tengan mensajes semánticos convencionales (`feat:`, `fix:`, `chore:`, `ci:`, `docs:`, `perf:`) y no contengan archivos generados o carpetas temporales (`out/`, `.next/`, `node_modules/`).
+- Confirmar que `docs/STATE.md` (y `docs/DECISIONS.md` si aplica) refleja el estado real y verificado de la rama.
 - Verificar que la rama de producción `main` no fue modificada.
 - Ejecutar `git diff --check` para asegurar que no existan errores de espacio en blanco ni conflictos de fin de línea.
 

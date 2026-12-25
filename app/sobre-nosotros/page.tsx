@@ -1,17 +1,18 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { ShieldCheck, Target, Heart, Users, BookOpen, Quote } from 'lucide-react';
 
 export const metadata: Metadata = {
     metadataBase: new URL('https://pezcode.me'),
-    title: 'Sobre Nosotros - Pezcode',
-    description: 'Conoce la misión de Pezcode: transformar la acuariofilia a través de la educación y la tecnología. Descubre quién está detrás de la plataforma de divulgación acuariófila en español.',
+    title: 'Sobre Nosotros - Misión y Divulgación Científica | Pezcode',
+    description: 'Conoce la misión de Pezcode: educación acuariófila rigurosa, bienestar animal, fichas técnicas y herramientas para aficionados responsables.',
   alternates: {
     canonical: 'https://pezcode.me/sobre-nosotros',
   },
     openGraph: {
-        title: 'Sobre Nosotros - Pezcode',
-        description: 'Conoce la misión de Pezcode: transformar la acuariofilia a través de la educación y la tecnología.',
+        title: 'Sobre Nosotros - Misión y Divulgación Científica | Pezcode',
+        description: 'Conoce la misión de Pezcode: educación acuariófila rigurosa, bienestar animal, fichas técnicas y herramientas para aficionados responsables.',
         url: 'https://pezcode.me/sobre-nosotros',
         siteName: 'Pezcode',
         locale: 'es',
@@ -19,8 +20,8 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Sobre Nosotros - Pezcode',
-        description: 'Conoce la misión de Pezcode: transformar la acuariofilia a través de la educación y la tecnología.',
+        title: 'Sobre Nosotros - Misión y Divulgación Científica | Pezcode',
+        description: 'Conoce la misión de Pezcode: educación acuariófila rigurosa, bienestar animal, fichas técnicas y herramientas para aficionados responsables.',
     },
     other: {
         'article:author': 'Michael Q.',
@@ -39,7 +40,7 @@ const aboutPageSchema = {
         "name": "Pezcode",
         "url": "https://pezcode.me",
         "logo": "https://pezcode.me/images/iconopezcodeicon.ico",
-        "description": "Plataforma educativa de acuariofilia con herramientas inteligentes y contenido científico para acuaristas de todos los niveles.",
+        "description": "Plataforma educativa de acuariofilia con herramientas y contenido con fuentes para acuaristas de todos los niveles.",
         "foundingDate": "2025",
         "founder": {
             "@type": "Person",
@@ -85,7 +86,7 @@ export default function SobreNosotrosPage() {
                                 Pezcode nació con el objetivo de llenar el vacío de información técnica y científica accesible para los acuaristas de habla hispana. Creemos que un acuarista informado es la mejor garantía para el bienestar de los animales.
                             </p>
                             <p className="text-slate-600 leading-relaxed text-lg">
-                                Utilizamos herramientas inteligentes y bases de datos actualizadas para que tanto principiantes como expertos puedan mantener sus ecosistemas en equilibrio perfecto.
+                                Aquí encontrarás fichas de peces, guías, calculadoras, un comparador de compatibilidad y un diagnóstico por síntomas. Todo es gratis y está pensado para quien empieza.
                             </p>
                         </div>
                         <div className="grid grid-cols-2 gap-4">
@@ -112,21 +113,21 @@ export default function SobreNosotrosPage() {
                 {/* E-E-A-T Section */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
                     <div className="bg-white p-8 rounded-2xl shadow-md border border-slate-100 hover:border-blue-200 transition-colors">
-                        <h3 className="font-bold text-xl text-slate-900 mb-4 tracking-tight">Experiencia</h3>
+                        <h3 className="font-bold text-xl text-slate-900 mb-4 tracking-tight">Cómo se hace</h3>
                         <p className="text-slate-500 text-sm leading-relaxed">
-                            Nuestro contenido es curado por entusiastas experimentados que actúan como divulgadores de información técnica y científica contrastada.
+                            Michael dirige el proyecto y prepara el contenido con ayuda de herramientas de inteligencia artificial. Las imágenes creadas con IA llevan un aviso.
                         </p>
                     </div>
                     <div className="bg-white p-8 rounded-2xl shadow-md border border-slate-100 hover:border-blue-200 transition-colors">
-                        <h3 className="font-bold text-xl text-slate-900 mb-4 tracking-tight">Autoridad</h3>
+                        <h3 className="font-bold text-xl text-slate-900 mb-4 tracking-tight">Fuentes</h3>
                         <p className="text-slate-500 text-sm leading-relaxed">
-                            Nos basamos en literatura científica actualizada y fuentes de confianza para proporcionar parámetros y consejos de cuidados.
+                            Consultamos manuales veterinarios, universidades y libros de acuariofilia. Cada guía y cada ficha enlaza las suyas.
                         </p>
                     </div>
                     <div className="bg-white p-8 rounded-2xl shadow-md border border-slate-100 hover:border-blue-200 transition-colors">
-                        <h3 className="font-bold text-xl text-slate-900 mb-4 tracking-tight">Confianza</h3>
+                        <h3 className="font-bold text-xl text-slate-900 mb-4 tracking-tight">Transparencia</h3>
                         <p className="text-slate-500 text-sm leading-relaxed">
-                            La transparencia es nuestro pilar. No vendemos animales, educamos sobre cómo cuidarlos de la mejor manera posible.
+                            No vendemos animales. No somos veterinarios: si tu pez está enfermo, consulta a un profesional.
                         </p>
                     </div>
                 </div>
@@ -135,16 +136,16 @@ export default function SobreNosotrosPage() {
                 <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12 mb-12 border border-slate-100 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-500">
                     <h2 className="text-3xl font-bold text-slate-900 mb-8 flex items-center gap-3">
                         <BookOpen className="text-blue-600" size={32} />
-                        Fuentes de Autoridad Científica
+                        Autores de referencia
                     </h2>
                     <p className="text-slate-600 leading-relaxed mb-10 text-lg">
-                        En Pezcode, la veracidad técnica es nuestra prioridad. Nuestro software y atlas se fundamentan en la obra y hallazgos de investigadores, ictiólogos y pioneros reconocidos mundialmente.
+                        Estos autores han ayudado a dar a conocer la acuariofilia y sus libros son un buen punto de partida. No participan en Pezcode ni lo han revisado.
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {[
-                            { name: "Dr. Herbert R. Axelrod", desc: "Ictiólogo y pionero. Autor del 'Atlas of Freshwater Aquarium Fishes'.", expert: "Identificó el Neón Cardenal." },
-                            { name: "Heiko Bleher", desc: "Explorador y etólogo. La mayor autoridad en biotopos originales y discos.", expert: "Investigación en hábitats salvajes." },
+                            { name: "Dr. Herbert R. Axelrod", desc: "Ictiólogo y pionero. Autor del 'Atlas of Freshwater Aquarium Fishes'.", expert: "El neón cardenal lleva su nombre." },
+                            { name: "Heiko Bleher", desc: "Explorador conocido por sus viajes a los hábitats del disco.", expert: "Investigación en hábitats salvajes." },
                             { name: "Takashi Amano", desc: "Creador del 'Nature Aquarium'. Revolucionó el paisajismo y uso de CO2.", expert: "Estándares de aquascaping." },
                             { name: "Diana Walstad", desc: "Microbióloga. Autora de 'Ecology of the Planted Aquarium'.", expert: "Procesos biológicos naturales." },
                             { name: "Dr. Gerald R. Allen", desc: "Ictiólogo especializado en arrecifes y clasificación taxonómica moderna.", expert: "Referencia en peces marinos." },
@@ -171,7 +172,7 @@ export default function SobreNosotrosPage() {
                     </div>
                     <div>
                         <h2 className="text-3xl font-bold text-slate-900 mb-4">Michael Q.</h2>
-                        <h3 className="text-blue-600 font-bold mb-6 tracking-wide uppercase text-sm">Fundador & Desarrollador Principal</h3>
+                        <h3 className="text-blue-600 font-bold mb-6 tracking-wide uppercase text-sm">Fundador y desarrollador</h3>
                         <p className="text-slate-600 leading-relaxed mb-6 text-lg">
                             Pezcode no es una empresa multinacional, sino el proyecto personal de un estudiante de ingeniería que, tras perder a sus primeros peces por falta de información clara, decidió que nadie más debería pasar por eso. Michael combina su pasión por el código con más de una década de aciertos y errores en el mundo de los acuarios. Pezcode es el lugar donde la precisión del software se encuentra con la belleza y la fragilidad de la vida acuática. No solo queremos darte datos, queremos que disfrutes de este hobby tanto como nosotros.
                         </p>
@@ -193,13 +194,13 @@ export default function SobreNosotrosPage() {
                     <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
                         <svg viewBox="0 0 100 100" className="w-full h-full"><circle cx="50" cy="50" r="40" fill="white" fillOpacity="0.1" /></svg>
                     </div>
-                    <h2 className="text-3xl font-bold mb-6 relative z-10">Compromiso con la Precisión</h2>
+                    <h2 className="text-3xl font-bold mb-6 relative z-10">¿Has visto un error?</h2>
                     <p className="text-slate-400 max-w-2xl mx-auto mb-8 text-lg relative z-10 leading-relaxed">
-                        Cada calculadora y ficha técnica en Pezcode pasa por un proceso de verificación técnica para asegurar que los cálculos y recomendaciones sean seguros para tus acuarios.
+                        Corregimos los datos cuando alguien nos avisa. Escríbenos y dinos en qué página está.
                     </p>
                     <div className="flex justify-center gap-4 relative z-10 flex-wrap">
-                        <div className="px-6 py-2 border border-slate-700 rounded-full text-sm font-medium">Contenido Verificado</div>
-                        <div className="px-6 py-2 border border-slate-700 rounded-full text-sm font-medium">Fuentes Científicas</div>
+                        <Link href="/contacto" className="inline-flex items-center min-h-12 px-6 rounded-full bg-white text-slate-900 font-bold hover:bg-blue-50">Escribir a Pezcode</Link>
+                        <Link href="/seguridad" className="inline-flex items-center min-h-12 px-6 rounded-full border border-slate-500 font-bold hover:bg-white/10">Cómo cuidamos la calidad</Link>
                     </div>
                 </div>
             </div>

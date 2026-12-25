@@ -14,11 +14,11 @@ const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 const ROUTES = [
   { name: 'Home', path: '/' },
-  { name: 'Atlas Catalog', path: '/atlas' },
+  { name: 'Peces Catalog', path: '/peces' },
   { name: 'Buscador', path: '/buscador' },
-  { name: 'Ficha Estandar (Corydoras Panda)', path: '/atlas/corydoras-panda' },
-  { name: 'Ficha Editorial V2 (Betta)', path: '/atlas/betta' },
-  { name: 'Ficha Editorial V2 (Ancistrus)', path: '/atlas/ancistrus' },
+  { name: 'Ficha Estandar (Corydoras Panda)', path: '/peces/corydoras-panda' },
+  { name: 'Ficha Editorial V2 (Betta)', path: '/peces/betta' },
+  { name: 'Ficha Editorial V2 (Ancistrus)', path: '/peces/ancistrus' },
   { name: 'Compatibilidad', path: '/compatibilidad' },
   { name: 'Calculadoras', path: '/calculadoras' },
 ];
@@ -60,7 +60,7 @@ async function measurePage(browser, route, viewport, scroll = false) {
   const inFlightRequests = new Set();
 
   page.on('request', (req) => {
-    if (req.url().includes('res.cloudinary.com')) {
+    if (new URL(req.url()).hostname === 'res.cloudinary.com') {
       inFlightRequests.add(req);
     }
   });
@@ -70,7 +70,7 @@ async function measurePage(browser, route, viewport, scroll = false) {
 
   page.on('response', (response) => {
     const url = response.url();
-    if (url.includes('res.cloudinary.com')) {
+    if (new URL(url).hostname === 'res.cloudinary.com') {
       const promise = (async () => {
         let bodySize = 0;
         try {
@@ -165,7 +165,7 @@ async function run() {
         results.push(initialRes);
 
         // Si la página tiene catálogo extenso (Atlas o Buscador), medir también con scroll completo
-        if (route.path === '/atlas' || route.path === '/buscador') {
+        if (route.path === '/peces' || route.path === '/buscador') {
           console.log(`Midiendo [${route.name}] (${vp.name}) - Con scroll completo...`);
           const scrolledRes = await measurePage(browser, route, vp, true);
           results.push(scrolledRes);

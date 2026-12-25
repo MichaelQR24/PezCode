@@ -18,24 +18,27 @@ const reports = [
 
 let allReportsExist = true;
 reports.forEach(r => {
-  const exists = fs.existsSync(r);
-  const size = exists ? fs.statSync(r).size : 0;
+  const resolved = fs.existsSync(r)
+    ? r
+    : path.join('docs', 'archive', 'reports', r);
+  const exists = fs.existsSync(resolved);
+  const size = exists ? fs.statSync(resolved).size : 0;
   if (!exists) allReportsExist = false;
-  console.log(`  ${exists ? '✔ [OK]' : '✖ [FALTA]'} ${r} (${size.toLocaleString()} bytes)`);
+  console.log(`  ${exists ? '✔ [OK]' : '✖ [FALTA]'} ${r} -> ${resolved} (${size.toLocaleString()} bytes)`);
 });
 
 // 2. Cargar catálogo oficial de 66 peces
 const backupPath = path.join(__dirname, '..', 'scripts', 'fish-data-backup.json');
 const fishBackup = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
 const fishIds = fishBackup.map(f => f.id);
-console.log(`\n▶ [2. CATÁLOGO DEL ATLAS]`);
+console.log(`\n▶ [2. CATÁLOGO DE PECES]`);
 console.log(`  Especies en catálogo de referencia (fish-data-backup.json): ${fishIds.length} especies`);
 
-// 3. Verificación de los 66 relatos en app/atlas/stories
+// 3. Verificación de los 66 relatos en app/peces/stories
 console.log('\n▶ [3. COLECCIÓN «DETRÁS DEL CRISTAL» — 66 RELATOS Y MÉTRICAS]');
-const storiesDir = path.join(__dirname, '..', 'app', 'atlas', 'stories');
+const storiesDir = path.join(__dirname, '..', 'app', 'peces', 'stories');
 const storyFiles = fs.readdirSync(storiesDir).filter(f => f.endsWith('.ts') && f !== 'index.ts' && f !== 'types.ts');
-console.log(`  Módulos temáticos en app/atlas/stories/: ${storyFiles.length} módulos`);
+console.log(`  Módulos temáticos en app/peces/stories/: ${storyFiles.length} módulos`);
 
 let totalStories = 0;
 let totalStoryWords = 0;

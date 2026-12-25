@@ -7,7 +7,7 @@ import {
   getStoryByFishId,
   getAllStories,
   hasStory
-} from '@/app/atlas/stories';
+} from '@/app/peces/stories';
 import { BehindTheGlass } from '@/components/BehindTheGlass';
 import fishBackup from '@/scripts/fish-data-backup.json';
 

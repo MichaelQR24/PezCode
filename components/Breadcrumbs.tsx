@@ -3,7 +3,6 @@
 import { Fragment } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import Script from 'next/script';
 
 type Breadcrumb = {
   name: string;
@@ -23,7 +22,7 @@ const BreadcrumbSchema = ({ breadcrumbs }: { breadcrumbs: Breadcrumb[] }) => {
   };
 
   return (
-    <Script
+    <script
       id="breadcrumb-schema"
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -54,7 +53,7 @@ const Breadcrumbs = () => {
     let name = decodedSegment;
 
     // Si es un ID de pez, obtener el nombre del pez
-    if (pathSegments[index - 1] === 'atlas' && index > 0) {
+    if (pathSegments[index - 1] === 'peces' && index > 0) {
       // Aquí iría la lógica para obtener el nombre del pez si estuviéramos en una página específica
       // Por ahora, usamos un nombre más legible
       name = decodedSegment
@@ -64,8 +63,8 @@ const Breadcrumbs = () => {
     } else {
       // Convertir rutas comunes a nombres legibles
       switch (decodedSegment) {
-        case 'atlas':
-          name = 'Atlas de Peces';
+        case 'peces':
+          name = 'Peces';
           break;
         case 'calculadoras':
           name = 'Calculadoras';
@@ -83,10 +82,7 @@ const Breadcrumbs = () => {
           name = 'Preguntas Frecuentes';
           break;
         case 'aprende':
-          name = 'Aprende';
-          break;
-        case 'buscador':
-          name = 'Buscador';
+          name = 'Guías';
           break;
         default:
           name = decodedSegment

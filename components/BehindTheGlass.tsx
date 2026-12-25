@@ -14,7 +14,7 @@ import {
   ShieldCheck,
   Stethoscope
 } from 'lucide-react';
-import type { BehindTheGlassStory } from '@/app/atlas/stories/types';
+import type { BehindTheGlassStory } from '@/app/peces/stories/types';
 
 interface BehindTheGlassProps {
   story: BehindTheGlassStory;
@@ -59,7 +59,7 @@ export function BehindTheGlass({ story }: BehindTheGlassProps) {
             {story.character}
           </span>
           <span>·</span>
-          <span className="text-slate-400">Tono: {story.narrativeTone}</span>
+          <span className="text-amber-300 font-semibold">Relato de ficción educativa</span>
         </div>
       </div>
 

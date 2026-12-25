@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 import * as fs from 'fs';
 import * as path from 'path';
 // Eliminamos la importación que causaba error
-// import { fishDatabase } from '../app/atlas/fishData';
+// import { fishDatabase } from '../app/peces/fishData';
 
 // Cargamos los datos del backup JSON
 const fishDatabaseContent = fs.readFileSync(path.resolve(__dirname, 'fish-data-backup.json'), 'utf8');

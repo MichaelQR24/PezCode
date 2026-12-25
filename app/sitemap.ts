@@ -8,7 +8,7 @@ export const revalidate = false;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://pezcode.me';
 
-  // Obtener catálogo de peces (con fallback offline determinista a 66 especies)
+  // Obtener catálogo de peces (66 fichas)
   const fishDatabase = await getAllFish();
 
   // Rutas estáticas de la plataforma
@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/atlas`,
+      url: `${baseUrl}/peces`,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
@@ -59,11 +59,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/buscador`,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
       url: `${baseUrl}/sobre-nosotros`,
       changeFrequency: 'monthly',
       priority: 0.6,
@@ -100,9 +95,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Rutas dinámicas de peces (66 especies)
+  // Rutas dinámicas de peces (66 especies).
   const fishRoutes: MetadataRoute.Sitemap = fishDatabase.map((fish) => ({
-    url: `${baseUrl}/atlas/${fish.id}`,
+    url: `${baseUrl}/peces/${fish.id}`,
     changeFrequency: 'weekly',
     priority: 0.8,
   }));

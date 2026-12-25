@@ -2,14 +2,14 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
-  title: 'Avisos Legales - Pezcode',
-  description: 'Información sobre derechos de autor, propiedad intelectual y otros avisos legales de Pezcode.',
+  title: 'Avisos Legales y Propiedad Intelectual | Pezcode',
+  description: 'Avisos legales de Pezcode: derechos de autor, propiedad intelectual, condiciones de uso y divulgación técnica responsable de contenidos.',
   alternates: {
     canonical: 'https://pezcode.me/avisos',
   },
   openGraph: {
-    title: 'Avisos Legales - Pezcode',
-    description: 'Información sobre derechos de autor, propiedad intelectual y otros avisos legales de Pezcode.',
+    title: 'Avisos Legales y Propiedad Intelectual | Pezcode',
+    description: 'Avisos legales de Pezcode: derechos de autor, propiedad intelectual, condiciones de uso y divulgación técnica responsable de contenidos.',
     url: 'https://pezcode.me/avisos',
     siteName: 'Pezcode',
     locale: 'es',
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Avisos Legales - Pezcode',
-    description: 'Información sobre derechos de autor, propiedad intelectual y otros avisos legales de Pezcode.',
+    title: 'Avisos Legales y Propiedad Intelectual | Pezcode',
+    description: 'Avisos legales de Pezcode: derechos de autor, propiedad intelectual, condiciones de uso y divulgación técnica responsable de contenidos.',
   },
 };
 

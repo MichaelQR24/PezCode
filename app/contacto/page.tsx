@@ -3,14 +3,14 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
-  title: 'Contacto - Pezcode',
-  description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia o asuntos comerciales.',
+  title: 'Contacto y Consultas de Acuariofilia | Pezcode',
+  description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia, fichas técnicas, herramientas o propuestas de colaboración.',
   alternates: {
     canonical: 'https://pezcode.me/contacto',
   },
   openGraph: {
-    title: 'Contacto - Pezcode',
-    description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia o asuntos comerciales.',
+    title: 'Contacto y Consultas de Acuariofilia | Pezcode',
+    description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia, fichas técnicas, herramientas o propuestas de colaboración.',
     url: 'https://pezcode.me/contacto',
     siteName: 'Pezcode',
     locale: 'es_ES',
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contacto - Pezcode',
-    description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia o asuntos comerciales.',
+    title: 'Contacto y Consultas de Acuariofilia | Pezcode',
+    description: 'Ponte en contacto con el equipo de Pezcode para consultas sobre acuariofilia, fichas técnicas, herramientas o propuestas de colaboración.',
   },
 };
 

@@ -1,0 +1,19 @@
+[
+  { "id": "betta-koi", "speciesId": "betta", "name": "Betta Koi", "trait": "Manchas blancas, naranjas y negras, como un pez koi.", "note": "Sus manchas pueden cambiar con los meses. No significa que esté enfermo si come y nada bien." },
+  { "id": "guppy-cobra", "speciesId": "guppy", "name": "Guppy Cobra", "trait": "Dibujo de manchas y rayas que recuerda a la piel de una serpiente.", "note": "El dibujo cubre el cuerpo y sigue por la cola." },
+  { "id": "guppy-dorado", "speciesId": "guppy", "name": "Guppy Dorado", "trait": "Cuerpo y cola de color amarillo dorado.", "note": "Ese amarillo es su color normal, no una señal de enfermedad." },
+  { "id": "guppy-medio-negro", "speciesId": "guppy", "name": "Guppy Medio Negro", "trait": "La mitad de atrás del cuerpo es negra y la cola, de otro color.", "note": "También se vende como «Half Black» o «Tuxedo»." },
+  { "id": "goldfish-oranda", "speciesId": "goldfish", "name": "Goldfish Oranda", "trait": "Cuerpo redondo, cola doble y un bulto como una frambuesa en la cabeza.", "note": "Nada despacio. Júntalo con otros goldfish redondos, no con el Cometa ni el Shubunkin." },
+  { "id": "goldfish-shubunkin", "speciesId": "goldfish", "name": "Goldfish Shubunkin", "trait": "Cuerpo alargado con manchas azuladas, naranjas y negras.", "note": "Nada rápido y le quita la comida a los goldfish redondos." },
+  { "id": "goldfish-cometa", "speciesId": "goldfish", "name": "Goldfish Cometa", "trait": "Cuerpo alargado y una cola larga, abierta en dos puntas.", "note": "Nada rápido y le quita la comida a los goldfish redondos." },
+  { "id": "escalar-koi", "speciesId": "escalar", "name": "Escalar Koi", "trait": "Blanco con manchas negras y la cabeza naranja.", "note": "El naranja de la cabeza varía mucho de un pez a otro." },
+  { "id": "escalar-negro", "speciesId": "escalar", "name": "Escalar Negro", "trait": "Cuerpo y aletas de color negro casi por completo.", "note": "Se ve mejor sobre un fondo claro." },
+  { "id": "molly-dalmata", "speciesId": "molly", "name": "Molly Dálmata", "trait": "Cuerpo blanco lleno de motas negras, como el perro dálmata.", "note": "Sus motas son planas y negras. Los puntos blancos en relieve sí son una señal de enfermedad." },
+  { "id": "cebra-leopardo", "speciesId": "zebra", "name": "Pez Cebra Leopardo", "trait": "Tiene puntitos oscuros en lugar de rayas.", "note": "Es la misma especie que el Pez Cebra: puedes tenerlos en el mismo grupo." },
+  { "id": "gamba-amarilla", "speciesId": "cherry", "name": "Gamba Amarilla", "trait": "Cuerpo de color amarillo limón.", "note": "Si la juntas con gambas de otros colores, las crías pueden salir marrones o transparentes." },
+  { "id": "ancistrus-albino", "speciesId": "ancistrus", "name": "Ancistrus Albino", "trait": "Cuerpo color crema y ojos rojos.", "note": "Se comporta y se cuida igual que el Ancistrus marrón." },
+  { "id": "ancistrus-velo", "speciesId": "ancistrus", "name": "Ancistrus Velo", "trait": "Aletas y cola muy largas, como un velo.", "note": "No lo juntes con peces que muerden aletas, como el Barbo tigre." },
+  { "id": "corydoras-pimienta-albina", "speciesId": "corydoras-pimienta", "name": "Corydoras Pimienta Albina", "trait": "Cuerpo rosado sin manchas y ojos rojos.", "note": "Puede vivir en el mismo grupo que las Corydoras Pimienta de color gris." },
+  { "id": "chupa-algas-dorado", "speciesId": "chupa-algas-chino", "name": "Chupa Algas Dorado", "trait": "Cuerpo amarillo dorado.", "note": "Solo cambia el color: de adulto también es grande y territorial." },
+  { "id": "endler-tigre", "speciesId": "guppy-endler", "name": "Endler Tigre", "trait": "Rayas verticales oscuras, como las de un tigre.", "note": "No lo juntes con guppys si quieres conservar la variedad: se cruzan entre ellos." }
+]

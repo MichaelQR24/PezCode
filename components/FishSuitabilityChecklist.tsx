@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Check, X, AlertTriangle, Fish } from 'lucide-react';
-import type { Fish as FishType } from '@/app/atlas/fishData';
+import type { Fish as FishType } from '@/app/peces/fishData';
 
 interface Props {
     fish: FishType;

@@ -1,0 +1,89 @@
+name: Auditoría Home — Lighthouse Preview
+on:
+  push:
+    branches: [feat/pezcode-peces]
+    paths:
+      - '.github/workflows/audit-home-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audit-home-preview
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PREVIEW_URL: https://a95bf2bf.pezcode.pages.dev/
+      TARGET_COMMIT: 9435b432e04b79518230cd738ec6c9bf4d6c0bb2
+      LH_VERSION: '13.8.0'
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Comprobar destino y cabeceras HTTP
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          echo "Commit auditado: $TARGET_COMMIT"
+          curl --fail --silent --show-error --max-time 40 --dump-header reports/headers.txt --output reports/home.html "$PREVIEW_URL"
+          grep -Ei '^(HTTP/|content-type:|x-robots-tag:|x-content-type-options:|x-frame-options:|referrer-policy:)' reports/headers.txt
+          grep -Eiq '^x-robots-tag:.*noindex' reports/headers.txt
+          grep -Eiq '^x-robots-tag:.*nofollow' reports/headers.txt
+          grep -Eiq '^x-content-type-options: *nosniff' reports/headers.txt
+          grep -Eiq '^x-frame-options: *SAMEORIGIN' reports/headers.txt
+          grep -Eiq '^referrer-policy: *strict-origin-when-cross-origin' reports/headers.txt
+      - name: Lighthouse móvil y escritorio
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          "$CHROME_PATH" --version
+          node --version
+          # Herramienta temporal del runner; no cambia package.json ni package-lock.json.
+          npx --yes --package="lighthouse@$LH_VERSION" lighthouse "$PREVIEW_URL" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=reports/mobile.json --quiet
+          npx --yes --package="lighthouse@$LH_VERSION" lighthouse "$PREVIEW_URL" --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=reports/desktop.json --quiet
+      - name: Resumir mediciones sin ocultar noindex
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const lines = ['## Home: mediciones Lighthouse de laboratorio', '', 'Commit auditado: ' + process.env.TARGET_COMMIT, '', '| Métrica | Móvil | Escritorio | Meta |', '|---|---:|---:|---:|'];
+          const reports = ['mobile', 'desktop'].map(mode => {
+            const report = JSON.parse(fs.readFileSync('reports/' + mode + '.json', 'utf8'));
+            if (report.runtimeError) throw new Error(mode + ': ' + report.runtimeError.message);
+            if (new URL(report.finalDisplayedUrl || report.finalUrl).origin !== new URL(process.env.PREVIEW_URL).origin) throw new Error('Destino inesperado: ' + mode);
+            return report;
+          });
+          for (const [label, key, goal] of [['Performance','performance','≥90'],['Accesibilidad','accessibility','≥95'],['Buenas prácticas','best-practices','≥90'],['SEO bruto (Preview)','seo','Informativo: noindex intencional']]) {
+            lines.push('| ' + label + ' | ' + reports.map(r => r.categories[key]?.score == null ? 'N/D' : Math.round(r.categories[key].score * 100)).join(' | ') + ' | ' + goal + ' |');
+          }
+          for (const [label,key,goal] of [['LCP','largest-contentful-paint','≤2500 ms'],['CLS','cumulative-layout-shift','≤0.1'],['TBT','total-blocking-time','≤200 ms'],['FCP','first-contentful-paint','Informativo'],['Speed Index','speed-index','Informativo']]) {
+            lines.push('| ' + label + ' | ' + reports.map(r => r.audits[key]?.displayValue ?? 'N/D').join(' | ') + ' | ' + goal + ' |');
+          }
+          lines.push('', 'Una ejecución por perfil. TBT no equivale a INP. INP de campo y Core Web Vitals p75 requieren datos reales de visitantes.', 'Noindex es intencional en Preview; no se elimina para mejorar SEO.', 'No se considera aprobado el rendimiento solo por terminar el workflow.', '');
+          for (let i = 0; i < reports.length; i++) {
+            const report = reports[i];
+            lines.push('### ' + ['Móvil','Escritorio'][i] + ' — Lighthouse ' + report.lighthouseVersion, '', 'Auditorías con puntuación inferior a 0.9:');
+            for (const audit of Object.values(report.audits)) {
+              if (typeof audit.score === 'number' && audit.score < 0.9) lines.push('- ' + audit.id + ': ' + audit.title + ' (' + audit.score + ')');
+            }
+            lines.push('');
+          }
+          const summary = lines.join('\n');
+          console.log(summary);
+          fs.writeFileSync('reports/summary.md', summary);
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+          NODE
+      - name: Guardar evidencia de la auditoría
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: home-preview-lighthouse
+          path: reports/
+          retention-days: 7

@@ -3,6 +3,13 @@
  * Compatible con Cloudinary CDN y exportación estática de Next.js (unoptimized: true).
  */
 
+import {
+  LOCAL_IMAGE_MANIFEST,
+  PUBLIC_ID_TO_SPECIES_ID,
+  type LocalImageEntry,
+  type LocalImageVariant,
+} from './localImageManifest';
+
 export interface CloudinaryTransformOptions {
   width?: number;
   quality?: string | number;
@@ -15,7 +22,7 @@ export interface CloudinaryTransformOptions {
 export const CLOUDINARY_PRESETS = {
   /** Miniaturas compactas: Buscador, tarjetas de comparación y navegación */
   thumbnail: { width: 360, quality: 'auto' },
-  /** Cuadrícula del Atlas: Tarjetas de catálogo en móvil (340px) y escritorio (380px) */
+  /** Cuadrícula de Peces: Tarjetas de catálogo en móvil (340px) y escritorio (380px) */
   card: { width: 440, quality: 'auto' },
   /** Hero principal: Fichas técnicas (estándar y V2) y pez destacado en portada */
   hero: { width: 800, quality: 'auto' },
@@ -26,6 +33,51 @@ export const CLOUDINARY_PRESETS = {
 } as const;
 
 export type CloudinaryPreset = keyof typeof CLOUDINARY_PRESETS;
+
+export function extractCloudinaryPublicId(url: string): string | null {
+  const uploadPath = url.trim().match(/^https?:\/\/res\.cloudinary\.com\/[^/?#]+\/image\/upload\/([^?#]+)/i);
+  if (!uploadPath) return null;
+
+  const segments = uploadPath[1].split('/');
+  const versionIndex = segments.findIndex((segment) => /^v\d+$/.test(segment));
+  const isTransformation = (segment: string) => /^(?:[a-z]{1,4}_|\$[a-z])/i.test(segment);
+  const assetStart = versionIndex >= 0
+    ? versionIndex + 1
+    : segments.findIndex((segment, index) => index === segments.length - 1 || !isTransformation(segment));
+
+  return segments.slice(assetStart).join('/').replace(/\.[^/.]+$/, '').toLowerCase() || null;
+}
+
+export function mapOptionsToLocalVariant(
+  optionsOrPreset?: CloudinaryTransformOptions | CloudinaryPreset
+): LocalImageVariant {
+  const width = typeof optionsOrPreset === 'string'
+    ? CLOUDINARY_PRESETS[optionsOrPreset]?.width
+    : optionsOrPreset?.width;
+
+  if (width !== undefined && width <= 220) return 'mini';
+  if (width !== undefined && width <= 480) return 'card';
+  return 'hero';
+}
+
+export function resolveLocalSpeciesImage(
+  urlOrId: string | undefined | null,
+  optionsOrPreset?: CloudinaryTransformOptions | CloudinaryPreset,
+  manifestOverride?: Record<string, LocalImageEntry>
+): string | null {
+  if (typeof urlOrId !== 'string' || !urlOrId) return null;
+
+  const manifest = manifestOverride ?? LOCAL_IMAGE_MANIFEST;
+  let speciesId = urlOrId;
+  if (!Object.prototype.hasOwnProperty.call(manifest, speciesId)) {
+    const publicId = extractCloudinaryPublicId(urlOrId);
+    if (!publicId || !Object.prototype.hasOwnProperty.call(PUBLIC_ID_TO_SPECIES_ID, publicId)) return null;
+    speciesId = PUBLIC_ID_TO_SPECIES_ID[publicId];
+  }
+
+  const entry = manifest[speciesId];
+  return entry?.available === true ? entry.variants[mapOptionsToLocalVariant(optionsOrPreset)] : null;
+}
 
 /**
  * Optimiza y normaliza URLs de Cloudinary inyectando transformaciones seguras:
@@ -48,6 +100,9 @@ export function getOptimizedCloudinaryUrl(
   url: string | undefined | null,
   optionsOrPreset?: CloudinaryTransformOptions | CloudinaryPreset
 ): string {
+  const localImage = resolveLocalSpeciesImage(url, optionsOrPreset);
+  if (localImage) return localImage;
+
   if (!url || typeof url !== 'string' || url.trim() === '') {
     return '/pezcode_banner.png';
   }
@@ -55,7 +110,7 @@ export function getOptimizedCloudinaryUrl(
   // Conservar URLs locales o de orígenes externos que no correspondan a Cloudinary
   const uploadToken = '/upload/';
   const uploadIdx = url.indexOf(uploadToken);
-  if (!url.includes('res.cloudinary.com') || uploadIdx === -1) {
+  if (!/^(?:https?:)?\/\/res\.cloudinary\.com\//.test(url) || uploadIdx === -1) {
     return url;
   }
 
@@ -106,4 +161,49 @@ export function getOptimizedCloudinaryUrl(
   }
 
   return `${prefix}${targetTransform}/${assetPath}`;
+}
+
+/**
+ * Foto de una especie lista para mostrar, o `null` si está pendiente de reponer.
+ * Las originales de Cloudinary de las especies del manifiesto se perdieron (HTTP 401), así que nunca se
+ * solicitan: al marcar una especie como `available` en `localImageManifest.ts`, su foto local aparece sola.
+ */
+export function getSpeciesImageSrc(
+  url: string | undefined | null,
+  optionsOrPreset?: CloudinaryTransformOptions | CloudinaryPreset
+): string | null {
+  if (!url || !url.trim()) return null;
+  const localImage = resolveLocalSpeciesImage(url, optionsOrPreset);
+  if (localImage) return localImage;
+
+  const publicId = extractCloudinaryPublicId(url);
+  if (publicId && Object.prototype.hasOwnProperty.call(PUBLIC_ID_TO_SPECIES_ID, publicId)) return null;
+  return getOptimizedCloudinaryUrl(url, optionsOrPreset);
+}
+
+/** Indica si la imagen publicada de la especie se creó con IA, para rotularla siempre como tal. */
+export function isAiSpeciesImage(speciesId: string): boolean {
+  if (!Object.prototype.hasOwnProperty.call(LOCAL_IMAGE_MANIFEST, speciesId)) return false;
+  const entry = LOCAL_IMAGE_MANIFEST[speciesId];
+  return entry.available && entry.aiGenerated === true;
+}
+
+/** Texto alternativo que no presenta como fotografía una imagen creada con IA. */
+export function getSpeciesImageAlt(speciesId: string, title: string, scientific?: string): string {
+  const name = scientific ? `${title} (${scientific})` : title;
+  return isAiSpeciesImage(speciesId) ? `${name}, imagen creada con IA` : name;
+}
+
+/** URL absoluta para Open Graph y JSON-LD; usa el banner de PezCode mientras la foto esté pendiente. */
+export function getSpeciesShareImageUrl(url: string | undefined | null): string {
+  return getAbsoluteImageUrl(getSpeciesImageSrc(url, 'hero'));
+}
+
+export function getAbsoluteImageUrl(
+  url: string | undefined | null,
+  optionsOrPreset?: CloudinaryTransformOptions | CloudinaryPreset,
+  siteOrigin = 'https://pezcode.me'
+): string {
+  const resolvedUrl = getOptimizedCloudinaryUrl(url, optionsOrPreset);
+  return resolvedUrl.startsWith('/') ? `${siteOrigin.replace(/\/+$/, '')}${resolvedUrl}` : resolvedUrl;
 }

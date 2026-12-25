@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const uniqueContentPath = path.join(ROOT_DIR, 'app', 'atlas', 'fishUniqueContent.ts');
+const uniqueContentPath = path.join(ROOT_DIR, 'app', 'peces', 'fishUniqueContent.ts');
 const homePagePath = path.join(ROOT_DIR, 'app', 'page.tsx');
 const backupPath = path.join(ROOT_DIR, 'scripts', 'fish-data-backup.json');
 
@@ -114,25 +114,17 @@ check('Cobertura Editorial: Presencia exacta de 66 especies en fishUniqueContent
   return null;
 });
 
-check('Validez de Fuentes: Enlaces de referencia apuntan a bases zoológicas reconocidas', () => {
+check('Validez de Fuentes: los enlaces de referencia usan HTTPS', () => {
   const linkMatches = content.match(/link:\s*['"]([^'"]+)['"]/g) || [];
   let invalidLinks = 0;
   for (const lm of linkMatches) {
     const url = lm.replace(/link:\s*['"]/, '').replace(/['"]$/, '');
-    const isScholarly =
-      url.includes('fishbase.se') ||
-      url.includes('fishbase.org') ||
-      url.includes('iucnredlist.org') ||
-      url.includes('seriouslyfish.com') ||
-      url.includes('sciencedirect.com') ||
-      url.includes('biodiversitylibrary.org') ||
-      url.startsWith('https://');
-    if (!isScholarly) {
+    if (!url.startsWith('https://')) {
       invalidLinks++;
     }
   }
   if (invalidLinks > 0) {
-    return `Se encontraron ${invalidLinks} enlaces de citas no reconocidos como fuentes científicas o zoológicas.`;
+    return `Se encontraron ${invalidLinks} enlaces de citas sin HTTPS.`;
   }
   return null;
 });
@@ -158,8 +150,13 @@ check('Honestidad Institucional y Rigor Editorial en app/page.tsx', () => {
   if (homeCode.includes('Algoritmo predictivo diseñado para asegurar la')) {
     return 'Se detectó claim pseudocientífico de algoritmo predictivo garantizado en app/page.tsx.';
   }
-  if (!homeCode.includes('¿Quieres conocer todos los peces de nuestro Atlas?') && !homeCode.includes('¿Quieres conocer las especies de nuestro Atlas?')) {
-    return 'Falta la tarjeta de invitación destacada al Atlas en el Hero de app/page.tsx.';
+  // Etapa 02: el hero conserva la calculadora aprobada, no la antigua tarjeta de ficha.
+  if (!/<HeroVolumeCalculator\s*\/>/.test(homeCode)) {
+    return 'Falta la calculadora de litraje integrada en app/page.tsx.';
+  }
+  const calculatorPath = path.join(ROOT_DIR, 'components', 'HeroVolumeCalculator.tsx');
+  if (!fs.existsSync(calculatorPath) || !/id=["']calculadora-litraje["']/.test(fs.readFileSync(calculatorPath, 'utf-8'))) {
+    return 'Falta el ancla de la calculadora de litraje.';
   }
   return null;
 });

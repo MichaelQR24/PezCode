@@ -331,15 +331,16 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => 
       expect(content).not.toMatch(/plataforma líder/i);
     });
 
-    it('app/buscador/BuscadorContent.tsx no debe afirmar "base de datos más completa"', () => {
-      const buscadorPath = path.join(process.cwd(), 'app', 'buscador', 'BuscadorContent.tsx');
-      const content = fs.readFileSync(buscadorPath, 'utf8');
-      expect(content).not.toMatch(/más completa/i);
+    it('las páginas de confianza no prometen revisiones que no existen', () => {
+      for (const page of ['seguridad', 'sobre-nosotros', 'faq']) {
+        const content = fs.readFileSync(path.join(process.cwd(), 'app', page, 'page.tsx'), 'utf8');
+        expect(content, page).not.toMatch(/contenido verificado|revisión por (expertos|profesionales)|Absolutamente/i);
+      }
     });
 
-    it('app/atlas/AtlasGrid.tsx no debe presentar "enciclopedia ... más completa"', () => {
-      const atlasGridPath = path.join(process.cwd(), 'app', 'atlas', 'AtlasGrid.tsx');
-      const content = fs.readFileSync(atlasGridPath, 'utf8');
+    it('components/PecesExplorer.tsx no debe presentar "enciclopedia ... más completa"', () => {
+      const explorerPath = path.join(process.cwd(), 'components', 'PecesExplorer.tsx');
+      const content = fs.readFileSync(explorerPath, 'utf8');
       expect(content).not.toMatch(/más\s*<span[^>]*>\s*completa\s*<\/span>/i);
     });
   });

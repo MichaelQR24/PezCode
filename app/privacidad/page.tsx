@@ -3,14 +3,14 @@ import CookiePreferencesButton from '@/components/CookiePreferencesButton';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
-  title: 'Política de Privacidad - Pezcode',
-  description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode con total transparencia.',
+  title: 'Política de Privacidad y Protección de Datos | Pezcode',
+  description: 'Detalles sobre protección de datos personales, recopilación responsable y garantías de privacidad para usuarios de la plataforma Pezcode.',
   alternates: {
     canonical: 'https://pezcode.me/privacidad',
   },
   openGraph: {
-    title: 'Política de Privacidad - Pezcode',
-    description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode con total transparencia.',
+    title: 'Política de Privacidad y Protección de Datos | Pezcode',
+    description: 'Detalles sobre protección de datos personales, recopilación responsable y garantías de privacidad para usuarios de la plataforma Pezcode.',
     url: 'https://pezcode.me/privacidad',
     siteName: 'Pezcode',
     locale: 'es_ES',
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Política de Privacidad - Pezcode',
-    description: 'Detalles sobre cómo recopilamos, usamos y protegemos tus datos personales en Pezcode con total transparencia.',
+    title: 'Política de Privacidad y Protección de Datos | Pezcode',
+    description: 'Detalles sobre protección de datos personales, recopilación responsable y garantías de privacidad para usuarios de la plataforma Pezcode.',
   },
 };
 

@@ -20,9 +20,8 @@ const fishIds = fishData.map(f => f.id);
 const staticRoutes = [
   '/',
   '/aprende',
-  '/atlas',
+  '/peces',
   '/avisos',
-  '/buscador',
   '/calculadoras',
   '/compatibilidad',
   '/contacto',
@@ -40,7 +39,7 @@ const staticRoutes = [
 const allRoutes = [
   ...staticRoutes.map(r => ({ path: r, type: 'static_root' })),
   ...articleIds.map(id => ({ path: `/aprende/${id}`, type: 'article' })),
-  ...fishIds.map(id => ({ path: `/atlas/${id}`, type: 'fish_profile' }))
+  ...fishIds.map(id => ({ path: `/peces/${id}`, type: 'fish_profile' }))
 ];
 
 console.log(`Auditing ${allRoutes.length} pages in out/ directory...`);

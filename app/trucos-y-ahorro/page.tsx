@@ -4,14 +4,14 @@ import { Lightbulb } from 'lucide-react';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
-  title: 'Trucos y Ahorro - Pezcode',
-  description: 'Guía práctica para construir tus filtros y evitar errores costosos.',
+  title: 'Trucos de Ahorro y Bricolaje en Acuariofilia | Pezcode',
+  description: 'Guía práctica de optimización de costos en acuarios: filtración casera eficiente, mantenimiento preventivo y cómo evitar errores costosos.',
   alternates: {
     canonical: 'https://pezcode.me/trucos-y-ahorro',
   },
   openGraph: {
-    title: 'Trucos y Ahorro - Pezcode',
-    description: 'Guía práctica para construir tus filtros y evitar errores costosos.',
+    title: 'Trucos de Ahorro y Bricolaje en Acuariofilia | Pezcode',
+    description: 'Guía práctica de optimización de costos en acuarios: filtración casera eficiente, mantenimiento preventivo y cómo evitar errores costosos.',
     url: 'https://pezcode.me/trucos-y-ahorro',
     siteName: 'Pezcode',
     locale: 'es_ES',
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Trucos y Ahorro - Pezcode',
-    description: 'Guía práctica para construir tus filtros y evitar errores costosos.',
+    title: 'Trucos de Ahorro y Bricolaje en Acuariofilia | Pezcode',
+    description: 'Guía práctica de optimización de costos en acuarios: filtración casera eficiente, mantenimiento preventivo y cómo evitar errores costosos.',
   },
 };
 

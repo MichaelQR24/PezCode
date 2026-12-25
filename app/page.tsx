@@ -1,22 +1,44 @@
 import { Metadata } from 'next';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import Link from 'next/link';
+import {
+  ArrowUpRight,
+  BookOpen,
+  CalendarCheck,
+  Droplets,
+  Filter,
+  HeartHandshake,
+  Fish,
+  Layers,
+  ChevronRight,
+  Star,
+  Box,
+  Wrench,
+  RefreshCw,
+  Scale,
+  ShieldCheck,
+  Sprout,
+  Utensils,
+} from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import WaterBackground from '@/components/WaterBackground';
 import WaveSeparator from '@/components/WaveSeparator';
+import HeroVolumeCalculator from '@/components/HeroVolumeCalculator';
 import FishOfTheDayCard from '@/components/FishOfTheDayCard';
-import { getAllFish } from '@/lib/fishService';
-import fishBackupData from '@/scripts/fish-data-backup.json';
+import { getApprovedFishOfTheDayEntries, getPreviewFishOfTheDayEntries } from '@/lib/pecesCatalog';
+import { isPreviewEnvironment } from '@/lib/adsenseConfig';
+import { getPreviewFishIllustration } from '@/lib/pezIllustrations.server';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
-  title: 'Inicio - Pezcode',
-  description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, parámetros acuáticos y acuarios plantados.',
+  title: 'Pezcode - Acuariofilia Inteligente y Calculadora de Litraje',
+  description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, calculadora interactiva de litraje y rigor científico.',
   alternates: {
     canonical: 'https://pezcode.me/',
   },
   openGraph: {
-    title: 'Inicio - Pezcode',
-    description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, parámetros acuáticos y acuarios plantados.',
+    title: 'Pezcode - Acuariofilia Inteligente y Calculadora de Litraje',
+    description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, calculadora interactiva de litraje y rigor científico.',
     url: 'https://pezcode.me',
     siteName: 'Pezcode',
     locale: 'es_ES',
@@ -24,365 +46,275 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Inicio - Pezcode',
-    description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, parámetros acuáticos y acuarios plantados.',
+    title: 'Pezcode - Acuariofilia Inteligente y Calculadora de Litraje',
+    description: 'Información técnica y educativa para el cuidado responsable de peces de agua dulce, calculadora interactiva de litraje y rigor científico.',
   },
 };
 
-export default async function HomePage() {
-  const allFish = await getAllFish();
-  const backupCount = (fishBackupData as { id?: string }[]).filter((f) => Boolean(f?.id)).length;
-  const speciesCount = allFish.length > 0 ? allFish.length : backupCount;
+export default function HomePage() {
+  const previewEntries = isPreviewEnvironment()
+    ? getPreviewFishOfTheDayEntries().map(entry => ({
+        ...entry,
+        illustrationUrl: getPreviewFishIllustration(entry.id),
+      }))
+    : undefined;
+  const approvedEntries = getApprovedFishOfTheDayEntries();
+  // Activar el fondo únicamente si ambas versiones están presentes en el build estático.
+  const hasHeroArtwork = ['pezcode-home-hero-desktop.webp', 'pezcode-home-hero-mobile.webp']
+    .every(file => existsSync(join(process.cwd(), 'public', 'images', 'home', file)));
+  const hasDailyFish = approvedEntries.length > 0 || Boolean(previewEntries?.length) || process.env.NODE_ENV === 'development';
   return (
-    <div className="relative min-h-screen font-sans selection:bg-blue-200 overflow-x-hidden">
-      <WaterBackground />
+    <div className="relative min-h-screen bg-slate-50 font-sans selection:bg-blue-200 overflow-x-hidden">
       <Breadcrumbs />
 
       {/* =========================================
-          SECCIÓN 1: HERO
+          SECCIÓN 1: HERO (PORTADA AZUL ORIGINAL)
           ========================================= */}
-      <section className="relative w-full pt-16 sm:pt-20 md:pt-20 lg:pt-22 pb-6 sm:pb-8 md:pb-10 px-3 sm:px-4 overflow-hidden flex items-center justify-center">
-        {/* Deep Ocean Liquid Background */}
-        <div className="absolute inset-0 bg-[#020617] -z-10 overflow-hidden">
-          {/* Base Gradient Layer */}
-          <div className="absolute inset-0 bg-linear-to-b from-blue-900/40 via-blue-950/60 to-[#020617]"></div>
-
-          {/* Caustics Light Rays Layer */}
-          <div className="absolute inset-[-50%] opacity-30 mix-blend-screen pointer-events-none transition-opacity duration-1000"
-            style={{
-              backgroundImage: `radial-gradient(circle at 50% 50%, white 0%, transparent 2%),
-                                radial-gradient(circle at 20% 30%, white 0%, transparent 4%),
-                                radial-gradient(circle at 80% 40%, white 0%, transparent 3%),
-                                radial-gradient(circle at 40% 70%, white 0%, transparent 5%),
-                                radial-gradient(circle at 70% 80%, white 0%, transparent 4%)`,
-              filter: 'blur(35px)',
-              animation: 'caustics 20s ease-in-out infinite'
-            }}>
-          </div>
-
-          {/* Depth Clouds */}
-          <div className="absolute top-1/4 -left-20 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[140px] animate-float opacity-30 pointer-events-none"></div>
-          <div className="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px] animate-float-slow opacity-20 pointer-events-none"></div>
-
-          {/* Vignette */}
-          <div className="absolute inset-0 bg-radial-[circle_at_center,transparent_0%,rgba(2,6,23,0.8)_100%]"></div>
-        </div>
-
-        <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto py-1 sm:py-2 md:py-3">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl mb-2 sm:mb-3 md:mb-4 shadow-2xl transition-transform hover:scale-105 duration-500">
-            <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
+      <section className={'relative isolate overflow-hidden bg-[#061525] text-white px-3 sm:px-6 pt-7 sm:pt-12 xl:pt-16 pb-16 sm:pb-24' + (hasHeroArtwork ? ' home-hero-artwork' : '')}>
+        {/* Fondo de respaldo; se conserva mientras las imágenes no estén disponibles. */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 pointer-events-none"
+          style={{ backgroundImage: 'radial-gradient(ellipse at 32% 30%, #15536a55, transparent 50%), radial-gradient(ellipse at 95% 80%, #0b537b55, transparent 50%), linear-gradient(120deg, #061525, #09283c 55%, #061525)' }} />
+        {hasHeroArtwork && (
+          <>
+            <picture aria-hidden="true" className="home-hero-picture pointer-events-none" data-testid="home-hero-picture">
+              <source media="(max-width: 600px)" srcSet="/images/home/pezcode-home-hero-mobile.webp" width={648} height={864} />
+              <img src="/images/home/pezcode-home-hero-desktop.webp" alt="" width={1536} height={864} fetchPriority="high" loading="eager" />
+            </picture>
+            <div aria-hidden="true" className="home-hero-shade pointer-events-none" data-testid="home-hero-shade" />
+          </>
+        )}
+        <div data-testid="home-hero-layout" className="relative max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-7 xl:gap-12">
+          <div className="home-hero-intro min-w-0 max-w-xl mx-auto xl:mx-0 text-center xl:text-left px-2 sm:px-0">
+            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200/25 bg-white/5 px-3 py-1.5 text-xs sm:text-sm font-medium text-cyan-100">
+              <span className="w-2 h-2 rounded-full bg-cyan-400" aria-hidden="true" />
+              Plataforma de acuariofilia
             </span>
-            <span className="text-cyan-100/80 font-semibold text-[9px] sm:text-xs md:text-sm tracking-[0.2em] uppercase">
-              Plataforma de Divulgación Acuariófila
-            </span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-1.5 sm:mb-2 md:mb-3 tracking-tighter leading-none select-none">
-            <span className="bg-clip-text text-transparent bg-linear-to-b from-white via-white to-white/40 drop-shadow-[0_20px_50px_rgba(34,211,238,0.2)]">
-              Pezcode
-            </span>
-          </h1>
-
-          <p className="text-xs sm:text-sm md:text-base lg:text-lg text-blue-100/70 max-w-2xl mb-2 sm:mb-3 md:mb-4 leading-snug sm:leading-relaxed font-normal tracking-tight">
-            Evoluciona tu pasión. Herramientas y rigor técnico para el cuidado de <span className="text-white font-semibold relative inline-block mx-1">
-              especies exóticas
-              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-cyan-500/50 blur-[1px]"></span>
-            </span> y ecosistemas plantados.
-          </p>
-
-          {/* Tarjeta destacada de invitación al Atlas */}
-          <div className="w-full max-w-2xl mx-auto mb-2 sm:mb-3 md:mb-4 p-3 sm:p-5 md:p-6 rounded-2xl sm:rounded-3xl bg-white/[0.07] border border-white/20 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] transition-all hover:border-cyan-400/40 text-center relative overflow-hidden group">
-            <div className="absolute top-0 right-0 -mr-16 -mt-16 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-cyan-500/20 transition-all duration-700"></div>
-            <div className="relative z-10 flex flex-col items-center">
-              <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-0.5 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-[9px] sm:text-xs font-bold tracking-widest uppercase mb-1 sm:mb-1.5">
-                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                Enciclopedia de Especies
-              </span>
-              <h2 className="text-sm sm:text-lg md:text-2xl lg:text-3xl font-extrabold text-white tracking-tight mb-1 sm:mb-1.5 text-center">
-                ¿Quieres conocer las especies de nuestro Atlas?
-              </h2>
-              <p className="text-[11px] sm:text-xs md:text-sm text-blue-100/80 max-w-xl mx-auto mb-2 sm:mb-3 leading-normal sm:leading-relaxed text-center">
-                Explora nuestras {speciesCount} especies de peces e invertebrados acuáticos, descubre sus características, cuidados, alimentación, parámetros del agua y compatibilidad para aprender a mantener un acuario saludable.
-              </p>
-              <Link href="/atlas" className="group/btn relative inline-flex items-center justify-center gap-2 sm:gap-3 bg-linear-to-r from-cyan-400 to-blue-500 text-slate-950 font-black min-h-[44px] sm:min-h-[48px] py-2.5 sm:py-3 px-5 sm:px-7 md:px-8 rounded-xl sm:rounded-2xl shadow-[0_12px_30px_-5px_rgba(34,211,238,0.4)] transition-all hover:scale-105 active:scale-95 text-xs sm:text-sm md:text-base">
-                <span>Explorar Atlas completo</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-950 transition-transform group-hover/btn:translate-x-1">
-                  <path d="M5 12h14m-7-7 7 7-7 7" />
-                </svg>
+            <h1 className="text-5xl sm:text-6xl xl:text-7xl font-extrabold leading-none tracking-tight mt-5 mb-4">Pezcode</h1>
+            <p className="text-base sm:text-lg xl:text-xl text-slate-200 leading-relaxed max-w-md mx-auto xl:mx-0">
+              Información, herramientas y guías para el cuidado responsable de peces y acuarios de agua dulce.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center xl:justify-start gap-3">
+              <Link href="/peces" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                Explorar peces <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+              <Link href="#fundamentos-acuario" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sky-200/35 px-5 py-3 text-sm font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                <BookOpen size={17} aria-hidden="true" /> Aprende lo esencial
               </Link>
             </div>
           </div>
-
-          <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 md:gap-6 w-full justify-center items-center">
-            <Link
-              href="/compatibilidad"
-              className="group relative flex items-center justify-center gap-3 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-bold py-2 sm:py-3 md:py-3.5 px-5 sm:px-8 rounded-xl sm:rounded-2xl backdrop-blur-xl transition-all shadow-lg hover:border-cyan-400/40 text-xs sm:text-sm md:text-base w-full sm:w-auto"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-cyan-400"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L12 3Z" /></svg>
-              <span>Laboratorio de Convivencia</span>
-            </Link>
-
-            <Link
-              href="/calculadoras"
-              className="group relative flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border border-white/10 font-medium py-2 sm:py-3 md:py-3.5 px-5 sm:px-8 rounded-xl sm:rounded-2xl backdrop-blur-xl transition-all shadow-lg text-xs sm:text-sm md:text-base w-full sm:w-auto"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-300"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>
-              <span>Calculadoras Técnicas</span>
-            </Link>
+          <div className="min-w-0 w-full">
+            <HeroVolumeCalculator />
           </div>
         </div>
         <WaveSeparator position="bottom" className="absolute bottom-0 left-0" color="#f8fafc" />
       </section>
 
       {/* =========================================
-          CONTENEDOR PRINCIPAL
+          CONTENEDOR PRINCIPAL INFERIOR (ETAPA 01.2)
           ========================================= */}
-      <main className="max-w-6xl mx-auto px-4 relative z-30 mt-8 md:mt-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-30 pt-4 sm:pt-6 pb-12 sm:pb-20">
 
-        <FishOfTheDayCard />
+        {/* Franja editorial: cuatro pilares, sin cajas decorativas innecesarias. */}
+        <section aria-label="Pilares fundamentales de la acuariofilia" data-testid="home-pillars"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-slate-200 pb-5 sm:pb-7 mb-7 sm:mb-9 gap-y-4 sm:gap-y-5">
+          {[
+            { title: 'Calidad del agua', text: 'Parámetros, medición y control.', icon: Droplets, color: 'text-sky-600' },
+            { title: 'Acuario plantado', text: 'Plantas y equilibrio del ecosistema.', icon: Sprout, color: 'text-emerald-700' },
+            { title: 'Bienestar animal', text: 'Cuidados y necesidades de cada especie.', icon: Fish, color: 'text-sky-600' },
+            { title: 'Herramientas', text: 'Calcula el volumen de tu acuario.', icon: Wrench, color: 'text-cyan-700' },
+          ].map(({ title, text, icon: Icon, color }, index) => (
+            <article key={title} className={`min-w-0 flex items-start gap-3 px-2 sm:px-4 lg:px-5 ${index % 2 === 1 ? 'sm:border-l sm:border-slate-200' : ''} ${index === 2 ? 'lg:border-l lg:border-slate-200' : ''}`}>
+              <Icon className={`w-8 h-8 shrink-0 mt-0.5 ${color}`} strokeWidth={1.7} aria-hidden="true" />
+              <div className="min-w-0">
+                <h2 className="text-base font-bold tracking-tight text-slate-900">{title}</h2>
+                <p className="text-sm leading-relaxed text-slate-600 mt-1">{text}</p>
+              </div>
+            </article>
+          ))}
+        </section>
 
-        {/* --- GRID DE FUNCIONALIDADES (GLASS CARDS) --- */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-24">
-
-          <Link href="/calculadoras" className="group glass p-12 rounded-[3rem] shadow-xl hover:shadow-blue-500/20 hover:-translate-y-2 transition-all duration-700 border-white/60 flex flex-col items-center text-center">
-            <div className="w-20 h-20 bg-blue-500/10 rounded-3xl flex items-center justify-center mb-10 text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500 group-hover:rotate-6 shadow-xl">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-              </svg>
+        {/* Descubrimiento: especie destacada y filtros reales. */}
+        <div data-testid="home-discovery" className={`grid grid-cols-1 gap-4 sm:gap-5 lg:gap-6 mb-10 sm:mb-14 ${hasDailyFish ? 'xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]' : ''}`}>
+          <FishOfTheDayCard entries={approvedEntries} previewEntries={previewEntries} />
+          <section aria-labelledby="home-categories-heading" className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+            <div className="flex items-center gap-2 mb-2">
+              <Layers className="w-6 h-6 text-sky-700 shrink-0" aria-hidden="true" />
+              <h2 id="home-categories-heading" className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Explora por categoría</h2>
             </div>
-            <h3 className="text-3xl font-black text-slate-900 mb-4 tracking-tight">Química Pro</h3>
-            <p className="text-slate-500 leading-relaxed font-medium">Calcula parámetros técnicos para mantener el equilibrio <span className="text-blue-600">perfecto</span>.</p>
-          </Link>
-
-          <Link href="/aprende" className="group glass p-12 rounded-[3rem] shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-2 transition-all duration-700 border-white/60 flex flex-col items-center text-center">
-            <div className="w-20 h-20 bg-cyan-500/10 rounded-3xl flex items-center justify-center mb-10 text-cyan-500 group-hover:bg-cyan-600 group-hover:text-white transition-all duration-500 group-hover:-rotate-6 shadow-xl">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-              </svg>
+            <p className="text-sm text-slate-600 mb-4">Encuentra especies según las necesidades de tu acuario.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" data-testid="home-category-grid">
+              {[
+                { key: 'principiantes', title: 'Principiantes', text: 'Especies de dificultad fácil.', icon: Star, color: 'text-sky-600' },
+                { key: 'comunitarios', title: 'Comunitarios', text: 'Explora especies de grupo comunitario.', icon: Fish, color: 'text-cyan-700' },
+                { key: 'acuario-60l', title: 'Acuarios pequeños', text: 'Litraje mínimo orientativo de hasta 60 L.', icon: Box, color: 'text-sky-600' },
+                { key: 'cuidados-especificos', title: 'Cuidados específicos', text: 'Especies con necesidades particulares.', icon: HeartHandshake, color: 'text-sky-700' },
+              ].map(({ key, title, text, icon: Icon, color }) => (
+                <Link key={key} href={`/peces?categoria=${key}`} data-testid={`home-category-${key}`}
+                  className="group flex items-center min-w-0 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-4 min-h-20 sm:min-h-24 hover:border-sky-300 hover:bg-sky-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                  <Icon className={`w-7 h-7 shrink-0 ${color}`} strokeWidth={1.7} aria-hidden="true" />
+                  <div className="min-w-0 grow">
+                    <h3 className="font-semibold text-sm sm:text-base text-slate-900">{title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed mt-1">{text}</p>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-slate-500 shrink-0 group-hover:text-sky-700" aria-hidden="true" />
+                </Link>
+              ))}
             </div>
-            <h3 className="text-3xl font-black text-slate-900 mb-4 tracking-tight">Biblioteca</h3>
-            <p className="text-slate-500 leading-relaxed font-medium">Guías técnicas basadas en literatura científica para acompañarte desde los fundamentos hasta el mantenimiento <span className="text-cyan-600 font-bold">avanzado</span>.</p>
-          </Link>
-
-          <Link href="/compatibilidad" className="group glass p-12 rounded-[3rem] shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-2 transition-all duration-700 border-white/60 flex flex-col items-center text-center">
-            <div className="w-20 h-20 bg-emerald-500/10 rounded-3xl flex items-center justify-center mb-10 text-emerald-500 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-500 group-hover:rotate-6 shadow-xl">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <h3 className="text-3xl font-black text-slate-900 mb-4 tracking-tight">Convivencia</h3>
-            <p className="text-slate-500 leading-relaxed font-medium">Matriz de compatibilidad basada en requerimientos fisicoquímicos y etología para prevenir conflictos en tu <span className="text-emerald-600 font-bold">acuario</span>.</p>
-          </Link>
-
+            <p className="text-xs text-slate-500 leading-relaxed mt-4">El litraje y la categoría son filtros orientativos, no garantizan compatibilidad entre peces. Revisa cada ficha antes de elegir.</p>
+          </section>
         </div>
 
-        {/* --- SECCIÓN DE CONFIANZA --- */}
-        <div className="glass rounded-[4rem] p-12 md:p-24 mb-32 border-white/60 relative overflow-hidden text-center shadow-2xl">
-          {/* Background sparkle for depth */}
-          <div className="absolute -top-20 -left-20 w-80 h-80 bg-blue-500/10 rounded-full blur-[120px] animate-pulse pointer-events-none"></div>
-          <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-[120px] animate-pulse-slow pointer-events-none"></div>
+        <section aria-labelledby="intro-acuariofilia" className="max-w-3xl mx-auto text-center mb-8 sm:mb-12">
+          <h2 id="intro-acuariofilia" className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
+            Un acuario sano comienza por entender su <span className="text-sky-700">agua y biología</span>
+          </h2>
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">Conocer el volumen real, estabilizar el ciclo del nitrógeno y respetar las necesidades de cada especie ayuda a prevenir problemas desde el primer montaje.</p>
+        </section>
 
-          <div className="relative z-10 mb-20">
-            <h2 className="text-5xl md:text-7xl font-black mb-8 tracking-tighter leading-none">
-              <span className="bg-clip-text text-transparent bg-linear-to-r from-slate-900 via-slate-700 to-slate-900">
-                Ciencia y Bienestar
-              </span>
+        {/* Contenido educativo de Inicio, sin reactivar rutas retiradas. */}
+        <section aria-labelledby="fundamentos-acuario" className="mb-12 sm:mb-16">
+          <div className="mb-5">
+            <h2 id="fundamentos-acuario" className="scroll-mt-24 flex items-center gap-2 text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+              <BookOpen className="w-6 h-6 shrink-0 text-sky-700" aria-hidden="true" />
+              Guías esenciales de acuariofilia
             </h2>
-            <p className="text-slate-500 max-w-2xl mx-auto text-xl md:text-2xl leading-relaxed tracking-tight">
-              En Pezcode, la precisión técnica es <span className="text-blue-600 font-bold uppercase underline decoration-blue-200">innegociable</span>. Estandarizamos el hobby con rigor científico.
-            </p>
+            <p className="text-sm text-slate-600 mt-2 leading-relaxed">Cuatro fundamentos para cuidar tu acuario desde el primer día.</p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            <div className="flex flex-col items-center group">
-              <div className="w-16 h-16 glass rounded-2xl flex items-center justify-center mb-6 text-emerald-500 group-hover:scale-110 transition-transform shadow-xl">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <h3 className="font-bold text-xl text-slate-800 mb-3 tracking-tight">Datos Verificados</h3>
-              <p className="text-slate-500 text-sm">Información contrastada con bases ictiológicas y literatura zoológica.</p>
-            </div>
-
-            <div className="flex flex-col items-center group">
-              <div className="w-16 h-16 glass rounded-2xl flex items-center justify-center mb-6 text-blue-500 group-hover:scale-110 transition-transform shadow-xl">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-              </div>
-              <h3 className="font-bold text-xl text-slate-800 mb-3 tracking-tight">Fuentes Científicas</h3>
-              <p className="text-slate-500 text-sm">Basado en FishBase y el Baensch Atlas.</p>
-            </div>
-
-            <div className="flex flex-col items-center group">
-              <div className="w-16 h-16 glass rounded-2xl flex items-center justify-center mb-6 text-amber-500 group-hover:scale-110 transition-transform shadow-xl">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-              </div>
-              <h3 className="font-bold text-xl text-slate-800 mb-3 tracking-tight">Ética Acuariófila</h3>
-              <p className="text-slate-500 text-sm">Priorizamos la vida animal sobre la estética.</p>
-            </div>
-          </div>
-        </div>
-
-        {/* --- SECCIÓN DE BIBLIOTECA DESTACADA --- */}
-        <div className="mb-20">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-            <div className="max-w-2xl">
-              <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-4 tracking-tighter">Conocimiento <span className="text-blue-600">Experto</span></h2>
-              <p className="text-slate-500 text-lg font-medium">No somos solo una base de datos. Somos una escuela para acuaristas que buscan la excelencia técnica.</p>
-            </div>
-            <Link href="/aprende" className="group flex items-center gap-2 text-blue-600 font-black text-sm uppercase tracking-[0.2em] hover:text-blue-800 transition-colors">
-              Ver biblioteca completa <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-            <Link href="/aprende/ciclado" className="group relative overflow-hidden rounded-[3rem] bg-white border border-slate-100 p-10 shadow-xl hover:shadow-blue-500/10 transition-all flex flex-col md:flex-row gap-8 items-center">
-              <div className="w-32 h-32 shrink-0 bg-emerald-50 rounded-[2rem] flex items-center justify-center text-emerald-500 group-hover:scale-110 transition-transform duration-500">
-                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /><path d="M22 10V4h-6" /><path d="M22 4 15 11" /></svg>
-              </div>
-              <div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 mb-2 block">Guía Vital</span>
-                <h3 className="text-2xl font-black text-slate-900 mb-2">Ciclado del Acuario</h3>
-                <p className="text-slate-500 text-sm leading-relaxed mb-4">Aprende a cultivar billones de bacterias beneficiosas para transformar los desechos tóxicos en agua segura. Un acuario sin ciclar mata peces en días.</p>
-                <span className="text-blue-600 font-bold text-xs">Leer más de 1,200 palabras →</span>
-              </div>
-            </Link>
-
-            <Link href="/aprende/filtracion" className="group relative overflow-hidden rounded-[3rem] bg-white border border-slate-100 p-10 shadow-xl hover:shadow-blue-500/10 transition-all flex flex-col md:flex-row gap-8 items-center">
-              <div className="w-32 h-32 shrink-0 bg-blue-50 rounded-[2rem] flex items-center justify-center text-blue-500 group-hover:scale-110 transition-transform duration-500">
-                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 3.33-2 3.33s2.07-.5 3.33-2c1.26-1.5 3.33-2 3.33-2s-2.07.5-3.33 2Z" /><path d="m9 15 3-3" /><path d="m15 9 3-3" /><path d="M17.8 13.9 18 14l.2.1c1.5 1.3 3.33-2 3.33-2s-3.3-1.83-2-3.33c.1-.1.2-.2.3-.3" /><path d="m15.5 13-1-1" /><path d="m12 9.5-1-1" /><path d="M13.9 17.8 14 18l.1.2c1.3 1.5-2 3.33-2 3.33s-1.83-3.3-3.33-2c-.1-.1-.2-.2-.3-.3" /><path d="M10 6.5C8.33 4.83 6 4 6 4s.83 2.33 2.5 4" /><path d="m5.5 5.5 3 3" /><path d="M16 11c.33 1.67 2.67 2.5 2.67 2.5s-2.17.83-2.67 2.5-2.5 2.67-2.5 2.67-.83-2.17-2.5-2.67-2.67-2.5-2.67-2.5 2.17-.83 2.67-2.5 2.5-2.67 2.5-2.67.83 2.17 2.5 2.67Z" /></svg>
-              </div>
-              <div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-blue-600 mb-2 block">Ingeniería Acuática</span>
-                <h3 className="text-2xl font-black text-slate-900 mb-2">Sistemas de Filtración</h3>
-                <p className="text-slate-500 text-sm leading-relaxed mb-4">Bio-filtración, mecánica y química. Entiende el orden de las etapas para una transparencia total del agua sin medicamentos.</p>
-                <span className="text-blue-600 font-bold text-xs">Aprende la ciencia →</span>
-              </div>
-            </Link>
-          </div>
-        </div>
-
-        {/* --- GUÍAS MAESTRAS POR FAMILIA --- */}
-        <div className="mb-20">
-          <div className="mb-10">
-            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-3 tracking-tighter">Guías Maestras <span className="text-cyan-600">por Familia</span></h2>
-            <p className="text-slate-500 font-medium">Domina cada grupo de peces con nuestras guías especializadas. Más de 800 palabras por guía con información que no encontrarás en fichas individuales.</p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div data-testid="home-education-grid" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             {[
-              {
-                href: '/aprende/guia-tetras',
-                color: 'bg-cyan-50',
-                textColor: 'text-cyan-700',
-                borderColor: 'border-cyan-100 hover:border-cyan-300',
-                tagBg: 'bg-cyan-100 text-cyan-700',
-                emoji: '🐟',
-                title: 'Guía de Tetras',
-                excerpt: 'Por qué los tetras necesitan cardumen, qué parámetros de agua blanda son críticos y cómo conseguir colores increíblemente vibrantes en Neones y Cardenales.',
-                time: '14 min'
-              },
-              {
-                href: '/aprende/guia-viviparios',
-                color: 'bg-orange-50',
-                textColor: 'text-orange-700',
-                borderColor: 'border-orange-100 hover:border-orange-300',
-                tagBg: 'bg-orange-100 text-orange-700',
-                emoji: '🐠',
-                title: 'Guía de Vivíparos',
-                excerpt: 'Guppy, Molly, Platy y Espada: cómo controlar la reproducción explosiva, distinguir sexos y conseguir los colores más intensos en machos de concurso.',
-                time: '12 min'
-              },
-              {
-                href: '/aprende/guia-ciclidos-sudamericanos',
-                color: 'bg-purple-50',
-                textColor: 'text-purple-700',
-                borderColor: 'border-purple-100 hover:border-purple-300',
-                tagBg: 'bg-purple-100 text-purple-700',
-                emoji: '👑',
-                title: 'Guía de Cíclidos',
-                excerpt: 'Disco, Escalar, Ramirezi y Oscar: los reyes del acuario. Protocolo de agua para Disco, el error del Escalar con los Neones y el fascinante cuidado parental.',
-                time: '16 min'
-              },
-              {
-                href: '/aprende/guia-corydoras',
-                color: 'bg-green-50',
-                textColor: 'text-green-700',
-                borderColor: 'border-green-100 hover:border-green-300',
-                tagBg: 'bg-green-100 text-green-700',
-                emoji: '🪨',
-                title: 'Guía de Corydoras',
-                excerpt: 'Por qué la arena fina no es opcional para los Corydoras, cómo funciona su respiración intestinal única, y el truco de la "lluvia fría" para reproductores.',
-                time: '10 min'
-              },
-              {
-                href: '/aprende/guia-loricariidos',
-                color: 'bg-amber-50',
-                textColor: 'text-amber-700',
-                borderColor: 'border-amber-100 hover:border-amber-300',
-                tagBg: 'bg-amber-100 text-amber-700',
-                emoji: '🪵',
-                title: 'Guía de Loricáridos',
-                excerpt: 'La diferencia crítica entre Ancistrus (8 cm) y Pleco común (60 cm). Por qué la madera es alimento real para estos peces, no decoración.',
-                time: '11 min'
-              },
-              {
-                href: '/aprende/ich',
-                color: 'bg-red-50',
-                textColor: 'text-red-700',
-                borderColor: 'border-red-100 hover:border-red-300',
-                tagBg: 'bg-red-100 text-red-700',
-                emoji: '🔬',
-                title: 'Cómo Curar el Ich',
-                excerpt: 'La enfermedad más común en acuarios. Comprende el ciclo biológico de Ichthyophthirius multifiliis y aplica los protocolos terapéuticos adecuados según las especies de tu acuario.',
-                time: '9 min'
-              },
-            ].map((article) => (
-              <Link key={article.href} href={article.href}
-                className={`group bg-white border ${article.borderColor} rounded-[2rem] p-7 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col`}>
-                <div className={`w-12 h-12 ${article.color} rounded-2xl flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform duration-300`}>
-                  {article.emoji}
+              { title: 'Ciclado del acuario', artwork: 'home-guia-ciclado.webp', category: 'Arranque seguro', icon: RefreshCw, color: 'text-emerald-700 bg-emerald-50', summary: 'El proceso biológico que prepara el filtro antes de introducir peces.', detail: 'Antes de introducir peces, las colonias de bacterias nitrificantes deben establecerse en el material biológico del filtro. Comprueba que el sistema pueda procesar la carga prevista y que el amoníaco y los nitritos permanezcan en cero.' },
+              { title: 'Filtración en etapas', artwork: 'home-guia-filtracion.webp', category: 'Soporte biológico', icon: Filter, color: 'text-sky-700 bg-sky-50', summary: 'Cómo conservar un filtro estable y proteger sus bacterias.', detail: 'Combina filtración mecánica para retener partículas con material poroso para bacterias. Mantén el filtro funcionando las 24 horas. Enjuaga el material biológico cuando sea necesario con agua del acuario, sin usar agua clorada.' },
+              { title: 'Alimentación medida', artwork: 'home-guia-alimentacion.webp', category: 'Control orgánico', icon: Utensils, color: 'text-amber-700 bg-amber-50', summary: 'Ajusta la cantidad y el tipo de alimento a cada especie.', detail: 'Ofrece raciones pequeñas y adapta la dieta a cada especie. El exceso de comida se descompone y aumenta los compuestos nitrogenados. Observa el comportamiento y retira los restos cuando corresponda.' },
+              { title: 'Cambios de agua', artwork: 'home-guia-mantenimiento.webp', category: 'Rutina de cuidado', icon: CalendarCheck, color: 'text-cyan-700 bg-cyan-50', summary: 'Mantén una rutina de medición y mantenimiento del acuario.', detail: 'Realiza cambios parciales periódicos con agua declorada y de temperatura similar, según las mediciones y necesidades del acuario. Sifona los restos del sustrato y utiliza el volumen real de agua para calcular la dosificación.' },
+            ].map(({ title, artwork, category, icon: Icon, color, summary, detail }) => (
+              <article key={title} className="min-w-0 flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden">
+                {existsSync(join(process.cwd(), 'public', 'images', 'home', artwork)) ? (
+                  <img src={'/images/home/' + artwork} alt="" width={960} height={540} loading="lazy" decoding="async" className="block aspect-video w-full object-cover" />
+                ) : (
+                  <div className={'aspect-video flex items-center justify-center ' + color}>
+                    <Icon className="h-11 w-11" strokeWidth={1.5} aria-hidden="true" />
+                  </div>
+                )}
+                <div className="p-4 sm:p-5 flex flex-col grow">
+                  <span className="text-xs font-medium text-slate-500">{category}</span>
+                  <h3 className="text-lg font-bold tracking-tight text-slate-900 mt-2">{title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed mt-2 mb-4 grow">{summary}</p>
+                  <details className="group border-t border-slate-200 pt-1">
+                    <summary className="flex cursor-pointer list-none [&::-webkit-details-marker]:hidden min-h-11 items-center justify-between gap-2 text-sm font-semibold text-sky-700 rounded-md focus-visible:outline-2 focus-visible:outline-sky-600">
+                      Leer explicación <ChevronRight className="w-4 h-4 shrink-0 group-open:rotate-90 motion-safe:transition-transform" aria-hidden="true" />
+                    </summary>
+                    <p className="text-sm leading-relaxed text-slate-700 pt-2 pb-2">{detail}</p>
+                  </details>
                 </div>
-                <span className={`text-[10px] font-black uppercase tracking-widest mb-2 ${article.textColor}`}>
-                  {article.time} de lectura
-                </span>
-                <h3 className="text-lg font-black text-slate-900 mb-3 leading-tight group-hover:text-blue-600 transition-colors">
-                  {article.title}
-                </h3>
-                <p className="text-slate-500 text-sm leading-relaxed flex-1">
-                  {article.excerpt}
-                </p>
-                <span className={`mt-4 text-xs font-bold ${article.textColor} flex items-center gap-1`}>
-                  Leer guía completa
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
-                </span>
-              </Link>
+              </article>
             ))}
           </div>
-        </div>
+          <div className="mt-5 rounded-2xl bg-[#0b2537] text-white p-4 sm:p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-5 items-center">
+            <div>
+              <h3 className="text-xl font-bold tracking-tight">El ciclo del nitrógeno</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-200">Las bacterias del filtro transforman los compuestos nitrogenados. Las plantas y los cambios parciales ayudan a controlar la acumulación de nitratos.</p>
+            </div>
+            <ol aria-label="Etapas del ciclo del nitrógeno" className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {[
+                { formula: 'NH₃ / NH₄⁺', label: 'Amoníaco y amonio', color: 'text-rose-200' },
+                { formula: 'NO₂⁻', label: 'Nitritos', color: 'text-amber-200' },
+                { formula: 'NO₃⁻', label: 'Nitratos', color: 'text-emerald-200' },
+                { formula: 'Control', label: 'Plantas y cambios', color: 'text-sky-200' },
+              ].map(({ formula, label, color }, index) => (
+                <li key={formula} className="min-w-0 rounded-xl border border-white/15 bg-white/5 p-3">
+                  <span className="block text-xs text-slate-300 mb-2">0{index + 1}</span>
+                  <strong className={'block text-sm sm:text-base font-semibold ' + color}>{formula}</strong>
+                  <span className="block text-xs text-slate-200 mt-1 leading-relaxed">{label}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-        {/* --- SECCIÓN DE ENLACES TÉCNICOS --- */}
-        <div className="flex flex-wrap justify-center gap-6 mb-32 items-center">
-          <Link href="/glosario" className="px-8 py-3 bg-white border border-slate-100 rounded-2xl text-slate-600 font-black text-xs uppercase tracking-widest hover:border-blue-200 hover:text-blue-600 transition-all shadow-sm">
-            Glosario Técnico
-          </Link>
-          <Link href="/sobre-nosotros" className="px-8 py-3 bg-white border border-slate-100 rounded-2xl text-slate-600 font-black text-xs uppercase tracking-widest hover:border-pink-200 hover:text-pink-600 transition-all shadow-sm">
-            Sobre Nosotros
-          </Link>
-          <Link href="/trucos-y-ahorro" className="px-8 py-3 bg-white border border-slate-100 rounded-2xl text-slate-600 font-black text-xs uppercase tracking-widest hover:border-emerald-200 hover:text-emerald-600 transition-all shadow-sm">
-            Guía de Ahorro
-          </Link>
-          <Link href="/aprende" className="px-8 py-3 bg-white border border-slate-100 rounded-2xl text-slate-600 font-black text-xs uppercase tracking-widest hover:border-cyan-200 hover:text-cyan-600 transition-all shadow-sm">
-            Todos los Artículos
-          </Link>
-        </div>
+        {/* 5. PRESENTACIÓN BREVE DE PEZCODE */}
+        <section
+          aria-labelledby="sobre-pezcode"
+          className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 lg:p-10"
+        >
 
-      </main>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-6 lg:gap-10 items-center">
+            <div>
+              <span className="inline-block text-xs font-extrabold uppercase tracking-[0.18em] text-blue-600 mb-3">
+                Sobre la plataforma
+              </span>
+              <h2
+                id="sobre-pezcode"
+                className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4"
+              >
+                Pezcode: divulgación acuariófila con criterio técnico
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                Pezcode reúne herramientas de cálculo directo y contenido educativo claro para ayudar a acuaristas principiantes y avanzados a tomar decisiones responsables sin ruido ni afirmaciones sin sustento.
+              </p>
+
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/sobre-nosotros"
+                  className="inline-flex items-center min-h-11 px-5 py-2.5 bg-slate-900 hover:bg-blue-700 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-colors shadow-sm"
+                >
+                  Sobre Nosotros
+                </Link>
+                <Link
+                  href="/seguridad"
+                  className="inline-flex items-center min-h-11 px-5 py-2.5 bg-white hover:border-blue-300 border border-slate-200 text-slate-700 hover:text-blue-700 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors"
+                >
+                  Seguridad y Calidad
+                </Link>
+                <Link
+                  href="/contacto"
+                  className="inline-flex items-center min-h-11 px-5 py-2.5 bg-white hover:border-blue-300 border border-slate-200 text-slate-700 hover:text-blue-700 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors"
+                >
+                  Contacto
+                </Link>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <div className="flex items-start gap-4 rounded-2xl bg-white/85 border border-slate-200/70 p-4">
+                <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                  <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-sm text-slate-900">Datos con fuentes</h3>
+                  <p className="text-slate-600 text-xs leading-relaxed">
+                    Las guías y las fichas citan de dónde sale cada dato.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 rounded-2xl bg-white/85 border border-slate-200/70 p-4">
+                <div className="w-10 h-10 shrink-0 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                  <BookOpen className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-sm text-slate-900">Fuentes Científicas</h3>
+                  <p className="text-slate-600 text-xs leading-relaxed">
+                    Referencias técnicas basadas en FishBase y el Baensch Atlas.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 rounded-2xl bg-white/85 border border-slate-200/70 p-4">
+                <div className="w-10 h-10 shrink-0 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                  <Scale className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-sm text-slate-900">Ética Acuariófila</h3>
+                  <p className="text-slate-600 text-xs leading-relaxed">
+                    Priorizamos siempre la salud y el bienestar animal sobre la estética.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
     </div>
   );
 }

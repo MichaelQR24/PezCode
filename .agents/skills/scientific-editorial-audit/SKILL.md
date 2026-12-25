@@ -9,7 +9,7 @@ description: >-
 # Scientific Editorial Audit Skill — PezCode
 
 ## Propósito y Cuándo Usar
-Esta habilidad debe activarse obligatoriamente cuando se edite, cree o revise contenido sobre especies de peces en `app/atlas/fishData.ts`, `app/atlas/fishUniqueContent.ts`, guías en `app/aprende/` o diagnósticos en `app/diagnostico/`.
+Esta habilidad debe activarse obligatoriamente cuando se edite, cree o revise contenido sobre especies de peces en `app/peces/fishData.ts`, `app/peces/fishUniqueContent.ts`, guías en `app/aprende/` o diagnósticos en `app/diagnostico/`.
 
 ## Criterios de Rigor Científico y Bienestar Animal
 

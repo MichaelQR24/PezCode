@@ -2,14 +2,14 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pezcode.me'),
-  title: 'Términos de Servicio - Pezcode',
-  description: 'Condiciones de uso del sitio web Pezcode y términos legales para los usuarios.',
+  title: 'Términos de Servicio y Condiciones de Uso | Pezcode',
+  description: 'Condiciones de uso de Pezcode: términos del servicio, responsabilidad informativa, uso de calculadoras y herramientas de acuariofilia.',
   alternates: {
     canonical: 'https://pezcode.me/terminos',
   },
   openGraph: {
-    title: 'Términos de Servicio - Pezcode',
-    description: 'Condiciones de uso del sitio web Pezcode y términos legales para los usuarios.',
+    title: 'Términos de Servicio y Condiciones de Uso | Pezcode',
+    description: 'Condiciones de uso de Pezcode: términos del servicio, responsabilidad informativa, uso de calculadoras y herramientas de acuariofilia.',
     url: 'https://pezcode.me/terminos',
     siteName: 'Pezcode',
     locale: 'es',
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Términos de Servicio - Pezcode',
-    description: 'Condiciones de uso del sitio web Pezcode y términos legales para los usuarios.',
+    title: 'Términos de Servicio y Condiciones de Uso | Pezcode',
+    description: 'Condiciones de uso de Pezcode: términos del servicio, responsabilidad informativa, uso de calculadoras y herramientas de acuariofilia.',
   },
 };
 
