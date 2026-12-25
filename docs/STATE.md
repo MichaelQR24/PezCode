@@ -1,6 +1,6 @@
 # PezCode — Estado Operativo Actual (`STATE.md`)
 
-**Última actualización:** 2026-12-12
+**Última actualización:** 2026-12-25
 **Proyecto:** PezCode (`https://pezcode.me`)
 **Objetivo comercial:** Desarrollar progresivamente cada sección sobre el diseño original de PezCode, consolidando tráfico orgánico y futura monetización con Google AdSense con presupuesto adicional **S/ 0**.
 
@@ -162,3 +162,8 @@
 ### PUB-08.1 — Segundo ciclo de corrección CI (2026-12-13)
 - CI de desarrollo 49193193520 aprobado para 7c1e4cb. PR #9, HEAD anterior 8bbbd308: push 49193128704 y pull_request 49193134138 aprobaron instalación, TypeScript, lint, Vitest y exportación SSG; PR aislado generó 108/108 páginas. Ambos fallaron E2E: push 180 aprobadas/24 fallidas (4 imágenes hero × 6 viewports); PR 168 aprobadas/35 fallidas/1 flaky (imágenes y portada). Auditorías posteriores omitidas por fallo E2E. CodeQL PR inicial exitoso, no equivale a ausencia de alertas.
 - Se identificó que el pez del día importa fishService desde cliente; las variables CI/PEZCODE_CI_OFFLINE no se incorporaban al bundle del navegador. HEAD correctivo cf8c2d8: Next configura PEZCODE_CATALOG_OFFLINE en servidor y navegador a partir del modo CI explícito; pruebas de resolución del flag y configuración normal. Diagnóstico CDN de cuatro recursos del respaldo (HTTP/tipo MIME sin credenciales) si falla E2E; no se sustituyen imágenes ni se relajan aserciones. Causa de fallo CDN todavía no confirmada; no se pudo verificar URL desde navegador externo de consulta. Push 49209416843 en progreso y PR 49209422665 en cola al verificar. PR #9 abierto, main cd365cc protegida e intacta; no fusionar hasta aprobación y resultados. No cambiar datos, dependencias, producción o RLS.
+
+## 22. Correcciones de comparador y grava (2026-12-25)
+- Michael autorizó continuar en `feat/pezcode-peces` y traer aquí las correcciones del PR #11 (dirigido a `main`, sin fusionar). Base verificada: `3aaa371`.
+- Comparador: reglas en `lib/compatibility.ts` por grupos de ID basados en las advertencias de las fichas; ya no aprueba Óscar con peces pequeños ni gambas. Grava: capa de 5 cm × 1,5 kg/L (antes unas 4 veces inferior). Ambas herramientas siguen retiradas (`_staged.page.tsx`); no se restauran rutas.
+- Pendiente de decisión de Michael: cómo recuperar o redirigir las rutas retiradas antes de publicar en `main`.
