@@ -165,5 +165,12 @@
 
 ## 22. Correcciones de comparador y grava (2026-12-25)
 - Michael autorizó continuar en `feat/pezcode-peces` y traer aquí las correcciones del PR #11 (dirigido a `main`, sin fusionar). Base verificada: `3aaa371`.
-- Comparador: reglas en `lib/compatibility.ts` por grupos de ID basados en las advertencias de las fichas; ya no aprueba Óscar con peces pequeños ni gambas. Grava: capa de 5 cm × 1,5 kg/L (antes unas 4 veces inferior). Ambas herramientas siguen retiradas (`_staged.page.tsx`); no se restauran rutas.
-- Pendiente de decisión de Michael: cómo recuperar o redirigir las rutas retiradas antes de publicar en `main`.
+- Comparador: reglas en `lib/compatibility.ts` por grupos de ID basados en las advertencias de las fichas; ya no aprueba Óscar con peces pequeños ni gambas. Grava: capa de 5 cm × 1,5 kg/L (antes unas 4 veces inferior). En ese momento ambas herramientas seguían retiradas; se restauran en la sección 23.
+
+## 23. Recuperación de las 95 rutas retiradas (2026-12-25)
+- Michael aprobó recuperarlas en `feat/pezcode-peces` con sus mismas direcciones y no publicar en `main` sin su aprobación. Esto reemplaza lo indicado en las secciones 1 y 2 sobre la retirada temporal y la navegación limitada a Inicio y Peces. Ver ADR-32.
+- Activas de nuevo: `/atlas` y 66 fichas, `/aprende` y 20 guías, calculadoras, compatibilidad, buscador, diagnóstico, FAQ, glosario y trucos. Se eliminan las 7 redirecciones de `public/_redirects`. Sitemap: 104 URLs.
+- Las 6 fichas `/peces/[slug]` siguen visibles, pero declaran como canónica la ficha equivalente de `/atlas` y salen del sitemap.
+- Fotos: las 66 de Cloudinary responden HTTP 401. `getSpeciesImageSrc` ya no las solicita; se muestra «Fotografía pendiente» hasta marcar `available: true` en `lib/localImageManifest.ts` con los WebP locales. La prueba E2E de foto principal acepta ahora la foto cargada o ese aviso visible; una imagen rota sigue fallando.
+- Corregido el buscador del Atlas: ignora tildes («oscar» y «neon» no devolvían resultados).
+- Pendiente: 66 fotos con licencia que permita uso comercial, y aprobación de Michael antes de fusionar con `main`.

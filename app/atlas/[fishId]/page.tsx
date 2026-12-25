@@ -22,7 +22,8 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
+import { getSpeciesImageSrc, getSpeciesShareImageUrl } from '@/lib/imageUtils';
+import PezPhotoPlaceholder from '@/components/PezPhotoPlaceholder';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import MoreArticles from '@/components/MoreArticles';
@@ -83,7 +84,7 @@ export async function generateMetadata({ params }: { params: Promise<{ fishId: s
         description: v2Data.seoDescription,
         images: [
           {
-            url: rawFish.image || "https://pezcode.me/pezcode_banner.png",
+            url: getSpeciesShareImageUrl(rawFish.image),
             width: 1200,
             height: 630,
             alt: `Pez ${rawFish.title}`,
@@ -125,7 +126,7 @@ export async function generateMetadata({ params }: { params: Promise<{ fishId: s
       description: formatFishSeoDescription(fish),
       images: [
         {
-          url: fish.image || "https://pezcode.me/pezcode_banner.png",
+          url: getSpeciesShareImageUrl(fish.image),
           width: 1200,
           height: 630,
           alt: fish.category === 'Invertebrados' ? fish.title : `Pez ${fish.title}`,
@@ -187,10 +188,12 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
       "name": fish.scientific,
       "alternateName": fish.title,
       "description": fish.longDescription,
-      "image": fish.image || "https://pezcode.me/pezcode_banner.png",
+      "image": getSpeciesShareImageUrl(fish.image),
       ...(fish.citation?.link ? { "sameAs": fish.citation.link } : {})
     }
   };
+
+  const heroImage = getSpeciesImageSrc(fish.image, 'hero');
 
   return (
     <div className="relative min-h-screen py-20 px-4">
@@ -218,10 +221,10 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
             <div className="w-full lg:w-1/2 relative mb-4 lg:mb-0">
               <div className="relative w-full aspect-4/3 sm:aspect-16/10 lg:aspect-4/3 lg:h-[400px] rounded-3xl sm:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/60 bg-gradient-to-br from-slate-900/10 via-blue-950/20 to-slate-900/30">
-                {fish.image ? (
+                {heroImage ? (
                   <>
                     <Image
-                      src={getOptimizedCloudinaryUrl(fish.image, 'hero')}
+                      src={heroImage}
                       alt={fish.title}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
@@ -231,9 +234,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent pointer-events-none"></div>
                   </>
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-blue-600 to-slate-900 flex items-center justify-center shadow-2xl border-4 border-white/60">
-                    <Activity size={100} className="text-white/20" />
-                  </div>
+                  <PezPhotoPlaceholder speciesName={fish.title} aspectClass="w-full h-full" />
                 )}
 
                 {/* Badge de Dificultad integrado sin desbordamiento */}

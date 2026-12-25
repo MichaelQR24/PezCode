@@ -29,9 +29,20 @@ const ACTIVE_ROUTES = [
   { path: '/terminos', titleKeyword: 'Términos' },
   { path: '/cookies', titleKeyword: 'Cookies' },
   { path: '/avisos', titleKeyword: 'Avisos' },
+  { path: '/atlas', titleKeyword: 'Atlas' },
+  { path: '/atlas/betta', titleKeyword: 'Betta' },
+  { path: '/atlas/oscar', titleKeyword: 'Óscar' },
+  { path: '/aprende', titleKeyword: 'Pezcode' },
+  { path: '/calculadoras', titleKeyword: 'Calculadora' },
+  { path: '/compatibilidad', titleKeyword: 'Compatib' },
+  { path: '/buscador', titleKeyword: 'Pezcode' },
+  { path: '/diagnostico', titleKeyword: 'Diagn' },
+  { path: '/faq', titleKeyword: 'Pezcode' },
+  { path: '/glosario', titleKeyword: 'Glosario' },
+  { path: '/trucos-y-ahorro', titleKeyword: 'Trucos' },
 ];
 
-const WITHDRAWN_ROUTES = [
+const RECOVERED_ROUTES = [
   '/atlas',
   '/atlas/betta',
   '/aprende',
@@ -44,16 +55,7 @@ const WITHDRAWN_ROUTES = [
   '/trucos-y-ahorro',
 ];
 
-const FORBIDDEN_NAV_LABELS = [
-  'Atlas',
-  'Trucos',
-  'Calculadoras',
-  'Compatibilidad',
-  'FAQ',
-  'Buscar',
-  'Aprende',
-  'Diagnóstico',
-];
+const NAV_LABELS = ['Inicio', 'Peces', 'Atlas', 'Guías', 'Calculadoras', 'Compatibilidad', 'Diagnóstico'];
 
 test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
   for (const route of ACTIVE_ROUTES) {
@@ -132,7 +134,7 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     });
   }
 
-  test('Navegación principal (escritorio y móvil) muestra exclusivamente Inicio y Peces', async ({ page }) => {
+  test('Navegación principal (escritorio y móvil) muestra todas las secciones', async ({ page }) => {
     await page.goto('/?ref=test#calculadora-litraje', { waitUntil: 'load' });
 
     // Barra promocional oculta en Inicio (incluyendo anclas y parámetros de consulta)
@@ -144,10 +146,8 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
 
     if (viewportWidth >= 1280) {
       const navText = await nav.innerText();
-      expect(navText).toContain('Inicio');
-      expect(navText).toContain('Peces');
-      for (const label of FORBIDDEN_NAV_LABELS) {
-        expect(navText).not.toContain(label);
+      for (const label of NAV_LABELS) {
+        expect(navText).toContain(label);
       }
     } else {
       const menuBtn = page.locator('button[aria-controls="mobile-menu"]');
@@ -156,10 +156,8 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
       const mobileMenu = page.locator('#mobile-menu');
       await expect(mobileMenu).toBeVisible();
       const mobileText = await mobileMenu.innerText();
-      expect(mobileText).toContain('Inicio');
-      expect(mobileText).toContain('Peces');
-      for (const label of FORBIDDEN_NAV_LABELS) {
-        expect(mobileText).not.toContain(label);
+      for (const label of NAV_LABELS) {
+        expect(mobileText).toContain(label);
       }
       await menuBtn.click();
       await expect(mobileMenu).toBeHidden();
@@ -472,7 +470,7 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
-  test('Todos los enlaces internos de Inicio tienen destino válido y cero rutas retiradas expuestas', async ({ page, request }) => {
+  test('Todos los enlaces internos de Inicio tienen destino válido y las rutas recuperadas están publicadas', async ({ page, request }) => {
     await page.goto('/', { waitUntil: 'load' });
 
     const internalHrefs = await page.evaluate(() => {
@@ -485,17 +483,13 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
 
     const uniquePaths = new Set(internalHrefs.map((h) => h.split('#')[0] || '/'));
     for (const p of uniquePaths) {
-      for (const withdrawn of WITHDRAWN_ROUTES) {
-        expect(p === withdrawn || p.startsWith(`${withdrawn}/`)).toBe(false);
-      }
       const res = await request.get(p);
       expect(res.status(), `Ruta interna enlazada rota: ${p}`).toBe(200);
     }
 
-    // Confirmar que las rutas funcionales retiradas responden 404 en exportación estática
-    for (const withdrawn of WITHDRAWN_ROUTES) {
-      const res = await request.get(withdrawn);
-      expect(res.status(), `Ruta retirada no debería estar publicada: ${withdrawn}`).toBe(404);
+    for (const route of RECOVERED_ROUTES) {
+      const res = await request.get(route);
+      expect(res.status(), `Ruta recuperada no publicada: ${route}`).toBe(200);
     }
   });
 });

@@ -110,7 +110,7 @@ export default function RootLayout({
           </main>
 
           <footer data-testid="site-footer" className="font-sans bg-[#061525] text-slate-300 pt-10 sm:pt-12 pb-6 mt-auto border-t border-sky-200/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,0.8fr)] gap-8 lg:gap-12">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,0.8fr)] gap-8 lg:gap-12">
               <div className="sm:col-span-2 lg:col-span-1 min-w-0">
                 <Link href="/" className="inline-flex items-center gap-2.5 text-white text-2xl font-extrabold tracking-tight rounded-lg focus-visible:outline-2 focus-visible:outline-cyan-300">
                   <span className="h-10 w-10 shrink-0 rounded-lg overflow-hidden bg-white flex items-center justify-center">
@@ -137,6 +137,18 @@ export default function RootLayout({
                   {[
                     ['Inicio', '/'], ['Peces', '/peces'], ['Calculadora de litraje', '/#calculadora-litraje'],
                     ['Guías esenciales', '/#fundamentos-acuario'], ['Sobre nosotros', '/sobre-nosotros'], ['Contacto', '/contacto'],
+                  ].map(([label, href]) => (
+                    <li key={href}><Link href={href} className="inline-flex items-center min-h-11 py-2 hover:text-white rounded-sm focus-visible:outline-2 focus-visible:outline-cyan-300">{label}</Link></li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h2 className="text-white font-semibold text-base mb-3">Especies y herramientas</h2>
+                <ul className="text-sm">
+                  {[
+                    ['Atlas de especies', '/atlas'], ['Buscador del Atlas', '/buscador'], ['Biblioteca de guías', '/aprende'],
+                    ['Calculadoras', '/calculadoras'], ['Compatibilidad', '/compatibilidad'], ['Diagnóstico educativo', '/diagnostico'],
+                    ['Trucos y ahorro', '/trucos-y-ahorro'], ['Glosario', '/glosario'], ['Preguntas frecuentes', '/faq'],
                   ].map(([label, href]) => (
                     <li key={href}><Link href={href} className="inline-flex items-center min-h-11 py-2 hover:text-white rounded-sm focus-visible:outline-2 focus-visible:outline-cyan-300">{label}</Link></li>
                   ))}

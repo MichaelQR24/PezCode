@@ -48,7 +48,7 @@ vi.mock('@/components/MoreArticles', () => ({
   ),
 }));
 
-import FishDetailPage from './[fishId]/_staged.page';
+import FishDetailPage from './[fishId]/page';
 
 describe('React 19 Hydration & Responsive DOM Integrity Suite', () => {
   const targetSpecies = ['betta', 'barbo-tigre', 'ancistrus', 'neon-tetra', 'guppy', 'cory'];

@@ -1,10 +1,3 @@
-# PezCode — Migración SEO selectiva 1-a-1 desde /atlas hacia /peces (Cloudflare Pages)
-# Solo se redirigen rutas con destino equivalente publicado (sin redirecciones masivas a /).
-/atlas /peces 301
-/atlas/ /peces 301
-/atlas/betta /peces/betta 301
-/atlas/guppy /peces/guppy 301
-/atlas/neon-tetra /peces/neon-tetra 301
-/atlas/barbo-tigre /peces/barbo-tigre 301
-/atlas/ancistrus /peces/ancistrus 301
-/atlas/cory /peces/cory 301
+# PezCode — Redirecciones de Cloudflare Pages
+# Sin reglas activas: /atlas y sus 66 fichas conservan sus direcciones originales.
+# Al migrar a /peces, añadir aquí redirecciones 301 una a una hacia su equivalente.

@@ -35,10 +35,15 @@ const Navbar = () => {
     return () => document.removeEventListener('keydown', handleEscape);
   }, [mobileMenuOpen]);
   const isHomeActive = pathname === '/';
-  const isPecesActive = pathname === '/peces' || pathname.startsWith('/peces/');
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const items = [
     { label: 'Inicio', href: '/', active: isHomeActive },
-    { label: 'Peces', href: '/peces', active: isPecesActive },
+    { label: 'Peces', href: '/peces', active: isActive('/peces') },
+    { label: 'Atlas', href: '/atlas', active: isActive('/atlas') },
+    { label: 'Guías', href: '/aprende', active: isActive('/aprende') },
+    { label: 'Calculadoras', href: '/calculadoras', active: isActive('/calculadoras') },
+    { label: 'Compatibilidad', href: '/compatibilidad', active: isActive('/compatibilidad') },
+    { label: 'Diagnóstico', href: '/diagnostico', active: isActive('/diagnostico') },
   ];
 
   return (
@@ -64,16 +69,16 @@ const Navbar = () => {
             <span className="text-xl sm:text-2xl font-extrabold tracking-tight">Pezcode</span>
           </Link>
 
-          <div className="hidden xl:flex items-center gap-2">
+          <div className="hidden xl:flex items-center gap-1">
             {items.map(item => (
               <Link key={item.href} href={item.href} aria-current={item.active ? 'page' : undefined}
-                className={`min-h-11 px-5 inline-flex items-center rounded-lg font-semibold text-sm transition-colors focus-visible:outline-2 focus-visible:outline-cyan-300 ${item.active ? 'bg-sky-700 text-white' : 'text-slate-200 hover:bg-white/10 hover:text-white'}`}>
+                className={`min-h-11 px-3 inline-flex items-center rounded-lg font-semibold text-sm transition-colors focus-visible:outline-2 focus-visible:outline-cyan-300 ${item.active ? 'bg-sky-700 text-white' : 'text-slate-200 hover:bg-white/10 hover:text-white'}`}>
                 {item.label}
               </Link>
             ))}
           </div>
 
-          <div className="hidden xl:block w-[300px]"><FishSearch /></div>
+          <div className="hidden xl:block w-[230px]"><FishSearch /></div>
           <button ref={menuButtonRef} type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="xl:hidden w-11 h-11 inline-flex items-center justify-center text-white hover:bg-white/10 rounded-lg focus-visible:outline-2 focus-visible:outline-cyan-300"
             aria-expanded={mobileMenuOpen} aria-controls="mobile-menu" aria-label={mobileMenuOpen ? 'Cerrar menú principal' : 'Abrir menú principal'}>

@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import fishBackup from '../scripts/fish-data-backup.json';
 import {
+    getSpeciesImageSrc,
+    getSpeciesShareImageUrl,
     extractCloudinaryPublicId,
     getAbsoluteImageUrl,
     getOptimizedCloudinaryUrl,
@@ -189,5 +191,32 @@ describe('imageUtils - resolución de imágenes locales', () => {
         expect(getAbsoluteImageUrl(null)).toBe('https://pezcode.me/pezcode_banner.png');
         expect(getAbsoluteImageUrl('https://example.com/fish.png')).toBe('https://example.com/fish.png');
         expect(getAbsoluteImageUrl(bettaUrl, 'hero')).toBe(getOptimizedCloudinaryUrl(bettaUrl, 'hero'));
+    });
+});
+
+describe('getSpeciesImageSrc', () => {
+    it('nunca devuelve una foto perdida de Cloudinary para ninguna especie del catálogo', () => {
+        for (const fish of fishBackup) {
+            expect(getSpeciesImageSrc(fish.image, 'card'), fish.id).toBeNull();
+            expect(getSpeciesShareImageUrl(fish.image), fish.id).toBe('https://pezcode.me/pezcode_banner.png');
+        }
+    });
+
+    it('usa la foto local en cuanto la especie se marca como disponible', () => {
+        const betta = fishBackup.find((fish) => fish.id === 'betta');
+        const original = LOCAL_IMAGE_MANIFEST.betta;
+        LOCAL_IMAGE_MANIFEST.betta = { ...original, available: true };
+        try {
+            expect(getSpeciesImageSrc(betta?.image, 'card')).toBe('/images/species/betta-card.webp');
+            expect(getSpeciesShareImageUrl(betta?.image)).toBe('https://pezcode.me/images/species/betta-hero.webp');
+        } finally {
+            LOCAL_IMAGE_MANIFEST.betta = original;
+        }
+    });
+
+    it('conserva otras imágenes y tolera valores vacíos', () => {
+        expect(getSpeciesImageSrc(undefined)).toBeNull();
+        expect(getSpeciesImageSrc('  ')).toBeNull();
+        expect(getSpeciesImageSrc('/images/otra.webp', 'card')).toBe('/images/otra.webp');
     });
 });

@@ -168,9 +168,19 @@ for (const route of TARGET_ROUTES) {
     });
 
     if (route.path.startsWith('/atlas/')) {
-      test('Fotografía hero cargada con dimensiones naturales válidas', async ({ page }) => {
+      test('Fotografía hero cargada, o aviso visible de fotografía pendiente', async ({ page }) => {
         await page.goto(route.path, { waitUntil: 'domcontentloaded' });
         await page.locator('h1').waitFor({ state: 'visible', timeout: 10000 });
+
+        // Mientras la foto no se reponga debe verse el aviso, nunca una imagen rota.
+        const pending = page.getByRole('img', { name: /Fotografía pendiente/ }).first();
+        if (await pending.count()) {
+          await expect(pending).toBeVisible();
+          const pendingBox = await pending.boundingBox();
+          expect(pendingBox?.width ?? 0).toBeGreaterThan(120);
+          expect(pendingBox?.height ?? 0).toBeGreaterThan(80);
+          return;
+        }
 
         const heroImg = page.locator('img[alt*="Betta"], img[alt*="Barbo"], img[alt*="Ancistrus"], img[alt*="Tetra"], img[alt*="Guppy"], img[alt*="Corydoras"], img[alt*="Fotografía"]').first();
         await expect(heroImg).toBeVisible({ timeout: 10000 });
@@ -395,67 +405,33 @@ test.describe('Componentes Interactivos V2', () => {
     }
   });
 
-  test('Hero Home: Botón «Explorar Atlas completo» visible sin scroll en primera pantalla y correspondencia con /atlas', async ({ page, isMobile }, testInfo) => {
+  test('Inicio enlaza al Atlas y el catálogo muestra las 66 especies', async ({ page, isMobile }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await acceptCookiesIfVisible(page, isMobile);
 
-    const atlasInvitationHeading = page.locator('h2:has-text("¿Quieres conocer las especies de nuestro Atlas?")');
-    await expect(atlasInvitationHeading).toBeVisible({ timeout: 10000 });
-
-    const atlasDescription = page.locator('text=Explora nuestras 66 especies de peces e invertebrados acuáticos');
-    await expect(atlasDescription).toBeVisible();
-
-    const atlasCta = page.locator('a[href="/atlas"]:has-text("Explorar Atlas completo")');
-    await expect(atlasCta).toBeVisible();
-
-    // 1. Verificación sin scroll inicial: el botón DEBE estar en el viewport visible
-    await expect(atlasCta).toBeInViewport();
-
-    // 2. Medición geométrica real en el DOM del navegador
-    const geo = await atlasCta.evaluate((el) => {
-      const rect = el.getBoundingClientRect();
-      return {
-        top: Math.round(rect.top),
-        bottom: Math.round(rect.bottom),
-        height: Math.round(rect.height),
-        viewportHeight: window.innerHeight,
-        viewportWidth: window.innerWidth,
-        scrollY: window.scrollY,
-      };
-    });
-
-    expect(geo.scrollY, 'La verificación debe ocurrir en la posición inicial (scrollY === 0)').toBe(0);
-    expect(geo.top, 'El botón debe ubicarse debajo de la cabecera fija').toBeGreaterThan(0);
-    expect(
-      geo.bottom,
-      `El botón (bottom: ${geo.bottom}px) debe estar completamente dentro de la primera pantalla (${geo.viewportHeight}px) sin desplazamiento`
-    ).toBeLessThanOrEqual(geo.viewportHeight);
-
-    // 3. Captura real de la primera pantalla (above the fold) para evidencia
-    const screenshotName = `hero-${testInfo.project.name.toLowerCase()}.png`;
-    await page.screenshot({
-      path: `.qa/screenshots/${screenshotName}`,
-      fullPage: false,
-    });
-
-    // 4. Correspondencia exacta de conteo entre portada y catálogo en /atlas
-    const descText = (await atlasDescription.textContent()) || '';
-    const matchCount = descText.match(/(\d+)/);
-    const homeSpeciesCount = matchCount ? parseInt(matchCount[1], 10) : 0;
-    expect(homeSpeciesCount, 'El conteo en portada debe ser 66 especies').toBe(66);
-
-    // 5. Navegación real e interacción con control
-    await interactWithControl(atlasCta, isMobile);
+    const atlasLink = page.getByTestId('site-footer').getByRole('link', { name: 'Atlas de especies' });
+    await interactWithControl(atlasLink, isMobile);
     await page.waitForURL('**/atlas', { timeout: 15000 });
-    expect(page.url()).toContain('/atlas');
     await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('a[href^="/atlas/"]:has-text("Analizar Especie")')).toHaveCount(66);
+  });
 
-    const fishCards = page.locator('a[href^="/atlas/"]:has-text("Analizar Especie")');
-    const atlasCardCount = await fishCards.count();
-    expect(
-      atlasCardCount,
-      `El número de tarjetas en /atlas (${atlasCardCount}) debe coincidir exactamente con el número anunciado en portada (${homeSpeciesCount})`
-    ).toBe(homeSpeciesCount);
+  test('El buscador ignora tildes y el comparador rechaza Óscar con Tetra Neón sin pedir fotos perdidas', async ({ page }) => {
+    const cloudinary: string[] = [];
+    page.on('request', (req) => { if (req.url().includes('res.cloudinary.com')) cloudinary.push(req.url()); });
+
+    await page.goto('/buscador', { waitUntil: 'load' });
+    await page.getByPlaceholder('Nombre, origen o características...').fill('oscar');
+    await expect(page.locator('main a[href="/atlas/oscar"]')).toBeVisible();
+
+    await page.goto('/compatibilidad', { waitUntil: 'load' });
+    const selects = page.locator('main select');
+    await expect(selects.first().locator('option')).toHaveCount(67);
+    await selects.nth(0).selectOption('oscar');
+    await selects.nth(1).selectOption('neon-tetra');
+    await page.getByRole('button', { name: 'Iniciar Análisis Técnico' }).click();
+    await expect(page.locator('main').getByText('No Compatibles')).toBeVisible();
+    expect(cloudinary).toEqual([]);
   });
 
   test('Banner de Cookies y Consent Mode: Configuración granular, persistencia y reapertura desde el footer', async ({ page, isMobile }) => {

@@ -58,7 +58,7 @@ import HomePage from '@/app/page';
 import FishDetailPage, {
   generateStaticParams,
   generateMetadata,
-} from './[fishId]/_staged.page';
+} from './[fishId]/page';
 
 async function renderFishPage(fishId: string) {
   const jsx = await FishDetailPage({ params: Promise.resolve({ fishId }) });
@@ -715,7 +715,7 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
     }
   });
 
-  it('16. verifica el Hero de inicio (Etapa 01): calculadora de litraje integrada, cero enlaces retirados y ausencia de claims exagerados', async () => {
+  it('16. verifica el Hero de inicio (Etapa 01): calculadora de litraje integrada, sin fotos caídas y ausencia de claims exagerados', async () => {
     const jsx = HomePage();
     const { container, unmount } = render(jsx);
     const text = container.textContent || '';
@@ -726,10 +726,7 @@ describe('Atlas Editorial & Biological Integrity Suite (V1 + V2)', () => {
     expect(text).toContain('Calcula los litros de tu acuario');
     expect(html).toContain('id="calculadora-litraje"');
 
-    // Ausencia de enlaces a páginas retiradas temporalmente
-    expect(html).not.toContain('href="/atlas"');
-    expect(html).not.toContain('href="/compatibilidad"');
-    expect(html).not.toContain('href="/calculadoras"');
+    // Las fotos de Cloudinary se perdieron: no deben solicitarse
     expect(html).not.toContain('res.cloudinary.com');
 
     // Ausencia de afirmaciones pseudocientíficas o exageradas

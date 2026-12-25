@@ -1,5 +1,7 @@
 # PezCode Original — Etapa 01 (Inicio): Inventario de Rutas Retiradas y Estrategia SEO
 
+> **Histórico (2026-12-25):** las rutas de este inventario se recuperaron con sus direcciones originales. Estado vigente en `docs/STATE.md` §23 y ADR-32.
+
 **Fecha:** 2026-12-06  
 **Rama:** `feat/pezcode-inicio` (basada en `restore/pezcode-original` @ `28d6a0f`)  
 **Estado:** Etapa de desarrollo local (sin cambios en producción ni en Google Search Console).

@@ -11,82 +11,77 @@ import { metadata as avisosMetadata } from '@/app/avisos/page';
 import { metadata as seguridadMetadata } from '@/app/seguridad/page';
 import { metadata as contactoMetadata } from '@/app/contacto/page';
 import { metadata as sobreNosotrosMetadata } from '@/app/sobre-nosotros/page';
+import fishBackup from '@/scripts/fish-data-backup.json';
+import { articlesDatabase } from '@/app/aprende/articlesData';
 import { validateExactCanonicals, validateSitemapCorrespondence } from '@/scripts/audit-seo';
 
-const STAGED_ROUTE_FILES = [
-  'app/atlas/_staged.page.tsx',
-  'app/atlas/[fishId]/_staged.page.tsx',
-  'app/aprende/_staged.page.tsx',
-  'app/aprende/[articleId]/_staged.page.tsx',
-  'app/calculadoras/_staged.page.tsx',
-  'app/compatibilidad/_staged.page.tsx',
-  'app/buscador/_staged.page.tsx',
-  'app/diagnostico/_staged.page.tsx',
-  'app/faq/_staged.page.tsx',
-  'app/glosario/_staged.page.tsx',
-  'app/trucos-y-ahorro/_staged.page.tsx',
+const RECOVERED_ROUTE_FILES = [
+  'app/atlas/page.tsx',
+  'app/atlas/[fishId]/page.tsx',
+  'app/aprende/page.tsx',
+  'app/aprende/[articleId]/page.tsx',
+  'app/calculadoras/page.tsx',
+  'app/compatibilidad/page.tsx',
+  'app/buscador/page.tsx',
+  'app/diagnostico/page.tsx',
+  'app/faq/page.tsx',
+  'app/glosario/page.tsx',
+  'app/trucos-y-ahorro/page.tsx',
 ];
 
-const WITHDRAWN_PREFIXES = [
-  'https://pezcode.me/atlas',
-  'https://pezcode.me/aprende',
-  'https://pezcode.me/calculadoras',
-  'https://pezcode.me/compatibilidad',
-  'https://pezcode.me/buscador',
-  'https://pezcode.me/diagnostico',
-  'https://pezcode.me/faq',
-  'https://pezcode.me/glosario',
-  'https://pezcode.me/trucos-y-ahorro',
+const RECOVERED_SECTIONS = [
+  '/atlas',
+  '/aprende',
+  '/calculadoras',
+  '/compatibilidad',
+  '/buscador',
+  '/diagnostico',
+  '/faq',
+  '/glosario',
+  '/trucos-y-ahorro',
 ];
 
-describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Staged Routes', () => {
+const PECES_SLUGS = ['betta', 'guppy', 'neon-tetra', 'barbo-tigre', 'ancistrus', 'cory'];
+
+/** 9 páginas propias + 9 secciones recuperadas + 66 fichas del Atlas + 20 guías. */
+const EXPECTED_INDEXABLE = 104;
+
+describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Recovered Routes', () => {
   describe('Sitemap integrity (Etapa 02.1)', () => {
-    it('debe generar exactamente las 15 URLs activas únicas y válidas', async () => {
-      const items = await sitemap();
-      expect(items.length).toBe(15);
+    it('debe generar exactamente las 104 URLs indexables únicas y válidas', async () => {
+      const urls = (await sitemap()).map((i) => i.url);
+      const expected = [
+        '/', '/peces', '/sobre-nosotros', '/contacto', '/seguridad', '/privacidad', '/terminos', '/cookies', '/avisos',
+        ...RECOVERED_SECTIONS,
+        ...fishBackup.map((fish) => `/atlas/${fish.id}`),
+        ...articlesDatabase.map((article) => `/aprende/${article.id}`),
+      ].map((route) => `https://pezcode.me${route}`);
 
-      const urls = items.map((i) => i.url);
-      const uniqueUrls = new Set(urls);
-      expect(uniqueUrls.size).toBe(urls.length);
-
-      for (const url of urls) {
-        expect(url.startsWith('https://pezcode.me')).toBe(true);
-      }
-
-      expect(urls).toEqual([
-        'https://pezcode.me/',
-        'https://pezcode.me/peces',
-        'https://pezcode.me/sobre-nosotros',
-        'https://pezcode.me/contacto',
-        'https://pezcode.me/seguridad',
-        'https://pezcode.me/privacidad',
-        'https://pezcode.me/terminos',
-        'https://pezcode.me/cookies',
-        'https://pezcode.me/avisos',
-        'https://pezcode.me/peces/betta',
-        'https://pezcode.me/peces/guppy',
-        'https://pezcode.me/peces/neon-tetra',
-        'https://pezcode.me/peces/barbo-tigre',
-        'https://pezcode.me/peces/ancistrus',
-        'https://pezcode.me/peces/cory',
-      ]);
+      expect(urls.length).toBe(EXPECTED_INDEXABLE);
+      expect(new Set(urls).size).toBe(urls.length);
+      expect([...urls].sort()).toEqual(expected.sort());
     });
 
-    it('no debe incluir rutas funcionales retiradas temporalmente en el sitemap', async () => {
-      const items = await sitemap();
-      const urls = items.map((i) => i.url);
-
-      for (const prefix of WITHDRAWN_PREFIXES) {
-        expect(urls.some((u) => u === prefix || u.startsWith(`${prefix}/`))).toBe(false);
+    it('las fichas de /peces quedan fuera del sitemap y declaran la ficha del Atlas como canónica', async () => {
+      const urls = (await sitemap()).map((i) => i.url);
+      const { generateMetadata } = await import('@/app/peces/[slug]/page');
+      for (const slug of PECES_SLUGS) {
+        expect(urls).not.toContain(`https://pezcode.me/peces/${slug}`);
+        const metadata = await generateMetadata({ params: Promise.resolve({ slug }) });
+        expect(metadata.alternates?.canonical).toBe(`https://pezcode.me/atlas/${slug}`);
       }
     });
 
-    it('debe preservar todos los entrypoints retirados temporalmente como _staged.page.tsx', () => {
-      for (const relPath of STAGED_ROUTE_FILES) {
-        const stagedAbs = path.join(process.cwd(), relPath);
-        const activeAbs = stagedAbs.replace('_staged.page.tsx', 'page.tsx');
-        expect(fs.existsSync(stagedAbs), `Falta archivo preservado ${relPath}`).toBe(true);
-        expect(fs.existsSync(activeAbs), `Ruta retirada aún activa: ${activeAbs}`).toBe(false);
+    it('todas las rutas recuperadas están activas y ninguna redirección las oculta', () => {
+      for (const relPath of RECOVERED_ROUTE_FILES) {
+        expect(fs.existsSync(path.join(process.cwd(), relPath)), `Falta ${relPath}`).toBe(true);
+      }
+      const rules = fs
+        .readFileSync(path.join(process.cwd(), 'public/_redirects'), 'utf8')
+        .split('\n')
+        .filter((line) => line.trim() && !line.startsWith('#'));
+      for (const section of RECOVERED_SECTIONS) {
+        expect(rules.some((rule) => rule.startsWith(section))).toBe(false);
       }
     });
   });
@@ -162,6 +157,29 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Staged Routes',
       }
     });
 
+    it('validateExactCanonicals solo admite /peces/x → /atlas/x cuando la ficha del Atlas existe', () => {
+      const tempDir = path.join(process.cwd(), '.qa', '__test_twin_fixtures__');
+      const page = (href: string) => `<html><head><link rel="canonical" href="https://pezcode.me${href}" /></head></html>`;
+      try {
+        fs.mkdirSync(path.join(tempDir, 'atlas'), { recursive: true });
+        fs.mkdirSync(path.join(tempDir, 'peces'), { recursive: true });
+        fs.writeFileSync(path.join(tempDir, 'atlas', 'betta.html'), page('/atlas/betta'));
+        fs.writeFileSync(path.join(tempDir, 'peces', 'betta.html'), page('/atlas/betta'));
+        const twin = validateExactCanonicals(tempDir);
+        expect(twin.errors).toEqual([]);
+        expect(twin.indexableCount).toBe(1);
+
+        fs.writeFileSync(path.join(tempDir, 'peces', 'betta.html'), page('/peces/betta'));
+        expect(validateExactCanonicals(tempDir).valid).toBe(false);
+
+        fs.writeFileSync(path.join(tempDir, 'peces', 'betta.html'), page('/atlas/betta'));
+        fs.writeFileSync(path.join(tempDir, 'peces', 'fantasma.html'), page('/atlas/fantasma'));
+        expect(validateExactCanonicals(tempDir).valid).toBe(false);
+      } finally {
+        fs.rmSync(tempDir, { recursive: true, force: true });
+      }
+    });
+
     it('validateSitemapCorrespondence debe validar correspondencia con fixtures y detectar URLs huérfanas', () => {
       const tempDir = path.join(process.cwd(), '.qa', '__test_sitemap_fixtures__');
       try {
@@ -200,19 +218,19 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Staged Routes',
       }
     });
 
-    it('si el directorio out/ ya fue generado, debe cumplir correspondencia exacta de las 15 páginas activas', () => {
+    it('si el directorio out/ ya fue generado, debe cumplir correspondencia exacta de las páginas indexables', () => {
       const outPath = path.join(process.cwd(), 'out');
       if (fs.existsSync(outPath) && fs.existsSync(path.join(outPath, 'index.html'))) {
         const canonicalRes = validateExactCanonicals(outPath);
         expect(canonicalRes.valid).toBe(true);
         expect(canonicalRes.errors).toEqual([]);
-        expect(canonicalRes.indexableCount).toBe(15);
+        expect(canonicalRes.indexableCount).toBe(EXPECTED_INDEXABLE);
 
         const sitemapRes = validateSitemapCorrespondence(outPath);
         expect(sitemapRes.valid).toBe(true);
         expect(sitemapRes.errors).toEqual([]);
-        expect(sitemapRes.sitemapCount).toBe(15);
-        expect(sitemapRes.indexableCount).toBe(15);
+        expect(sitemapRes.sitemapCount).toBe(EXPECTED_INDEXABLE);
+        expect(sitemapRes.indexableCount).toBe(EXPECTED_INDEXABLE);
       }
     });
   });

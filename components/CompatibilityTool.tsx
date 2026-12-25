@@ -5,7 +5,7 @@ import { Heart, Search, ChevronRight, AlertCircle, CheckCircle2, XCircle, Rotate
 import { Fish } from '@/app/atlas/fishData';
 import { getAllFish } from '@/lib/fishService';
 import Image from 'next/image';
-import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
+import { getSpeciesImageSrc } from '@/lib/imageUtils';
 import { evaluateCompatibility, type CompatibilityResult } from '@/lib/compatibility';
 import WaterBackground from '@/components/WaterBackground';
 
@@ -134,6 +134,7 @@ export default function CompatibilityTool() {
 
 const FishSelector = ({ label, selectedId, onChange, fishList }: { label: string, selectedId: string, onChange: (v: string) => void, fishList: Fish[] }) => {
   const selectedFish = selectedId ? fishList.find(f => f.id === selectedId) : null;
+  const selectedImage = getSpeciesImageSrc(selectedFish?.image, 'heroMobile');
 
   return (
     <div className="flex-1 flex flex-col gap-6">
@@ -143,9 +144,9 @@ const FishSelector = ({ label, selectedId, onChange, fishList }: { label: string
         }`}>
         {selectedFish ? (
           <div className="relative w-full h-full group">
-            {selectedFish.image ? (
+            {selectedImage ? (
               <Image
-                src={getOptimizedCloudinaryUrl(selectedFish.image, 'heroMobile')}
+                src={selectedImage}
                 alt={selectedFish.title}
                 fill
                 sizes="(max-width: 640px) 100vw, 400px"
@@ -283,18 +284,25 @@ const AnalysisRow = ({ icon, label, data, colors, statusIcon }: any) => (
   </div>
 );
 
-const MiniComparisonCard = ({ fish }: { fish: Fish }) => (
+const MiniComparisonCard = ({ fish }: { fish: Fish }) => {
+  const image = getSpeciesImageSrc(fish.image, 'mini');
+
+  return (
   <div className="p-4 rounded-3xl bg-white border border-slate-100 flex items-center gap-3 shadow-sm hover:shadow-md transition-all group">
     <div className="relative w-14 h-14 rounded-2xl overflow-hidden shrink-0 border border-slate-100 shadow-inner">
-      {fish.image && (
+      {image ? (
         <Image
-          src={getOptimizedCloudinaryUrl(fish.image, 'mini')}
+          src={image}
           alt={fish.title}
           fill
           sizes="56px"
           loading="lazy"
           className="object-cover group-hover:scale-110 transition-transform duration-500"
         />
+      ) : (
+        <div className="w-full h-full bg-linear-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white">
+          <FishIcon size={24} className="opacity-40" aria-hidden="true" />
+        </div>
       )}
     </div>
     <div className="min-w-0">
@@ -302,4 +310,5 @@ const MiniComparisonCard = ({ fish }: { fish: Fish }) => (
       <p className="text-[10px] text-slate-400 italic font-medium truncate">{fish.scientific}</p>
     </div>
   </div>
-);
+  );
+};

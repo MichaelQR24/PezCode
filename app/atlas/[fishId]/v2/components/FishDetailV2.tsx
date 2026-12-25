@@ -1,5 +1,5 @@
 import React from 'react';
-import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
+import { getSpeciesImageSrc, getSpeciesShareImageUrl } from '@/lib/imageUtils';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -41,6 +41,7 @@ interface FishDetailV2Props {
 }
 
 export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
+  const heroImage = getSpeciesImageSrc(fish.image, 'hero');
   const behindStory = getStoryByFishId(fish.id);
   // Schema JSON-LD con tipos oficiales de Schema.org: WebPage + Taxon + FAQPage
   const structuredData = {
@@ -58,7 +59,7 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
           name: fish.scientific,
           alternateName: fish.title,
           description: v2.seoDescription,
-          image: fish.image || 'https://pezcode.me/pezcode_banner.png',
+          image: getSpeciesShareImageUrl(fish.image),
           sameAs: v2.citation.link,
           taxonRank: fish.id === 'ancistrus' ? 'genus' : 'species',
         },
@@ -128,10 +129,10 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
             <div className="w-full lg:w-1/2 lg:flex-1 min-w-0 relative mb-4 lg:mb-0">
               <div className="relative w-full aspect-4/3 sm:aspect-16/10 lg:aspect-4/3 lg:h-[420px] rounded-3xl sm:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/60 bg-gradient-to-br from-slate-900/10 via-blue-950/20 to-slate-900/30">
-                {fish.image ? (
+                {heroImage ? (
                   <>
                     <Image
-                      src={getOptimizedCloudinaryUrl(fish.image, 'hero')}
+                      src={heroImage}
                       alt={`Fotografía representativa de ${fish.title} (${fish.scientific})`}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
@@ -141,9 +142,9 @@ export function FishDetailV2({ fish, v2 }: FishDetailV2Props) {
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/15 to-transparent pointer-events-none"></div>
                   </>
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-blue-600 to-slate-900 flex flex-col items-center justify-center p-6 text-center text-white/80">
+                  <div role="img" aria-label={`${fish.title} — Fotografía pendiente`} className="w-full h-full bg-gradient-to-br from-blue-600 to-slate-900 flex flex-col items-center justify-center p-6 text-center text-white/80">
                     <Activity size={80} className="text-white/30 mb-3 animate-pulse" />
-                    <p className="text-xs font-bold uppercase tracking-wider text-white/60">Fotografía en catalogación</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-white/60">Fotografía pendiente</p>
                   </div>
                 )}
 

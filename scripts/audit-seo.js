@@ -22,6 +22,13 @@ function getAllHtml(dir) {
   return files;
 }
 
+/** Devuelve `atlas/<slug>` si `peces/<slug>` tiene ficha equivalente exportada en /atlas; si no, null. */
+function getAtlasTwin(outDir, clean) {
+  const match = clean.match(/^peces\/([^/]+)$/);
+  if (!match) return null;
+  return fs.existsSync(path.join(outDir, 'atlas', `${match[1]}.html`)) ? `atlas/${match[1]}` : null;
+}
+
 /**
  * Valida la correspondencia exacta, unicidad, ausencia de duplicados y detección
  * de referencias canónicas cruzadas en todos los archivos HTML generados.
@@ -77,11 +84,16 @@ function validateExactCanonicals(outDir = OUT_DIR) {
         errors.push(`${rel}: Canonical de portada inválido. Obtenido: '${actualCanonical}' | Esperado: 'https://pezcode.me/'`);
       }
     } else {
-      const expectedCanonical = `https://pezcode.me/${clean}`;
+      // Las fichas de /peces duplican una ficha de /atlas y deben declararla como principal.
+      const atlasTwin = getAtlasTwin(outDir, clean);
+      const expectedCanonical = `https://pezcode.me/${atlasTwin || clean}`;
       if (actualCanonical !== expectedCanonical) {
         errors.push(`${rel}: Canonical cruzado o discrepante. Obtenido: '${actualCanonical}' | Esperado: '${expectedCanonical}'`);
       }
     }
+
+    // Un duplicado declarado no es una página indexable propia
+    if (getAtlasTwin(outDir, clean)) continue;
 
     // 5. Unicidad global: ausencia de duplicados entre distintas páginas indexables
     const normalizedActual = actualCanonical.endsWith('/') ? actualCanonical.slice(0, -1) : actualCanonical;
@@ -136,6 +148,7 @@ function validateSitemapCorrespondence(outDir = OUT_DIR) {
   for (const f of htmlFiles) {
     const rel = path.relative(outDir, f).replace(/\\/g, '/');
     if (rel === '404.html' || rel === '_not-found.html') continue;
+    if (getAtlasTwin(outDir, rel.replace(/\.html$/, ''))) continue;
     const content = fs.readFileSync(f, 'utf8');
     const match = content.match(/<link\s+[^>]*rel="canonical"[^>]*href="([^"]+)"/i) ||
                   content.match(/<link\s+[^>]*href="([^"]+)"[^>]*rel="canonical"/i);
@@ -221,8 +234,8 @@ function runAudit() {
       return null;
     });
 
-    check('Ausencia de rutas funcionales retiradas temporalmente en out/', () => {
-      const stagedSegments = [
+    check('Presencia de todas las secciones recuperadas en out/', () => {
+      const restoredSegments = [
         'atlas',
         'aprende',
         'calculadoras',
@@ -233,11 +246,9 @@ function runAudit() {
         'glosario',
         'trucos-y-ahorro',
       ];
-      const leaked = stagedSegments.filter(
-        (seg) => fs.existsSync(path.join(OUT_DIR, seg)) || fs.existsSync(path.join(OUT_DIR, `${seg}.html`))
-      );
-      if (leaked.length > 0) {
-        return `Rutas retiradas encontradas en exportación pública out/: ${leaked.join(', ')}`;
+      const missing = restoredSegments.filter((seg) => !fs.existsSync(path.join(OUT_DIR, `${seg}.html`)));
+      if (missing.length > 0) {
+        return `Secciones ausentes en la exportación pública out/: ${missing.join(', ')}`;
       }
       return null;
     });

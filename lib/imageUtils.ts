@@ -163,6 +163,29 @@ export function getOptimizedCloudinaryUrl(
   return `${prefix}${targetTransform}/${assetPath}`;
 }
 
+/**
+ * Foto de una especie lista para mostrar, o `null` si está pendiente de reponer.
+ * Las originales de Cloudinary de las especies del manifiesto se perdieron (HTTP 401), así que nunca se
+ * solicitan: al marcar una especie como `available` en `localImageManifest.ts`, su foto local aparece sola.
+ */
+export function getSpeciesImageSrc(
+  url: string | undefined | null,
+  optionsOrPreset?: CloudinaryTransformOptions | CloudinaryPreset
+): string | null {
+  if (!url || !url.trim()) return null;
+  const localImage = resolveLocalSpeciesImage(url, optionsOrPreset);
+  if (localImage) return localImage;
+
+  const publicId = extractCloudinaryPublicId(url);
+  if (publicId && Object.prototype.hasOwnProperty.call(PUBLIC_ID_TO_SPECIES_ID, publicId)) return null;
+  return getOptimizedCloudinaryUrl(url, optionsOrPreset);
+}
+
+/** URL absoluta para Open Graph y JSON-LD; usa el banner de PezCode mientras la foto esté pendiente. */
+export function getSpeciesShareImageUrl(url: string | undefined | null): string {
+  return getAbsoluteImageUrl(getSpeciesImageSrc(url, 'hero'));
+}
+
 export function getAbsoluteImageUrl(
   url: string | undefined | null,
   optionsOrPreset?: CloudinaryTransformOptions | CloudinaryPreset,

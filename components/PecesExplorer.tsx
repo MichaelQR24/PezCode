@@ -168,7 +168,7 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
         {/* Aviso discreto de etapa y fotografías provisionales */}
         <div className="rounded-xl bg-[#eef3f9] border border-[#dce6f2] text-slate-600 text-xs px-4 py-2.5 mb-6 flex flex-wrap items-center justify-between gap-2">
           <span>
-            Catálogo en construcción progresiva: <strong>{species.length} especies de referencia</strong> activas ({preservedCount} especies preservadas en respaldo local). Las fotografías reales se integrarán tras revisión visual.
+            Catálogo en construcción progresiva: <strong>{species.length} especies de referencia</strong> activas. Las {preservedCount} fichas completas están en el <Link href="/atlas" className="text-blue-700 font-bold hover:underline">Atlas de especies</Link>. Las fotografías reales se integrarán tras revisión visual.
           </span>
           <Link href="/#calculadora-litraje" className="text-blue-700 font-bold hover:underline">
             Calcular litraje en Inicio →
@@ -419,6 +419,11 @@ export default function PecesExplorer({ species, preservedCount }: PecesExplorer
                 >
                   Limpiar filtros
                 </button>
+                <p className="mt-4 text-sm">
+                  <Link href="/atlas" className="inline-flex items-center min-h-11 font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900">
+                    Buscar en el Atlas completo
+                  </Link>
+                </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">

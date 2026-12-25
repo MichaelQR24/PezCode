@@ -28,8 +28,9 @@ export async function generateMetadata({
     metadataBase: new URL('https://pezcode.me'),
     title: fish.editorialV2.seoTitle,
     description: fish.editorialV2.seoDescription,
+    // La ficha histórica de /atlas es la versión principal mientras ambas coexistan.
     alternates: {
-      canonical: `https://pezcode.me/peces/${fish.slug}`,
+      canonical: `https://pezcode.me/atlas/${fish.slug}`,
     },
     openGraph: {
       title: fish.editorialV2.seoTitle,

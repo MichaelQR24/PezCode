@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { getAllFish, getFishCategories } from '@/lib/fishService';
+import { getSpeciesImageSrc } from '@/lib/imageUtils';
 import AtlasGrid from '@/app/atlas/AtlasGrid';
 
 export const metadata: Metadata = {
@@ -24,7 +25,10 @@ export const metadata: Metadata = {
 };
 
 export default async function AtlasPage() {
-  const initialFish = await getAllFish();
+  const initialFish = (await getAllFish()).map((fish) => ({
+    ...fish,
+    image: getSpeciesImageSrc(fish.image, 'card') ?? undefined,
+  }));
   const categories = await getFishCategories();
 
   return (

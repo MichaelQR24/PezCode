@@ -1,16 +1,17 @@
 import { MetadataRoute } from 'next';
-import { PECES_CATALOG } from '@/lib/pecesCatalog';
+import { getAllFish } from '@/lib/fishService';
+import { articlesDatabase } from './aprende/articlesData';
 
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-/**
- * Etapa 02.1 (Inicio + Peces): sitemap acotado estrictamente a las rutas activas
- * (Inicio, Peces + 6 fichas de referencia y páginas legales/institucionales).
- */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://pezcode.me';
 
+  // Obtener catálogo de peces (con fallback offline determinista a 66 especies)
+  const fishDatabase = await getAllFish();
+
+  // Rutas estáticas de la plataforma
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
@@ -18,9 +19,54 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/atlas`,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/peces`,
       changeFrequency: 'weekly',
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/aprende`,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/calculadoras`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/compatibilidad`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/diagnostico`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/trucos-y-ahorro`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/faq`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/glosario`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/buscador`,
+      changeFrequency: 'monthly',
+      priority: 0.6,
     },
     {
       url: `${baseUrl}/sobre-nosotros`,
@@ -59,11 +105,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const pecesRoutes: MetadataRoute.Sitemap = PECES_CATALOG.map((fish) => ({
-    url: `${baseUrl}/peces/${fish.slug}`,
+  // Rutas dinámicas de peces (66 especies). /peces/[slug] no se incluye: su canonical es /atlas/[fishId].
+  const fishRoutes: MetadataRoute.Sitemap = fishDatabase.map((fish) => ({
+    url: `${baseUrl}/atlas/${fish.id}`,
     changeFrequency: 'weekly',
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...pecesRoutes];
+  // Rutas dinámicas de artículos educativos (20 guías)
+  const articleRoutes: MetadataRoute.Sitemap = articlesDatabase.map((article) => ({
+    url: `${baseUrl}/aprende/${article.id}`,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+
+  // Combinar rutas estáticas y dinámicas
+  return [...staticRoutes, ...fishRoutes, ...articleRoutes];
 }

@@ -9,7 +9,6 @@ import Image from 'next/image';
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { Fish } from './fishData';
-import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
 
 interface AtlasClientViewProps {
     initialFish: Fish[];
@@ -242,7 +241,7 @@ export default function AtlasGrid({ initialFish, categories }: AtlasClientViewPr
                             {fish.image ? (
                                 <div className="relative h-56 overflow-hidden">
                                     <Image
-                                        src={getOptimizedCloudinaryUrl(fish.image, 'card')}
+                                        src={fish.image}
                                         alt={`Fotografía de ${fish.title} (${fish.scientific})`}
                                         fill
                                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"

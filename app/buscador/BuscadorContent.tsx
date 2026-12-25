@@ -6,7 +6,8 @@ import { getAllFish } from '@/lib/fishService';
 import Link from 'next/link';
 import { Search, Fish as FishIcon, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
-import { getOptimizedCloudinaryUrl } from '@/lib/imageUtils';
+import { getSpeciesImageSrc } from '@/lib/imageUtils';
+import { normalizeSearchText } from '@/lib/pecesCatalog';
 import WaterBackground from '@/components/WaterBackground';
 
 export default function BuscadorContent() {
@@ -14,14 +15,15 @@ export default function BuscadorContent() {
     const [query, setQuery] = useState('');
 
     useEffect(() => {
-        getAllFish().then(setFishList);
+        getAllFish().then((list) =>
+            setFishList(list.map((fish) => ({ ...fish, image: getSpeciesImageSrc(fish.image, 'thumbnail') ?? undefined })))
+        );
     }, []);
 
+    const normalizedQuery = normalizeSearchText(query);
     const filteredFish = fishList.filter(fish =>
-        fish.title.toLowerCase().includes(query.toLowerCase()) ||
-        fish.scientific.toLowerCase().includes(query.toLowerCase()) ||
-        fish.origin.toLowerCase().includes(query.toLowerCase()) ||
-        fish.popularity.toLowerCase().includes(query.toLowerCase())
+        [fish.title, fish.scientific, fish.origin, fish.popularity]
+            .some((field) => normalizeSearchText(field).includes(normalizedQuery))
     );
 
     return (
@@ -73,7 +75,7 @@ export default function BuscadorContent() {
                             <div className="relative h-28 w-28 md:h-32 md:w-32 rounded-3xl overflow-hidden border border-white/50 shadow-inner shrink-0 scale-95 group-hover:scale-100 transition-transform duration-500">
                                 {fish.image ? (
                                     <Image
-                                        src={getOptimizedCloudinaryUrl(fish.image, 'thumbnail')}
+                                        src={fish.image}
                                         alt={fish.title}
                                         fill
                                         sizes="(max-width: 640px) 112px, 128px"

@@ -182,3 +182,9 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 
 ### Aclaración ADR-31 — Consistencia del modo offline en el navegador
 - El flag de ejecución CI debe resolverse en next.config.ts e incorporarse al bundle como configuración no sensible; no depender de variables de entorno del runner en el cliente. Mantener errores de configuración normal y pruebas E2E reales. Los fallos de recursos externos se investigan con diagnósticos de solo lectura, sin ocultar resultados, simular fotografías ni reducir Quality Gate.
+
+## ADR-32 — Recuperar las rutas históricas y mantener `/atlas` como canónica
+- **Fecha:** 2026-12-25.
+- **Decisión:** Michael aprueba recuperar las 95 rutas retiradas con sus direcciones originales. Sustituye la retirada temporal de la Etapa 01. Mientras coexistan `/peces/[slug]` y `/atlas/[fishId]`, la canónica es `/atlas`, que es la dirección ya publicada.
+- **Fotografías:** no solicitar las fotos perdidas de Cloudinary; mostrar «Fotografía pendiente» y usar solo archivos locales con licencia verificada.
+- **Restricciones:** no fusionar con `main` sin aprobación explícita de Michael. Una futura migración a `/peces` requiere redirecciones 301 una a una.

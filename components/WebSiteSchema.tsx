@@ -8,35 +8,27 @@ export default function WebSiteSchema() {
     url: baseUrl,
   };
 
+  const sections = [
+    ['Inicio', '/'],
+    ['Peces', '/peces'],
+    ['Atlas de especies', '/atlas'],
+    ['Biblioteca de guías', '/aprende'],
+    ['Calculadoras', '/calculadoras'],
+    ['Compatibilidad', '/compatibilidad'],
+    ['Diagnóstico educativo', '/diagnostico'],
+    ['Sobre Nosotros', '/sobre-nosotros'],
+    ['Contacto', '/contacto'],
+  ];
+
   const navigationSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: [
-      {
-        '@type': 'SiteNavigationElement',
-        position: 1,
-        name: 'Inicio',
-        url: `${baseUrl}/`,
-      },
-      {
-        '@type': 'SiteNavigationElement',
-        position: 2,
-        name: 'Peces',
-        url: `${baseUrl}/peces`,
-      },
-      {
-        '@type': 'SiteNavigationElement',
-        position: 3,
-        name: 'Sobre Nosotros',
-        url: `${baseUrl}/sobre-nosotros`,
-      },
-      {
-        '@type': 'SiteNavigationElement',
-        position: 4,
-        name: 'Contacto',
-        url: `${baseUrl}/contacto`,
-      },
-    ],
+    itemListElement: sections.map(([name, path], index) => ({
+      '@type': 'SiteNavigationElement',
+      position: index + 1,
+      name,
+      url: `${baseUrl}${path}`,
+    })),
   };
 
   return (
