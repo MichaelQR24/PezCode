@@ -176,7 +176,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'cherry': {
     speciesId: 'cherry',
     cloudinaryPublicId: 'gamba_red_cherry_d124pp',
-    available: false,
+    available: true,
+    sourceHash: 'e980dabff3aa11f0e4f59b8f50cd796e7d9a38f8dd34c5cd31f043c8f5b97cf1',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/cherry-hero.webp',
       card: '/images/species/cherry-card.webp',
@@ -258,7 +260,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'disco': {
     speciesId: 'disco',
     cloudinaryPublicId: 'pezdisco_nlgttf',
-    available: false,
+    available: true,
+    sourceHash: 'ab34ffc8c4700ec3178e45fbcdd01788fce9d9c71bb585cd7fa3d669e89047d1',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/disco-hero.webp',
       card: '/images/species/disco-card.webp',
@@ -288,7 +292,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'escalar': {
     speciesId: 'escalar',
     cloudinaryPublicId: 'pez_%c3%81ngel_-_escalar_yvoawr',
-    available: false,
+    available: true,
+    sourceHash: '499620b07aac877c94d743dd399553eb99db7eec3d464b06ee74326809552dde',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/escalar-hero.webp',
       card: '/images/species/escalar-card.webp',
@@ -358,7 +364,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'goldfish': {
     speciesId: 'goldfish',
     cloudinaryPublicId: 'pezgoldfish_lem4yf',
-    available: false,
+    available: true,
+    sourceHash: 'a60be1b89d7d0234eb9a921ca33823e008325a9b8081693e2c97e49ff04bea67',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/goldfish-hero.webp',
       card: '/images/species/goldfish-card.webp',
@@ -398,7 +406,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'gourami-perla': {
     speciesId: 'gourami-perla',
     cloudinaryPublicId: 'pez_gourami_perla_f6qkb7',
-    available: false,
+    available: true,
+    sourceHash: '855b89083895754eca5d0299f962ba0e68fb43fcdc8d6d05e4f347c065a0b534',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/gourami-perla-hero.webp',
       card: '/images/species/gourami-perla-card.webp',
@@ -450,7 +460,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'kuhli': {
     speciesId: 'kuhli',
     cloudinaryPublicId: 'pezlocha_kuhli_s8kytx',
-    available: false,
+    available: true,
+    sourceHash: 'f0ba794b2bda8dc398b233e37ee08df8b0ae1baa7fd5c8e2e5f70ff9cf93a8e0',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/kuhli-hero.webp',
       card: '/images/species/kuhli-card.webp',
@@ -470,7 +482,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'molly': {
     speciesId: 'molly',
     cloudinaryPublicId: 'pezmolly_vj4u02',
-    available: false,
+    available: true,
+    sourceHash: '605b3b9095406825ddf84c4c680a4b268b17086a5ae562dfff06eafff074c248',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/molly-hero.webp',
       card: '/images/species/molly-card.webp',
@@ -512,7 +526,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'oscar': {
     speciesId: 'oscar',
     cloudinaryPublicId: 'pezoscar_gic9ye',
-    available: false,
+    available: true,
+    sourceHash: '43f01bd51e1ac51b159347f72f4ce52882d61c9e66c3e3e1b09327f243a928d4',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/oscar-hero.webp',
       card: '/images/species/oscar-card.webp',
@@ -572,7 +588,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'platy': {
     speciesId: 'platy',
     cloudinaryPublicId: 'pezplaty_sohkt7',
-    available: false,
+    available: true,
+    sourceHash: '39e3c71c705549e56ca0993ae76c8e771f99943f93364cc00f33c5c5014a8678',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/platy-hero.webp',
       card: '/images/species/platy-card.webp',
@@ -602,7 +620,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'ramirezi': {
     speciesId: 'ramirezi',
     cloudinaryPublicId: 'pezciclidoramierez_zurpto',
-    available: false,
+    available: true,
+    sourceHash: 'b64bc82b4ad88c583adfe2b29757ea9e2fc8e7f935ad9ad7647c798b568176d6',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/ramirezi-hero.webp',
       card: '/images/species/ramirezi-card.webp',
@@ -662,7 +682,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'swordtail': {
     speciesId: 'swordtail',
     cloudinaryPublicId: 'pez_cola_de_espada_hlbzkv',
-    available: false,
+    available: true,
+    sourceHash: '1620e5c71aa210590a16b8783a479a78c82528e3c2b6ee84edd8d5eb467d8db1',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/swordtail-hero.webp',
       card: '/images/species/swordtail-card.webp',
@@ -682,7 +704,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'zebra': {
     speciesId: 'zebra',
     cloudinaryPublicId: 'pezcebra_nqosmf',
-    available: false,
+    available: true,
+    sourceHash: '5ab3c49ad01ea2c977ec6e75d048f5fc38542d57d97da04384fa23b5622d24a4',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/zebra-hero.webp',
       card: '/images/species/zebra-card.webp',

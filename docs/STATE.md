@@ -184,4 +184,5 @@
 ## 25. Atlas agrupado por especie (2026-12-25)
 - Michael aprobó agrupar el Atlas: 35 especies y 31 variedades (`lib/speciesGroups.ts`, según el nombre científico del catálogo). `/atlas` muestra una tarjeta por especie; cada ficha tiene arriba la galería de sus variedades y, aparte, las especies cercanas (`components/AtlasVarietyNav.tsx`).
 - Las 66 direcciones y el sitemap no cambian. Las variedades nuevas empiezan dentro de la ficha de su especie; solo tendrán página propia con contenido suficiente.
-- Orden de las imágenes: primero las especies (faltan 29) y después las variedades (faltan 31).
+- Orden de las imágenes: primero las especies (faltan 17) y después las variedades (faltan 31).
+- 2026-12-25: colocada la tanda 1 de Gemini (12 especies). Hay 18 de 66 imágenes, todas rotuladas como IA (ADR-33).

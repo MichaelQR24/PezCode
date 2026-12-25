@@ -108,7 +108,10 @@ describe('imageUtils - Cloudinary optimization & normalization', () => {
     });
 });
 
-const AI_IMAGE_IDS = ['ancistrus', 'barbo-tigre', 'betta', 'cory', 'guppy', 'neon-tetra'];
+const AI_IMAGE_IDS = [
+    'ancistrus', 'barbo-tigre', 'betta', 'cherry', 'cory', 'disco', 'escalar', 'goldfish', 'gourami-perla',
+    'guppy', 'kuhli', 'molly', 'neon-tetra', 'oscar', 'platy', 'ramirezi', 'swordtail', 'zebra',
+];
 
 describe('imageUtils - resolución de imágenes locales', () => {
     const bettaUrl = 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766706766/pezbetta_blvsvx.png';
@@ -182,7 +185,7 @@ describe('imageUtils - resolución de imágenes locales', () => {
     it('devuelve null para imágenes ausentes o no disponibles', () => {
         expect(resolveLocalSpeciesImage(null)).toBeNull();
         expect(resolveLocalSpeciesImage('desconocida')).toBeNull();
-        expect(resolveLocalSpeciesImage('oscar')).toBeNull();
+        expect(resolveLocalSpeciesImage('betta', 'hero', { betta: { ...LOCAL_IMAGE_MANIFEST.betta, available: false } })).toBeNull();
         expect(resolveLocalSpeciesImage(bettaUrl, 'hero', {})).toBeNull();
     });
 
@@ -231,9 +234,9 @@ describe('getSpeciesImageSrc', () => {
 
     it('rotula como IA solo las imágenes publicadas creadas con IA', () => {
         expect(isAiSpeciesImage('betta')).toBe(true);
-        expect(isAiSpeciesImage('oscar')).toBe(false);
+        expect(isAiSpeciesImage('desconocida')).toBe(false);
         expect(getSpeciesImageAlt('betta', 'Betta Splendens')).toBe('Betta Splendens, imagen creada con IA');
-        expect(getSpeciesImageAlt('oscar', 'Pez Óscar')).toBe('Pez Óscar');
+        expect(getSpeciesImageAlt('desconocida', 'Pez sin imagen')).toBe('Pez sin imagen');
     });
 
     it('conserva otras imágenes y tolera valores vacíos', () => {
