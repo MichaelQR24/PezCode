@@ -23,6 +23,10 @@ export type PecesGroup = (typeof PECES_GROUPS)[number];
 export interface PezVariety {
   slug: string;
   name: string;
+  /** Cómo se reconoce. */
+  trait: string;
+  /** Las variedades breves no tienen página: se ven en la ficha de su especie. */
+  hasPage: boolean;
 }
 
 export interface PezCatalogEntry {
@@ -34,7 +38,7 @@ export interface PezCatalogEntry {
   careGroup: PecesCareGroup;
   behaviors: readonly PecesBehaviorFilter[];
   shortDescription: string;
-  /** Variedades de selección de la misma especie, cada una con su propia ficha. */
+  /** Variedades de selección de la misma especie. */
   varieties: readonly PezVariety[];
   /** Datos numéricos estructurados (null cuando no estén verificados; jamás se confunden con 0). */
   minLiters: number | null;

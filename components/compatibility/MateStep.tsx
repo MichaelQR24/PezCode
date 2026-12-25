@@ -23,7 +23,7 @@ export default function MateStep({ fish, mates, onChoose, onChangeFish }: MateSt
     <>
       <div data-testid="chosen-fish" className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border-2 border-[#245fc5] bg-[#eef4ff] p-3">
         <div className="w-24 sm:w-28 rounded-xl overflow-hidden shrink-0">
-          <SpeciesPicture speciesId={fish.slug} speciesName={fish.commonName} preset="card" aspectClass="aspect-[16/11]" />
+          <SpeciesPicture speciesId={fish.chosenSlug} speciesName={fish.commonName} preset="card" aspectClass="aspect-[16/11]" />
         </div>
         <p className="flex-1 min-w-0 text-slate-800">
           <span className="flex items-center gap-1.5 text-sm font-bold text-emerald-800"><Check className="w-4 h-4" aria-hidden="true" />Elegiste</span>
@@ -55,14 +55,24 @@ export default function MateStep({ fish, mates, onChoose, onChangeFish }: MateSt
         <ul data-testid="mate-list" className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {listed.map(({ fish: item, result }) => (
             <li key={item.slug} className="min-w-0">
-              <FishCard slug={item.slug} name={item.commonName} note={result.details[result.mainFactor].short} onChoose={() => onChoose(item.slug)} />
+              <FishCard slug={item.slug} name={item.commonName} note={result.details[result.mainFactor].short} varietyCount={item.varieties.length} onChoose={() => onChoose(item.slug)} />
             </li>
           ))}
         </ul>
       )}
 
       <div className="mt-6 max-w-2xl">
-        <FactorNote title={`¿Y con otro ${fish.commonName}?`} detail={getOwnKindNote(fish.slug)} />
+        <FactorNote title={`¿Y con otro ${fish.speciesName}${fish.varieties.length > 0 ? ' de cualquier variedad' : ''}?`} detail={getOwnKindNote(fish.slug)} />
+        {fish.varieties.length > 0 && (
+          <ul aria-label={`Variedades de ${fish.speciesName}`} className="mt-3 grid grid-cols-3 sm:grid-cols-4 gap-2">
+            {fish.varieties.map((variety) => (
+              <li key={variety.slug} className="min-w-0 text-sm text-slate-800 leading-tight">
+                <span className="block rounded-lg overflow-hidden mb-1"><SpeciesPicture speciesId={variety.slug} speciesName={variety.name} preset="card" aspectClass="aspect-[16/11]" /></span>
+                {variety.name}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </>
   );

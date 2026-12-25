@@ -224,3 +224,13 @@
 - Se retiraron de la página un análisis de «ritmo metabólico» que no existía y afirmaciones sin fuente.
 - Tras la revisión de Michael: la página abre sin peces y el usuario elige los dos. Los rangos del agua pasaron a ser barras que se mueven (`WaterSimulator.tsx`): cada pez dice si está bien, tiene frío, etc., y la zona verde es la que sirve a los dos. En el 3D las parejas llevan su nombre y se dibujan ampliadas, sin la lata.
 - Segunda revisión de Michael: la página tiene que entenderla alguien que no sabe de peces ni de páginas web. Ahora son tres pantallas, una cada vez: tu pez, su compañero («Elegiste Betta. Ahora elige el compañero») y el resultado, que responde «Sí» o «No», dice qué hace falta para esa pareja u ofrece otros compañeros. El botón «Atrás» vuelve al paso anterior. Los textos generales se cambiaron por parejas de ejemplo con fotos; las fuentes quedan en un desplegable.
+
+## 32. Variedades nuevas y elección de variedad (2026-12-25)
+- Michael pidió más variedades con su foto. Hay 17 nuevas (48 en total) en `scripts/short-varieties.json`: imagen, cómo reconocerla y un dato útil. Se ven dentro de la ficha de su especie y no tienen página propia (ADR-38). 20 de las 35 especies tienen variedades.
+- Imágenes creadas con IA en el Google Flow del propietario, sin gastar créditos. Son capturas de la vista grande de Flow (unos 1200 px) recortadas a 16:9. Originales en la carpeta del proyecto, `originales-tanda-4`. La revisión de rasgos fue visual, no de un especialista.
+- En Compatibilidad, un pez con variedades pregunta cuál es, con fotos y la opción «No lo sé». La variedad elegida aparece en el resultado con su nombre y su imagen; la respuesta es la de su especie y la página lo dice. Direcciones: `?pez=guppy-cobra&con=cory` y `?elige=guppy`.
+
+## 33. Diagnóstico renovado (2026-12-25)
+- Michael pidió mejorar Diagnóstico. Son tres pantallas: en qué parte del pez, qué se ve y qué hacer. Cada señal tiene un dibujo (`components/diagnosis/FishDrawing.tsx`) y las elegidas se juntan en el dibujo del pez. Se pueden combinar señales de varias partes, algo que antes no se podía.
+- `lib/diagnosis.ts` ordena los problemas por parecido y urgencia y da pasos concretos, sin dosis de medicamentos. La página recuerda mirar el agua primero y avisa de que no sustituye a un veterinario. Se añadieron falta de oxígeno, mordidas, estrés e infección por bacterias.
+- Fuentes: Merck Veterinary Manual, UF/IFAS y Chewy, enlazadas en la página. No la ha revisado un veterinario.

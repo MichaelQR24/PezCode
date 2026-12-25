@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fishBackup from '@/scripts/fish-data-backup.json';
 import { getApprovedFishOfTheDayEntries, getPreviewFishOfTheDayEntries, PECES_CATALOG } from './pecesCatalog';
+import { SHORT_VARIETIES } from './shortVarieties';
 import {
   INITIAL_PECES_FILTERS,
   PECES_GROUPS,
@@ -13,12 +14,12 @@ import {
 const getPez = (slug: string) => PECES_CATALOG.find((item) => item.slug === slug);
 
 describe('pecesCatalog', () => {
-  it('incluye las 35 especies y sus 31 variedades, sin repetir ni perder ninguna de las 66 fichas', () => {
+  it('incluye las 35 especies, las 31 variedades con ficha y las 17 breves, sin repetir ni perder ninguna', () => {
     const varieties = PECES_CATALOG.flatMap((item) => item.varieties);
     expect(PECES_CATALOG).toHaveLength(35);
-    expect(varieties).toHaveLength(31);
+    expect(varieties).toHaveLength(48);
     expect([...PECES_CATALOG, ...varieties].map((item) => item.slug).sort())
-      .toEqual(fishBackup.map((fish) => fish.id).sort());
+      .toEqual([...fishBackup, ...SHORT_VARIETIES].map((item) => item.id).sort());
   });
 
   it('cada especie tiene grupo, litraje y temperatura, y cada grupo tiene especies', () => {
@@ -31,7 +32,7 @@ describe('pecesCatalog', () => {
     for (const group of PECES_GROUPS) {
       expect(filterAndSortPeces(PECES_CATALOG, { ...INITIAL_PECES_FILTERS, group }).length, group).toBeGreaterThan(0);
     }
-    expect(filterAndSortPeces(PECES_CATALOG, { ...INITIAL_PECES_FILTERS, onlyWithVarieties: true })).toHaveLength(16);
+    expect(filterAndSortPeces(PECES_CATALOG, { ...INITIAL_PECES_FILTERS, onlyWithVarieties: true })).toHaveLength(20);
   });
 
   it('encuentra una especie al buscar el nombre de una de sus variedades', () => {

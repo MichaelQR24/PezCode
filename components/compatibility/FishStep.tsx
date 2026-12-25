@@ -10,7 +10,7 @@ interface FishStepProps { species: readonly ExplorerFish[]; onChoose: (slug: str
 export default function FishStep({ species, onChoose }: FishStepProps) {
   const [query, setQuery] = useState('');
   const search = normalizeSearchText(query);
-  const found = species.filter((fish) => normalizeSearchText([fish.commonName, ...fish.varietyNames].join(' ')).includes(search));
+  const found = species.filter((fish) => normalizeSearchText([fish.commonName, ...fish.varieties.map((variety) => variety.name)].join(' ')).includes(search));
   return (
     <>
       <label className="flex items-center gap-2 max-w-md rounded-xl border border-[#c9d5e6] bg-white px-3 min-h-12 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-200">
@@ -22,7 +22,7 @@ export default function FishStep({ species, onChoose }: FishStepProps) {
       {found.length === 0 && <p className="mt-4 text-slate-700">No tenemos ese pez. Prueba con otro nombre.</p>}
       <ul data-testid="fish-picker" className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {found.map((fish) => (
-          <li key={fish.slug} className="min-w-0"><FishCard slug={fish.slug} name={fish.commonName} onChoose={() => onChoose(fish.slug)} /></li>
+          <li key={fish.slug} className="min-w-0"><FishCard slug={fish.slug} name={fish.commonName} varietyCount={fish.varieties.length} onChoose={() => onChoose(fish.slug)} /></li>
         ))}
       </ul>
     </>

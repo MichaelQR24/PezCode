@@ -13,6 +13,7 @@ import {
     type CloudinaryPreset,
     type CloudinaryTransformOptions,
 } from './imageUtils';
+import { SHORT_VARIETIES } from './shortVarieties';
 import { LOCAL_IMAGE_MANIFEST, PUBLIC_ID_TO_SPECIES_ID, type LocalImageVariant } from './localImageManifest';
 
 describe('imageUtils - Cloudinary optimization & normalization', () => {
@@ -114,7 +115,7 @@ describe('imageUtils - resolución de imágenes locales', () => {
 
     it('cubre las 66 especies del respaldo con ambas claves y sus archivos locales', () => {
         expect(fishBackup).toHaveLength(66);
-        expect(Object.keys(LOCAL_IMAGE_MANIFEST)).toHaveLength(66);
+        expect(Object.keys(LOCAL_IMAGE_MANIFEST)).toHaveLength(66 + SHORT_VARIETIES.length);
         expect(Object.keys(PUBLIC_ID_TO_SPECIES_ID)).toHaveLength(66);
 
         for (const { id, image } of fishBackup) {
@@ -136,6 +137,15 @@ describe('imageUtils - resolución de imágenes locales', () => {
                 expect(existsSync(`public${file}`), file).toBe(true);
             }
             expect(PUBLIC_ID_TO_SPECIES_ID[publicId]).toBe(id);
+        }
+    });
+
+    it('cada variedad breve tiene sus archivos locales, rotulados como IA', () => {
+        for (const { id } of SHORT_VARIETIES) {
+            expect(isAiSpeciesImage(id), id).toBe(true);
+            for (const file of Object.values(LOCAL_IMAGE_MANIFEST[id].variants)) {
+                expect(existsSync(`public${file}`), file).toBe(true);
+            }
         }
     });
 

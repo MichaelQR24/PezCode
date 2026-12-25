@@ -410,10 +410,10 @@ test.describe('Componentes Interactivos V2', () => {
     await page.goto('/peces', { waitUntil: 'load' });
     await acceptCookiesIfVisible(page, isMobile);
     await expect(page.locator('[data-testid^="pez-card-"]')).toHaveCount(35);
-    await expect(page.getByTestId('peces-result-count')).toHaveText('35 peces y 31 variedades');
+    await expect(page.getByTestId('peces-result-count')).toHaveText('35 peces y 48 variedades');
 
     await interactWithControl(page.getByRole('button', { name: 'Con variedades' }), isMobile);
-    await expect(page.locator('[data-testid^="pez-card-"]')).toHaveCount(16);
+    await expect(page.locator('[data-testid^="pez-card-"]')).toHaveCount(20);
     await interactWithControl(page.getByRole('button', { name: 'Todos', exact: true }), isMobile);
 
     await page.locator('#peces-search').fill('halfmoon');
@@ -433,6 +433,7 @@ test.describe('Componentes Interactivos V2', () => {
 
     await page.goto('/peces/guppy', { waitUntil: 'load' });
     await expect(page.getByTestId('species-varieties').locator('a[href="/peces/guppy-mosaico"]')).toBeVisible();
+    await expect(page.locator('#guppy-cobra')).toContainText('piel de una serpiente');
     await expect(page.getByTestId('species-varieties').locator('a[href="/peces/guppy-endler"]')).toHaveCount(0);
     await expect(page.getByTestId('species-relatives').locator('a[href="/peces/guppy-endler"]')).toBeVisible();
   });
@@ -547,6 +548,11 @@ test.describe('Componentes Interactivos V2', () => {
     await page.getByPlaceholder('Escribe el nombre de tu pez').fill('oscar');
     await page.getByTestId('fish-picker').getByRole('button').first().click();
 
+    // Un pez con variedades pregunta cuál es, y se puede seguir sin saberlo.
+    await expect(page.getByRole('heading', { name: '¿Qué Pez Óscar es?' })).toBeInViewport();
+    await expect(page.getByTestId('variety-picker').getByRole('button')).toHaveCount(3);
+    await page.getByTestId('variety-picker').getByRole('button', { name: /No lo sé/ }).click();
+
     // Paso 2: confirma el pez y pide el compañero, sin tener que buscarlo en la página.
     await expect(steps).toHaveAttribute('data-step', '2');
     await expect(page.getByRole('heading', { name: 'Ahora elige el compañero de Pez Óscar' })).toBeInViewport();
@@ -554,6 +560,8 @@ test.describe('Componentes Interactivos V2', () => {
     await expect(page.getByTestId('fish-picker')).toHaveCount(0);
     await page.getByRole('button', { name: /^No los juntes/ }).click();
     await page.getByTestId('mate-list').getByRole('button', { name: /Tetra neón Se lo comería/i }).click();
+    await expect(page.getByRole('heading', { name: '¿Qué Tetra neón es?' })).toBeInViewport();
+    await page.getByTestId('variety-picker').getByRole('button', { name: /No lo sé/ }).click();
 
     // Paso 3: respuesta con su motivo.
     await expect(result).toHaveAttribute('data-status', 'error');
@@ -565,6 +573,7 @@ test.describe('Componentes Interactivos V2', () => {
     // El botón «Atrás» vuelve al paso anterior.
     await page.goBack();
     await expect(steps).toHaveAttribute('data-step', '2');
+    await page.goBack();
     await page.getByRole('button', { name: 'Cambiar pez' }).click();
     await expect(steps).toHaveAttribute('data-step', '1');
 
@@ -573,6 +582,12 @@ test.describe('Componentes Interactivos V2', () => {
     await expect(result).toHaveAttribute('data-status', 'error');
     await page.getByTestId('alternatives').getByRole('button').first().click();
     await expect(result).toHaveAttribute('data-status', 'success');
+
+    // Una variedad conserva su nombre, su imagen y las reglas de su especie.
+    await page.goto('/compatibilidad?pez=guppy-cobra&con=corydoras-pimienta-albina', { waitUntil: 'load' });
+    await expect(page.getByRole('heading', { name: '¿Pueden vivir juntos Guppy Cobra y Corydoras Pimienta Albina?' })).toBeVisible();
+    await expect(page.getByTestId('variety-note')).toContainText('Guppy Cobra es una variedad de Guppy');
+    await expect(result.locator('img[src*="guppy-cobra"]')).toBeVisible();
 
     // La dirección guarda la pareja y se puede compartir.
     await page.goto('/compatibilidad?pez=betta&con=cory', { waitUntil: 'load' });
@@ -592,6 +607,33 @@ test.describe('Componentes Interactivos V2', () => {
     await page.getByRole('button', { name: 'Probar otros dos peces' }).click();
     await expect(steps).toHaveAttribute('data-step', '1');
     await expect(page).toHaveURL(/compatibilidad$/);
+  });
+
+  test('Diagnóstico: de la parte del pez a qué hacer', async ({ page, isMobile }) => {
+    await page.goto('/diagnostico', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page, isMobile);
+    const steps = page.getByTestId('diagnosis-steps');
+    await expect(steps).toHaveAttribute('data-step', '1');
+    await expect(page.getByTestId('chosen-signs')).toHaveCount(0);
+    await page.getByTestId('zone-picker').getByRole('button', { name: /En la piel/ }).click();
+
+    await expect(page.getByRole('heading', { name: 'En la piel, ¿qué ves?' })).toBeInViewport();
+    await page.getByTestId('sign-picker').getByRole('button', { name: /granos de sal/ }).click();
+    await page.getByRole('button', { name: 'Veo algo más en otra parte' }).click();
+    await page.getByTestId('zone-picker').getByRole('button', { name: /En cómo nada/ }).click();
+    await page.getByTestId('sign-picker').getByRole('button', { name: /Se frota/ }).click();
+    await page.getByRole('button', { name: 'Ver qué puede ser' }).click();
+
+    await expect(steps).toHaveAttribute('data-step', '3');
+    await expect(page.getByTestId('main-match')).toContainText('Punto blanco (Ich)');
+    await expect(page.getByTestId('main-match')).toContainText('Actúa hoy');
+    await expect(page.getByTestId('other-match').first()).toBeVisible();
+    await expect(page).toHaveURL(/senales=puntos-blancos,se-frota&ver=si/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+
+    await page.goBack();
+    await expect(steps).toHaveAttribute('data-step', '2');
+    await expect(page.getByTestId('sign-picker').locator('[aria-pressed="true"]')).toHaveCount(1);
   });
 
   test('Banner de Cookies y Consent Mode: Configuración granular, persistencia y reapertura desde el footer', async ({ page, isMobile }) => {

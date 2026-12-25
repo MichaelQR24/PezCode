@@ -213,3 +213,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-25.
 - **Decisión:** el comparador trabaja con las 35 especies de `PECES_CATALOG`, no con las 66 fichas; las variedades siguen a su especie y la página avisa de que alguna puede pedir algo distinto. Cada regla de convivencia se declara por especie a partir de lo que dice su ficha y siempre muestra el motivo.
 - **Restricciones:** no deducir agresividad buscando palabras en los textos. Si cambia una ficha, revisar `SPECIES_GROUPS`.
+
+## ADR-38 — Variedades breves dentro de la ficha de su especie
+- **Fecha:** 2026-12-25.
+- **Decisión:** las variedades que solo cambian de color o forma se guardan en `scripts/short-varieties.json` y se muestran en la página de su especie. No se crea una página por cada una, para no publicar fichas casi iguales. En Compatibilidad heredan los datos y las reglas de su especie (ADR-37).
+- **Restricciones:** cada variedad necesita imagen rotulada como IA y un rasgo comprobado. Una variedad con cuidados distintos debe tener ficha completa.

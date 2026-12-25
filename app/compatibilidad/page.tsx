@@ -44,7 +44,7 @@ const jsonLd = {
 
 const SPECIES = PECES_CATALOG.map(({ slug, commonName, tempMinC, tempMaxC, phLabel, ghLabel, minLiters, behaviors, adultSizeMaxCm, varieties }) => ({
   slug, commonName, tempMinC, tempMaxC, phLabel, ghLabel, minLiters, behaviors, adultSizeMaxCm,
-  varietyNames: varieties.map((variety) => variety.name),
+  varieties, chosenSlug: slug, speciesName: commonName, href: `/peces/${slug}`,
 }));
 
 const SOURCES = [
@@ -76,7 +76,7 @@ export default function CompatibilidadPage() {
           <div className="pb-5 leading-relaxed">
             <p>
               De nuestras <Link href="/peces" className="font-bold text-[#245fc5] underline underline-offset-2">fichas de Peces</Link> y de
-              estas páginas. El resultado orienta y no sustituye a un veterinario. Alguna variedad puede pedir algo distinto: mira su ficha.
+              estas páginas. El resultado orienta y no sustituye a un veterinario. Cada variedad usa los datos de su especie; alguna puede pedir algo distinto: mira su ficha.
             </p>
             <ul className="mt-3 list-disc pl-5 space-y-1.5 text-sm">
               {SOURCES.map((source) => (

@@ -8,6 +8,7 @@ import type {
   PezCatalogEntry,
 } from '@/lib/pecesFilters';
 import { getShortTitle } from '@/lib/shortTitle';
+import { getShortVarieties } from '@/lib/shortVarieties';
 import { groupBySpecies } from '@/lib/speciesGroups';
 import fishBackupData from '@/scripts/fish-data-backup.json';
 
@@ -255,7 +256,10 @@ export const PECES_CATALOG: readonly PezCatalogEntry[] = groupBySpecies(allFish)
   .map(({ species, varieties }) => ({
     ...(REFERENCE_PECES.find((entry) => entry.slug === species.id) ?? toCatalogEntry(species)),
     group: GROUP_BY_CATEGORY[species.category],
-    varieties: varieties.map((fish) => ({ slug: fish.id, name: getShortTitle(fish.title) })),
+    varieties: [
+      ...varieties.map((fish) => ({ slug: fish.id, name: getShortTitle(fish.title), trait: fish.popularity, hasPage: true })),
+      ...getShortVarieties(species.id).map(({ id, name, trait }) => ({ slug: id, name, trait, hasPage: false })),
+    ],
   }))
   .sort((a, b) =>
     getStartPosition(a.slug) - getStartPosition(b.slug)

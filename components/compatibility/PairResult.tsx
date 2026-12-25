@@ -58,7 +58,7 @@ export default function PairResult({ fish, mate, mates, onChangeFish, onChangeMa
             ...(index === 1 ? [<span key="y" className="self-center text-3xl font-black" aria-hidden="true">+</span>] : []),
             <div key={item.slug} className="min-w-0 text-center">
               <div className="rounded-2xl overflow-hidden border-2 border-white">
-                <SpeciesPicture speciesId={item.slug} speciesName={item.commonName} preset="card" aspectClass="aspect-[16/11]" />
+                <SpeciesPicture speciesId={item.chosenSlug} speciesName={item.commonName} preset="card" aspectClass="aspect-[16/11]" />
               </div>
               <p className="mt-2 font-black leading-tight">{item.commonName}</p>
               <button type="button" onClick={onChange} aria-label={`Cambiar ${item.commonName}`} className="px-3 min-h-11 text-sm font-bold underline underline-offset-4 cursor-pointer">Cambiar</button>
@@ -73,6 +73,11 @@ export default function PairResult({ fish, mate, mates, onChangeFish, onChangeMa
           <p className="mt-2 sm:text-lg leading-relaxed">{score === 'success'
             ? 'Comparten el tipo de agua y no suelen pelear.'
             : details[mainFactor].text}</p>
+          {pair.some((item) => item.chosenSlug !== item.slug) && (
+            <p data-testid="variety-note" className="mt-2 text-sm leading-relaxed">
+              La respuesta es la de su especie: {pair.filter((item) => item.chosenSlug !== item.slug).map((item) => `${item.commonName} es una variedad de ${item.speciesName}`).join(' y ')}.
+            </p>
+          )}
         </div>
       </div>
 
@@ -109,9 +114,9 @@ export default function PairResult({ fish, mate, mates, onChangeFish, onChangeMa
             }} />
           <p className="mt-6 text-slate-700">
             Aprende a cuidarlos:{' '}
-            <Link href={`/peces/${fish.slug}`} className="font-bold text-[#245fc5] underline underline-offset-2">ficha de {fish.commonName}</Link>
+            <Link href={fish.href} className="font-bold text-[#245fc5] underline underline-offset-2">ficha de {fish.commonName}</Link>
             {' '}y{' '}
-            <Link href={`/peces/${mate.fish.slug}`} className="font-bold text-[#245fc5] underline underline-offset-2">ficha de {mate.fish.commonName}</Link>.
+            <Link href={mate.fish.href} className="font-bold text-[#245fc5] underline underline-offset-2">ficha de {mate.fish.commonName}</Link>.
           </p>
         </div>
       </div>

@@ -199,7 +199,7 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     await page.getByRole('button', { name: 'Ir a resultados de peces' }).click();
     await page.waitForURL(url => (url.pathname === '/peces' || url.pathname === '/peces/') && url.searchParams.get('q') === 'guppy');
     await expect(page.locator('#peces-search')).toHaveValue('guppy');
-    await expect(page.getByTestId('peces-result-count')).toContainText('2 peces y 1 variedad');
+    await expect(page.getByTestId('peces-result-count')).toContainText('2 peces y 5 variedades');
   });
 
   test('Home 2.0: cuatro pilares y categorías enlazadas a filtros reales', async ({ page }) => {
@@ -234,7 +234,7 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
 
     // Quitar filtro de volumen -> todos los peces
     await page.getByRole('button', { name: /Quitar filtro de volumen/i }).click();
-    await expect(page.getByTestId('peces-result-count')).toContainText('35 peces y 31 variedades');
+    await expect(page.getByTestId('peces-result-count')).toContainText('35 peces y 48 variedades');
 
     // Buscador + combinación de filtros
     await page.locator('#peces-search').fill('Puntigrus');
@@ -243,7 +243,7 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
 
     // Limpiar y abrir ficha individual de Betta
     await page.getByRole('button', { name: 'Limpiar', exact: true }).click();
-    await expect(page.getByTestId('peces-result-count')).toContainText('35 peces y 31 variedades');
+    await expect(page.getByTestId('peces-result-count')).toContainText('35 peces y 48 variedades');
     await page.getByTestId('pez-card-betta').click();
 
     await page.waitForURL('**/peces/betta**');

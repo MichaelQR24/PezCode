@@ -23,6 +23,7 @@ sharp.cache(false);
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const BACKUP_FILE = path.join(ROOT_DIR, 'scripts', 'fish-data-backup.json');
+const SHORT_VARIETIES_FILE = path.join(ROOT_DIR, 'scripts', 'short-varieties.json');
 const DEFAULT_OUTPUT_DIR = path.join(ROOT_DIR, 'public', 'images', 'species');
 const DEFAULT_MANIFEST_FILE = path.join(ROOT_DIR, 'lib', 'localImageManifest.ts');
 
@@ -56,12 +57,16 @@ function extractPublicIdStem(cloudinaryUrl) {
 
 function loadCanonicalCatalog() {
   const raw = JSON.parse(fs.readFileSync(BACKUP_FILE, 'utf8'));
-  return raw.map(f => ({
+  const fichas = raw.map(f => ({
     id: String(f.id).trim(),
     title: String(f.title || f.id).trim(),
     image: String(f.image || '').trim(),
     publicId: extractPublicIdStem(f.image || ''),
   }));
+  // Las variedades breves solo tienen imagen local: nunca estuvieron en Cloudinary.
+  const shortVarieties = JSON.parse(fs.readFileSync(SHORT_VARIETIES_FILE, 'utf8'))
+    .map(v => ({ id: v.id, title: v.name, image: '', publicId: '' }));
+  return [...fichas, ...shortVarieties];
 }
 
 function sha256File(filePath) {
@@ -277,7 +282,7 @@ async function runSelfTest() {
     }
 
     const status = resolveStatus(catalog, outDir, tmpManifest);
-    if (status.available.length !== 1 || status.available[0] !== 'betta' || status.missing.length !== 65) {
+    if (status.available.length !== 1 || status.available[0] !== 'betta' || status.missing.length !== catalog.length - 1) {
       throw new Error(`Estado inesperado en self-test: available=${status.available.length}, missing=${status.missing.length}`);
     }
 
@@ -361,6 +366,7 @@ async function main() {
     const byId = new Map(catalog.map(c => [c.id.toLowerCase(), c]));
     const byPublicId = new Map();
     for (const c of catalog) {
+      if (!c.publicId) continue;
       const rawKey = c.publicId.toLowerCase();
       byPublicId.set(rawKey, c);
       try {
