@@ -5,7 +5,8 @@ import { getKhGuide, getPhGuide } from '@/lib/calculatorFields';
 import type { SceneEffect, SceneModel } from '@/lib/aquarium3d/sceneModel';
 import AquariumScene from './AquariumScene';
 import { CO2_SOURCES } from './calculatorSources';
-import { CalculatorCard, Explanation, Formula, MainResult, NumberField, ResultError, ResultList, ResultNote } from './CalculatorUI';
+import { CalculatorCard, Formula, MainResult, NumberField, ResultError, ResultList, ResultNote } from './CalculatorUI';
+import Explanation from './Explanation';
 
 const LEVELS: Record<CO2Level, { label: string; note: string }> = {
   bajo: {

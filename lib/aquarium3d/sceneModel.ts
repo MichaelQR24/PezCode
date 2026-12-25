@@ -1,11 +1,15 @@
 import type { CO2Level } from '@/lib/calculatorUtils';
 import { FISH_STYLES, type FishStyle } from './fishStyles';
 
+export interface FishGroup { slug: string; count: number; lengthCm: number }
+
 export type SceneEffect =
   | { kind: 'tank' }
   | { kind: 'equipment'; heaterLabel: string | null; heat: number; flowLabel: string; flow: number }
   | { kind: 'change'; fraction: number; before: number; after: number; label: string }
-  | { kind: 'fish'; slug: string; count: number; lengthCm: number }
+  | ({ kind: 'fish' } & FishGroup)
+  /** Dos especies; si no pueden convivir, un cristal las separa. */
+  | { kind: 'pair'; groups: readonly [FishGroup, FishGroup]; separated: boolean }
   | { kind: 'co2'; level: CO2Level; ppm: number };
 
 /** Todo lo que dibuja la escena, en centímetros. */

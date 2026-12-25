@@ -5,7 +5,8 @@ import { getCurrentNitrateGuide, getTapNitrateGuide, getTargetNitrateGuide } fro
 import type { SceneEffect } from '@/lib/aquarium3d/sceneModel';
 import AquariumScene from './AquariumScene';
 import { WATER_SOURCES } from './calculatorSources';
-import { CalculatorCard, Explanation, Formula, MainResult, NumberField, ResultError, ResultList, ResultNote } from './CalculatorUI';
+import { CalculatorCard, Formula, MainResult, NumberField, ResultError, ResultList, ResultNote } from './CalculatorUI';
+import Explanation from './Explanation';
 import type { PanelProps } from './LitersField';
 import LitersField from './LitersField';
 

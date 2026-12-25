@@ -1,6 +1,6 @@
 import { createCamera, vec, type Camera, type ScreenPoint, type Vec3, type Viewport } from './camera';
 import { drawFish } from './drawFish';
-import { FISH_STYLES } from './fishStyles';
+import { FISH_STYLES, type FishStyle } from './fishStyles';
 import { getFishStyle, getWaterColor, getWaterCycle, type Rgb, type SceneEffect, type SceneModel } from './sceneModel';
 
 export interface SceneFrame {
@@ -20,7 +20,7 @@ const CAN = { height: 12, radius: 3.3 };
 const CHANGE_CYCLE_SECONDS = 8;
 
 type Ctx = CanvasRenderingContext2D;
-interface DepthItem { depth: number; draw: () => void }
+interface DepthItem { depth: number; side: 0 | 1; draw: () => void }
 
 /** Número fijo entre 0 y 1 para cada índice: la decoración no salta entre fotogramas. */
 function noise(seed: number): number {
@@ -225,14 +225,37 @@ function getFishPath(index: number, model: SceneModel, water: number, lengthCm: 
   };
 }
 
-function getFishGroup(effect: SceneEffect, model: SceneModel) {
+interface PlacedGroup { style: FishStyle; count: number; lengthCm: number; /** Parte del acuario que ocupa. */ half: -1 | 0 | 1 }
+
+function getFishGroups(effect: SceneEffect, model: SceneModel): PlacedGroup[] {
   if (effect.kind === 'fish') {
-    return { style: getFishStyle(effect.slug), count: effect.count, lengthCm: effect.lengthCm };
+    return [{ style: getFishStyle(effect.slug), count: effect.count, lengthCm: effect.lengthCm, half: 0 }];
+  }
+  if (effect.kind === 'pair') {
+    return effect.groups.map((group, index) => ({
+      style: getFishStyle(group.slug),
+      count: group.count,
+      lengthCm: group.lengthCm,
+      half: !effect.separated ? 0 : index === 0 ? -1 : 1,
+    }));
   }
   const style = FISH_STYLES.platy;
   // Con mucho CO2 los peces suben a respirar.
   const zone = effect.kind === 'co2' && effect.level === 'alto' ? 'superficie' : style.zone;
-  return { style: { ...style, zone }, count: 5, lengthCm: Math.min(6, model.length * 0.12, model.height * 0.25) };
+  return [{ style: { ...style, zone }, count: 5, lengthCm: Math.min(6, model.length * 0.12, model.height * 0.25), half: 0 }];
+}
+
+/** Cristal que separa a dos especies que no pueden vivir juntas. */
+function drawDivider(ctx: Ctx, camera: Camera, model: SceneModel): void {
+  const z = model.width / 2;
+  tracePolygon(ctx, [
+    vec(0, model.substrate, -z), vec(0, model.substrate, z), vec(0, model.height, z), vec(0, model.height, -z),
+  ].map(camera.project));
+  ctx.fillStyle = 'rgba(251, 113, 133, 0.2)';
+  ctx.strokeStyle = 'rgba(254, 178, 188, 0.95)';
+  ctx.lineWidth = 2;
+  ctx.fill();
+  ctx.stroke();
 }
 
 function drawHeater(ctx: Ctx, camera: Camera, model: SceneModel, heat: number, time: number): void {
@@ -425,7 +448,13 @@ export function drawScene(ctx: Ctx, { model, effect, yaw, pitch, time, view }: S
   drawSubstrate(ctx, camera, model);
 
   const items: DepthItem[] = [];
-  const add = (point: Vec3, draw: () => void) => items.push({ depth: camera.project(point).depth, draw });
+  const hasDivider = effect.kind === 'pair' && effect.separated;
+  // Con el cristal en medio, primero se pinta el lado más lejano a la cámara.
+  const add = (point: Vec3, draw: () => void) => items.push({
+    depth: camera.project(point).depth,
+    side: hasDivider && point.x * camera.position.x > 0 ? 1 : 0,
+    draw,
+  });
   const depthCm = model.water - model.substrate;
   const healthy = effect.kind !== 'co2' || effect.level !== 'bajo';
   const greens = healthy ? ['#1f9d55', '#4cc76a'] as const : ['#7c9a45', '#a3b65c'] as const;
@@ -441,10 +470,16 @@ export function drawScene(ctx: Ctx, { model, effect, yaw, pitch, time, view }: S
     add(center, () => drawStone(ctx, camera, center, stone * scale));
   });
 
-  const group = getFishGroup(effect, model);
-  for (let i = 0; i < group.count; i += 1) {
-    const path = getFishPath(i, model, water, group.lengthCm, group.style.zone, time);
-    add(path.position, () => drawFish(ctx, camera, group.style, { ...path, lengthCm: group.lengthCm, swim: time * 7 + i * 1.7 }));
+  let fishIndex = 0;
+  for (const { style, count, lengthCm, half } of getFishGroups(effect, model)) {
+    const room = half === 0 ? model : { ...model, length: model.length / 2 };
+    for (let i = 0; i < count; i += 1) {
+      const path = getFishPath(fishIndex, room, water, lengthCm, style.zone, time);
+      const position = vec(path.position.x + (half * model.length) / 4, path.position.y, path.position.z);
+      const swim = time * 7 + fishIndex * 1.7;
+      add(position, () => drawFish(ctx, camera, style, { position, heading: path.heading, lengthCm, swim }));
+      fishIndex += 1;
+    }
   }
 
   if (effect.kind === 'equipment') {
@@ -456,7 +491,12 @@ export function drawScene(ctx: Ctx, { model, effect, yaw, pitch, time, view }: S
   const bubbleOrigin = vec(model.length * 0.32, model.substrate, model.width * 0.18);
   add(bubbleOrigin, () => drawBubbles(ctx, camera, bubbleOrigin, water, bubbleCount, time, bubbleSize));
 
-  items.sort((a, b) => b.depth - a.depth).forEach((item) => item.draw());
+  items.sort((a, b) => a.side - b.side || b.depth - a.depth);
+  const nearSide = items.findIndex((item) => item.side === 1);
+  items.forEach((item, index) => {
+    if (index === nearSide) drawDivider(ctx, camera, model);
+    item.draw();
+  });
   if (effect.kind === 'co2') drawDropChecker(ctx, camera, model, water, effect.level);
   drawLight(ctx, camera, model, water, time);
   for (const wall of walls) {

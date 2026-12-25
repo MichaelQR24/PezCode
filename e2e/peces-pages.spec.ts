@@ -532,13 +532,32 @@ test.describe('Componentes Interactivos V2', () => {
     await expect(page.locator('main a[href="/peces/oscar"]')).toBeVisible();
 
     await page.goto('/compatibilidad', { waitUntil: 'load' });
-    const selects = page.locator('main select');
-    await expect(selects.first().locator('option')).toHaveCount(67);
-    await selects.nth(0).selectOption('oscar');
-    await selects.nth(1).selectOption('neon-tetra');
-    await page.getByRole('button', { name: 'Iniciar Análisis Técnico' }).click();
-    await expect(page.locator('main').getByText('No Compatibles')).toBeVisible();
+    await expect(page.getByTestId('fish-picker').getByRole('button')).toHaveCount(35);
     expect(cloudinary).toEqual([]);
+  });
+
+  test('Compatibilidad: compañeros de cada pez, motivo y acuario 3D', async ({ page, isMobile }) => {
+    await page.goto('/compatibilidad', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page, isMobile);
+    const result = page.getByTestId('compatibility-result');
+    await expect(result).toHaveAttribute('data-status', 'success');
+
+    await page.getByPlaceholder('Busca por nombre o variedad').fill('oscar');
+    await page.getByTestId('fish-picker').getByRole('button').first().click();
+    await expect(result).toHaveAttribute('data-status', 'warning');
+    await page.getByRole('button', { name: /^No los juntes/ }).click();
+    await page.getByTestId('mate-list').getByRole('button', { name: /Tetra neón Se lo comería/i }).click();
+    await expect(result).toHaveAttribute('data-status', 'error');
+    await expect(result.getByRole('heading', { name: 'No los juntes' })).toBeInViewport();
+    await expect(result.getByRole('img', { name: 'Acuario en 3D con Pez Óscar y Tetra neón, separados por un cristal.' })).toBeVisible();
+    await expect(page).toHaveURL(/pez=oscar&con=neon-tetra/);
+
+    // La dirección guarda la pareja.
+    await page.goto('/compatibilidad?pez=betta&con=cory', { waitUntil: 'load' });
+    await expect(result).toHaveAttribute('data-status', 'success');
+    await expect(result.getByRole('img', { name: 'Acuario en 3D con Betta y Corydoras.' })).toBeVisible();
+    await expect(page.getByText('Nunca juntes dos machos')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   });
 
   test('Banner de Cookies y Consent Mode: Configuración granular, persistencia y reapertura desde el footer', async ({ page, isMobile }) => {

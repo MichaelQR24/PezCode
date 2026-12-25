@@ -6,7 +6,8 @@ import { DIM_COLORS } from '@/lib/aquarium3d/drawScene';
 import { LITERS_PER_US_GALLON, convertDimensionValue, type LengthUnit } from '@/lib/volumeCalculator';
 import AquariumScene from './AquariumScene';
 import { GLASS_SOURCE, OXYGEN_SOURCE } from './calculatorSources';
-import { CalculatorCard, Explanation, Formula, MainResult, NumberField, ResultError, ResultList, ResultNote } from './CalculatorUI';
+import { CalculatorCard, Formula, MainResult, NumberField, ResultError, ResultList, ResultNote } from './CalculatorUI';
+import Explanation from './Explanation';
 
 const TANK_EFFECT: SceneEffect = { kind: 'tank' };
 

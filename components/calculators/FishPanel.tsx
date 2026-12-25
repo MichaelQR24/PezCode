@@ -5,7 +5,8 @@ import { formatAmount } from '@/lib/calculatorUtils';
 import type { PezCatalogEntry } from '@/lib/pecesFilters';
 import { getFishStyle, type SceneEffect } from '@/lib/aquarium3d/sceneModel';
 import AquariumScene from './AquariumScene';
-import { CalculatorCard, Explanation, MainResult, ResultError, ResultNote } from './CalculatorUI';
+import { CalculatorCard, MainResult, ResultError, ResultNote } from './CalculatorUI';
+import Explanation from './Explanation';
 import type { PanelProps } from './LitersField';
 import LitersField from './LitersField';
 

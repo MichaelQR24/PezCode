@@ -1,81 +1,77 @@
-import { describe, it, expect } from 'vitest';
-import { evaluateCompatibility, SPECIES_GROUPS } from './compatibility';
-import { fallbackFishList, fallbackFishMap } from './fishService';
+import { describe, expect, it } from 'vitest';
+import { evaluateCompatibility, getGhRange, getOwnKindNote, getPhRange, getSharedMinLiters, getTempRange, SPECIES_GROUPS } from './compatibility';
+import { PECES_CATALOG } from './pecesCatalog';
 
-const evaluate = (id1: string, id2: string) => {
-  const f1 = fallbackFishMap.get(id1);
-  const f2 = fallbackFishMap.get(id2);
-  if (!f1 || !f2) throw new Error(`Especie inexistente: ${id1} / ${id2}`);
-  return evaluateCompatibility(f1, f2);
+const find = (slug: string) => {
+  const fish = PECES_CATALOG.find((item) => item.slug === slug);
+  if (!fish) throw new Error(`Especie inexistente: ${slug}`);
+  return fish;
 };
+const evaluate = (a: string, b: string) => evaluateCompatibility(find(a), find(b));
 
 describe('evaluateCompatibility', () => {
-  it('solo referencia especies que existen en el catálogo', () => {
-    const missing = Object.values(SPECIES_GROUPS).flat().filter((id) => !fallbackFishMap.has(id));
-    expect(missing).toEqual([]);
+  it('solo referencia especies del catálogo y puede leer el agua de todas', () => {
+    expect(Object.values(SPECIES_GROUPS).flat().filter((slug) => !PECES_CATALOG.some((fish) => fish.slug === slug))).toEqual([]);
+    expect(PECES_CATALOG.filter((fish) => !getTempRange(fish) || !getPhRange(fish) || !getGhRange(fish)).map((fish) => fish.slug)).toEqual([]);
   });
 
   it.each([
-    ['oscar', 'neon-tetra'],
-    ['oscar', 'gamba-red-fire'],
-    ['oscar-albino', 'cory'],
-    ['oscar-tigre', 'barbo-tigre'],
-    ['escalar', 'guppy'],
-    ['escalar-azul', 'cherry'],
-    ['goldfish', 'cherry'],
-  ])('marca como depredación %s + %s', (predator, prey) => {
-    const result = evaluate(predator, prey);
-    expect(result.details.size.status).toBe('error');
+    ['oscar', 'neon-tetra'], ['oscar', 'cherry'], ['oscar', 'cory'], ['oscar', 'barbo-tigre'],
+    ['escalar', 'guppy'], ['escalar', 'cherry'], ['goldfish', 'cherry'],
+  ])('marca que uno se come al otro: %s + %s', (hunter, prey) => {
+    const result = evaluate(hunter, prey);
     expect(result.score).toBe('error');
-  });
-
-  it('nunca aprueba un Óscar con ninguna otra especie', () => {
-    const oscars: readonly string[] = SPECIES_GROUPS.oscars;
-    const approved = fallbackFishList
-      .filter((fish) => !oscars.includes(fish.id))
-      .filter((fish) => oscars.some((oscar) => evaluate(oscar, fish.id).score === 'success'))
-      .map((fish) => fish.id);
-    expect(approved).toEqual([]);
+    expect(result.mainFactor).toBe('size');
   });
 
   it.each([
-    ['betta', 'betta'],
-    ['betta', 'betta-halfmoon'],
-    ['betta-dumbo', 'betta-plakat'],
-    ['barbo-tigre', 'guppy'],
-    ['barbo-tigre-albino', 'betta-dumbo'],
-    ['chupa-algas-chino', 'escalar'],
-  ])('desaconseja por comportamiento %s + %s', (id1, id2) => {
-    expect(evaluate(id1, id2).details.behavior.status).toBe('error');
+    ['barbo-tigre', 'guppy'], ['barbo-tigre', 'betta'], ['chupa-algas-chino', 'escalar'], ['betta', 'guppy'],
+  ])('desaconseja por carácter %s + %s', (a, b) => {
+    expect(evaluate(a, b).details.behavior.status).toBe('error');
   });
 
-  it('advierte al mezclar Goldfish con otras especies, pero no entre Goldfish', () => {
-    expect(evaluate('goldfish', 'platy').score).toBe('warning');
-    expect(evaluate('goldfish', 'goldfish-fantail').score).toBe('success');
-  });
-
-  it('advierte, sin prohibir, Betta con gambas', () => {
-    expect(evaluate('betta', 'cherry').score).toBe('warning');
+  it('nunca aprueba un Óscar ni un Goldfish con otra especie', () => {
+    for (const slug of ['oscar', 'goldfish']) {
+      expect(PECES_CATALOG.filter((fish) => fish.slug !== slug && evaluate(slug, fish.slug).score === 'success')).toEqual([]);
+    }
   });
 
   it.each([
-    ['neon-tetra', 'cory'],
-    ['guppy', 'platy'],
-    ['cherry', 'otocinclus'],
-    ['barbo-tigre', 'barbo-tigre-verde'],
-  ])('mantiene como compatibles %s + %s', (id1, id2) => {
-    expect(evaluate(id1, id2).score).toBe('success');
+    ['neon-tetra', 'cory'], ['guppy', 'platy'], ['cherry', 'otocinclus'], ['betta', 'cory'], ['escalar', 'borrachito'], ['guppy', 'swordtail'],
+  ])('mantiene como compatibles %s + %s', (a, b) => {
+    expect(evaluate(a, b).score).toBe('success');
   });
 
-  it('da el mismo resultado sin importar el orden de selección', () => {
-    for (const f1 of fallbackFishList) {
-      for (const f2 of fallbackFishList) {
-        const direct = evaluateCompatibility(f1, f2);
-        const reverse = evaluateCompatibility(f2, f1);
+  it('no toma como agresivo al Pez Cebra, que solo lo es si vive solo', () => {
+    expect(evaluate('zebra', 'cory').details.behavior.status).toBe('success');
+  });
+
+  it('explica cuando el agua no coincide o apenas coincide', () => {
+    expect(evaluate('disco', 'neon-tetra').details.temp).toMatchObject({ status: 'error', short: 'Necesitan otra temperatura' });
+    expect(evaluate('arlequin', 'guppy').details.ph.text).toContain('un valor: pH 7.');
+    expect(evaluate('molly', 'cory').details.gh.status).toBe('warning');
+  });
+
+  it('da el mismo veredicto sin importar el orden y siempre explica el motivo', () => {
+    for (const a of PECES_CATALOG) {
+      for (const b of PECES_CATALOG) {
+        if (a === b) continue;
+        const direct = evaluateCompatibility(a, b);
+        const reverse = evaluateCompatibility(b, a);
         expect(reverse.score).toBe(direct.score);
+        expect(reverse.mainFactor).toBe(direct.mainFactor);
         expect(reverse.details.size).toEqual(direct.details.size);
         expect(reverse.details.behavior).toEqual(direct.details.behavior);
+        expect(direct.score).toBe(direct.details[direct.mainFactor].status);
       }
     }
+  });
+});
+
+describe('Datos de apoyo', () => {
+  it('avisa de los Bettas machos y usa el mayor litraje', () => {
+    expect(getOwnKindNote('betta').status).toBe('error');
+    expect(getOwnKindNote('neon-tetra').text).toContain('10 o más');
+    expect(getSharedMinLiters(find('betta'), find('cory'))).toBe(60);
   });
 });

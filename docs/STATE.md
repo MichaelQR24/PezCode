@@ -217,3 +217,8 @@
 - Michael pidió que cada interacción explique qué hace y por qué no puede subir o bajar más. `lib/calculatorFields.ts` define los límites y el texto de cada barra; hay tres tipos de nota: dato, aviso y límite.
 - Los límites dependen unos de otros: la grava no llega a la superficie y el objetivo de nitrato no baja del que trae el agua nueva. El texto distingue un límite real de un tope de la barra que se puede superar escribiendo el número.
 - La escena 3D queda a la vista mientras se mueven las barras y se suelta al escribir, para no tapar el campo con el teclado del móvil.
+
+## 31. Compatibilidad renovada (2026-12-25)
+- Michael pidió mejorar Compatibilidad. `/compatibilidad` empieza por un pez y reparte las otras 34 especies en «Se llevan bien», «Con cuidado» y «No los juntes», cada una con su motivo (`components/compatibility/`). El acuario 3D muestra la pareja y pone un cristal en medio si no pueden convivir. `?pez=betta&con=cory` abre una pareja.
+- Reglas en `lib/compatibility.ts` (ADR-37). Correcciones: el Pez Cebra, el Cola de Espada y el Zorro Volador Siamés salían como territoriales con todos por una palabra suelta de su ficha; Betta con Guppy y Goldfish con peces tropicales ya se desaconsejan, como dicen sus fichas; el Barbo tigre avisa con peces tranquilos; se compara también la dureza del agua.
+- Se retiraron de la página un análisis de «ritmo metabólico» que no existía y afirmaciones sin fuente.

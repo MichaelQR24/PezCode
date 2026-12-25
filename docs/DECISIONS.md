@@ -208,3 +208,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-25.
 - **Decisión:** se retira el porcentaje de «carga biológica». Sus litros por pez no tenían fuente y contradecían los ejemplos de la propia página (10 neones y 4 Corydoras en 60 L daban 150 %, el texto decía 60 %). La pestaña «Qué peces caben» compara los litros con el mínimo de cada ficha. `?tab=poblacion` abre esa pestaña.
 - **Restricciones:** cada constante de una calculadora necesita una fuente o figurar como aproximada en la página.
+
+## ADR-37 — Compatibilidad por especie y según las fichas
+- **Fecha:** 2026-12-25.
+- **Decisión:** el comparador trabaja con las 35 especies de `PECES_CATALOG`, no con las 66 fichas; las variedades siguen a su especie y la página avisa de que alguna puede pedir algo distinto. Cada regla de convivencia se declara por especie a partir de lo que dice su ficha y siempre muestra el motivo.
+- **Restricciones:** no deducir agresividad buscando palabras en los textos. Si cambia una ficha, revisar `SPECIES_GROUPS`.
