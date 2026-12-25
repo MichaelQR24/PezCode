@@ -221,7 +221,7 @@ export default async function FishDetailPage({ params }: { params: Promise<{ fis
 
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
             <div className="w-full lg:w-1/2 relative mb-4 lg:mb-0">
-              <div className="relative w-full aspect-4/3 sm:aspect-16/10 lg:aspect-4/3 lg:h-[400px] rounded-3xl sm:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/60 bg-gradient-to-br from-slate-900/10 via-blue-950/20 to-slate-900/30">
+              <div className="relative w-full aspect-video rounded-3xl sm:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/60 bg-gradient-to-br from-slate-900/10 via-blue-950/20 to-slate-900/30">
                 {heroImage ? (
                   <>
                     <Image

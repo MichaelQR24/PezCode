@@ -103,7 +103,7 @@ describe('React 19 Hydration & Responsive DOM Integrity Suite', () => {
     it(`confirma que la imagen hero en /atlas/${fishId} tiene contenedor responsive sin desbordamiento`, async () => {
       const jsx = await FishDetailPage({ params: Promise.resolve({ fishId }) });
       const html = renderToString(jsx);
-      expect(html).toMatch(/aspect-4\/3|aspect-16\/10/);
+      expect(html).toMatch(/aspect-video/);
       expect(html).toContain('w-full lg:w-1/2');
       expect(html).toContain('break-words');
     });

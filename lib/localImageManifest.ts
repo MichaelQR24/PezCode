@@ -32,7 +32,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'arlequin': {
     speciesId: 'arlequin',
     cloudinaryPublicId: 'pezrasbora_arlequ%c3%adn_oor85i',
-    available: false,
+    available: true,
+    sourceHash: 'b3d222c154487cdc40c64e01b58f6815950f114f9b57dcd4267b027b3d91d304',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/arlequin-hero.webp',
       card: '/images/species/arlequin-card.webp',
@@ -146,7 +148,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'borrachito': {
     speciesId: 'borrachito',
     cloudinaryPublicId: 'peztetraborrachito_dvhvi0',
-    available: false,
+    available: true,
+    sourceHash: '1762cfc225eadb9d40b6caad037fc59f807aa4a4acd4ffc4e7e94f18cd5364b7',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/borrachito-hero.webp',
       card: '/images/species/borrachito-card.webp',
@@ -156,7 +160,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'borrachito-verdadero': {
     speciesId: 'borrachito-verdadero',
     cloudinaryPublicId: 'pez_tetra_borrachito_verdadero_hemigrammus_bleheri_u5sqem',
-    available: false,
+    available: true,
+    sourceHash: '0aa42234c604677189895053e68ee4b178d1a448b24cde053a2684743c4bcd1f',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/borrachito-verdadero-hero.webp',
       card: '/images/species/borrachito-verdadero-card.webp',
@@ -188,7 +194,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'chupa-algas-chino': {
     speciesId: 'chupa-algas-chino',
     cloudinaryPublicId: 'pez_chupa_algas_chino_cae_fgiuyp',
-    available: false,
+    available: true,
+    sourceHash: '5978bef3fb32dcce48def56d8c1f17ae1296099ba60cd65cec2d3ddb603610aa',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/chupa-algas-chino-hero.webp',
       card: '/images/species/chupa-algas-chino-card.webp',
@@ -198,7 +206,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'ciclido-limon': {
     speciesId: 'ciclido-limon',
     cloudinaryPublicId: 'pez_c%c3%adclido_lim%c3%b3n_pp0xjb',
-    available: false,
+    available: true,
+    sourceHash: '2b64c5c7754e5e7c90c6a1c6a73d124bbe03e3b7b99bc0a2c68a94dc5a865499',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/ciclido-limon-hero.webp',
       card: '/images/species/ciclido-limon-card.webp',
@@ -230,7 +240,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'corydoras-panda': {
     speciesId: 'corydoras-panda',
     cloudinaryPublicId: 'pez_corydoras_panda_ticwvz',
-    available: false,
+    available: true,
+    sourceHash: '12795af1abc9edd27cc6d8989eab7ace515b1bef5878d027177d241c04c71c59',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/corydoras-panda-hero.webp',
       card: '/images/species/corydoras-panda-card.webp',
@@ -240,7 +252,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'corydoras-pimienta': {
     speciesId: 'corydoras-pimienta',
     cloudinaryPublicId: 'pez_corydoras_pimienta_vwe5tf',
-    available: false,
+    available: true,
+    sourceHash: '17cd33e1fd046256c7159cd0a4a61f9e22693e075fc9e018750b8a610faed184',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/corydoras-pimienta-hero.webp',
       card: '/images/species/corydoras-pimienta-card.webp',
@@ -250,7 +264,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'corydoras-sterbai': {
     speciesId: 'corydoras-sterbai',
     cloudinaryPublicId: 'pez_corydoras_sterbai_haq10b',
-    available: false,
+    available: true,
+    sourceHash: '477cb44eeb81f8c23c73df92b5536a5eee7a3d90e2cb80fbdc9ca067400ba1f7',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/corydoras-sterbai-hero.webp',
       card: '/images/species/corydoras-sterbai-card.webp',
@@ -334,7 +350,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'falso-zorro-volador': {
     speciesId: 'falso-zorro-volador',
     cloudinaryPublicId: 'pez_falso_zorro_volador_epalzeorhynchos_kalopterus_qkozqx',
-    available: false,
+    available: true,
+    sourceHash: '029848514a3e0c0078ab80ded1efe81ab5685a056ceedc43d3f5e5c497aa78b7',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/falso-zorro-volador-hero.webp',
       card: '/images/species/falso-zorro-volador-card.webp',
@@ -430,7 +448,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'guppy-endler': {
     speciesId: 'guppy-endler',
     cloudinaryPublicId: 'pez_guppy_endler_poecilia_wingei_poecilia_wingei_h%c3%adbridos_zhopas',
-    available: false,
+    available: true,
+    sourceHash: '96781b433d97d4dca8fdbc3b5f360231b6153f7ecca27bbe8491ee5a0b005768',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/guppy-endler-hero.webp',
       card: '/images/species/guppy-endler-card.webp',
@@ -450,7 +470,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'killi-payaso': {
     speciesId: 'killi-payaso',
     cloudinaryPublicId: 'pezkilli_payaso_rcu78o',
-    available: false,
+    available: true,
+    sourceHash: '666c0e34a14215029c46ccd776da8346c78aefee2ecb51277169c6ac265fc78b',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/killi-payaso-hero.webp',
       card: '/images/species/killi-payaso-card.webp',
@@ -472,7 +494,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'locha-kuhli-negra': {
     speciesId: 'locha-kuhli-negra',
     cloudinaryPublicId: 'pez_kuhli_negra_chocolate_pangio_oblonga_tm5d3m',
-    available: false,
+    available: true,
+    sourceHash: '9e2eb25d7217268e9f1cc8a7154fcd19ebe9cf8080e9ad53842d92b32e79cc9d',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/locha-kuhli-negra-hero.webp',
       card: '/images/species/locha-kuhli-negra-card.webp',
@@ -558,7 +582,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'otocinclus': {
     speciesId: 'otocinclus',
     cloudinaryPublicId: 'pez_otocinclus_nageke',
-    available: false,
+    available: true,
+    sourceHash: '4f149ad87f298f1ef797f02fa205e5f48c52aab6ffea313696d9006970074804',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/otocinclus-hero.webp',
       card: '/images/species/otocinclus-card.webp',
@@ -568,7 +594,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'otocinclus-zebra': {
     speciesId: 'otocinclus-zebra',
     cloudinaryPublicId: 'pez_otocinclus_zebra_otocinclus_cocama_z3l4nc',
-    available: false,
+    available: true,
+    sourceHash: '34b615095b6dce0ca6690f15b512dc0a852844a4e699966d423eb55c57a7cd99',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/otocinclus-zebra-hero.webp',
       card: '/images/species/otocinclus-zebra-card.webp',
@@ -578,7 +606,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'pez-hacha': {
     speciesId: 'pez-hacha',
     cloudinaryPublicId: 'pez_hacha_lene9i',
-    available: false,
+    available: true,
+    sourceHash: 'a761e26f7766d176f93aa975cd98f6475f165694061e9c33c46e797f57568998',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/pez-hacha-hero.webp',
       card: '/images/species/pez-hacha-card.webp',
@@ -672,7 +702,9 @@ export const LOCAL_IMAGE_MANIFEST: Record<string, LocalImageEntry> = {
   'sae': {
     speciesId: 'sae',
     cloudinaryPublicId: 'pez_zorro_volador_siam%c3%a9s_bsrsla',
-    available: false,
+    available: true,
+    sourceHash: '9835090a57c804837471817b1a7bb77e0f77accfefa86fc3f8289c8e8bfc3d5b',
+    aiGenerated: true,
     variants: {
       hero: '/images/species/sae-hero.webp',
       card: '/images/species/sae-card.webp',

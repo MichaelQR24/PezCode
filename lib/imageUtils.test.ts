@@ -109,8 +109,11 @@ describe('imageUtils - Cloudinary optimization & normalization', () => {
 });
 
 const AI_IMAGE_IDS = [
-    'ancistrus', 'barbo-tigre', 'betta', 'cherry', 'cory', 'disco', 'escalar', 'goldfish', 'gourami-perla',
-    'guppy', 'kuhli', 'molly', 'neon-tetra', 'oscar', 'platy', 'ramirezi', 'swordtail', 'zebra',
+    'ancistrus', 'arlequin', 'barbo-tigre', 'betta', 'borrachito', 'borrachito-verdadero', 'cherry',
+    'chupa-algas-chino', 'ciclido-limon', 'cory', 'corydoras-panda', 'corydoras-pimienta', 'corydoras-sterbai',
+    'disco', 'escalar', 'falso-zorro-volador', 'goldfish', 'gourami-perla', 'guppy', 'guppy-endler',
+    'killi-payaso', 'kuhli', 'locha-kuhli-negra', 'molly', 'neon-tetra', 'oscar', 'otocinclus',
+    'otocinclus-zebra', 'pez-hacha', 'platy', 'ramirezi', 'sae', 'swordtail', 'zebra',
 ];
 
 describe('imageUtils - resolución de imágenes locales', () => {

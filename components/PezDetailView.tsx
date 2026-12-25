@@ -64,7 +64,7 @@ export default function PezDetailView({ fish }: PezDetailViewProps) {
                 speciesId={fish.slug}
                 speciesName={fish.commonName}
                 preset="hero"
-                aspectClass="aspect-[4/3]"
+                aspectClass="aspect-video"
                 priority
               />
             </div>
