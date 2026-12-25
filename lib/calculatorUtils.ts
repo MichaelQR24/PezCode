@@ -8,9 +8,14 @@ export const calculateVolume = (largo: number, ancho: number, alto: number): num
     return (largo * ancho * alto) / 1000;
 };
 
-export const calculateGravel = (largo: number, ancho: number): number => {
-    if (largo <= 0 || ancho <= 0) return 0;
-    return (largo * ancho) / 500;
+/** Profundidad de sustrato recomendada en la guía de /calculadoras (cm). */
+export const GRAVEL_DEPTH_CM = 5;
+/** Densidad aparente aproximada de la grava seca (kg por litro). */
+const GRAVEL_DENSITY_KG_PER_LITER = 1.5;
+
+export const calculateGravel = (largo: number, ancho: number, profundidad: number = GRAVEL_DEPTH_CM): number => {
+    if (largo <= 0 || ancho <= 0 || profundidad <= 0) return 0;
+    return ((largo * ancho * profundidad) / 1000) * GRAVEL_DENSITY_KG_PER_LITER;
 };
 
 export const calculateHeaterPower = (volume: number): number => {

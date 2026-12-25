@@ -14,8 +14,14 @@ describe('Calculator Utilities', () => {
     });
 
     describe('calculateGravel', () => {
-        it('debería calcular la grava necesaria', () => {
-            expect(calculateGravel(100, 40)).toBe(8);
+        it('debería calcular la grava para una capa de 5 cm por defecto', () => {
+            expect(calculateGravel(100, 40)).toBeCloseTo(30, 5);
+            expect(calculateGravel(60, 30)).toBeCloseTo(13.5, 5);
+        });
+
+        it('debería ajustarse a la profundidad indicada', () => {
+            expect(calculateGravel(100, 40, 10)).toBeCloseTo(60, 5);
+            expect(calculateGravel(100, 40, 0)).toBe(0);
         });
 
         it('debería retornar 0 si alguna dimensión es 0 o negativa', () => {
