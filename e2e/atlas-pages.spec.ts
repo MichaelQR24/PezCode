@@ -416,11 +416,12 @@ test.describe('Componentes Interactivos V2', () => {
     await expect(page.locator('a[href^="/atlas/"]:has-text("Analizar Especie")')).toHaveCount(66);
   });
 
-  test('El buscador ignora tildes y el comparador rechaza Óscar con Tetra Neón sin pedir fotos perdidas', async ({ page }) => {
+  test('El buscador ignora tildes y el comparador rechaza Óscar con Tetra Neón sin pedir fotos perdidas', async ({ page, isMobile }) => {
     const cloudinary: string[] = [];
     page.on('request', (req) => { if (req.url().includes('res.cloudinary.com')) cloudinary.push(req.url()); });
 
     await page.goto('/buscador', { waitUntil: 'load' });
+    await acceptCookiesIfVisible(page, isMobile);
     await page.getByPlaceholder('Nombre, origen o características...').fill('oscar');
     await expect(page.locator('main a[href="/atlas/oscar"]')).toBeVisible();
 
