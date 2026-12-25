@@ -114,7 +114,7 @@ for (const item of allPlannedUrls) {
   const hasNoindex = robotsM ? robotsM[1].includes('noindex') : false;
 
   // H1
-  const h1Matches = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => m[1].replace(/<[^>]+>/g, '').trim());
+  const h1Matches = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => m[1].split('<').map((part) => part.slice(part.indexOf('>') + 1)).join('').trim());
   const h1 = h1Matches.length > 0 ? h1Matches[0] : null;
   const h1Count = h1Matches.length;
 
@@ -151,7 +151,7 @@ for (const item of allPlannedUrls) {
   const linkMatches = [...html.matchAll(/<a\b[^>]*href=["']([^"']*)["']/gi)];
   const internalLinks = linkMatches
     .map(m => m[1])
-    .filter(href => href.startsWith('/') || href.startsWith('https://pezcode.me'));
+    .filter(href => new URL(href, 'https://pezcode.me').origin === 'https://pezcode.me');
 
   // Issues detection
   const issues = [];

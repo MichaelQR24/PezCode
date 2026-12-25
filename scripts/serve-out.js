@@ -39,7 +39,8 @@ function findRedirect(requestUrl) {
     const matches = isWildcard ? pathname.startsWith(from.slice(0, -1)) : pathname === from;
     if (!matches) continue;
     const target = to.replace(':splat', isWildcard ? pathname.slice(from.length - 1) : '');
-    return { status, location: query ? `${target}?${query}` : target };
+    // Dirección absoluta del propio servidor: una ruta como `//otro.com` no puede sacar al visitante.
+    return { status, location: `http://127.0.0.1:${PORT}/${target.slice(1)}${query ? `?${query}` : ''}` };
   }
   return null;
 }

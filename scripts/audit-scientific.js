@@ -114,25 +114,17 @@ check('Cobertura Editorial: Presencia exacta de 66 especies en fishUniqueContent
   return null;
 });
 
-check('Validez de Fuentes: Enlaces de referencia apuntan a bases zoológicas reconocidas', () => {
+check('Validez de Fuentes: los enlaces de referencia usan HTTPS', () => {
   const linkMatches = content.match(/link:\s*['"]([^'"]+)['"]/g) || [];
   let invalidLinks = 0;
   for (const lm of linkMatches) {
     const url = lm.replace(/link:\s*['"]/, '').replace(/['"]$/, '');
-    const isScholarly =
-      url.includes('fishbase.se') ||
-      url.includes('fishbase.org') ||
-      url.includes('iucnredlist.org') ||
-      url.includes('seriouslyfish.com') ||
-      url.includes('sciencedirect.com') ||
-      url.includes('biodiversitylibrary.org') ||
-      url.startsWith('https://');
-    if (!isScholarly) {
+    if (!url.startsWith('https://')) {
       invalidLinks++;
     }
   }
   if (invalidLinks > 0) {
-    return `Se encontraron ${invalidLinks} enlaces de citas no reconocidos como fuentes científicas o zoológicas.`;
+    return `Se encontraron ${invalidLinks} enlaces de citas sin HTTPS.`;
   }
   return null;
 });

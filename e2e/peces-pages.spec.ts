@@ -441,7 +441,7 @@ test.describe('Componentes Interactivos V2', () => {
   test('Las direcciones del antiguo Atlas llevan a su ficha en Peces', async ({ page, request }) => {
     const redirect = await request.get('/atlas/betta-halfmoon', { maxRedirects: 0 });
     expect(redirect.status()).toBe(301);
-    expect(redirect.headers().location).toBe('/peces/betta-halfmoon');
+    expect(new URL(redirect.headers().location, 'http://127.0.0.1').pathname).toBe('/peces/betta-halfmoon');
     await page.goto('/atlas', { waitUntil: 'domcontentloaded' });
     await expect(page).toHaveURL(/\/peces$/);
     await expect(page.locator('a[href^="/atlas"]')).toHaveCount(0);
@@ -525,7 +525,7 @@ test.describe('Componentes Interactivos V2', () => {
 
   test('El buscador ignora tildes y el comparador rechaza Óscar con Tetra Neón sin pedir fotos perdidas', async ({ page, isMobile }) => {
     const cloudinary: string[] = [];
-    page.on('request', (req) => { if (req.url().includes('res.cloudinary.com')) cloudinary.push(req.url()); });
+    page.on('request', (req) => { if (new URL(req.url()).hostname === 'res.cloudinary.com') cloudinary.push(req.url()); });
 
     await page.goto('/peces', { waitUntil: 'load' });
     await acceptCookiesIfVisible(page, isMobile);

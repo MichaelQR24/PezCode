@@ -247,7 +247,7 @@ function runAudit() {
         if (html.includes('data-ad-slot="auto"')) {
           return `${rel}: bloque <ins> con data-ad-slot="auto" detectado`;
         }
-        if (html.includes('res.cloudinary.com')) {
+        if ([...html.matchAll(/\/\/([a-z0-9.-]+)/gi)].some(([, host]) => host.toLowerCase() === 'res.cloudinary.com')) {
           return `${rel}: referencia activa a res.cloudinary.com detectada`;
         }
       }

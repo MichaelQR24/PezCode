@@ -110,7 +110,7 @@ export function getOptimizedCloudinaryUrl(
   // Conservar URLs locales o de orígenes externos que no correspondan a Cloudinary
   const uploadToken = '/upload/';
   const uploadIdx = url.indexOf(uploadToken);
-  if (!url.includes('res.cloudinary.com') || uploadIdx === -1) {
+  if (!/^(?:https?:)?\/\/res\.cloudinary\.com\//.test(url) || uploadIdx === -1) {
     return url;
   }
 

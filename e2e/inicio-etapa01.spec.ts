@@ -76,7 +76,7 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
         }
       });
       page.on('request', (req) => {
-        if (req.url().includes('res.cloudinary.com')) {
+        if (new URL(req.url()).hostname === 'res.cloudinary.com') {
           cloudinaryRequests.push(req.url());
         }
       });

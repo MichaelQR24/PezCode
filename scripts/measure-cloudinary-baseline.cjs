@@ -60,7 +60,7 @@ async function measurePage(browser, route, viewport, scroll = false) {
   const inFlightRequests = new Set();
 
   page.on('request', (req) => {
-    if (req.url().includes('res.cloudinary.com')) {
+    if (new URL(req.url()).hostname === 'res.cloudinary.com') {
       inFlightRequests.add(req);
     }
   });
@@ -70,7 +70,7 @@ async function measurePage(browser, route, viewport, scroll = false) {
 
   page.on('response', (response) => {
     const url = response.url();
-    if (url.includes('res.cloudinary.com')) {
+    if (new URL(url).hostname === 'res.cloudinary.com') {
       const promise = (async () => {
         let bodySize = 0;
         try {
