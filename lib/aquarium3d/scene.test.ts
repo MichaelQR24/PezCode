@@ -4,13 +4,13 @@ import { createCamera, vec } from './camera';
 import { FISH_STYLES } from './fishStyles';
 import { getWaterColor, getWaterCycle, scaleModelToLiters, type SceneModel } from './sceneModel';
 
-const VIEW = { width: 660, height: 540, top: 92 };
+const VIEW = { width: 660, height: 540, top: 84, bottom: 26 };
 
 describe('Cámara del acuario 3D', () => {
   it.each([
     [20, 15, 15], [60, 30, 35], [200, 80, 80], [30, 30, 80], [200, 15, 15],
   ])('%i × %i × %i cm: el acuario cabe en la escena desde cualquier ángulo', (length, width, height) => {
-    for (const view of [VIEW, { width: 288, height: 400, top: 92 }]) {
+    for (const view of [VIEW, { width: 288, height: 400, top: 84, bottom: 26 }]) {
       for (let yaw = 0; yaw < Math.PI * 2; yaw += 0.3) {
         for (const pitch of [0.08, 0.27, 0.75]) {
           const camera = createCamera({ length, width, height }, yaw, pitch, view);

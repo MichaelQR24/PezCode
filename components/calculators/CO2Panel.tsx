@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { CO2_HIGH_PPM, CO2_LOW_PPM, calculateCO2, calculateCO2Range, formatAmount, getCO2Level, parseInRange, type CO2Level } from '@/lib/calculatorUtils';
+import { getKhGuide, getPhGuide } from '@/lib/calculatorFields';
 import type { SceneEffect, SceneModel } from '@/lib/aquarium3d/sceneModel';
 import AquariumScene from './AquariumScene';
 import { CO2_SOURCES } from './calculatorSources';
@@ -39,9 +40,9 @@ export default function CO2Panel({ model }: { model: SceneModel | null }) {
         title="CO2 para plantas"
         intro="Estima el CO2 disuelto a partir del pH y del KH. Mídelos a la vez, con la inyección ya estable."
         fields={
-          <div className="space-y-4">
-            <NumberField id="co2-ph" label="pH" slider={{ min: 5.5, max: 8.5, step: 0.1 }} hint="Entre 5 y 9." value={phRaw} onChange={setPhRaw} />
-            <NumberField id="co2-kh" label="KH" unit="dKH" slider={{ min: 1, max: 20, step: 0.5 }} hint="Entre 1 y 30. Con menos de 1, el cálculo no sirve." value={khRaw} onChange={setKhRaw} />
+          <div className="space-y-5">
+            <NumberField id="co2-ph" label="pH" guide={getPhGuide(phRaw)} value={phRaw} onChange={setPhRaw} />
+            <NumberField id="co2-kh" label="KH" unit="dKH" guide={getKhGuide(khRaw)} value={khRaw} onChange={setKhRaw} />
           </div>
         }
         scene={model && <AquariumScene model={model} effect={effect} label={`Acuario plantado en 3D. Nivel de CO2: ${level.label}.`} />}

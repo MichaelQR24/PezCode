@@ -212,3 +212,8 @@
 - Michael pidió una imagen 3D que cambie con los datos. `components/calculators/AquariumScene.tsx` dibuja un acuario en canvas con cámara en perspectiva propia (`lib/aquarium3d/`), sin dependencias nuevas. Se gira arrastrando o con botones, se puede pausar y respeta `prefers-reduced-motion`.
 - Cada dato tiene campo y barra deslizante. La escena responde en las cinco calculadoras: medidas y grava, calentador y filtro, vaciado del cambio de agua, especie elegida y burbujas e indicador de CO2.
 - Los dibujos de los peces (`fishStyles.ts`) son orientativos. Solo se muestran a escala las especies cuya ficha indica el tamaño adulto; la página lo aclara.
+
+## 30. Explicaciones en cada barra de las calculadoras (2026-12-25)
+- Michael pidió que cada interacción explique qué hace y por qué no puede subir o bajar más. `lib/calculatorFields.ts` define los límites y el texto de cada barra; hay tres tipos de nota: dato, aviso y límite.
+- Los límites dependen unos de otros: la grava no llega a la superficie y el objetivo de nitrato no baja del que trae el agua nueva. El texto distingue un límite real de un tope de la barra que se puede superar escribiendo el número.
+- La escena 3D queda a la vista mientras se mueven las barras y se suelta al escribir, para no tapar el campo con el teclado del móvil.

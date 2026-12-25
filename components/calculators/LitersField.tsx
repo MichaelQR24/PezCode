@@ -1,3 +1,4 @@
+import { getLitersGuide } from '@/lib/calculatorFields';
 import type { SceneModel } from '@/lib/aquarium3d/sceneModel';
 import { NumberField } from './CalculatorUI';
 
@@ -20,10 +21,9 @@ export default function LitersField({ id, litersRaw, fromTank, onLitersChange }:
   return (
     <NumberField
       id={id}
-      label="Litros de agua"
+      label={fromTank ? 'Litros de tu acuario' : 'Litros de agua'}
       unit="L"
-      slider={{ min: 10, max: 500, step: 5 }}
-      hint={fromTank ? 'Los de tu acuario. Puedes poner otros.' : 'Usa los litros de agua real, no la capacidad de la caja.'}
+      guide={getLitersGuide(litersRaw)}
       value={litersRaw}
       onChange={onLitersChange}
     />

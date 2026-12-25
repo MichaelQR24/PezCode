@@ -481,6 +481,15 @@ test.describe('Componentes Interactivos V2', () => {
     await page.getByRole('slider', { name: 'Largo: barra' }).fill('120');
     await expect(page.locator('#tank-largo')).toHaveValue('120');
     await expect.poll(snapshot).not.toBe(before);
+    // Al llegar a un límite, la barra explica por qué no puede seguir.
+    const gravel = page.getByRole('slider', { name: 'Capa de grava: barra' });
+    await expect(page.locator('#tank-grava-nota')).toHaveAttribute('data-tone', 'dato');
+    await gravel.press('Home');
+    await expect(page.locator('#tank-grava-nota')).toContainText('Llegaste al mínimo');
+    await page.locator('#tank-alto').fill('15');
+    await gravel.press('End');
+    await expect(page.locator('#tank-grava-nota')).toContainText('la grava llegaría a la superficie');
+    await page.locator('#tank-grava').fill('5');
     await page.getByRole('button', { name: 'Nano' }).click();
     await expect(page.locator('#tank-largo')).toHaveValue('30');
     await page.locator('#tank-largo').fill('');

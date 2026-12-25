@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { calculateFilterFlow, calculateHeater, formatAmount, parseInRange, type HeaterResult } from '@/lib/calculatorUtils';
+import { getRoomGuide, getTargetTemperatureGuide } from '@/lib/calculatorFields';
 import type { SceneEffect } from '@/lib/aquarium3d/sceneModel';
 import AquariumScene from './AquariumScene';
-import { FILTER_SOURCES, HEATER_SOURCE } from './calculatorSources';
+import { FILTER_SOURCES, HEATER_SOURCE, OXYGEN_SOURCE } from './calculatorSources';
 import { CalculatorCard, Explanation, Formula, MainResult, NumberField, ResultError, ResultList, ResultNote } from './CalculatorUI';
 import type { PanelProps } from './LitersField';
 import LitersField from './LitersField';
@@ -35,11 +36,11 @@ export default function EquipmentPanel(props: PanelProps) {
         title="Calentador y filtro"
         intro="Calcula qué potencia y qué caudal buscar cuando compres los equipos."
         fields={
-          <div className="space-y-4">
+          <div className="space-y-5">
             <LitersField id="equipo-litros" {...props} />
-            <div className="space-y-4">
-              <NumberField id="equipo-ambiente" label="Habitación" unit="°C" slider={{ min: 5, max: 35, step: 1 }} hint="La temperatura más baja que alcanza en invierno." value={roomRaw} onChange={setRoomRaw} />
-              <NumberField id="equipo-agua" label="Acuario" unit="°C" slider={{ min: 15, max: 32, step: 1 }} hint="La que necesita tu pez. Está en su ficha." value={targetRaw} onChange={setTargetRaw} />
+            <div className="space-y-5">
+              <NumberField id="equipo-ambiente" label="Habitación en invierno" unit="°C" guide={getRoomGuide(roomRaw, targetRaw)} value={roomRaw} onChange={setRoomRaw} />
+              <NumberField id="equipo-agua" label="Agua del acuario" unit="°C" guide={getTargetTemperatureGuide(targetRaw)} value={targetRaw} onChange={setTargetRaw} />
             </div>
           </div>
         }
@@ -64,7 +65,7 @@ export default function EquipmentPanel(props: PanelProps) {
         )}
       />
 
-      <Explanation sources={[HEATER_SOURCE, ...FILTER_SOURCES]}>
+      <Explanation sources={[HEATER_SOURCE, ...FILTER_SOURCES, OXYGEN_SOURCE]}>
         <h3>Por qué no basta con «1 vatio por litro»</h3>
         <p>
           El calentador solo tiene que cubrir la diferencia entre la habitación y el agua. Mantener 25 °C en una casa a 22 °C

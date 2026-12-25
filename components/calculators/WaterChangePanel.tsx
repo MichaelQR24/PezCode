@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { calculateWaterChange, formatAmount, parseInRange } from '@/lib/calculatorUtils';
+import { getCurrentNitrateGuide, getTapNitrateGuide, getTargetNitrateGuide } from '@/lib/calculatorFields';
 import type { SceneEffect } from '@/lib/aquarium3d/sceneModel';
 import AquariumScene from './AquariumScene';
 import { WATER_SOURCES } from './calculatorSources';
@@ -39,12 +40,12 @@ export default function WaterChangePanel(props: PanelProps) {
         title="Cambio de agua"
         intro="Calcula cuánta agua cambiar para bajar el nitrato que marca tu test."
         fields={
-          <div className="space-y-4">
+          <div className="space-y-5">
             <LitersField id="cambio-litros" {...props} />
-            <div className="space-y-4">
-              <NumberField id="cambio-actual" label="Nitrato hoy" unit="ppm" slider={{ min: 0, max: 160, step: 5 }} value={currentRaw} onChange={setCurrentRaw} />
-              <NumberField id="cambio-objetivo" label="Objetivo" unit="ppm" slider={{ min: 5, max: 50, step: 5 }} value={targetRaw} onChange={setTargetRaw} />
-              <NumberField id="cambio-grifo" label="Agua nueva" unit="ppm" slider={{ min: 0, max: 50, step: 1 }} hint="Mide también el agua del grifo." value={tapRaw} onChange={setTapRaw} />
+            <div className="space-y-5">
+              <NumberField id="cambio-actual" label="Nitrato hoy" unit="ppm" guide={getCurrentNitrateGuide(currentRaw, targetRaw)} value={currentRaw} onChange={setCurrentRaw} />
+              <NumberField id="cambio-objetivo" label="Objetivo" unit="ppm" guide={getTargetNitrateGuide(targetRaw, tapRaw)} value={targetRaw} onChange={setTargetRaw} />
+              <NumberField id="cambio-grifo" label="Agua nueva" unit="ppm" guide={getTapNitrateGuide(tapRaw, targetRaw)} value={tapRaw} onChange={setTapRaw} />
             </div>
           </div>
         }

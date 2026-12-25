@@ -3,7 +3,8 @@ export interface Vec3 { x: number; y: number; z: number }
 /** Punto en pantalla: `scale` son los píxeles por centímetro a esa distancia y `depth` lo lejos que está. */
 export interface ScreenPoint { x: number; y: number; scale: number; depth: number }
 export interface TankDims { length: number; width: number; height: number }
-export interface Viewport { width: number; height: number; top: number }
+/** `top` y `bottom` son las franjas que ocupan el resultado y la ayuda (px). */
+export interface Viewport { width: number; height: number; top: number; bottom: number }
 
 export interface Camera {
   position: Vec3;
@@ -24,7 +25,7 @@ export function createCamera(dims: TankDims, yaw: number, pitch: number, view: V
   const right = vec(Math.cos(yaw), 0, -Math.sin(yaw));
   const up = vec(-Math.sin(yaw) * Math.sin(pitch), Math.cos(pitch), -Math.cos(yaw) * Math.sin(pitch));
 
-  const usableHeight = view.height - view.top;
+  const usableHeight = view.height - view.top - view.bottom;
   // El radio no depende del giro, así el acuario no cambia de tamaño al girarlo.
   const fit = Math.min(
     (view.width * 0.96) / (2 * radius),

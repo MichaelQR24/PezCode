@@ -39,6 +39,10 @@ function findTab(value: string | null): TabId | null {
   return TABS.find((tab) => tab.id === id)?.id ?? null;
 }
 
+function countFitting(species: readonly CalculatorFish[], liters: number): number {
+  return species.filter((fish) => fish.minLiters !== null && fish.minLiters <= liters).length;
+}
+
 export default function CalculatorsExplorer({ species }: { species: readonly CalculatorFish[] }) {
   const [activeTab, setActiveTab] = useState<TabId>('volumen');
   const [tank, setTank] = useState<TankInput>(INITIAL_TANK);
@@ -104,6 +108,12 @@ export default function CalculatorsExplorer({ species }: { species: readonly Cal
         model={activeTab === 'volumen' ? tankModel : null}
         tank={tank}
         result={tankResult}
+        fittingCount={tankResult.ok ? countFitting(species, tankResult.value.waterLiters) : 0}
+        speciesCount={species.length}
+        onShowFish={() => {
+          setManualLiters(null);
+          selectTab('peces');
+        }}
         onChange={(changes) => {
           setTank((previous) => ({ ...previous, ...changes }));
           setManualLiters(null);

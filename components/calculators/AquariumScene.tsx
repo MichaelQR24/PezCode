@@ -8,7 +8,9 @@ import type { SceneEffect, SceneModel } from '@/lib/aquarium3d/sceneModel';
 const START_YAW = 0.5;
 const START_PITCH = 0.27;
 /** Franja superior reservada al resultado, que se escribe encima de la escena (px). */
-const RESULT_SPACE = 92;
+const RESULT_SPACE = 84;
+/** Franja inferior con la ayuda para girarlo (px). */
+const HELP_SPACE = 26;
 const SMOOTHED = ['length', 'width', 'height', 'water', 'substrate'] as const;
 
 interface AquariumSceneProps {
@@ -74,7 +76,7 @@ export default function AquariumScene({ model, effect, label }: AquariumScenePro
           yaw: shownYaw,
           pitch: shownPitch,
           time: still ? 1.6 : time + 1.6,
-          view: { width, height, top: RESULT_SPACE },
+          view: { width, height, top: RESULT_SPACE, bottom: HELP_SPACE },
         });
       }
       if (!still && visible) schedule();
