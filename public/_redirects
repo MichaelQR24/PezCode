@@ -3,3 +3,6 @@
 /atlas /peces 301
 /atlas/ /peces 301
 /atlas/* /peces/:splat 301
+# El buscador se unió a /peces (ADR-40).
+/buscador /peces 301
+/buscador/ /peces 301

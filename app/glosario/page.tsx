@@ -89,7 +89,7 @@ export default function GlosarioPage() {
                         </p>
 
                         <p className="text-slate-600 leading +-relaxed mb-6">
-                            Cada definición está basada en <strong>fuentes científicas verificadas</strong> como FishBase.org, el Baensch Aquarium Atlas, los trabajos de la Dra. Diana Walstad sobre ecología de acuarios plantados, y la literatura técnica de investigadores como el Dr. Herbert R. Axelrod y Hans A. Baensch. No son opiniones personales, sino explicaciones técnicas respaldadas por décadas de investigación en ictiólogía (ciencia de los peces) y acuariofilia científica.
+                            Cada definición está basada en <strong>obras y bases de datos de referencia</strong> como FishBase.org, el Baensch Aquarium Atlas, los trabajos de la Dra. Diana Walstad sobre ecología de acuarios plantados, y la literatura técnica de investigadores como el Dr. Herbert R. Axelrod y Hans A. Baensch. Si encuentras un error, escríbenos y lo corregimos.
                         </p>
 
                         <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4">Categorías principales del glosario</h3>

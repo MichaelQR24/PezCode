@@ -1,7 +1,7 @@
 /**
  * Security and Secret Leak Auditor
  * Scans workspace for exposed private credentials, .gitignore integrity, and service role keys.
- * Audits Supabase frontend usage to guarantee 100% read-only consumption and flags pending RLS status.
+ * Checks that the published site does not use Supabase and flags pending RLS status.
  */
 const fs = require('fs');
 const path = require('path');
@@ -91,18 +91,18 @@ check('Ausencia de claves privadas y tokens en código fuente', () => {
   return null;
 });
 
-// 3. Check Supabase client configuration
-check('Cliente de Supabase utiliza exclusivamente credenciales públicas anon', () => {
-  const clientPath = path.join(ROOT_DIR, 'lib', 'supabase.ts');
-  if (!fs.existsSync(clientPath)) return 'lib/supabase.ts no existe';
-  const content = fs.readFileSync(clientPath, 'utf-8');
-  if (content.includes('service_role') || content.includes('SERVICE_ROLE')) {
-    return 'lib/supabase.ts contiene referencias a service_role. Debe usar anon key.';
+// 3. La web publicada no debe depender de Supabase (ADR-40)
+check('La web no usa Supabase en app/, components/ ni lib/', () => {
+  const users = [];
+  function scan(dir) {
+    for (const entry of fs.readdirSync(path.join(ROOT_DIR, dir), { withFileTypes: true })) {
+      const relative = path.join(dir, entry.name);
+      if (entry.isDirectory()) scan(relative);
+      else if (/\.tsx?$/.test(entry.name) && !entry.name.includes('.test.') && fs.readFileSync(path.join(ROOT_DIR, relative), 'utf-8').includes('@supabase/')) users.push(relative);
+    }
   }
-  if (!content.includes('NEXT_PUBLIC_SUPABASE_ANON_KEY')) {
-    return 'lib/supabase.ts no utiliza NEXT_PUBLIC_SUPABASE_ANON_KEY';
-  }
-  return null;
+  ['app', 'components', 'lib'].forEach(scan);
+  return users.length > 0 ? `Usan Supabase: ${users.join(', ')}` : null;
 });
 
 // 4. Verify absence of write mutations in client-facing code
@@ -137,7 +137,7 @@ check('Ausencia de operaciones de escritura (mutaciones) en app/ y lib/', () => 
 
 console.log('\n' + '='.repeat(70));
 console.log(' ESTADO DE SEGURIDAD BACKEND SUPABASE (RLS):');
-console.log('  - Frontend: 100% de Solo Lectura (SELECT exclusivamente con anon key).');
+console.log('  - Frontend: sin conexión a Supabase; las fichas salen del repositorio.');
 console.log('  - Políticas RLS en PostgreSQL Cloud: PENDIENTE DE INSPECCIÓN DIRECTA');
 console.log('    (La clave pública anon no garantiza aislamiento de escritura per se;');
 console.log('    las políticas RLS deben auditarse en la consola web de Supabase).');

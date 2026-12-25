@@ -280,9 +280,9 @@ export default function HomePage() {
                   <ShieldCheck className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-slate-900">Datos Verificados</h3>
+                  <h3 className="font-bold text-sm text-slate-900">Datos con fuentes</h3>
                   <p className="text-slate-600 text-xs leading-relaxed">
-                    Información contrastada con bases ictiológicas y literatura zoológica.
+                    Las guías y las fichas citan de dónde sale cada dato.
                   </p>
                 </div>
               </div>

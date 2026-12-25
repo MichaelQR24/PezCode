@@ -22,7 +22,6 @@ const RECOVERED_ROUTE_FILES = [
   'app/aprende/[articleId]/page.tsx',
   'app/calculadoras/page.tsx',
   'app/compatibilidad/page.tsx',
-  'app/buscador/page.tsx',
   'app/diagnostico/page.tsx',
   'app/faq/page.tsx',
   'app/glosario/page.tsx',
@@ -34,19 +33,18 @@ const RECOVERED_SECTIONS = [
   '/aprende',
   '/calculadoras',
   '/compatibilidad',
-  '/buscador',
   '/diagnostico',
   '/faq',
   '/glosario',
   '/trucos-y-ahorro',
 ];
 
-/** 8 páginas propias + 9 secciones + 66 fichas de Peces + 20 guías. */
-const EXPECTED_INDEXABLE = 103;
+/** 8 páginas propias + 8 secciones + 66 fichas de Peces + 20 guías. */
+const EXPECTED_INDEXABLE = 102;
 
 describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Recovered Routes', () => {
   describe('Sitemap integrity (Etapa 02.1)', () => {
-    it('debe generar exactamente las 103 URLs indexables únicas y válidas', async () => {
+    it('debe generar exactamente las 102 URLs indexables únicas y válidas', async () => {
       const urls = (await sitemap()).map((i) => i.url);
       const expected = [
         '/', '/sobre-nosotros', '/contacto', '/seguridad', '/privacidad', '/terminos', '/cookies', '/avisos',
@@ -66,6 +64,12 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Recovered Route
         const metadata = await generateMetadata({ params: Promise.resolve({ slug }) });
         expect(metadata.alternates?.canonical).toBe(`https://pezcode.me/peces/${slug}`);
       }
+    });
+
+    it('el antiguo buscador lleva a Peces', () => {
+      expect(fs.existsSync(path.join(process.cwd(), 'app/buscador'))).toBe(false);
+      const rules = fs.readFileSync(path.join(process.cwd(), 'public/_redirects'), 'utf8').split('\n');
+      expect(rules).toEqual(expect.arrayContaining(['/buscador /peces 301', '/buscador/ /peces 301']));
     });
 
     it('el antiguo Atlas ya no existe y sus direcciones llevan a Peces', () => {

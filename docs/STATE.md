@@ -239,3 +239,10 @@
 - Michael rechazó los dibujos de §33: la página debe ser profesional e informativa. Se quitó `FishDrawing.tsx`. Cada una de las 28 señales tiene una imagen realista creada con IA (`public/images/diagnostico/`, 440 y 880 px, `scripts/optimize-symptom-images.js`), siempre con aviso visible.
 - Los 20 problemas de `lib/diagnosis.ts` tienen ficha completa: agente, causa, señales, contagio, qué hacer y prevención. El resultado muestra esa ficha y la página incluye la guía entera agrupada por causa, además de los valores del agua, cuándo ir al veterinario y las fuentes.
 - Se mantienen los tres pasos y la dirección `?parte=&senales=&ver=si`. No la ha revisado un veterinario.
+
+## 35. Preparación para AdSense y publicación (2026-12-25)
+- Michael pidió hacer las mejoras para monetizar, reemplazar `main` con esta rama y que una pausa de Supabase no deje la web vacía.
+- La web ya no usa Supabase (ADR-40). Al quitarlo también dejaron de publicarse textos de comportamiento más antiguos que los del repositorio. El aviso cada seis horas (`supabase-health.yml`) se conserva para que el proyecto no se pause.
+- `/buscador` se unió a `/peces` con un 301: repetía su función y casi no tenía texto propio. Quedan 102 páginas indexables.
+- Seguridad, Preguntas frecuentes, Glosario, Inicio y Sobre nosotros ya no prometen revisiones de expertos; explican el uso de IA y los límites. Los relatos de «Detrás del Cristal» llevan el aviso de ficción también en la cabecera.
+- Pendiente de Michael: activar en AdSense el mensaje para Europa y pedir la revisión del sitio.

@@ -84,9 +84,6 @@ const Breadcrumbs = () => {
         case 'aprende':
           name = 'Guías';
           break;
-        case 'buscador':
-          name = 'Buscador';
-          break;
         default:
           name = decodedSegment
             .split('-')

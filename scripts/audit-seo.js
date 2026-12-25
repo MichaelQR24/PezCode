@@ -227,7 +227,6 @@ function runAudit() {
         'aprende',
         'calculadoras',
         'compatibilidad',
-        'buscador',
         'diagnostico',
         'faq',
         'glosario',

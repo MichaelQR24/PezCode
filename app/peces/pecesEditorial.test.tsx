@@ -558,7 +558,6 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
       '/calculadoras',
       '/compatibilidad',
       '/diagnostico',
-      '/buscador',
       '/faq',
       '/contacto',
       '/trucos-y-ahorro',
@@ -734,7 +733,7 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
     expect(text).not.toContain('Guías certificadas');
     expect(text).not.toContain('Algoritmo predictivo diseñado para asegurar la');
     expect(text).not.toContain('Información contrastada con especialistas');
-    expect(text).toContain('Información contrastada con bases ictiológicas');
+    expect(text).toContain('Las guías y las fichas citan de dónde sale cada dato');
 
     unmount();
   });

@@ -8,7 +8,7 @@ import fishBackup from '@/scripts/fish-data-backup.json';
 import { GUIDE_SUMMARIES, getGuideImage, getGuidesForSpecies, getRelatedGuides, prepareGuideContent } from './guides';
 
 const FISH_IDS = new Set(fishBackup.map((fish) => fish.id));
-const ROUTES = new Set(['/peces', '/calculadoras', '/compatibilidad', '/diagnostico', '/glosario', '/buscador', '/faq']);
+const ROUTES = new Set(['/peces', '/calculadoras', '/compatibilidad', '/diagnostico', '/glosario', '/faq']);
 
 describe('Guías', () => {
   it('muestra las 20 guías una sola vez y ningún tema queda vacío', () => {

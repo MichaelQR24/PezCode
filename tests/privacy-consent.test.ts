@@ -331,10 +331,11 @@ describe('Privacidad, Consentimiento y Google Consent Mode v2 (Fase 14)', () => 
       expect(content).not.toMatch(/plataforma líder/i);
     });
 
-    it('app/buscador/BuscadorContent.tsx no debe afirmar "base de datos más completa"', () => {
-      const buscadorPath = path.join(process.cwd(), 'app', 'buscador', 'BuscadorContent.tsx');
-      const content = fs.readFileSync(buscadorPath, 'utf8');
-      expect(content).not.toMatch(/más completa/i);
+    it('las páginas de confianza no prometen revisiones que no existen', () => {
+      for (const page of ['seguridad', 'sobre-nosotros', 'faq']) {
+        const content = fs.readFileSync(path.join(process.cwd(), 'app', page, 'page.tsx'), 'utf8');
+        expect(content, page).not.toMatch(/contenido verificado|revisión por (expertos|profesionales)|Absolutamente/i);
+      }
     });
 
     it('components/PecesExplorer.tsx no debe presentar "enciclopedia ... más completa"', () => {

@@ -27,7 +27,7 @@ npm run quality:full      # Quality Gate completo (+ Playwright E2E)
 node scripts/test-stop-hook.js   # Suite específica de hooks de agentes
 npm run audit:scientific  # Rigor taxonómico y bienestar animal
 npm run audit:seo         # Sitemap, canónicos y JSON-LD
-npm run audit:security    # Secretos y consumo solo lectura de Supabase
+npm run audit:security    # Secretos y web sin conexión a Supabase
 npm run audit:release     # Verificación de pre-release
 ```
 

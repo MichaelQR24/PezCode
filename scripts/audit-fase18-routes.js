@@ -22,7 +22,6 @@ const staticRoutes = [
   '/aprende',
   '/peces',
   '/avisos',
-  '/buscador',
   '/calculadoras',
   '/compatibilidad',
   '/contacto',

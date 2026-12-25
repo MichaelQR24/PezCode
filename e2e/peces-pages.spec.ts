@@ -527,9 +527,9 @@ test.describe('Componentes Interactivos V2', () => {
     const cloudinary: string[] = [];
     page.on('request', (req) => { if (req.url().includes('res.cloudinary.com')) cloudinary.push(req.url()); });
 
-    await page.goto('/buscador', { waitUntil: 'load' });
+    await page.goto('/peces', { waitUntil: 'load' });
     await acceptCookiesIfVisible(page, isMobile);
-    await page.getByPlaceholder('Nombre, origen o características...').fill('oscar');
+    await page.locator('#contenido-principal input[type="search"]').first().fill('oscar');
     await expect(page.locator('main a[href="/peces/oscar"]')).toBeVisible();
 
     await page.goto('/compatibilidad', { waitUntil: 'load' });

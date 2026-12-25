@@ -223,3 +223,8 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-25.
 - **Decisión:** Diagnóstico usa imágenes realistas creadas con IA en lugar de dibujos. Ilustran una señal, no un caso real.
 - **Restricciones:** el aviso de IA debe verse junto a las imágenes y nunca se llaman fotografías. No se dan dosis de medicamentos. Cada dato de una ficha debe salir de una fuente enlazada en la página o de una guía del sitio.
+
+## ADR-40 — La web no depende de Supabase
+- **Fecha:** 2026-12-25.
+- **Decisión:** las fichas se publican desde `scripts/fish-data-backup.json`. Ni la construcción ni el navegador consultan Supabase, que se pausa por inactividad y guardaba textos más antiguos. `/buscador` redirige a `/peces`.
+- **Restricciones:** para cambiar una ficha se edita el JSON del repositorio; un cambio hecho en Supabase no se publica. Los scripts de administración (`seed-*`, `export-fish`) siguen usando sus propias credenciales.
