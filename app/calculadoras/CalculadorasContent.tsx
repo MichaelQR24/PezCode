@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { calculateVolume, calculateGravel, calculateHeaterPower, calculateCO2, calculateBioLoad } from '@/lib/calculatorUtils';
+import { calculateVolume, calculateGravel, GRAVEL_DEPTH_CM, calculateHeaterPower, calculateCO2, calculateBioLoad } from '@/lib/calculatorUtils';
 import { GraduationCap, FlaskConical, AlertTriangle, Users, Droplets, Activity, CheckCircle2, ShieldAlert } from 'lucide-react';
 
 export default function CalculadorasContent() {
@@ -234,7 +234,7 @@ export default function CalculadorasContent() {
                   <div className="h-px w-full bg-blue-400/30 mb-6"></div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm">
-                      <span className="block text-[10px] font-bold uppercase tracking-wider opacity-70 mb-1">Grava Necesaria</span>
+                      <span className="block text-[10px] font-bold uppercase tracking-wider opacity-70 mb-1">Grava (capa de {GRAVEL_DEPTH_CM} cm)</span>
                       <span className="text-xl font-bold">{resultadoGrava?.toFixed(1)} kg</span>
                     </div>
                     <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm">
@@ -417,7 +417,7 @@ export default function CalculadorasContent() {
                           La cantidad de sustrato no depende de los litros totales, sino de la superficie del fondo (Largo x Ancho) y de la profundidad que desees alcanzar. Para un acuario plantado estándar, lo ideal es una capa de unos 5 cm en la parte frontal, aumentando hacia los 8-10 cm en la parte trasera para crear sensación de profundidad.
                         </p>
                         <p>
-                          Nuestra calculadora estima los kg necesarios basándose en una densidad media. Como recomendación práctica: compra siempre un saco extra. Es mejor que sobre y puedas crear pendientes naturales a que te quedes corto y las raíces de tus plantas no tengan dónde agarrarse. Recuerda lavar bien la grava antes de introducirla si no es un sustrato nutritivo específico ya preparado.
+                          Nuestra calculadora estima los kg necesarios para una capa uniforme de {GRAVEL_DEPTH_CM} cm, con una densidad media de grava de 1,5 kg por litro. Como recomendación práctica: compra siempre un saco extra. Es mejor que sobre y puedas crear pendientes naturales a que te quedes corto y las raíces de tus plantas no tengan dónde agarrarse. Recuerda lavar bien la grava antes de introducirla si no es un sustrato nutritivo específico ya preparado.
                         </p>
                       </div>
                     </details>
