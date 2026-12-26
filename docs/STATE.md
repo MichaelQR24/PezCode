@@ -246,3 +246,12 @@
 - `/buscador` se unió a `/peces` con un 301: repetía su función y casi no tenía texto propio. Quedan 102 páginas indexables.
 - Seguridad, Preguntas frecuentes, Glosario, Inicio y Sobre nosotros ya no prometen revisiones de expertos; explican el uso de IA y los límites. Los relatos de «Detrás del Cristal» llevan el aviso de ficción también en la cabecera.
 - Pendiente de Michael: activar en AdSense el mensaje para Europa y pedir la revisión del sitio.
+
+## 36. Sobre nosotros con la historia de Michael (2026-12-26)
+- Michael contó su experiencia: cría peces desde los 12 años, más de una década; empezó con guppys y siguió con goldfish, corydoras, cebras y ancistrus. La página empieza por esa historia y enlaza esas cinco fichas.
+- Confirmó que estudia ingeniería de sistemas. Se quitó «perdió a sus primeros peces» porque no lo ha confirmado. No añadir datos de su vida que él no haya dicho.
+
+## 37. AdSense: «Contenido de bajo valor» (2026-12-26)
+- El motivo que muestra AdSense en «Sitios» es «Contenido de bajo valor». No se sabe la fecha del rechazo.
+- Se borró `app/loading.tsx`. En las 102 páginas el `<main>` del HTML solo tenía «Preparando tu ecosistema...» y el contenido quedaba oculto hasta ejecutar JavaScript. `scripts/audit-seo.js` falla si vuelve a pasar.
+- Medición de las 66 fichas: cerca del 28 % de sus palabras son la sección de ficción «Detrás del Cristal» y 60 fichas repiten las mismas frases generales.

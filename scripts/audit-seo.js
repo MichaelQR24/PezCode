@@ -254,6 +254,18 @@ function runAudit() {
       return null;
     });
 
+    check('El contenido de cada página está visible en el HTML, sin pantalla de carga', () => {
+      // Con un app/loading.tsx, Next publica un <main> con el mensaje de carga y deja el texto oculto hasta ejecutar JavaScript.
+      for (const file of getAllHtml(OUT_DIR)) {
+        const html = fs.readFileSync(file, 'utf-8');
+        const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+        if (!main.includes('<h1')) {
+          return `${path.relative(OUT_DIR, file)}: el <main> no contiene el título de la página`;
+        }
+      }
+      return null;
+    });
+
     check('Correspondencia canónica exacta, unicidad y ausencia de enlaces cruzados en out/', () => {
       const res = validateExactCanonicals(OUT_DIR);
       if (!res.valid) {
