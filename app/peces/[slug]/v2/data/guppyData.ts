@@ -5,7 +5,6 @@ export const guppyV2Data: SpeciesEditorialV2 = {
   heroBadge: 'Guía Especializada de Vivíparos y Control Demográfico',
   seoTitle: 'Guppy (Poecilia reticulata) - Cuidados | Pezcode',
   seoDescription: 'Cuidados del Guppy (Poecilia reticulata): proporción 1:2 o 1:3, agua moderadamente dura (GH 10-25), acuario de 40L y control de cría en Pezcode.',
-  searchIntentTarget: 'Cómo cuidar guppys, reducir el estrés de cortejo en hembras, regular el agua dura y gestionar la reproducción vivípara.',
   leadSummary:
     'El Guppy (Poecilia reticulata) es posiblemente el pez ornamental más popular y prolífico del mundo. Originario de cursos fluviales y charcas de Venezuela, Trinidad y Tobago y el norte de Sudamérica, este ciprinodontiforme destaca por un dimorfismo sexual extraordinario y una notable fecundidad vivípara. Para un mantenimiento responsable, es fundamental comprender sus necesidades biológicas: requiere aguas moderadamente duras a duras con pH neutro a alcalino para su equilibrio osmótico, aporte regular de fibra vegetal y una proporción adecuada de sexos (como el manejo en harén de 1 macho por cada 2-3 hembras) o comunidades de un solo sexo para moderar el desgaste durante el cortejo.',
   verifiedParams: {
@@ -25,7 +24,7 @@ export const guppyV2Data: SpeciesEditorialV2 = {
       badge: 'Biología y Morfología',
       paragraphs: [
         'En la naturaleza, el guppy salvaje exhibe un patrón críptico y sutil donde los machos poseen pequeños puntos iridiscentes para cortejar sin ser presa fácil de aves y peces carnívoros. Décadas de cría selectiva han generado cientos de morfologías comerciales (Delta, Fantail, Espada doble, Roundtail) con aletas hipertrofiadas y colores metálicos vibrantes.',
-        'El dimorfismo sexual es evidente a partir de las 4 a 6 semanas de vida: los machos son notablemente más pequeños, esbeltos y coloridos, y su aleta anal se transforma en un órgano copulador móvil llamado **gonopodio**. Las hembras son casi el doble de grandes, de tono marrón oliváceo uniforme (o con cola coloreada) y presentan una característica "mancha de gravidez" oscura en la zona anal antes del parto.',
+        'El dimorfismo sexual es evidente a partir de las 4 a 6 semanas de vida: los machos son notablemente más pequeños, esbeltos y coloridos, y su aleta anal se transforma en un órgano copulador móvil llamado gonopodio. Las hembras son casi el doble de grandes, de tono marrón oliváceo uniforme (o con cola coloreada) y presentan una característica "mancha de gravidez" oscura en la zona anal antes del parto.',
         'Debido al peso hidrodinámico de las aletas de las variedades de fantasía, los machos modernos nadan con mayor esfuerzo que sus ancestros salvajes, por lo que la corriente del filtro no debe ser excesivamente violenta.',
       ],
       bulletPoints: [
@@ -40,7 +39,7 @@ export const guppyV2Data: SpeciesEditorialV2 = {
       badge: 'Hidroquímica y Fisiología',
       paragraphs: [
         'Los ciprinodontiformes como Poecilia reticulata habitan aguas con abundante mineralización disuelta. Su epitelio branquial y su sistema de transporte iónico están adaptados a medios ricos en iones divalentes como calcio (Ca2+) y magnesio (Mg2+), fundamentales para mantener la estabilidad de sus membranas celulares y el balance electrolítico corporal.',
-        'En aguas muy blandas (GH < 6–8 dGH) o ácidas (pH < 6.8), los guppys deben invertir una cantidad considerable de energía metabólica para compensar la pérdida osmótica pasiva de sales. Este estrés osmorregulador continuado suele manifestarse en nado vacilante ("shimmies"), retraimiento de aletas y una mayor vulnerabilidad frente a parásitos cutáneos como *Gyrodactylus* o infecciones oportunistas.',
+        'En aguas muy blandas (GH < 6–8 dGH) o ácidas (pH < 6.8), los guppys deben invertir una cantidad considerable de energía metabólica para compensar la pérdida osmótica pasiva de sales. Este estrés osmorregulador continuado suele manifestarse en nado vacilante ("shimmies"), retraimiento de aletas y una mayor vulnerabilidad frente a parásitos cutáneos como Gyrodactylus o infecciones oportunistas.',
         'Si el agua de red es blanda o desmineralizada, se aconseja acondicionarla con sales minerales específicas hasta alcanzar una dureza óptima (GH 10–20 dGH, KH 5–10) y un pH estable superior a 7.2.',
       ],
       callout: {
@@ -55,7 +54,7 @@ export const guppyV2Data: SpeciesEditorialV2 = {
       title: '3. Fisiología Reproductiva: Espermatóforos, Gestación y Superfetación',
       badge: 'Reproducción Vivípara',
       paragraphs: [
-        'A diferencia de la mayoría de los peces que desovan huevos en el agua (ovíparos), los guppys son vivíparos (o más exactamente ovovivíparos). El macho inserta su gonopodio en el poro urogenital de la hembra depositando cápsulas de esperma llamadas **espermatóforos**.',
+        'A diferencia de la mayoría de los peces que desovan huevos en el agua (ovíparos), los guppys son vivíparos (o más exactamente ovovivíparos). El macho inserta su gonopodio en el poro urogenital de la hembra depositando cápsulas de esperma llamadas espermatóforos.',
         'La hembra almacena estos paquetes de esperma en receptáculos especializados dentro de su tracto reproductivo, utilizándolos de manera fraccionada para fertilizar sucesivas tandas de ovocitos. Una sola cópula eficaz permite a una hembra parir varias camadas consecutivas (cada 28 a 30 días) sin necesidad de una nueva fecundación.',
         'El periodo de gestación oscila entre 25 y 32 días según la temperatura. Durante el parto, la hembra libera directamente alevines formados de unos 5 a 7 mm de longitud, capaces de nadar y alimentarse desde las primeras horas de vida libre.',
       ],
@@ -71,8 +70,8 @@ export const guppyV2Data: SpeciesEditorialV2 = {
       badge: 'Bienestar Conductual',
       paragraphs: [
         'El impulso de cortejo del macho de Guppy es permanente y activo durante todas las horas de iluminación. En acuarios con proporciones descompensadas (por ejemplo, parejas 1:1 o más machos que hembras), la insistencia del macho recae de forma continuada sobre un único individuo, lo que puede provocar estrés conductual notable y desgaste físico en la hembra gestante.',
-        'Para mitigar este desgaste y permitir intervalos de forrajeo y descanso, la práctica acuarística consolidada recomienda mantener proporciones de **1 macho por cada 2 a 3 hembras** en acuarios que cuenten con densa vegetación y líneas de visión interrumpidas por troncos o plantas altas.',
-        'Una alternativa muy recomendable para quienes desean disfrutar de su estética sin gestionar la reproducción es mantener un **acuario exclusivo de machos**. En ausencia de hembras y feromonas reproductivas, los machos conviven en jerarquías visuales pacíficas sin tensiones de acoso.',
+        'Para mitigar este desgaste y permitir intervalos de forrajeo y descanso, la práctica acuarística consolidada recomienda mantener proporciones de 1 macho por cada 2 a 3 hembras en acuarios que cuenten con densa vegetación y líneas de visión interrumpidas por troncos o plantas altas.',
+        'Una alternativa muy recomendable para quienes desean disfrutar de su estética sin gestionar la reproducción es mantener un acuario exclusivo de machos. En ausencia de hembras y feromonas reproductivas, los machos conviven en jerarquías visuales pacíficas sin tensiones de acoso.',
       ],
       callout: {
         tone: 'warning',
@@ -87,7 +86,7 @@ export const guppyV2Data: SpeciesEditorialV2 = {
       badge: 'Alimentación y Salud',
       paragraphs: [
         'En la naturaleza, el Guppy se alimenta extensivamente raspando perifiton, algas filamentosas blandas, diatomeas e insectos diminutos. Su tracto digestivo es más largo que el de un carnívoro estricto, requiriendo un aporte considerable de fibra vegetal para mantener una motilidad intestinal saludable.',
-        'Alimentar a los guppys exclusivamente con escamas comerciales ricas en harinas de pescado genera estreñimiento habitual, inflamación de la vejiga natatoria y prolapsos anales. La dieta debe incorporar escamas o pellets a base de *Spirulina*, microalgas y verduras escaldadas trituradas (como guisantes sin piel, calabacín o espinacas).',
+        'Alimentar a los guppys exclusivamente con escamas comerciales ricas en harinas de pescado genera estreñimiento habitual, inflamación de la vejiga natatoria y prolapsos anales. La dieta debe incorporar escamas o pellets a base de Spirulina, microalgas y verduras escaldadas trituradas (como guisantes sin piel, calabacín o espinacas).',
         'Para los alevines y el mantenimiento de colores vivos, se debe alternar con aportes de nauplios de artemia vivos o daphnias 2 a 3 veces por semana.',
       ],
       bulletPoints: [
@@ -103,43 +102,16 @@ export const guppyV2Data: SpeciesEditorialV2 = {
       paragraphs: [
         'La elevada fecundidad del Guppy exige previsión por parte del acuarista. En un acuario comunitario favorable, una colonia reproductora puede generar decenas de alevines cada mes. Si no se gestiona de forma planificada, la acumulación progresiva de biomasa puede superar la capacidad de biofiltración del acuario.',
         'El incremento de carga orgánica eleva los nitratos (NO3) y compromete la oxigenación general del acuario. Se desaconseja el uso de pequeñas parideras flotantes de plástico para confinar a las hembras, ya que el confinamiento estrecho genera picos de estrés innecesarios.',
-        'El enfoque recomendado consiste en proveer el acuario de abundante vegetación flotante (*Ceratophyllum*, *Limnobium*) y musgos que sirvan de refugio natural, además de establecer con antelación acuerdos de cesión con comercios o aficionados locales para controlar la densidad poblacional.',
+        'El enfoque recomendado consiste en proveer el acuario de abundante vegetación flotante (Ceratophyllum, Limnobium) y musgos que sirvan de refugio natural, además de establecer con antelación acuerdos de cesión con comercios o aficionados locales para controlar la densidad poblacional.',
       ],
       bulletPoints: [
         'Evitar parideras plásticas diminutas: generan estrés paritorio innecesario.',
-        'Acuario con vegetación tupida (*Ceratophyllum demersum*, musgo de Java) como refugio natural.',
+        'Acuario con vegetación tupida (Ceratophyllum demersum, musgo de Java) como refugio natural.',
         'Cambios de agua regulares del 25–30% semanal para controlar los nitratos en acuarios comunitarios.',
       ],
     },
   ],
   interactiveType: 'guppy-ratio-calculator',
-  varietiesSection: {
-    title: 'Vivíparos y Parientes Cercanos en PezCode',
-    subtitle: 'Explora especies vivíparas afines con requerimientos de agua dura similares',
-    items: [
-      {
-        id: 'guppy-endler',
-        name: 'Guppy Endler (Poecilia wingei)',
-        badge: 'Especie Hermana',
-        description: 'Pariente más pequeño, rústico y estilizado con patrones cromáticos metálicos salvajes.',
-        href: '/peces/guppy-endler',
-      },
-      {
-        id: 'guppy-mosaico',
-        name: 'Guppy Mosaico',
-        badge: 'Variedad Selectiva',
-        description: 'Morfología ornamental famosa por su aleta caudal con retícula y manchas punteadas regulares.',
-        href: '/peces/guppy-mosaico',
-      },
-      {
-        id: 'molly-negro',
-        name: 'Black Molly (Poecilia sphenops)',
-        badge: 'Vivíparo Compatible',
-        description: 'Vivíparo robusto de color negro azabache que también exige aguas duras y dieta vegetal.',
-        href: '/peces/molly-negro',
-      },
-    ],
-  },
   specificFAQs: [
     {
       question: '¿Por qué se recomienda mantener proporciones de 1 macho por 2-3 hembras en guppys?',

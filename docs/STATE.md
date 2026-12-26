@@ -255,3 +255,10 @@
 - El motivo que muestra AdSense en «Sitios» es «Contenido de bajo valor». No se sabe la fecha del rechazo.
 - Se borró `app/loading.tsx`. En las 102 páginas el `<main>` del HTML solo tenía «Preparando tu ecosistema...» y el contenido quedaba oculto hasta ejecutar JavaScript. `scripts/audit-seo.js` falla si vuelve a pasar.
 - Medición de las 66 fichas: cerca del 28 % de sus palabras son la sección de ficción «Detrás del Cristal» y 60 fichas repiten las mismas frases generales.
+
+## 38. Fichas unidas y reescritas (2026-12-26)
+- De 66 fichas a 35 (ADR-41). El sitemap tiene 71 URLs. Las 48 variedades están en `scripts/short-varieties.json` y se ven dentro de su especie.
+- Se borraron los relatos «Detrás del Cristal», `fishUniqueContent.ts` y la plantilla que repetía párrafos. 29 especies usan `components/SpeciesFicha.tsx` con el texto de `lib/speciesGuides`; las otras 6 conservan su guía especializada (`FishDetailV2`), ya sin ficción.
+- Se corrigieron con las fuentes citadas los litros, tamaños o temperaturas de 15 especies en `scripts/fish-data-backup.json`. Los filtros y Compatibilidad usan esos valores.
+- Los textos los redactó una IA a partir de las fuentes enlazadas en cada ficha. No los ha revisado un veterinario ni un biólogo.
+- Pendiente: añadir la experiencia de Michael a guppy, goldfish, corydoras, cebra y ancistrus cuando la cuente. No inventarla.

@@ -21,7 +21,7 @@ export function findFish(species: readonly ExplorerFish[], slug: string | null):
         ...fish,
         chosenSlug: variety.slug,
         commonName: variety.name,
-        href: variety.hasPage ? `/peces/${variety.slug}` : `/peces/${fish.slug}#${variety.slug}`,
+        href: `/peces/${fish.slug}#${variety.slug}`,
       };
     }
   }

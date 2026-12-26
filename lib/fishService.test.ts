@@ -12,10 +12,10 @@ function listSources(dir: string): string[] {
 }
 
 describe('fishService', () => {
-  it('entrega las 66 fichas sin repetir', async () => {
+  it('entrega las 35 fichas sin repetir', async () => {
     const fish = await getAllFish();
-    expect(fish).toHaveLength(66);
-    expect(new Set(fish.map((item) => item.id)).size).toBe(66);
+    expect(fish).toHaveLength(35);
+    expect(new Set(fish.map((item) => item.id)).size).toBe(35);
   });
 
   it('busca por identificador y devuelve null si no existe', async () => {

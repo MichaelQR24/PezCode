@@ -5,7 +5,6 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
   heroBadge: 'Guía Especializada de Cardumen y Aguas Blandas',
   seoTitle: 'Tetra Neón (Paracheirodon innesi) - Cuidados | Pezcode',
   seoDescription: 'Cuidados del Neón Tetra (Paracheirodon innesi): cardumen mínimo de 10-12, agua blanda (GH 3-8), pH 6.0-7.2, acuario de 60L y salud en Pezcode.',
-  searchIntentTarget: 'Cómo mantener vivos a los neones tetras, evitar el síndrome del acuario nuevo, calcular el cardumen y regular el pH y GH.',
   leadSummary:
     'El Neón Tetra (Paracheirodon innesi) es indiscutiblemente el carácido ornamental más icónico del acuarismo global. Descubierto en los tributarios selváticos de la cuenca amazónica occidental, su llamativa franja azul eléctrico y su vientre escarlata actúan como señales reflectantes para coordinar el cardumen en aguas sombrías de curso lento. Mientras que las poblaciones silvestres y los programas de cría requieren aguas extremadamente blandas y ácidas, los ejemplares comerciales de criadero prosperan en aguas estables con pH de 6.0 a 7.2 y durezas moderadamente bajas (GH 3–8 dGH). Su bienestar a largo plazo exige una filtración madura libre de amonio y un cardumen homogéneo de al menos 10 a 12 congéneres.',
   verifiedParams: {
@@ -24,15 +23,15 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
       title: '1. Biotopo Amazónico de Aguas Negras y Requisitos de Nado Lineal',
       badge: 'Hábitat Natural',
       paragraphs: [
-        'En la naturaleza, Paracheirodon innesi habita las cabeceras de afluentes selváticos, arroyos sombreados (*igarapés*) y lagunas de aguas negras y claras en Perú, Colombia y el oeste de Brasil. Estas aguas de biotopo presentan una conductividad eléctrica prácticamente nula (< 25 µS/cm), ausencia casi total de sales minerales disueltas y una alta concentración de taninos y ácidos húmicos derivados de la descomposición vegetal.',
+        'En la naturaleza, Paracheirodon innesi habita las cabeceras de afluentes selváticos, arroyos sombreados (igarapés) y lagunas de aguas negras y claras en Perú, Colombia y el oeste de Brasil. Estas aguas de biotopo presentan una conductividad eléctrica prácticamente nula (< 25 µS/cm), ausencia casi total de sales minerales disueltas y una alta concentración de taninos y ácidos húmicos derivados de la descomposición vegetal.',
         'En la acuariofilia actual, la inmensa mayoría de ejemplares proceden de centros de piscicultura comercial, habiendo desarrollado una mayor plasticidad fisiológica que les permite habitar aguas neutras o ligeramente ácidas (pH 6.0–7.2) con durezas moderadas (GH 3–8 dGH), siempre que se eviten variaciones bruscas y el agua esté biológicamente madura.',
         'Los Neones son nadadores activos que efectúan desplazamientos horizontales coordinados en línea recta. Mantenerlos en urnas cúbicas de menos de 50–60 cm les impide desplegar su patrón natural de nado en línea recta, induciendo estrés conductual.',
-        'Se recomienda un acuario con una longitud frontal mínima de 60 cm, densamente plantado en la periferia y el fondo (con especies como *Vallisneria*, *Echinodorus* o *Cryptocoryne*), pero reservando el tercio frontal despejado para permitir el nado libre del cardumen.',
+        'Se recomienda un acuario con una longitud frontal mínima de 60 cm, densamente plantado en la periferia y el fondo (con especies como Vallisneria, Echinodorus o Cryptocoryne), pero reservando el tercio frontal despejado para permitir el nado libre del cardumen.',
       ],
       bulletPoints: [
         'Acuario maduro y ciclado de al menos 60 litros (nunca introducir en acuarios con menos de 4-6 semanas de ciclado).',
         'Longitud frontal mínima de 60 cm para permitir carreras lineales coordinadas.',
-        'Iluminación amortiguada con plantas flotantes (*Salvinia*, *Phyllanthus fluitans*) que recreen la penumbra selvática.',
+        'Iluminación amortiguada con plantas flotantes (Salvinia, Phyllanthus fluitans) que recreen la penumbra selvática.',
         'Sustrato oscuro y adición de hojas de castaño o piñas de aliso para acondicionar suavemente el medio.',
       ],
       callout: {
@@ -63,7 +62,7 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
       title: '3. Tamaño de Cardumen, Dinámica Social y Jerarquía Pacífica',
       badge: 'Etología de Cardumen',
       paragraphs: [
-        'El comportamiento de cardumen (*shoaling* y *schooling*) del Neón Tetra es un mecanismo antidepredatorio adaptativo. En la naturaleza, la brillante franja azul refracta la escasa luz ambiental desconcertando a los depredadores ópticos cuando el grupo vira al unísono.',
+        'El comportamiento de cardumen (shoaling y schooling) del Neón Tetra es un mecanismo antidepredatorio adaptativo. En la naturaleza, la brillante franja azul refracta la escasa luz ambiental desconcertando a los depredadores ópticos cuando el grupo vira al unísono.',
         'Comprar 4 o 5 neones somete a los individuos a un estado de hipervigilancia perjudicial. Al no sentirse resguardados por la densidad del grupo, los niveles plasmáticos de cortisol permanecen elevados, su apetito decae y se aíslan cerca del fondo o detrás del filtro.',
         'El número mínimo funcional es de 10 a 12 ejemplares de la misma especie. En grupos de 15 a 25 individuos, la agresividad intraespecífica se dispersa por completo, el cardumen se desplaza con confianza por la zona media y el color azul fosforescente alcanza su máximo esplendor.',
       ],
@@ -78,7 +77,7 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
       title: '4. Alimentación Microdepredadora y Prevención de Obstrucciones',
       badge: 'Nutrición Acuática',
       paragraphs: [
-        'Los análisis de contenido estomacal en hábitats amazónicos revelan que el Neón Tetra es un microdepredador oportunista. Su dieta se compone de microcrustáceos planctónicos (cladóceros, copépodos), larvas de dípteros (*Chaoborus*, *Chironomidae*) e insectos terrestres que caen al agua.',
+        'Los análisis de contenido estomacal en hábitats amazónicos revelan que el Neón Tetra es un microdepredador oportunista. Su dieta se compone de microcrustáceos planctónicos (cladóceros, copépodos), larvas de dípteros (Chaoborus, Chironomidae) e insectos terrestres que caen al agua.',
         'Tienen bocas diminutas orientadas hacia arriba y un tracto digestivo corto. Alimentarlos con escamas genéricas grandes sin triturar puede provocar heridas mecánicas en las comisuras labiales o asfixia temporal.',
         'La base de la alimentación debe ser un microgranulado de alta gama (0.5 a 0.8 mm) rico en proteínas de invertebrados marinos o dulceacuícolas, complementado varias veces por semana con nauplios de artemia vivos, cíclopes congelados o daphnias.',
       ],
@@ -94,8 +93,8 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
       badge: 'Convivencia Pacífica',
       paragraphs: [
         'El Neón Tetra es un vecino comunitario modélico: es completamente pacífico, no mordisquea aletas ni compite violentamente por alimento. Sin embargo, su reducido tamaño adulto (3.5–4 cm) lo sitúa en la base trófica del acuario si convive con especies de apertura bucal amplia.',
-        'La convivencia con Escalares (*Pterophyllum scalare*) debe abordarse con prudencia: ejemplares adultos grandes pueden depredar sobre neones jóvenes si el cardumen se introduce con posterioridad o en urnas sin suficiente cobertura vegetal. En acuarios amplios y densamente plantados donde los neones han alcanzado tamaño adulto previo, la convivencia puede ser armónica, pero siempre existe un riesgo biológico natural debido a la diferencia de talla.',
-        'Los compañeros ideales son otros carácidos pacíficos de tamaño similar (*Petitella*, *Hemigrammus*), peces de fondo tranquilos (*Corydoras* / *Hoplisoma*, *Ancistrus*) y peces de superficie como el Pez Hacha (*Carnegiella*).',
+        'La convivencia con Escalares (Pterophyllum scalare) debe abordarse con prudencia: ejemplares adultos grandes pueden depredar sobre neones jóvenes si el cardumen se introduce con posterioridad o en urnas sin suficiente cobertura vegetal. En acuarios amplios y densamente plantados donde los neones han alcanzado tamaño adulto previo, la convivencia puede ser armónica, pero siempre existe un riesgo biológico natural debido a la diferencia de talla.',
+        'Los compañeros ideales son otros carácidos pacíficos de tamaño similar (Petitella, Hemigrammus), peces de fondo tranquilos (Corydoras / Hoplisoma, Ancistrus) y peces de superficie como el Pez Hacha (Carnegiella).',
       ],
       callout: {
         tone: 'alert',
@@ -110,8 +109,8 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
       badge: 'Medicina Preventiva',
       paragraphs: [
         'La pérdida de coloración en la banda azul y roja es el síntoma patognomónico de estrés o enfermedad en el Neón. Sin embargo, es vital diferenciar dos patologías radicalmente distintas:',
-        '1. **Falsa Enfermedad del Neón (*Columnariasis*)**: Infección bacteriana provocada por *Flavobacterium columnare*. Suele generar una mancha blanquecina o textura aterciopelada en el dorso, aletas deshilachadas y úlceras. Tiene cura mediante antibióticos específicos o antisépticos en acuario hospital si se detecta a tiempo.',
-        '2. **Verdadera Enfermedad del Neón (*Pleistophora hyphessobryconis*)**: Es una microsporidiosis parasitaria intratable. Las esporas invaden el tejido muscular, provocando decoloración irregular en parches lechosos, nado errático en ángulo y emaciación corporal. No existe tratamiento farmacológico efectivo; los ejemplares afectados deben aislarse de inmediato para evitar que los congéneres ingieran cadáveres infectados.',
+        '1. Falsa Enfermedad del Neón (Columnariasis): Infección bacteriana provocada por Flavobacterium columnare. Suele generar una mancha blanquecina o textura aterciopelada en el dorso, aletas deshilachadas y úlceras. Tiene cura mediante antibióticos específicos o antisépticos en acuario hospital si se detecta a tiempo.',
+        '2. Verdadera Enfermedad del Neón (Pleistophora hyphessobryconis): Es una microsporidiosis parasitaria intratable. Las esporas invaden el tejido muscular, provocando decoloración irregular en parches lechosos, nado errático en ángulo y emaciación corporal. No existe tratamiento farmacológico efectivo; los ejemplares afectados deben aislarse de inmediato para evitar que los congéneres ingieran cadáveres infectados.',
       ],
       bulletPoints: [
         'Acuario hospital recomendado ante cualquier ejemplar con decoloración segmentaria o nado invertido.',
@@ -121,33 +120,6 @@ export const neonTetraV2Data: SpeciesEditorialV2 = {
     },
   ],
   interactiveType: 'neon-school-simulator',
-  varietiesSection: {
-    title: 'Especies y Variedades Relacionadas del Catálogo',
-    subtitle: 'Compara al Neón común con parientes amazónicos disponibles en PezCode',
-    items: [
-      {
-        id: 'tetra-neon-diamante',
-        name: 'Tetra Neón Diamante',
-        badge: 'Variedad Cromática',
-        description: 'Mutación seleccionada con una placa dorsal plateada brillante que resalta bajo iluminación LED.',
-        href: '/peces/tetra-neon-diamante',
-      },
-      {
-        id: 'neon-verde',
-        name: 'Neón Verde (Paracheirodon simulans)',
-        badge: 'Especie Hermana',
-        description: 'Especie amazónica más estilizada y adaptada a aguas aún más ácidas (pH 4.5–6.0) y cálidas.',
-        href: '/peces/neon-verde',
-      },
-      {
-        id: 'borrachito',
-        name: 'Borrachito (Petitella rhodostoma)',
-        badge: 'Compañero Amazónico',
-        description: 'Excelente bioindicador de agua blanda que forma el cardumen más compacto y disciplinado del acuario.',
-        href: '/peces/borrachito',
-      },
-    ],
-  },
   specificFAQs: [
     {
       question: '¿Por qué mis Neones Tetras pierden el color por la noche?',

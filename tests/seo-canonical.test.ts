@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { describe, it, expect } from 'vitest';
+import { SHORT_VARIETIES } from '@/lib/shortVarieties';
 import sitemap from '@/app/sitemap';
 import { metadata as homeMetadata } from '@/app/page';
 import { metadata as pecesMetadata } from '@/app/peces/page';
@@ -39,12 +40,12 @@ const RECOVERED_SECTIONS = [
   '/trucos-y-ahorro',
 ];
 
-/** 8 páginas propias + 8 secciones + 66 fichas de Peces + 20 guías. */
-const EXPECTED_INDEXABLE = 102;
+/** 8 páginas propias + 8 secciones + 35 fichas de Peces + 20 guías. */
+const EXPECTED_INDEXABLE = 71;
 
 describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Recovered Routes', () => {
   describe('Sitemap integrity (Etapa 02.1)', () => {
-    it('debe generar exactamente las 102 URLs indexables únicas y válidas', async () => {
+    it('debe generar exactamente las 71 URLs indexables únicas y válidas', async () => {
       const urls = (await sitemap()).map((i) => i.url);
       const expected = [
         '/', '/sobre-nosotros', '/contacto', '/seguridad', '/privacidad', '/terminos', '/cookies', '/avisos',
@@ -58,9 +59,9 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Recovered Route
       expect([...urls].sort()).toEqual(expected.sort());
     });
 
-    it('las fichas de /peces, de especie o de variedad, se declaran canónicas a sí mismas', async () => {
+    it('las fichas de /peces se declaran canónicas a sí mismas', async () => {
       const { generateMetadata } = await import('@/app/peces/[slug]/page');
-      for (const slug of ['betta', 'betta-halfmoon', 'cory', 'oscar']) {
+      for (const slug of ['betta', 'platy', 'cory', 'oscar']) {
         const metadata = await generateMetadata({ params: Promise.resolve({ slug }) });
         expect(metadata.alternates?.canonical).toBe(`https://pezcode.me/peces/${slug}`);
       }
@@ -87,7 +88,22 @@ describe('SEO Technical - Etapa 01 (Inicio) Canonical, Sitemap & Recovered Route
         .split('\n')
         .filter((line) => line.trim() && !line.startsWith('#'));
       for (const section of RECOVERED_SECTIONS) {
-        expect(rules.some((rule) => rule.startsWith(section))).toBe(false);
+        expect(rules.some((rule) => rule.split(' ')[0].replace(/\/$/, '') === section)).toBe(false);
+      }
+      const sources = new Set(rules.map((rule) => rule.split(' ')[0].replace(/\/$/, '')));
+      for (const fish of fishBackup) expect(sources.has(`/peces/${fish.id}`), fish.id).toBe(false);
+    });
+
+    it('las direcciones de las 31 variedades que tuvieron página llevan a la ficha de su especie', () => {
+      const rules = fs.readFileSync(path.join(process.cwd(), 'public/_redirects'), 'utf8').split('\n');
+      const moved = rules.filter((rule) => /^\/peces\/[a-z-]+ /.test(rule));
+      expect(moved).toHaveLength(31);
+      for (const rule of moved) {
+        const [from, to, status] = rule.split(' ');
+        const variety = SHORT_VARIETIES.find((item) => `/peces/${item.id}` === from);
+        expect(to).toBe(`/peces/${variety?.speciesId}#${variety?.id}`);
+        expect(status).toBe('301');
+        expect(rules).toEqual(expect.arrayContaining([`${from}/ ${to} 301`, `${from.replace('/peces/', '/atlas/')} ${to} 301`]));
       }
     });
   });

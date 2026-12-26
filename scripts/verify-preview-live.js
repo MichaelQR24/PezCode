@@ -39,17 +39,14 @@ async function verifyPreview() {
     '/robots.txt'
   ];
 
-  console.log('\n--- VERIFICACIÓN DE RUTAS CLAVE Y HISTORIAS ---');
+  console.log('\n--- VERIFICACIÓN DE RUTAS CLAVE ---');
   for (const r of routes) {
     const res = await fetch(previewUrl + r);
     const text = await res.text();
-    const hasStory = text.includes('detras-del-cristal') || text.includes('Detrás del Cristal');
-    const isFishDetail = r.startsWith('/peces/') && r !== '/peces';
     console.log(
       r.padEnd(24),
       '-> Status:', res.status,
-      '| Bytes:', text.length,
-      isFishDetail ? `| «Detrás del Cristal»: ${hasStory ? 'PRESENTE' : 'AUSENTE'}` : ''
+      '| Bytes:', text.length
     );
   }
 }

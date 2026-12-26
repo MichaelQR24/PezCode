@@ -113,9 +113,9 @@ describe('imageUtils - resolución de imágenes locales', () => {
     const bettaUrl = 'https://res.cloudinary.com/duzblxx5e/image/upload/v1766706766/pezbetta_blvsvx.png';
     const availableBetta = { ...LOCAL_IMAGE_MANIFEST.betta, available: true };
 
-    it('cubre las 66 especies del respaldo con ambas claves y sus archivos locales', () => {
-        expect(fishBackup).toHaveLength(66);
-        expect(Object.keys(LOCAL_IMAGE_MANIFEST)).toHaveLength(66 + SHORT_VARIETIES.length);
+    it('cubre las 35 especies del respaldo con ambas claves y sus archivos locales', () => {
+        expect(fishBackup).toHaveLength(35);
+        expect(Object.keys(LOCAL_IMAGE_MANIFEST)).toHaveLength(35 + SHORT_VARIETIES.length);
         expect(Object.keys(PUBLIC_ID_TO_SPECIES_ID)).toHaveLength(66);
 
         for (const { id, image } of fishBackup) {

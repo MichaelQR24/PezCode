@@ -5,7 +5,6 @@ export const ancistrusV2Data: SpeciesEditorialV2 = {
   heroBadge: 'Guía Especializada de Identificación y Hábitat',
   seoTitle: 'Ancistrus (Ancistrus sp.) - Cuidados | Pezcode',
   seoDescription: 'Cuidados de Ancistrus sp. (12-15 cm) frente al Pleco gigante: pastoreo de biofilm en troncos de madera, hábitos nocturnos y acuario en Pezcode.',
-  searchIntentTarget: 'Cómo identificar un Ancistrus frente al Pleco común, qué come en el fondo y qué función real cumple la madera en su acuario.',
   leadSummary:
     'El Ancistrus sp. (conocido popularmente como loricárido de hocico barbado o Bristlenose) es el limpiafondos acorazado más idóneo y sostenible para acuarios comunitarios de más de 80 litros. A diferencia del comúnmente mal vendido «Pleco» (que supera el medio metro de longitud), el Ancistrus mantiene una talla adulta manejable de 10 a 15 cm. Comprender su fisiología es vital: no es un basurero inerte ni un devorador exclusivo de madera, sino un raspador omnívoro de biofilm y perifiton que necesita troncos naturales como refugio y una dieta rica en vegetales y microalgas.',
   verifiedParams: {
@@ -98,37 +97,6 @@ export const ancistrusV2Data: SpeciesEditorialV2 = {
     },
   ],
   interactiveType: 'ancistrus-comparison',
-  varietiesSection: {
-    title: 'Loricáridos y Especies Bentónicas en PezCode',
-    subtitle:
-      'Explora las fichas de loricáridos y especies de fondo del catálogo. Nota taxonómica: el género Otocinclus pertenece a la subfamilia Hypoptopomatinae y constituye un taxón diferenciado de Ancistrus (subfamilia Hypostominae):',
-    items: [
-      {
-        id: 'ancistrus',
-        name: 'Ancistrus sp. Común',
-        badge: 'Género Ancistrus',
-        description:
-          'Loricárido acorazado de hocico barbado (10-15 cm). Excelente raspador de biofilm e idóneo para acuarios comunitarios medianos.',
-        href: '/peces/ancistrus',
-      },
-      {
-        id: 'otocinclus',
-        name: 'Otocinclus (Loricárido Enano)',
-        badge: 'Género Otocinclus',
-        description:
-          'Loricárido enano (3-4 cm, Hypoptopomatinae). Come-algas especializado en superficies de hojas y cristales; requiere grupo de 6+.',
-        href: '/peces/otocinclus',
-      },
-      {
-        id: 'otocinclus-zebra',
-        name: 'Otocinclus Zebra',
-        badge: 'Otocinclus cocama',
-        description:
-          'Especie amazónica enana con patrón blanco y negro. Requiere acuarios plantados maduros y estables con abundante perifiton.',
-        href: '/peces/otocinclus-zebra',
-      },
-    ],
-  },
   specificFAQs: [
     {
       question: '¿Cómo puedo diferenciar en la tienda un Ancistrus de un Pleco Común juvenil?',

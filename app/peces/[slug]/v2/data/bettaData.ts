@@ -5,7 +5,6 @@ export const bettaV2Data: SpeciesEditorialV2 = {
   heroBadge: 'Guía Especializada de Hábitat y Bienestar',
   seoTitle: 'Betta Splendens (Betta splendens) - Cuidados | Pezcode',
   seoDescription: 'Aprende a montar un acuario real para Betta splendens: mínimo 20L, filtro de flujo suave, temperatura 25-27°C, alimentación y compatibilidad en Pezcode.',
-  searchIntentTarget: 'Cómo preparar un acuario adecuado, regular el flujo de agua, evitar errores letales y alimentar a un pez Betta.',
   leadSummary:
     'Betta splendens es uno de los peces más populares del acuarismo mundial, pero también uno de los más malentendidos. Originario de las aguas cálidas y lentas del sudeste asiático, este laberíntido no puede mantenerse dignamente en recipientes pequeños, esferas de cristal ni aguas frías. Un cuidado responsable exige un acuario ciclado de al menos 20 litros, termocalentador estable a 25–27°C, filtración con corriente atenuada y una dieta rica en proteínas de origen animal.',
   verifiedParams: {
@@ -104,45 +103,6 @@ export const bettaV2Data: SpeciesEditorialV2 = {
     },
   ],
   interactiveType: 'betta-checklist',
-  varietiesSection: {
-    title: 'Variedades Morfológicas de Betta splendens en PezCode',
-    subtitle:
-      'A través de la cría selectiva se han fijado patrones de aleta y color fascinantes. Conoce los cuidados específicos de cada variedad en nuestro catálogo:',
-    items: [
-      {
-        id: 'betta-halfmoon',
-        name: 'Betta Halfmoon',
-        badge: 'Cola 180°',
-        description:
-          'Aleta caudal en abanico perfecto de 180 grados. Requiere una corriente de agua prácticamente nula para evitar desgarros y agotamiento.',
-        href: '/peces/betta-halfmoon',
-      },
-      {
-        id: 'betta-crowntail',
-        name: 'Betta Crowntail',
-        badge: 'Radios en Corona',
-        description:
-          'Membrana interradial reducida hasta dos tercios, dejando radios sobresalientes en corona. Sensible a enganches en decoración rugosa.',
-        href: '/peces/betta-crowntail',
-      },
-      {
-        id: 'betta-plakat',
-        name: 'Betta Plakat',
-        badge: 'Aleta Corta',
-        description:
-          'Morfología cercana al fenotipo silvestre. Nado ágil y menor riesgo de roturas en aletas; tolera corrientes ligeramente mayores.',
-        href: '/peces/betta-plakat',
-      },
-      {
-        id: 'betta-dumbo',
-        name: 'Betta Dumbo (Big Ear)',
-        badge: 'Pectorales Gigantes',
-        description:
-          'Aletas pectorales hipertrofiadas como orejas de elefante. Requiere vegetación muy suave para no frenar su propulsión pectoral.',
-        href: '/peces/betta-dumbo',
-      },
-    ],
-  },
   specificFAQs: [
     {
       question: '¿Por qué mi Betta necesita calentador y filtro si respira aire con el laberinto?',

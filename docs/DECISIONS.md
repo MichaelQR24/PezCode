@@ -228,3 +228,9 @@ Registro compacto de decisiones arquitectónicas y operativas vigentes. Consulta
 - **Fecha:** 2026-12-25.
 - **Decisión:** las fichas se publican desde `scripts/fish-data-backup.json`. Ni la construcción ni el navegador consultan Supabase, que se pausa por inactividad y guardaba textos más antiguos. `/buscador` redirige a `/peces`.
 - **Restricciones:** para cambiar una ficha se edita el JSON del repositorio; un cambio hecho en Supabase no se publica. Los scripts de administración (`seed-*`, `export-fish`) siguen usando sus propias credenciales.
+
+## ADR-41 — Una ficha por especie, sin ficción y con texto propio
+- **Fecha:** 2026-12-26. Aprobada por Michael antes de construirla.
+- **Decisión:** las 31 variedades que tenían página pasan a la ficha de su especie, con su imagen, cómo reconocerlas y un dato útil. Quedan 35 fichas. Las direcciones antiguas (`/peces/{variedad}` y `/atlas/{variedad}`) redirigen con 301 a `/peces/{especie}#{variedad}`. Sustituye a ADR-38 y a la parte de ADR-34 sobre las páginas de variedades.
+- **Motivo:** AdSense rechazó el sitio por «Contenido de bajo valor». Las páginas de variedades repetían la de su especie y cerca del 28 % del texto era ficción.
+- **Condiciones:** no añadir relatos inventados ni frases generales repetidas (hay una prueba que lo impide). Cada ficha cita sus fuentes. Una especie nueva necesita su texto en `lib/speciesGuides`; sin él, la compilación falla.

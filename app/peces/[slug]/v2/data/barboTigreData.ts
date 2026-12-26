@@ -5,7 +5,6 @@ export const barboTigreV2Data: SpeciesEditorialV2 = {
   heroBadge: 'Guía Especializada de Cardumen y Convivencia',
   seoTitle: 'Barbo Tigre (Puntigrus tetrazona) - Cuidados | Pezcode',
   seoDescription: 'Cuidados del Barbo Tigre (Puntigrus tetrazona): cardumen de 8-12 peces, prevención de mordisqueo de aletas, acuario de 80L y parámetros en Pezcode.',
-  searchIntentTarget: 'Cómo evitar que el Barbo Tigre muerda las aletas de otros peces, cuántos ejemplares mantener y con qué especies es compatible.',
   leadSummary:
     'El Barbo Tigre (Puntigrus tetrazona) es un ciprínido asiático famoso por su vibrante patrón de cuatro bandas oscuras y su extraordinaria energía natatoria, pero también temido por su tendencia a mordisquear las aletas de compañeros lentos. La clave para gestionar su comportamiento gregario radica en la etología: mantener un grupo de al menos 8 a 12 individuos en un acuario espacioso (mínimo 80 a 100 litros) ayuda a canalizar las interacciones dentro de su propia jerarquía, reduciendo significativamente el hostigamiento hacia otras especies compatibles.',
   verifiedParams: {
@@ -91,37 +90,6 @@ export const barboTigreV2Data: SpeciesEditorialV2 = {
     },
   ],
   interactiveType: 'barbo-compatibility',
-  varietiesSection: {
-    title: 'Variedades de Puntigrus tetrazona en PezCode',
-    subtitle:
-      'Las distintas selecciones cromáticas de Barbo Tigre pertenecen a la misma especie biológica y comparten un comportamiento idéntico. ¡Pueden y deben convivir en el mismo cardumen!',
-    items: [
-      {
-        id: 'barbo-tigre-verde',
-        name: 'Barbo Tigre Verde',
-        badge: 'Mutación Melánica',
-        description:
-          'Selección donde las bandas negras se expanden cubriendo el cuerpo con un tono verde esmeralda brillante. Se integra a la perfección en el cardumen estándar.',
-        href: '/peces/barbo-tigre-verde',
-      },
-      {
-        id: 'barbo-tigre-albino',
-        name: 'Barbo Tigre Albino',
-        badge: 'Sin Melanina',
-        description:
-          'Cuerpo dorado con bandas de color blanco nacarado y ojos rosados. Misma velocidad y voracidad, con ligera fotosensibilidad a luces extremas.',
-        href: '/peces/barbo-tigre-albino',
-      },
-      {
-        id: 'barbo-tigre-glofish',
-        name: 'Barbo Tigre GloFish®',
-        badge: 'Fluorescente',
-        description:
-          'Variedad con proteína fluorescente integrada genéticamente. Su etología de nado, agresividad y tamaño de grupo necesario son idénticos a la variedad salvaje.',
-        href: '/peces/barbo-tigre-glofish',
-      },
-    ],
-  },
   specificFAQs: [
     {
       question: '¿Por qué mis Barbos Tigre nadan inclinados hacia abajo a 45 grados?',

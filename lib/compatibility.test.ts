@@ -47,7 +47,7 @@ describe('evaluateCompatibility', () => {
   });
 
   it('explica cuando el agua no coincide o apenas coincide', () => {
-    expect(evaluate('disco', 'neon-tetra').details.temp).toMatchObject({ status: 'error', short: 'Necesitan otra temperatura' });
+    expect(evaluate('disco', 'goldfish').details.temp).toMatchObject({ status: 'error', short: 'Necesitan otra temperatura' });
     expect(evaluate('arlequin', 'guppy').details.ph.text).toContain('un valor: pH 7.');
     expect(evaluate('molly', 'cory').details.gh.status).toBe('warning');
   });

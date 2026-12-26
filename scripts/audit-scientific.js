@@ -11,7 +11,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const uniqueContentPath = path.join(ROOT_DIR, 'app', 'peces', 'fishUniqueContent.ts');
+// Todo el texto de las fichas: 29 en lib/speciesGuides, 6 guías especializadas y las variedades.
+const editorialDirs = [path.join(ROOT_DIR, 'lib', 'speciesGuides'), path.join(ROOT_DIR, 'app', 'peces', '[slug]', 'v2', 'data')];
+const varietiesPath = path.join(ROOT_DIR, 'scripts', 'short-varieties.json');
 const homePagePath = path.join(ROOT_DIR, 'app', 'page.tsx');
 const backupPath = path.join(ROOT_DIR, 'scripts', 'fish-data-backup.json');
 
@@ -44,12 +46,18 @@ function check(name, fn) {
   }
 }
 
-if (!fs.existsSync(uniqueContentPath)) {
-  console.error(`✖ Archivo no encontrado: ${uniqueContentPath}`);
-  process.exit(1);
+for (const required of [...editorialDirs, varietiesPath]) {
+  if (!fs.existsSync(required)) {
+    console.error(`✖ No encontrado: ${required}`);
+    process.exit(1);
+  }
 }
 
-const content = fs.readFileSync(uniqueContentPath, 'utf-8');
+const editorialFiles = [
+  ...editorialDirs.flatMap((dir) => fs.readdirSync(dir).map((name) => path.join(dir, name))),
+  varietiesPath,
+];
+const content = editorialFiles.map((file) => fs.readFileSync(file, 'utf-8')).join('\n');
 
 // ====================================================================
 // NIVEL 1: PRUEBAS DE REGRESIÓN CIENTÍFICA Y BIOLÓGICA AUTOMATIZADAS
@@ -106,20 +114,19 @@ check('Coherencia Térmica: Hábitat andino de Corydoras Panda (20-25°C)', () =
 // ====================================================================
 checkSection('NIVEL 2: Integridad Editorial, Referencias Académicas y AdSense');
 
-check('Cobertura Editorial: Presencia exacta de 66 especies en fishUniqueContent.ts', () => {
-  const matches = content.match(/^\s*['"]?([a-z0-9-]+)['"]?:\s*\{/gm) || [];
-  if (matches.length !== 66) {
-    return `Se detectaron ${matches.length} especies con contenido extendido. Esperadas: 66 exactas.`;
-  }
-  return null;
+check('Cobertura Editorial: cada especie del catálogo tiene su texto', () => {
+  const ids = JSON.parse(fs.readFileSync(backupPath, 'utf-8')).map((fish) => fish.id);
+  const missing = ids.filter((id) => !new RegExp(`^\\s*['"]?${id}['"]?:\\s*[\\{a-z]`, 'm').test(content));
+  return missing.length > 0 ? `Sin texto: ${missing.join(', ')}` : null;
 });
 
 check('Validez de Fuentes: los enlaces de referencia usan HTTPS', () => {
-  const linkMatches = content.match(/link:\s*['"]([^'"]+)['"]/g) || [];
+  const linkMatches = content.match(/(?:link|href|url):\s*['"]([^'"]+)['"]/g) || [];
   let invalidLinks = 0;
   for (const lm of linkMatches) {
-    const url = lm.replace(/link:\s*['"]/, '').replace(/['"]$/, '');
-    if (!url.startsWith('https://')) {
+    const url = lm.replace(/(?:link|href|url):\s*['"]/, '').replace(/['"]$/, '');
+    // Los enlaces relativos llevan a páginas propias.
+    if (!url.startsWith('https://') && !url.startsWith('/')) {
       invalidLinks++;
     }
   }
@@ -161,14 +168,14 @@ check('Honestidad Institucional y Rigor Editorial en app/page.tsx', () => {
   return null;
 });
 
-check('Catálogo Canónico: 66 especies válidas en scripts/fish-data-backup.json', () => {
+check('Catálogo Canónico: 35 especies válidas en scripts/fish-data-backup.json', () => {
   if (!fs.existsSync(backupPath)) {
     return 'scripts/fish-data-backup.json no existe.';
   }
   const backup = JSON.parse(fs.readFileSync(backupPath, 'utf-8'));
   const valid = backup.filter(f => f && f.id && f.id.trim().length > 0);
-  if (valid.length !== 66) {
-    return `Se detectaron ${valid.length} especies válidas en el backup. Esperadas: 66.`;
+  if (valid.length !== 35) {
+    return `Se detectaron ${valid.length} especies válidas en el backup. Esperadas: 35.`;
   }
   return null;
 });
@@ -180,9 +187,9 @@ console.log('\n' + '='.repeat(70));
 console.log(' DECLARACIÓN DE ALCANCE Y LIMITACIONES DE LA AUDITORÍA CIENTÍFICA:');
 console.log('  - Verificado automáticamente: 6 regresiones taxonómicas y terapéuticas críticas,');
 console.log('    sintaxis de nomenclatura, enlaces de referencia académica, honestidad editorial');
-console.log('    y consistencia del catálogo de 66 especies.');
+console.log('    y consistencia del catálogo de 35 especies.');
 console.log('  - Requiere Revisión Humana Especializada (Peer Review): Parámetros físico-químicos');
-console.log('    específicos, compatibilidad social fina y pautas etológicas de las 66 especies.');
+console.log('    específicos, compatibilidad social fina y pautas etológicas de las 35 especies.');
 console.log('  - Nivel de Confianza: PARCIAL (Regresión y Estructura Sintáctica Validada).');
 console.log('='.repeat(70));
 
