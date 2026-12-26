@@ -1,5 +1,5 @@
 import React from 'react';
-import FichaBackLink from '@/components/FichaBackLink';
+import { ArrowLeft } from 'lucide-react';
 import { VarietyNav } from '@/components/VarietyNav';
 import AiImageNote from '@/components/AiImageNote';
 import { getSpeciesImageAlt, getSpeciesImageSrc, getSpeciesShareImageUrl } from '@/lib/imageUtils';
@@ -24,7 +24,6 @@ import {
 import WaterBackground from '@/components/WaterBackground';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import MoreArticles from '@/components/MoreArticles';
-import { getSpeciesGroup } from '@/lib/speciesGroups';
 import type { Fish } from '@/app/peces/fishData';
 import type { SpeciesEditorialV2 } from '../types';
 import { TableOfContents } from './TableOfContents';
@@ -34,9 +33,6 @@ import { AncistrusPlecoComparison } from './AncistrusPlecoComparison';
 import { NeonSchoolSimulator } from './NeonSchoolSimulator';
 import { GuppyRatioCalculator } from './GuppyRatioCalculator';
 import { CorydorasSubstrateGuide } from './CorydorasSubstrateGuide';
-import { RelatedVarietiesNav } from './RelatedVarietiesNav';
-import { getStoryByFishId } from '@/app/peces/stories';
-import { BehindTheGlass } from '@/components/BehindTheGlass';
 
 interface FishDetailV2Props {
   fish: Fish;
@@ -44,9 +40,17 @@ interface FishDetailV2Props {
   allFish: Fish[];
 }
 
+const INTERACTIVE_ANCHORS: Record<SpeciesEditorialV2['interactiveType'], string> = {
+  'betta-checklist': 'checklist-montaje-betta',
+  'barbo-compatibility': 'analizador-cardumen-barbo',
+  'ancistrus-comparison': 'comparativa-ancistrus-pleco',
+  'neon-school-simulator': 'simulador-cardumen',
+  'guppy-ratio-calculator': 'calculadora-ratio-guppy',
+  'corydoras-substrate-guide': 'guia-sustrato-corydoras',
+};
+
 export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
   const heroImage = getSpeciesImageSrc(fish.image, 'hero');
-  const behindStory = getStoryByFishId(fish.id);
   // Schema JSON-LD con tipos oficiales de Schema.org: WebPage + Taxon + FAQPage
   const structuredData = {
     '@context': 'https://schema.org',
@@ -89,20 +93,10 @@ export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
       label: sec.title.replace(/^\d+\.\s*/, ''),
     })),
     {
-      id:
-        v2.interactiveType === 'betta-checklist'
-          ? 'checklist-montaje-betta'
-          : v2.interactiveType === 'barbo-compatibility'
-          ? 'analizador-cardumen-barbo'
-          : 'comparativa-ancistrus-pleco',
+      id: INTERACTIVE_ANCHORS[v2.interactiveType],
       label: 'Herramienta Interactiva',
     },
-    ...(v2.varietiesSection
-      ? [{ id: 'variedades-catalogo', label: 'Variedades del Catálogo' }]
-      : []),
-    ...(behindStory
-      ? [{ id: 'detras-del-cristal', label: 'Detrás del Cristal' }]
-      : []),
+    { id: 'variedades', label: 'Variedades' },
     { id: 'preguntas-frecuentes', label: 'Preguntas Frecuentes' },
     { id: 'referencias-cientificas', label: 'Fuentes Consultadas' },
   ];
@@ -120,7 +114,9 @@ export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
 
         {/* Encabezado Principal */}
         <div className="mb-10 animate-in fade-in slide-in-from-top-4 duration-700">
-          <FichaBackLink currentFishId={fish.id} allFish={allFish} />
+          <Link href="/peces" className="mb-6 inline-flex items-center gap-2 min-h-11 font-bold text-blue-700 hover:underline">
+            <ArrowLeft size={18} aria-hidden="true" /> Volver a Peces
+          </Link>
 
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
             <div className="w-full lg:w-1/2 lg:flex-1 min-w-0 relative mb-4 lg:mb-0">
@@ -202,15 +198,11 @@ export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
                   </div>
                 </div>
               </div>
-
-              <p className="text-xs text-slate-500 italic pt-1">
-                <strong>Intención de consulta:</strong> {v2.searchIntentTarget}
-              </p>
             </div>
           </div>
         </div>
 
-        <VarietyNav currentFishId={fish.id} allFish={allFish} />
+        <VarietyNav species={fish} allFish={allFish} />
 
         {/* Resumen Inicial / Lead */}
         <section className="mb-10 p-6 md:p-8 rounded-3xl bg-linear-to-r from-blue-900 to-indigo-900 text-white shadow-xl">
@@ -420,18 +412,6 @@ export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
           <CorydorasSubstrateGuide />
         )}
 
-        {/* Variedades del Catálogo */}
-        {v2.varietiesSection && (
-          <RelatedVarietiesNav
-            title={v2.varietiesSection.title}
-            subtitle={v2.varietiesSection.subtitle}
-            items={v2.varietiesSection.items}
-          />
-        )}
-
-        {/* Detrás del Cristal */}
-        {behindStory && <BehindTheGlass story={behindStory} />}
-
         {/* Preguntas Frecuentes Específicas */}
         <section
           id="preguntas-frecuentes"
@@ -445,9 +425,6 @@ export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
                 Preguntas Frecuentes sobre {fish.title}
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Respuestas biológicas contrastadas para dudas habituales
-              </p>
             </div>
           </div>
 
@@ -514,7 +491,7 @@ export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 bg-white text-blue-700 font-bold text-xs uppercase tracking-wider rounded-xl border border-blue-200 shadow-xs hover:bg-blue-600 hover:text-white transition-all min-h-[44px]"
               >
-                <span>Consultar Registro Oficial</span>
+                <span>Ver la fuente</span>
                 <ExternalLink size={14} />
               </Link>
             </div>
@@ -523,7 +500,7 @@ export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
 
         {/* Artículos Relacionados */}
         <div className="mt-14 border-t border-slate-200 pt-16">
-          <MoreArticles speciesId={getSpeciesGroup(fish.id, allFish)?.species.id ?? fish.id} />
+          <MoreArticles speciesId={fish.id} />
         </div>
       </div>
     </div>

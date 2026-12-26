@@ -22,14 +22,6 @@ export interface EditorialSection {
   };
 }
 
-export interface RelatedVarietyItem {
-  id: string;
-  name: string;
-  badge: string;
-  description: string;
-  href: string;
-}
-
 export interface SpecificFAQ {
   question: string;
   answer: string;
@@ -54,7 +46,6 @@ export interface SpeciesEditorialV2 {
   seoTitle: string;
   seoDescription: string;
   leadSummary: string;
-  searchIntentTarget: string;
   verifiedParams: VerifiedParams;
   sections: EditorialSection[];
   interactiveType:
@@ -64,11 +55,6 @@ export interface SpeciesEditorialV2 {
     | 'neon-school-simulator'
     | 'guppy-ratio-calculator'
     | 'corydoras-substrate-guide';
-  varietiesSection?: {
-    title: string;
-    subtitle: string;
-    items: RelatedVarietyItem[];
-  };
   specificFAQs: SpecificFAQ[];
   citation: VerifiedCitation;
 }

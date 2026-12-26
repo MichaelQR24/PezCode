@@ -14,12 +14,12 @@ describe('variedades breves', () => {
     }
   });
 
-  it('aparecen en el catálogo junto a las que tienen ficha', () => {
+  it('aparecen en el catálogo de su especie', () => {
     const guppy = PECES_CATALOG.find((fish) => fish.slug === 'guppy');
-    expect(guppy?.varieties.map((variety) => [variety.slug, variety.hasPage])).toEqual([
-      ['guppy-mosaico', true], ['guppy-cobra', false], ['guppy-dorado', false], ['guppy-medio-negro', false],
+    expect(guppy?.varieties.map((variety) => variety.slug)).toEqual([
+      'guppy-mosaico', 'guppy-cobra', 'guppy-dorado', 'guppy-medio-negro',
     ]);
-    expect(getShortVarieties('guppy')).toHaveLength(3);
-    expect(getShortVarieties('oscar')).toEqual([]);
+    expect(getShortVarieties('oscar')).toHaveLength(2);
+    expect(getShortVarieties('otocinclus')).toEqual([]);
   });
 });

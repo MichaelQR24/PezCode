@@ -25,8 +25,6 @@ export interface PezVariety {
   name: string;
   /** Cómo se reconoce. */
   trait: string;
-  /** Las variedades breves no tienen página: se ven en la ficha de su especie. */
-  hasPage: boolean;
 }
 
 export interface PezCatalogEntry {

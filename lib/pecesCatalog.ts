@@ -9,7 +9,6 @@ import type {
 } from '@/lib/pecesFilters';
 import { getShortTitle } from '@/lib/shortTitle';
 import { getShortVarieties } from '@/lib/shortVarieties';
-import { groupBySpecies } from '@/lib/speciesGroups';
 import fishBackupData from '@/scripts/fish-data-backup.json';
 
 /** Datos de una especie contrastados con su guía especializada; el grupo y las variedades salen del catálogo. */
@@ -178,7 +177,7 @@ const EDITORIAL_TRAITS: Readonly<Record<string, EditorialTraits>> = {
   borrachito: { careGroup: 'Comunitarios', behaviors: ['comunitario', 'cardumen'] },
   'borrachito-verdadero': { careGroup: 'Comunitarios', behaviors: ['comunitario', 'cardumen'] },
   cherry: { careGroup: 'Cuidados específicos', behaviors: ['comunitario'] },
-  'chupa-algas-chino': { careGroup: 'Cuidados específicos', behaviors: ['territorial'], size: { maxCm: 25, label: '15–25 cm' } },
+  'chupa-algas-chino': { careGroup: 'Cuidados específicos', behaviors: ['territorial'], size: { maxCm: 28, label: '20–28 cm' } },
   'ciclido-limon': { careGroup: 'Cuidados específicos', behaviors: ['territorial'] },
   'corydoras-panda': { careGroup: 'Comunitarios', behaviors: ['comunitario', 'cardumen', 'fondo'] },
   'corydoras-pimienta': { careGroup: 'Comunitarios', behaviors: ['comunitario', 'cardumen', 'fondo'] },
@@ -199,8 +198,8 @@ const EDITORIAL_TRAITS: Readonly<Record<string, EditorialTraits>> = {
   'otocinclus-zebra': { careGroup: 'Comunitarios', behaviors: ['cardumen'] },
   'pez-hacha': { careGroup: 'Comunitarios', behaviors: ['comunitario', 'cardumen'] },
   platy: { careGroup: 'Comunitarios', behaviors: ['comunitario'] },
-  ramirezi: { careGroup: 'Cuidados específicos', behaviors: ['territorial'], size: { maxCm: 7, label: '5–7 cm' } },
-  sae: { careGroup: 'Comunitarios', behaviors: ['comunitario'], size: { maxCm: 15, label: '8–15 cm' } },
+  ramirezi: { careGroup: 'Cuidados específicos', behaviors: ['territorial'], size: { maxCm: 5, label: '4–5 cm' } },
+  sae: { careGroup: 'Comunitarios', behaviors: ['comunitario'], size: { maxCm: 15, label: '10–15 cm' } },
   swordtail: { careGroup: 'Comunitarios', behaviors: ['comunitario', 'territorial'] },
   zebra: { careGroup: 'Comunitarios', behaviors: ['comunitario', 'cardumen'] },
 };
@@ -252,14 +251,11 @@ function getStartPosition(slug: string): number {
 }
 
 /** Las 35 especies del catálogo, cada una con sus variedades. */
-export const PECES_CATALOG: readonly PezCatalogEntry[] = groupBySpecies(allFish)
-  .map(({ species, varieties }) => ({
+export const PECES_CATALOG: readonly PezCatalogEntry[] = allFish
+  .map((species) => ({
     ...(REFERENCE_PECES.find((entry) => entry.slug === species.id) ?? toCatalogEntry(species)),
     group: GROUP_BY_CATEGORY[species.category],
-    varieties: [
-      ...varieties.map((fish) => ({ slug: fish.id, name: getShortTitle(fish.title), trait: fish.popularity, hasPage: true })),
-      ...getShortVarieties(species.id).map(({ id, name, trait }) => ({ slug: id, name, trait, hasPage: false })),
-    ],
+    varieties: getShortVarieties(species.id).map(({ id, name, trait }) => ({ slug: id, name, trait })),
   }))
   .sort((a, b) =>
     getStartPosition(a.slug) - getStartPosition(b.slug)

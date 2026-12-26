@@ -72,7 +72,7 @@ describe('pecesCatalog', () => {
       volumeLitersRaw: '56.7',
     });
     expect(for56L.map((p) => p.slug)).toEqual([
-      'betta', 'guppy', 'goldfish', 'cherry', 'guppy-endler', 'killi-payaso', 'otocinclus',
+      'betta', 'guppy', 'cherry', 'guppy-endler', 'killi-payaso', 'otocinclus',
     ]);
 
     const combined = filterAndSortPeces(PECES_CATALOG, {
@@ -119,7 +119,7 @@ describe('Categorías de Inicio 2.0', () => {
   it.each([
     ['principiantes', 18],
     ['comunitarios', 22],
-    ['acuario-60l', 19],
+    ['acuario-60l', 17],
     ['cuidados-especificos', 13],
   ] as const)('aplica %s a los filtros reales del catálogo', (category, count) => {
     expect(filterAndSortPeces(PECES_CATALOG, { ...INITIAL_PECES_FILTERS, ...getHomeCategoryFilters(category) })).toHaveLength(count);

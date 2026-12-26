@@ -174,7 +174,7 @@ for (const route of TARGET_ROUTES) {
         await page.goto(route.path, { waitUntil: 'domcontentloaded' });
         await page.locator('h1').waitFor({ state: 'visible', timeout: 10000 });
 
-        // Las 66 fichas tienen imagen: ninguna debe volver al aviso de pendiente.
+        // Las 35 fichas tienen imagen: ninguna debe volver al aviso de pendiente.
         await expect(page.getByRole('img', { name: /Imagen pendiente/ })).toHaveCount(0);
 
         const heroImg = page.locator('img[alt*="Betta"], img[alt*="Barbo"], img[alt*="Ancistrus"], img[alt*="Tetra"], img[alt*="Guppy"], img[alt*="Corydoras"], img[alt*="Fotografía"]').first();
@@ -424,24 +424,31 @@ test.describe('Componentes Interactivos V2', () => {
     await interactWithControl(page.getByTestId('pez-card-oscar'), isMobile);
     await page.waitForURL('**/peces/oscar', { timeout: 15000 });
     const gallery = page.getByTestId('species-varieties');
-    await expect(gallery.locator('a')).toHaveCount(2);
-    await interactWithControl(gallery.locator('a[href="/peces/oscar-tigre"]'), isMobile);
-    await page.waitForURL('**/peces/oscar-tigre', { timeout: 15000 });
-    await interactWithControl(page.getByRole('link', { name: 'Volver a Pez Óscar' }), isMobile);
-    await page.waitForURL('**/peces/oscar', { timeout: 15000 });
+    await expect(gallery.locator('article')).toHaveCount(2);
+    await expect(gallery.locator('#oscar-tigre')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Volver a Peces' })).toBeVisible();
 
     await page.goto('/peces/guppy', { waitUntil: 'load' });
-    await expect(page.getByTestId('species-varieties').locator('a[href="/peces/guppy-mosaico"]')).toBeVisible();
+    await expect(page.getByTestId('species-varieties').locator('#guppy-mosaico')).toBeVisible();
     await expect(page.locator('#guppy-cobra')).toContainText('piel de una serpiente');
     await expect(page.getByTestId('species-varieties').locator('a[href="/peces/guppy-endler"]')).toHaveCount(0);
     await expect(page.getByTestId('species-relatives').locator('a[href="/peces/guppy-endler"]')).toBeVisible();
   });
 
-  test('Las direcciones del antiguo Atlas llevan a su ficha en Peces', async ({ page, request }) => {
-    const redirect = await request.get('/atlas/betta-halfmoon', { maxRedirects: 0 });
-    expect(redirect.status()).toBe(301);
-    expect(new URL(redirect.headers().location, 'http://127.0.0.1').pathname).toBe('/peces/betta-halfmoon');
+  test('Las direcciones del antiguo Atlas y de las variedades llevan a su ficha en Peces', async ({ page, request }) => {
+    for (const [from, to] of [
+      ['/atlas/platy', '/peces/platy'],
+      ['/atlas/betta-halfmoon', '/peces/betta#betta-halfmoon'],
+      ['/peces/betta-halfmoon', '/peces/betta#betta-halfmoon'],
+    ]) {
+      const redirect = await request.get(from, { maxRedirects: 0 });
+      expect(redirect.status()).toBe(301);
+      const target = new URL(redirect.headers().location, 'http://127.0.0.1');
+      expect(target.pathname + target.hash).toBe(to);
+    }
+    await page.goto('/peces/betta-halfmoon', { waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveURL(/\/peces\/betta#betta-halfmoon$/);
+    await expect(page.locator('#betta-halfmoon')).toBeInViewport();
     await page.goto('/atlas', { waitUntil: 'domcontentloaded' });
     await expect(page).toHaveURL(/\/peces$/);
     await expect(page.locator('a[href^="/atlas"]')).toHaveCount(0);

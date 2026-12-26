@@ -2,7 +2,8 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, fireEvent } from '@testing-library/react';
 import fishBackupData from '../../scripts/fish-data-backup.json';
-import { fishUniqueContent } from './fishUniqueContent';
+import { SPECIES_GUIDES } from '@/lib/speciesGuides';
+import { getShortVarieties, SHORT_VARIETIES } from '@/lib/shortVarieties';
 import { articlesDatabase } from '../aprende/articlesData';
 import { v2SpeciesMap } from './[slug]/v2/data';
 import type { Fish } from './fishData';
@@ -66,201 +67,79 @@ async function renderFishPage(fishId: string) {
 }
 
 describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
-  it('confirma que los 66 IDs válidos de Peces tienen correspondencia completa en fishUniqueContent sin claves faltantes ni sobrantes', () => {
-    expect(allFish).toHaveLength(66);
+  it('cada una de las 35 especies tiene un texto propio: guía especializada o ficha en lib/speciesGuides', () => {
+    expect(allFish).toHaveLength(35);
+    const written = [...Object.keys(v2SpeciesMap), ...Object.keys(SPECIES_GUIDES)];
+    expect(new Set(written).size).toBe(written.length);
+    expect(written.sort()).toEqual(allFish.map((f) => f.id).sort());
 
-    const validIds = allFish.map((f) => f.id);
-    const validIdSet = new Set(validIds);
-    const contentKeys = Object.keys(fishUniqueContent);
-    const contentKeySet = new Set(contentKeys);
-
-    const missingKeys = validIds.filter((id) => !contentKeySet.has(id));
-    const extraKeys = contentKeys.filter((key) => !validIdSet.has(key));
-
-    expect(missingKeys).toEqual([]);
-    expect(extraKeys).toEqual([]);
-    expect(contentKeys).toHaveLength(66);
-    expect(fishUniqueContent).toHaveProperty('killi-payaso');
-    expect(fishUniqueContent).not.toHaveProperty('kill-payaso');
-
-    for (const id of validIds) {
-      const entry = fishUniqueContent[id];
-      expect(entry, `Entrada faltante para ${id}`).toBeDefined();
-      expect(entry.hook.trim().length, `Hook vacío en ${id}`).toBeGreaterThan(20);
-      expect(entry.curiosities, `Curiosidades incompletas en ${id}`).toHaveLength(3);
-      expect(entry.reproductionTip.trim().length, `reproductionTip vacío en ${id}`).toBeGreaterThan(20);
-      expect(entry.careTip.trim().length, `careTip vacío en ${id}`).toBeGreaterThan(20);
-      expect(entry.habitatDetail.trim().length, `habitatDetail vacío en ${id}`).toBeGreaterThan(20);
+    for (const [id, guide] of Object.entries(SPECIES_GUIDES)) {
+      const words = JSON.stringify([guide.lead, guide.sections, guide.faqs, guide.fits, guide.avoid]).split(/\s+/).length;
+      expect(words, `Texto corto en ${id}`).toBeGreaterThanOrEqual(280);
+      expect(guide.sources.length, `Sin fuentes en ${id}`).toBeGreaterThan(0);
+      for (const source of guide.sources) expect(source.href, id).toMatch(/^https:\/\//);
+      expect(JSON.stringify(guide), `Texto oculto o de relleno en ${id}`).not.toMatch(/\*\*|\blorem\b|\bTODO\b|\uFFFD/);
     }
   });
 
-  it('valida el mapeo de categorías reales del catálogo en el contenido renderizado (no V2)', async () => {
-    const categories = new Set(allFish.map((f) => f.category));
-    expect(categories).toEqual(
-      new Set([
-        'Agua Fría',
-        'Carácidos',
-        'Ciprínidos',
-        'Cíclidos',
-        'Cíclidos Enanos',
-        'Gyrinocheilids',
-        'Invertebrados',
-        'Killis',
-        'Laberíntidos',
-        'Lochas',
-        'Loricáridos',
-        'Siluriformes',
-        'Tetras',
-        'Vivíparos',
-      ])
-    );
-
-    // Cíclidos y Cíclidos Enanos deben enlazar a la guía de cíclidos
-    for (const cichlidId of ['escalar', 'ramirezi', 'ciclido-limon']) {
-      const { container, unmount } = await renderFishPage(cichlidId);
-      const html = container.innerHTML;
-      const text = container.textContent || '';
-      expect(html).toContain('href="/aprende/guia-ciclidos-sudamericanos"');
-      expect(html).toContain('href="/aprende/reproduccion-ciclidos"');
-      expect(text).toContain('Plantas Ideales para Acuarios con Cíclidos');
-      expect(text).not.toContain('Synodontis spp.');
-      expect(text).not.toContain('Los sudamericanos prefieren dieta carnívora con mínimo vegetal');
-      unmount();
+  it('ninguna frase se repite entre las fichas', () => {
+    const seen = new Map<string, string>();
+    for (const [id, guide] of Object.entries(SPECIES_GUIDES)) {
+      const texts = [guide.lead, ...guide.fits, ...guide.avoid, ...guide.sections.flatMap((s) => s.text), ...guide.faqs.map((f) => f.answer)];
+      const sentences = new Set(texts.flatMap((text) => text.split(/(?<=[.?!])\s+/)).filter((sentence) => sentence.split(' ').length >= 7));
+      for (const sentence of sentences) {
+        expect(seen.get(sentence), `Repetida en ${id}: ${sentence}`).toBeUndefined();
+        seen.set(sentence, id);
+      }
     }
+  });
 
-    // Killis ('killi-payaso') debe renderizar su contenido específico y biotopo de Killis
-    {
-      const { container, unmount } = await renderFishPage('killi-payaso');
+  it('la ficha muestra los datos, el texto completo, las variedades y las fuentes', async () => {
+    for (const fish of allFish.filter((f) => SPECIES_GUIDES[f.id])) {
+      const guide = SPECIES_GUIDES[fish.id];
+      const { container, unmount } = await renderFishPage(fish.id);
       const text = container.textContent || '';
-      expect(text).toContain('Plantas Ideales para Nano Acuarios Biotopo');
-      expect(text).toContain(fishUniqueContent['killi-payaso'].hook);
-      unmount();
-    }
-
-    // Loricárido no-V2 ('otocinclus') debe aplicar plantilla de loricáridos
-    {
-      const { container, unmount } = await renderFishPage('otocinclus');
-      const html = container.innerHTML;
-      const text = container.textContent || '';
-      expect(html).toContain('href="/aprende/guia-loricariidos"');
-      expect(text).toContain('los requerimientos tróficos varían según el género');
-      expect(text).not.toContain('Fuente de lignina esencial');
+      expect(container.querySelectorAll('h1'), fish.id).toHaveLength(1);
+      expect(text).toContain(guide.lead);
+      expect(text).toContain(fish.params.temp);
+      for (const section of guide.sections) for (const paragraph of section.text) expect(text).toContain(paragraph);
+      for (const faq of guide.faqs) expect(text).toContain(faq.answer);
+      for (const source of guide.sources) expect(container.querySelector(`a[href="${source.href}"]`), source.href).not.toBeNull();
+      expect(container.querySelector(`a[href="/compatibilidad?pez=${fish.id}"]`)).not.toBeNull();
       unmount();
     }
   });
 
-  it('comprueba en el DOM renderizado que las fichas de gambas (Neocaridina) cumplen todas las correcciones biológicas y no incluyen Ich de peces', async () => {
-    const shrimpIds = allFish.filter((f) => f.category === 'Invertebrados').map((f) => f.id);
-    expect(shrimpIds.sort()).toEqual(['cherry', 'gamba-blue-velvet', 'gamba-red-fire']);
-
-    for (const shrimpId of shrimpIds) {
-      const { container, unmount } = await renderFishPage(shrimpId);
-      const text = container.textContent || '';
-      const html = container.innerHTML;
-
-      // 1. No incluir recomendaciones de Ich ni podredumbre de aletas para peces
-      expect(text).not.toContain('Ich (Punto Blanco)');
-      expect(text).not.toMatch(/Ichthyophthirius/i);
-      expect(text).not.toContain('Podredumbre de Aletas');
-      expect(html).not.toContain('href="/aprende/ich"');
-      expect(html).not.toContain('href="/diagnostico"');
-
-      // 2. Desarrollo directo: sin referencias a «zoeas», usando «crías juveniles» / «gambitas recién nacidas»
-      expect(text).not.toMatch(/\bzoeas?\b/i);
-      expect(text).toMatch(/crías juveniles|gambitas recién nacidas/i);
-
-      // 3. Cobre: no recomendar de forma absoluta alimentos «sin cobre»; distinguir oligoelemento nutricional (hemocianina) de cobre libre disuelto tóxico en tratamientos
-      expect(text).not.toMatch(/sin cobre/i);
-      expect(text).not.toMatch(/Evita cobre en cualquier forma/i);
-      expect(text).toMatch(/oligoelemento|trazas/i);
-      expect(text).toMatch(/hemocianina/i);
-      expect(text).toMatch(/cobre libre disuelto|cobre disuelto/i);
-
-      // 4. Anillo blanco / Disecdisis: no presentar el anillo blanco como diagnóstico definitivo de GH/KH
-      expect(text).toContain('Problemas de Muda (Disecdisis)');
-      expect(text).toContain('no es diagnóstico definitivo de un fallo de GH/KH');
-
-      // 5. Separar epibiontes y parásitos eucariotas (Scutariella, Vorticella) de infecciones bacterianas
-      expect(text).toContain('Epibiontes, Parásitos e Infecciones Bacterianas');
-      expect(text).toContain('Scutariella japonica (platelminto temnocéfalo)');
-      expect(text).toContain('Vorticella (protozoo ciliado)');
-      expect(text).toContain('infecciones bacterianas internas');
-
-      // 6. Advertir que peces pequeños aparentemente pacíficos pueden depredar crías de gambas
-      expect(text).toContain('Incluso peces pequeños pacíficos pueden depredar crías recién nacidas');
-
+  it('cada variedad está dentro de la ficha de su especie, con ancla y texto', async () => {
+    for (const fish of allFish) {
+      const { container, unmount } = await renderFishPage(fish.id);
+      for (const variety of getShortVarieties(fish.id)) {
+        const tile = container.querySelector(`#${variety.id}`);
+        expect(tile?.textContent, variety.id).toContain(variety.trait);
+        expect(tile?.textContent, variety.id).toContain(variety.note);
+      }
       unmount();
     }
+    expect(SHORT_VARIETIES).toHaveLength(48);
   });
 
-  it('comprueba que los Goldfish reciben pautas de agua fría y no reciben recomendaciones tropicales ni afirmaciones renales/terapéuticas sin respaldo', async () => {
-    const coldWaterIds = allFish.filter((f) => f.category === 'Agua Fría').map((f) => f.id);
-    expect(coldWaterIds.sort()).toEqual([
-      'goldfish',
-      'goldfish-fantail',
-      'goldfish-ranchu',
-      'goldfish-telescopio',
-    ]);
-
-    for (const id of coldWaterIds) {
-      const { container, unmount } = await renderFishPage(id);
-      const text = container.textContent || '';
-
-      expect(text).toContain('Plantas Ideales para Acuarios de Agua Fría');
-      expect(text).toContain('Los ciprínidos de agua fría carecen de estómago diferenciado');
-      expect(text).not.toContain('El exceso de proteína daña los riñones');
-      expect(text).not.toContain('La fibra previene estreñimiento y vejiga natatoria');
-      expect(text).not.toContain('Neones, Cardenales');
-      expect(text).not.toMatch(/30\s*°\s*C/i);
-
-      unmount();
-    }
-  });
-
-  it('verifica que las fichas de Corydoras se identifiquen individualmente sin aplicar su guía a otros Siluriformes, Loricáridos o Lochas', async () => {
-    const coryIds = ['cory', 'corydoras-panda', 'corydoras-pimienta', 'corydoras-sterbai'];
-
-    for (const id of coryIds) {
-      const { container, unmount } = await renderFishPage(id);
-      const html = container.innerHTML;
-      const text = container.textContent || '';
-
-      expect(html).toContain('href="/aprende/guia-corydoras"');
-      expect(text).toContain('Guía Maestra de Corydoras');
-      expect(text).toContain('Como calíctido bentónico');
-      unmount();
-    }
-
-    for (const nonCoryId of ['kuhli', 'otocinclus']) {
-      const { container, unmount } = await renderFishPage(nonCoryId);
-      const html = container.innerHTML;
-      const text = container.textContent || '';
-
-      expect(html).not.toContain('href="/aprende/guia-corydoras"');
-      expect(text).not.toContain('Como calíctido bentónico');
-      unmount();
-    }
-  });
-
-  it('documenta en borrachito-verdadero que Hemigrammus bleheri es sinónimo de Petitella bleheri y Petitella rhodostoma según Bittencourt et al. (2020) y Eschmeyer\'s Catalog of Fishes', async () => {
-    const { container, unmount } = await renderFishPage('borrachito-verdadero');
+  it('la ficha de la gamba cherry no recomienda tratamientos de peces y avisa del cobre', async () => {
+    const { container, unmount } = await renderFishPage('cherry');
     const text = container.textContent || '';
-
-    expect(text).toContain('Petitella bleheri');
-    expect(text).toContain('Petitella rhodostoma');
-    expect(text).not.toContain('Petitella rhodostomus');
-    expect(text).not.toContain('P. rhodostomus');
-    expect(text).toContain('Hemigrammus bleheri');
-    expect(text).toContain('Bittencourt et al. (2020)');
-    expect(text).toContain("Eschmeyer's Catalog of Fishes");
-
+    expect(text).not.toMatch(/Ichthyophthirius|punto blanco|\bzoeas?\b/i);
+    expect(container.innerHTML).not.toContain('href="/diagnostico"');
+    expect(text).toMatch(/cobre/i);
+    expect(text).toMatch(/muda/i);
     unmount();
+  });
 
-    const borrachitoRender = await renderFishPage('borrachito');
-    const borrachitoText = borrachitoRender.container.textContent || '';
-    expect(borrachitoText).toContain('Petitella rhodostoma');
-    expect(borrachitoText).not.toContain('Petitella rhodostomus');
-    borrachitoRender.unmount();
+  it('usa los nombres científicos vigentes en los dos borrachitos', async () => {
+    for (const [id, name] of [['borrachito', 'Petitella rhodostoma'], ['borrachito-verdadero', 'Petitella bleheri']]) {
+      const { container, unmount } = await renderFishPage(id);
+      expect(container.textContent).toContain(name);
+      expect(container.textContent).not.toContain('Petitella rhodostomus');
+      unmount();
+    }
   });
 
   /* -------------------------------------------------------------------------- */
@@ -285,10 +164,10 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(text).toContain('Fisiología del Órgano Laberinto y el Mito del Agua Fría');
       expect(text).toContain('Comprobador de Preparación del Hábitat para Betta');
       expect(html).toContain('id="checklist-montaje-betta"');
-      expect(html).toContain('href="/peces/betta-halfmoon"');
-      expect(html).toContain('href="/peces/betta-crowntail"');
-      expect(html).toContain('href="/peces/betta-plakat"');
-      expect(html).toContain('href="/peces/betta-dumbo"');
+      expect(html).toContain('id="betta-halfmoon"');
+      expect(html).toContain('id="betta-crowntail"');
+      expect(html).toContain('id="betta-plakat"');
+      expect(html).toContain('id="betta-dumbo"');
       expect(html).toContain('href="https://www.fishbase.se/summary/4768"');
       unmount();
     }
@@ -306,9 +185,9 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(text).toContain('Calculador de Agresividad y Matriz de Convivencia');
       expect(text).toContain('inclinados hacia abajo a 45 grados');
       expect(html).toContain('id="analizador-cardumen-barbo"');
-      expect(html).toContain('href="/peces/barbo-tigre-verde"');
-      expect(html).toContain('href="/peces/barbo-tigre-albino"');
-      expect(html).toContain('href="/peces/barbo-tigre-glofish"');
+      expect(html).toContain('id="barbo-tigre-verde"');
+      expect(html).toContain('id="barbo-tigre-albino"');
+      expect(html).toContain('id="barbo-tigre-glofish"');
       expect(html).toContain('href="https://www.fishbase.se/summary/4766"');
       unmount();
     }
@@ -346,7 +225,7 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(text).toContain('Simulador de Cardumen y Espacio de Nado');
       expect(text).toContain('Myers, G. S. (1936)');
       expect(html).toContain('id="simulador-cardumen"');
-      expect(html).toContain('href="/peces/tetra-neon-diamante"');
+      expect(html).toContain('id="tetra-neon-diamante"');
       expect(html).toContain('href="/peces/neon-verde"');
       unmount();
     }
@@ -363,7 +242,7 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
       expect(text).toContain('Peters, W. (1859)');
       expect(html).toContain('id="calculadora-ratio-guppy"');
       expect(html).toContain('href="/peces/guppy-endler"');
-      expect(html).toContain('href="/peces/guppy-mosaico"');
+      expect(html).toContain('id="guppy-mosaico"');
       unmount();
     }
 
@@ -385,30 +264,28 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
     }
   });
 
-  it('2. Conserva la plantilla original y el hotfix en las restantes 60 fichas legacy', async () => {
-    const nonV2Fish = allFish.filter((f) => !v2SpeciesMap[f.id]);
-    expect(nonV2Fish).toHaveLength(60);
-
-    // Muestra representativa de especies que no son V2
-    for (const testId of ['escalar', 'kuhli', 'cherry', 'goldfish', 'oscar', 'disco']) {
-      const { container, unmount } = await renderFishPage(testId);
-      const text = container.textContent || '';
-
-      expect(text).not.toContain('Guía especializada');
-      expect(text).toContain('Salud y Prevención en');
-      expect(text).toContain('Los 6 Errores Más Graves al Mantener');
-      expect(text).toContain('ayuda a reducir riesgos sanitarios, aunque no elimina todas las enfermedades');
+  it('2. Ninguna ficha contiene relatos de ficción ni enlaces a páginas de variedades', async () => {
+    const varietyIds = new Set(SHORT_VARIETIES.map((variety) => variety.id));
+    for (const fish of allFish) {
+      const { container, unmount } = await renderFishPage(fish.id);
+      expect(container.textContent, fish.id).not.toMatch(/Detrás del Cristal|Intención de consulta|\*\*/);
+      for (const anchor of container.querySelectorAll('a[href^="/peces/"]')) {
+        expect(varietyIds.has(anchor.getAttribute('href')!.replace('/peces/', '')), `${fish.id}: ${anchor.getAttribute('href')}`).toBe(false);
+      }
+      for (const anchor of container.querySelectorAll('nav a[href^="#"]')) {
+        expect(container.querySelector(anchor.getAttribute('href')!), `${fish.id}: ${anchor.getAttribute('href')}`).not.toBeNull();
+      }
       unmount();
     }
-  });
+  }, 30000);
 
   it('3. Ausencia de URLs duplicadas en la generación estática', async () => {
     const staticParams = await generateStaticParams();
-    expect(staticParams).toHaveLength(66);
+    expect(staticParams).toHaveLength(35);
 
     const generatedSlugs = staticParams.map((p) => p.slug);
     const uniqueSlugs = new Set(generatedSlugs);
-    expect(uniqueSlugs.size).toBe(66);
+    expect(uniqueSlugs.size).toBe(35);
   });
 
   it('4. Integridad de los metadatos SEO específicos de V2 y del resto de fichas', async () => {
@@ -443,10 +320,20 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
     const coryMeta = await generateMetadata({ params: Promise.resolve({ slug: 'cory' }) });
     expect(coryMeta.title).toBe(v2SpeciesMap['cory'].seoTitle);
 
-    // Ficha legacy no V2
+    // Fichas de lib/speciesGuides
     const escalarMeta = await generateMetadata({ params: Promise.resolve({ slug: 'escalar' }) });
     expect(escalarMeta.title).toContain('Pterophyllum scalare');
     expect(escalarMeta.alternates?.canonical).toBe('https://pezcode.me/peces/escalar');
+
+    const metas = await Promise.all(allFish.map((f) => generateMetadata({ params: Promise.resolve({ slug: f.id }) })));
+    expect(new Set(metas.map((m) => m.title)).size).toBe(35);
+    expect(new Set(metas.map((m) => m.description)).size).toBe(35);
+    for (const id of Object.keys(SPECIES_GUIDES)) {
+      const meta = await generateMetadata({ params: Promise.resolve({ slug: id }) });
+      expect(String(meta.title).length, id).toBeLessThanOrEqual(65);
+      expect(meta.description?.length, id).toBeGreaterThanOrEqual(70);
+      expect(meta.description?.length, id).toBeLessThanOrEqual(165);
+    }
   });
 
   it('5. Funcionamiento y reactividad de los módulos interactivos V2 en el DOM', async () => {
@@ -547,7 +434,7 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
     }
   });
 
-  it('6. Ausencia total de enlaces internos rotos en las 66 fichas renderizadas', async () => {
+  it('6. Ausencia total de enlaces internos rotos en las 35 fichas renderizadas', async () => {
     const validArticleIds = new Set<string>(articlesDatabase.map((a) => a.id));
     expect(validArticleIds.size).toBeGreaterThanOrEqual(15);
 
@@ -622,7 +509,7 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
     }
   });
 
-  it('8. Ausencia de afirmaciones pseudocientíficas en todas las 66 fichas', async () => {
+  it('8. Ausencia de afirmaciones pseudocientíficas en todas las 35 fichas', async () => {
     for (const fish of allFish) {
       const { container, unmount } = await renderFishPage(fish.id);
       const text = container.textContent || '';
@@ -662,16 +549,16 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
 
       // 2. Asociación taxonómica verificada con Eschmeyer y Dias et al. (2024)
       // - Corydoras sterbai pertenece a Hoplisoma (Hoplisoma sterbai), NUNCA Osteogaster
-      expect(text).toContain('Corydoras Sterbai (Hoplisoma sterbai)');
+      expect(text).toContain('Corydoras sterbai en Hoplisoma (Hoplisoma sterbai)');
       expect(text).toContain('Hoplisoma sterbai');
       expect(text).not.toContain('Osteogaster sterbai');
 
       // - Corydoras paleatus pertenece a Hoplisoma (Hoplisoma paleatum)
-      expect(text).toContain('Corydoras Pimienta (Hoplisoma paleatum)');
+      expect(text).toContain('Corydoras paleatus en Hoplisoma paleatum');
       expect(text).toContain('Hoplisoma paleatum');
 
       // - Corydoras panda pertenece a Hoplisoma (Hoplisoma panda)
-      expect(text).toContain('Corydoras Panda (Hoplisoma panda)');
+      expect(text).toContain('Corydoras panda en Hoplisoma panda');
       expect(text).toContain('Hoplisoma panda');
 
       // - Corydoras aeneus pertenece a Osteogaster (Osteogaster aenea)
@@ -736,27 +623,5 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
     expect(text).toContain('Las guías y las fichas citan de dónde sale cada dato');
 
     unmount();
-  });
-
-  it('17. valida correcciones científicas y bienestar animal en Betta Halfmoon, Black Molly, Corydoras Panda y Corydoras Sterbai', () => {
-    // Betta Halfmoon: No recomendar sal de rutina para desgarros de aletas
-    const bettaHalfmoon = fishUniqueContent['betta-halfmoon'];
-    expect(bettaHalfmoon.careTip).not.toContain('sal de acuario');
-    expect(bettaHalfmoon.careTip).toContain('taninos protectores de las hojas de Catappa');
-
-    // Black Molly: No recomendar sal indiscriminada como preventivo en comunitarios
-    const blackMolly = fishUniqueContent['molly-negro'];
-    expect(blackMolly.careTip).not.toContain('añade sal de acuario como preventivo');
-    expect(blackMolly.careTip).toContain('evita salar el agua y prioriza la estabilidad térmica');
-
-    // Corydoras Panda: Coherencia de hábitat fresco 20-25°C
-    const coryPanda = fishUniqueContent['corydoras-panda'];
-    expect(coryPanda.habitatDetail).toContain('20-25°C');
-    expect(coryPanda.habitatDetail).not.toContain('18-24°C');
-
-    // Corydoras Sterbai: Especificación expresa de cardumen mínimo de 6
-    const corySterbai = fishUniqueContent['corydoras-sterbai'];
-    expect(corySterbai.careTip).toContain('cardumen de al menos 6 ejemplares');
-    expect(corySterbai.careTip).toContain('arena fina de sílice');
   });
 });

@@ -8,7 +8,7 @@ export const revalidate = false;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://pezcode.me';
 
-  // Obtener catálogo de peces (66 fichas)
+  // Obtener catálogo de peces (35 fichas)
   const fishDatabase = await getAllFish();
 
   // Rutas estáticas de la plataforma
@@ -95,7 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Rutas dinámicas de peces (66 especies).
+  // Rutas dinámicas de peces (35 especies).
   const fishRoutes: MetadataRoute.Sitemap = fishDatabase.map((fish) => ({
     url: `${baseUrl}/peces/${fish.id}`,
     changeFrequency: 'weekly',

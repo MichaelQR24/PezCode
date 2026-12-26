@@ -36,7 +36,6 @@ const SECTIONS = [
     items: [
       'Las imágenes de peces y de síntomas están creadas con IA y llevan un aviso. No son fotografías.',
       'También usamos IA como ayuda para escribir y revisar textos.',
-      'Los relatos de «Detrás del Cristal» son ficción educativa. Sus personajes no existen.',
     ],
   },
   {

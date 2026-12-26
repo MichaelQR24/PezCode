@@ -208,7 +208,7 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
     await expect(page.getByTestId('home-pillars').locator('article')).toHaveCount(4);
     await expect(page.getByTestId('home-category-grid').locator('a')).toHaveCount(4);
     const categories = [
-      ['principiantes', 18], ['comunitarios', 22], ['acuario-60l', 19], ['cuidados-especificos', 13],
+      ['principiantes', 18], ['comunitarios', 22], ['acuario-60l', 17], ['cuidados-especificos', 13],
     ] as const;
     for (const [category, count] of categories) {
       await page.getByTestId(`home-category-${category}`).click();
@@ -230,7 +230,7 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
 
     await page.waitForURL('**/peces**');
     await expect(page.getByTestId('transferred-volume-banner')).toContainText('56.7 L');
-    await expect(page.getByTestId('peces-result-count')).toContainText('7 peces');
+    await expect(page.getByTestId('peces-result-count')).toContainText('6 peces y 13 variedades');
 
     // Quitar filtro de volumen -> todos los peces
     await page.getByRole('button', { name: /Quitar filtro de volumen/i }).click();
@@ -248,7 +248,7 @@ test.describe('Etapa 01 — Inicio (PezCode Original)', () => {
 
     await page.waitForURL('**/peces/betta**');
     await expect(page.locator('h1')).toContainText('Betta');
-    await expect(page.getByTestId('species-varieties').locator('a')).toHaveCount(4);
+    await expect(page.getByTestId('species-varieties').locator('article')).toHaveCount(5);
   });
 
   test('Calculadora interactiva en portada azul: cálculo exacto, cambio de unidad, llenado y validación', async ({ page }) => {

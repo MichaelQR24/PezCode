@@ -56,167 +56,6 @@
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706682/pezBarbo_Tigre_nqjq32.png"
   },
   {
-    "id": "barbo-tigre-albino",
-    "title": "Barbo Tigre Albino / Gold",
-    "scientific": "Puntigrus tetrazona var. Albino",
-    "origin": "Mutación recesiva fijada",
-    "popularity": "Color oro pálido con franjas sutiles.",
-    "params": {
-      "gh": "5 - 19 dGH",
-      "ph": "6.0 - 8.0",
-      "temp": "20-26°C"
-    },
-    "aquarium": "Mínimo 80 Litros.",
-    "behavior": "Activo, juguetón y gregario. Requiere cardumen de al menos 8 a 10 ejemplares.",
-    "compatibility": "Comunitarios robustos.",
-    "engineerTip": "Fotofobia: Al ser albino, es ligeramente más sensible a la luz muy intensa. Usa plantas flotantes para tamizar la iluminación.",
-    "citation": null,
-    "longDescription": "El Barbo Tigre Albino o Gold es una variante xantórica del popular Barbo Tigre, donde la ausencia de pigmentos negros permite que resalten los tonos amarillos, cremas y anaranjados. Lo que hace técnicamente interesante a esta variedad es que sus cuatro franjas verticales originales no desaparecen, sino que se transforman en bandas de un blanco perlado o crema suave, lo que les da un aspecto de 'peces de caramelo'. Biológicamente, son idénticos en resistencia y tamaño a la forma salvaje, pero su visibilidad en el acuario es mucho mayor, especialmente en configuraciones con poca iluminación.\n\nEn términos de mantenimiento técnico, el Barbo Tigre Albino ofrece una ventaja visual: su coloración clara facilita el monitoreo de su salud cutánea, permitiendo detectar prematuramente signos de estrés o parásitos como el Ich (punto blanco). Al igual que sus parientes, requieren un acuario con espacio abierto para nadar y una filtración eficiente que gestione su metabolismo acelerado. Prefieren temperaturas moderadas entre 22°C y 26°C, y un pH que tienda a la neutralidad.\n\nSocialmente, el Albino es un pez de cardumen que se integra perfectamente con otras variedades de barbos (como el verde o el común), permitiendo crear cardúmenes mixtos con una dinámica social cohesiva pero un impacto visual diverso. A nivel nutricional, su dieta debe ser equilibrada para evitar la palidez; el aporte de Artemia y pellets vegetales mantendrá el tono 'oro' vibrante. Es un pez ideal para quienes buscan el dinamismo y la robustez del barbo tigre pero con una estética más luminosa y cálida en su ecosistema acuático.",
-    "habitat": "Variedad de criadero.",
-    "feeding": "Omnívoro.",
-    "difficulty": "Fácil",
-    "category": "Ciprínidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Barbo_Tigre_Albino-Gold_ymhxe3.jpg"
-  },
-  {
-    "id": "barbo-tigre-glofish",
-    "title": "Barbo Tigre GloFish®",
-    "scientific": "Puntigrus tetrazona var. Glo",
-    "origin": "Laboratorio (Transgénicos)",
-    "popularity": "Fluorescencia eléctrica en colores Neón.",
-    "params": {
-      "gh": "5 - 19 dGH",
-      "ph": "6.0 - 8.0",
-      "temp": "20-26°C"
-    },
-    "aquarium": "Mínimo 80 Litros.",
-    "behavior": "Muy activo, enérgico y gregario. Requiere cardumen de al menos 8 a 10 ejemplares.",
-    "compatibility": "Peces rápidos de nado igual.",
-    "engineerTip": "Legalidad: Verifica la normativa de tu país, ya que los peces transgénicos están prohibidos en algunas regiones de Europa.",
-    "citation": null,
-    "longDescription": "El Barbo Tigre GloFish® (Puntigrus tetrazona var. 'Glo') es una maravilla de la biotecnología moderna aplicada a la acuariofilia. Esta variedad no ha sido teñida ni inyectada; su coloración fluorescente neón (disponible en Electric Green, Starfire Red, Sunburst Orange, entre otros) es el resultado de la integración de genes de proteínas fluorescentes de organismos marinos. Bajo luz actínica o azul, estos peces brillan con una intensidad asombrosa, lo que los convierte en el centro de atención inmediato de cualquier acuario.\n\nTemperamento e Instinto Social:\nA pesar de su color futurista, el Barbo Tigre GloFish® conserva el 100% de los instintos de su ancestro salvaje de Indonesia. Es un pez sumamente activo, curioso y, en ocasiones, algo travieso. Son conocidos por su comportamiento de 'mordisquear' las aletas de compañeros lentos o con filamentos largos (como Escalares o Bettas). La solución definitiva para este comportamiento es mantenerlos en cardúmenes grandes de al menos 8 a 10 individuos. En un grupo numeroso, los barbos centran su interacción y jerarquía entre ellos, dejando en paz al resto de los habitantes del acuario.\n\nDinámica del Acuario:\nRequieren acuarios rectangulares de al menos 80-100 litros, ya que son nadadores rápidos que necesitan 'pistas' de nado abierto. El acuario GloFish® ideal suele utilizar decoraciones oscuras o sustrato negro para resaltar al máximo la fluorescencia de los peces. Sin embargo, también prosperan en acuarios plantados naturales, donde su brillo crea un contraste espectacular con el verde de la vegetación. El flujo de agua en el filtro debe ser vigoroso, ya que disfrutan nadando contra la corriente.\n\nSalud y Parámetros:\nSon peces extremadamente resistentes, ideales para principiantes. El pH debe mantenerse entre 6.0 y 7.5, con una dureza de suave a media (5-15 gH). La temperatura óptima es de 22°C a 26°C. Tienen un metabolismo muy activo por lo que son grandes comedores. Aceptan una dieta variada de escamas, microgránulos y delicias congeladas como la artemia o daphnia. Mantener el ciclo del nitrógeno perfectamente establecido es fundamental, ya que su actividad física demanda un agua con alta oxigenación.\n\nReproducción y Ética:\nAunque son capaces de reproducirse de forma natural en el acuario (poniendo huevos entre la vegetación), es importante recordar que los peces GloFish® están sujetos a patentes y acuerdos comerciales en muchas regiones, lo que restringe su venta o distribución comercial por parte de particulares de forma no autorizada. Desde el punto de vista del bienestar, son tan sanos y longevos como cualquier otro barbo tigre, siempre que se respeten sus necesidades sociales.",
-    "habitat": "Laboratorio.",
-    "feeding": "Omnívoro.",
-    "difficulty": "Fácil",
-    "category": "Ciprínidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Barbo_Tigre_GloFish_jewsx6.jpg"
-  },
-  {
-    "id": "barbo-tigre-verde",
-    "title": "Barbo Tigre Verde (Moss Green)",
-    "scientific": "Puntigrus tetrazona var. Green",
-    "origin": "Mutación de cría selectiva (Asia)",
-    "popularity": "Brillo verde esmeralda metálico muy llamativo.",
-    "params": {
-      "gh": "5 - 19 dGH",
-      "ph": "6.0 - 8.0",
-      "temp": "20-26°C"
-    },
-    "aquarium": "Mínimo 80 Litros. Requiere acuarios largos para nadar.",
-    "behavior": "Activo, enérgico y gregario. Requiere cardumen de al menos 8 a 10 ejemplares.",
-    "compatibility": "Danio cebra, Bocias, Cíclidos robustos. Evitar peces de aletas largas.",
-    "engineerTip": "Jerarquía: Las variedades de color mantienen el comportamiento de cardumen; mézclalos con el común para un efecto visual increíble.",
-    "citation": null,
-    "longDescription": "El Barbo Tigre Verde (Moss Green Tiger Barb) es una de las mutaciones cromáticas más espectaculares del Puntigrus tetrazona original. A diferencia del patrón de rayas verticales de su pariente salvaje, esta variedad presenta una coloración verde esmeralda profunda y sólida que cubre casi la totalidad de su cuerpo, con reflejos metálicos que varían según la incidencia de la luz. Biológicamente, conserva la misma vitalidad y morfología robusta, pero su impacto visual en un acuario plantado es inigualable, creando un contraste vibrante con los tonos rojizos del sustrato o las plantas.\n\nTécnicamente, el mantenimiento del Barbo Tigre Verde requiere entender su naturaleza gregaria. Es un pez de 'alto nivel de energía' que debe mantenerse en grupos de al menos 10 ejemplares. En grupos menores, su instinto territorial puede traducirse en comportamientos agresivos hacia otros habitantes del acuario. Mantener un cardumen numeroso diluye esta agresión, centrando la atención de los peces en su propia jerarquía interna, lo que optimiza la convivencia en acuarios de al menos 80-100 litros.\n\nFisiológicamente, son peces resistentes pero sensibles a la acumulación de nitratos. Para mantener ese verde musgo brillante, es vital una dieta rica en carotenos y un entorno con niveles de oxígeno disuelto elevados. Su sistema digestivo es muy activo, por lo que agradecen varias tomas pequeñas al día de alimento seco de alta calidad complementado con Daphnia o Artemia. Un detalle avanzado de su comportamiento es que, durante el cortejo, los machos intensifican el color rojo en sus aletas y hocico, creando un espectáculo de colores complementarios que es el orgullo de cualquier acuarista técnico.",
-    "habitat": "Variedad doméstica derivada de poblaciones de Sumatra y Borneo.",
-    "feeding": "Omnívoro voraz. Acepta escamas, gránulos y especialmente alimento vivo/congelado.",
-    "difficulty": "Fácil",
-    "category": "Ciprínidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768418961/pez_Barbo_Tigre_Verde_zgqkow.jpg"
-  },
-  {
-    "id": "betta-crowntail",
-    "title": "Betta Crowntail (Cola de Corona)",
-    "scientific": "Betta splendens var. Crowntail",
-    "origin": "Indonesia (años 90)",
-    "popularity": "Aletas con radios extendidos en forma de corona.",
-    "params": {
-      "gh": "5 - 15 dGH",
-      "ph": "6.0 - 7.5",
-      "temp": "24-30°C"
-    },
-    "aquarium": "Mínimo 20 Litros. Filtro de flujo muy suave.",
-    "behavior": "Territorial y orgulloso.",
-    "compatibility": "Caracoles, Corydoras pigmeas.",
-    "engineerTip": "Higiene de Radios: Requiere agua muy limpia; propenso a que los radios se doblen o rompan (curling) por exceso de nitratos.",
-    "citation": null,
-    "longDescription": "El Betta Crowntail (Cola de Corona) es, sin duda, la variedad más arquitectónica y visualmente impactante de los Betta splendens. Su característica técnica definitoria es la reducción del tejido de las membranas de sus aletas, lo que permite que los rayos individuales se extiendan mucho más allá del borde, creando un efecto de 'púas' o corona. Biológicamente, este rasgo es el resultado de una cría selectiva intensiva enfocada en la simetría y la longitud de las extensiones, donde una corona perfecta muestra rayos uniformemente espaciados y rectos.\n\nDesde un punto de vista técnico, el Crowntail requiere una gestión del hábitat más específica que otras variedades. Sus aletas, al estar más expuestas y ser más delgadas en las puntas, son extremadamente sensibles a la calidad del agua y a las decoraciones cortantes. Un acuario para un Crowntail debe estar libre de rocas afiladas o plantas de plástico; el uso exclusivo de plantas naturales de seda o musgos es obligatorio para evitar desgarros mecánicos. Además, son más susceptibles a la podredumbre de aletas (fin rot) si los niveles de amoníaco no se mantienen estrictamente en cero.\n\nFisiológicamente, son animales de una personalidad muy marcada y agresiva, incluso para los estándares de los Bettas. Requieren una dieta estrictamente carnívora y rica en proteínas para mantener la integridad estructural de sus rayos. Un detalle avanzado es que el balance de minerales en el agua (GH) influye en la rigidez de sus aletas de corona; un agua demasiado blanda puede hacer que los rayos se doblen, perdiendo el efecto estético de corona. Es el pez ideal para el acuarista detallista que disfruta de la estética gótica y sofisticada en un nano-acuario de alta calidad.",
-    "habitat": "Variedad doméstica.",
-    "feeding": "Carnívoro.",
-    "difficulty": "Fácil",
-    "category": "Laberíntidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414529/pez_Betta_Crowntail_Cola_de_Corona_jgqmor.jpg"
-  },
-  {
-    "id": "betta-dumbo",
-    "title": "Betta Dumbo / Elephant Ear",
-    "scientific": "Betta splendens var. Dumbo",
-    "origin": "Cría selectiva",
-    "popularity": "Aletas pectorales gigantes que parecen orejas de elefante.",
-    "params": {
-      "gh": "5 - 15 dGH",
-      "ph": "6.0 - 7.5",
-      "temp": "24-30°C"
-    },
-    "aquarium": "Mínimo 20 Litros.",
-    "behavior": "Tranquilo y majestuoso.",
-    "compatibility": "Solitario.",
-    "engineerTip": "Nado: Debido al tamaño de sus pectorales, son nadadores más lentos. Asegúrate de que el filtro no genere ninguna corriente.",
-    "citation": null,
-    "longDescription": "El Betta Dumbo (Betta splendens var. 'Elephant Ear' o 'Dumbo') es una de las variaciones morfológicas más espectaculares y elegantes del pez luchador de Siam. Su nombre deriva de sus aletas pectorales inusualmente grandes, que al moverse recuerdan a las orejas del famoso elefante de Disney. Estas pectorales no solo son más extensas, sino que suelen tener colores contrastantes (como blanco nieve sobre un cuerpo azul oscuro), creando un efecto visual de 'vuelo' bajo el agua que es verdaderamente hipnótico.\n\nDesafíos Fisiológicos:\nA diferencia de otras variedades, el Betta Dumbo debe realizar un esfuerzo físico extra para nadar debido a la resistencia hidrodinámica de sus grandes aletas pectorales. Esto significa que son nadadores más pausados y se cansan con mayor facilidad. Por este motivo, el diseño de su acuario debe ser extremadamente cuidadoso con el flujo del agua. Un filtro con una corriente fuerte puede ser agotador y estresante para un Dumbo, por lo que se recomiendan filtros de esponja o sistemas con salida regulable al mínimo o con flauta de dispersión.\n\nEntorno de Cuidado:\nUn acuario de 20 a 30 litros es perfecto para un Betta Dumbo. Es vital proporcionarles 'puntos de descanso' cerca de la superficie, como hojas de Anubias, helechos de Java o las populares hamacas de succión. Al ser un pez con aletas tan delicadas, la decoración debe estar totalmente libre de bordes cortantes; las plantas de seda o naturales son la única opción segura. Los taninos liberados por las hojas de almendro indio (Catappa) son altamente recomendados, ya que ayudan a fortalecer sus aletas y prevenir infecciones bacterianas.\n\nCalidad del Agua y Salud:\nEl Betta Dumbo es apasionado de las aguas cálidas. La temperatura debe mantenerse estricta entre 26°C y 28°C. El pH ideal es neutro o ligeramente ácido (6.5 - 7.2). Debido al tamaño de sus aletas, son más susceptibles a la 'podredumbre de aletas' si la higiene del agua no es impecable. Los cambios de agua regulares del 25-30% semanal son la clave para mantener sus 'orejas' intactas y desplegadas.\n\nAlimentación:\nAl igual que sus parientes, son carnívoros. Requieren una dieta rica en nutrientes de origen animal. Los gránulos flotantes de alta calidad son la base ideal, pero el aporte de alimento vivo o congelado (larva de mosquito, tubifex) es lo que realmente hará que el Dumbo luzca sus colores al máximo. Dado que son comedores lentos, es importante asegurarse de que no quede comida en descomposición en el fondo del tanque, lo cual degradaría rápidamente la calidad del agua.",
-    "habitat": "Doméstico.",
-    "feeding": "Carnívoro.",
-    "difficulty": "Intermedio",
-    "category": "Laberíntidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414528/pez_Betta_Dumbo_-_Elephant_Ear_gxdmjh.jpg"
-  },
-  {
-    "id": "betta-halfmoon",
-    "title": "Betta Halfmoon (Media Luna)",
-    "scientific": "Betta splendens var. Halfmoon",
-    "origin": "Cría de exhibición (Tailandia)",
-    "popularity": "Aleta caudal que abre 180 grados exactos.",
-    "params": {
-      "gh": "5 - 15 dGH",
-      "ph": "6.0 - 7.5",
-      "temp": "24-30°C"
-    },
-    "aquarium": "Mínimo 20 Litros. Corrientes nulas.",
-    "behavior": "Territorial.",
-    "compatibility": "Solitario.",
-    "engineerTip": "Peso: Sus aletas son tan pesadas que se muerden a sí mismos por estrés. Mantén el acuario muy plantado para que tengan donde reposar.",
-    "citation": null,
-    "longDescription": "El Betta Halfmoon (Media Luna) es ampliamente considerado como la cumbre estética de la cría selectiva de Bettas. Su característica técnica definitoria es la apertura de la aleta caudal en un ángulo exacto de 180 grados, formando una semicircunferencia perfecta cuando el pez se despliega para defender su territorio o impresionar a una hembra. Biológicamente, mantener este ángulo requiere una estructura ósea de las aletas muy fuerte y ramificada, lo que es el resultado de décadas de selección genética enfocada en la simetría absoluta.\n\nDesde el punto de vista del cuidado técnico, el Halfmoon es quizás el betta más delicado en cuanto a su entorno físico. Debido al enorme peso y superficie de sus aletas, es un nadador ineficiente que se fatiga rápidamente. El acuario DEBE tener una filtración de flujo extremadamente lento (filtro de esponja o de cascada regulado al mínimo) para evitar que el pez sea arrastrado por la corriente. Además, es propenso a las mordeduras de sus propias aletas si se estresa o si el agua no es impecable, un comportamiento conocido como 'tail nipping' que suele ser una señal técnica de aburrimiento o estrés ambiental.\n\nPara un mantenimiento exitoso, se recomienda un acuario rico en plantas de hojas anchas (como Anubias o Echinodorus) que lleguen cerca de la superficie, proporcionando 'camas' donde el pez pueda descansar sus pesadas aletas cerca del aire atmosférico. La dieta debe ser de la más alta calidad para asegurar la regeneración constante de sus tejidos. Es el habitante ideal para un escritorio o un espacio personal tranquilo, donde su nado pausado y su despliegue majestuoso ofrecen un espectáculo visual de gran impacto y sofisticación técnica.",
-    "habitat": "Doméstico.",
-    "feeding": "Carnívoro.",
-    "difficulty": "Intermedio",
-    "category": "Laberíntidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414530/pez_Betta_Halfmoon_Media_Luna_q5gvir.jpg"
-  },
-  {
-    "id": "betta-plakat",
-    "title": "Betta Plakat (PK)",
-    "scientific": "Betta splendens var. Plakat",
-    "origin": "Tailandia",
-    "popularity": "Aletas cortas, cuerpo robusto y colores fantasía (Koi/Galaxy).",
-    "params": {
-      "gh": "5 - 15 dGH",
-      "ph": "6.0 - 7.5",
-      "temp": "24-30°C"
-    },
-    "aquarium": "Mínimo 20 Litros.",
-    "behavior": "El más activo y agresivo de los bettas.",
-    "compatibility": "Solitario.",
-    "engineerTip": "Salud: Al tener aletas cortas, es el menos propenso a enfermedades de aletas y tiene mucha más movilidad que las variedades de cola larga.",
-    "citation": null,
-    "longDescription": "El Betta Plakat (Betta splendens var. 'Plakat') representa la forma más cercana a los ancestros salvajes del pez luchador de Siam. A diferencia de las variedades de aletas largas como el Halfmoon o el Crowntail, los Plakat poseen aletas cortas y redondeadas, lo que les confiere una apariencia más robusta, atlética y 'guerrera'. Esta morfología no solo es una cuestión estética; al tener menos peso en sus aletas, los Plakat son nadadores mucho más activos, rápidos y resistentes, además de ser menos propensos a enfermedades como la podredumbre de aletas.\n\nOrigen y Tipologías:\nLa palabra 'Plakat' deriva del tailandés 'Pla Kad', que significa 'pez que lucha'. Históricamente, fueron criados en Tailandia para el combate, seleccionando a los individuos más agresivos y fuertes. Hoy en día, existen subvariedades como el HMPK (Halfmoon Plakat) que combina la apertura de 180 grados de la cola con la longitud corta del Plakat, y los Plakats de grados 'Show', seleccionados por sus colores vibrantes (Koi, Nemo, Galaxy).\n\nCuidados y Hábitat:\nAunque se ha perpetuado el mito de que pueden vivir en 'boles' o vasijas pequeñas, un Betta Plakat requiere un mínimo de 15 a 20 litros para vivir dignamente. Al ser nadadores más veloces, agradecen acuarios horizontales donde puedan patrullar su territorio. La decoración debe incluir plantas naturales y 'hamacas' de hojas de seda o plantas de hoja ancha (como Anubias) cerca de la superficie, donde suelen descansar. Al tener un órgano llamado laberinto, necesitan subir a respirar aire atmosférico, por lo que debe haber espacio entre el agua y la tapa.\n\nParámetros de Salud:\nLos Bettas son peces de aguas tropicales estancadas o de movimiento muy lento. La temperatura debe ser constante entre 26°C y 28°C; un calentador es obligatorio. Un agua por debajo de los 24°C ralentiza su metabolismo y apaga sus colores. El pH ideal es neutro o ligeramente ácido (6.5 - 7.0). Son muy territoriales: nunca se deben mantener dos machos juntos, y si se mantienen en comunidad, el tanque debe ser lo suficientemente grande (40L+) para evitar conflictos con otros compañeros.\n\nAlimentación:\nSon carnívoros estrictos. Su dieta debe basarse en pellets específicos de alta proteína, complementada con alimento vivo o congelado (larva de mosquito, artemia). Debido a su voracidad, son propensos a problemas de vejiga natatoria si se les sobrealimenta o si tragan demasiado aire al comer en superficie.",
-    "habitat": "Tailandia.",
-    "feeding": "Carnívoro.",
-    "difficulty": "Fácil",
-    "category": "Laberíntidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414527/pez_Betta_Plakat_PK_fphlau.jpg"
-  },
-  {
     "id": "betta",
     "title": "Betta Splendens",
     "scientific": "Betta splendens",
@@ -245,29 +84,6 @@
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706766/pezbetta_blvsvx.png"
   },
   {
-    "id": "molly-negro",
-    "title": "Black Molly",
-    "scientific": "Poecilia sphenops var. Black",
-    "origin": "Hibridación melánica (Asia)",
-    "popularity": "El clásico negro terciopelo del acuario.",
-    "params": {
-      "gh": "15 - 30 dGH",
-      "ph": "7.5 - 8.5",
-      "temp": "24-28°C"
-    },
-    "aquarium": "Mínimo 80 Litros.",
-    "behavior": "Activo y pacífico.",
-    "compatibility": "Comunitarios de agua dura.",
-    "engineerTip": "Sal: Un poco de sal marina (no de mesa) ayuda a prevenir el hongo blanco en esta variedad tan melánica.",
-    "citation": null,
-    "longDescription": "El Black Molly es quizás la forma más icónica y elegante de la familia Poeciliidae. Su coloración negro azabache total es el resultado de una mutación melánica inducida que cubre incluso los ojos y las aletas, dándole un aspecto de terciopelo oscuro en movimiento. Biológicamente, son peces extremadamente robustos y adaptables, capaces de vivir tanto en agua dulce como en entornos salobres o incluso marinos si se realiza una aclimatación lenta. Esta versatilidad es una de sus mayores ventajas técnicas para el acuarista comunitario.\n\nTécnicamente, el Black Molly requiere aguas duras e incluso agradece la adición de sales específicas para acuarios, lo que potencia su sistema inmunológico y previene enfermedades de la mucosa como el Oodinium. Son comedores incansables de algas; su boca en forma de raspador es una de las herramientas de limpieza biológica más eficientes que podemos integrar. Pasan el día recorriendo las hojas de las plantas y la decoración, eliminando incrustaciones de alga verde y biofilm, lo que ayuda a mantener el equilibrio estético del acuario.\n\nEn cuanto a su comportamiento social, son peces activos y territoriales de forma moderada. Los machos muestran un despliegue de aletas impresionante durante el cortejo. Un detalle técnico avanzado es su sensibilidad a los nitratos; aunque son resistentes, una mala calidad del agua hará que su negro profundo palidezca, sirviendo como un claro indicador biológico de que es necesario un cambio de agua. En un acuario bien plantado con plantas de color verde claro, el contraste visual que ofrece el Black Molly es inigualable, aportando una sofisticación oscura y vitalidad constante.",
-    "habitat": "Doméstico.",
-    "feeding": "Aporte vegetal alto.",
-    "difficulty": "Fácil",
-    "category": "Vivíparos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414546/pez_Black_Molly_jahorn.jpg"
-  },
-  {
     "id": "chupa-algas-chino",
     "title": "Chupa Algas Chino (CAE)",
     "scientific": "Gyrinocheilus aymonieri",
@@ -278,7 +94,7 @@
       "ph": "6.0 - 8.0",
       "temp": "22-26°C"
     },
-    "aquarium": "Mínimo 120 Litros.",
+    "aquarium": "Mínimo 300 Litros, con 1,5 m de largo.",
     "behavior": "Agresivo y territorial de adulto.",
     "compatibility": "Incompatible con peces planos (Discos/Escalares).",
     "engineerTip": "Peligro: De adultos, pueden pegarse a los costados de otros peces para comerse su mucosa protectora, causando heridas graves.",
@@ -289,29 +105,6 @@
     "difficulty": "Intermedio",
     "category": "Gyrinocheilids",
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414546/pez_Chupa_Algas_Chino_CAE_fgiuyp.jpg"
-  },
-  {
-    "id": "ciclido-limon-white",
-    "title": "Cíclido Blanco (White Lab)",
-    "scientific": "Labidochromis caeruleus var. White",
-    "origin": "Lago Malawi (Nkhata Bay)",
-    "popularity": "Variante perlada del popular Labidochromis.",
-    "params": {
-      "gh": "10 - 25 dGH",
-      "ph": "7.5 - 8.5",
-      "temp": "23-28°C"
-    },
-    "aquarium": "Mínimo 200 Litros.",
-    "behavior": "Territorial pero pacífico.",
-    "compatibility": "Cíclidos del Malawi.",
-    "engineerTip": "Pureza: Evita mezclarlos con el Yellow Lab si quieres mantener la línea de color blanca pura en la descendencia.",
-    "citation": null,
-    "longDescription": "El Cíclido Blanco (Labidochromis caeruleus var. 'White' o 'White Lab'), es una variante de coloración natural pero menos común del famoso Cíclido Limón del Lago Malawi. Mientras que la forma amarilla es omnipresente, la versión blanca ofrece un resplandor níveo casi iridiscente que aporta una elegancia única a los acuarios de cíclidos africanos 'Mbuna'. Conservan la característica aleta dorsal ribeteada en negro profundo, lo que crea un contraste monocromático espectacular.\n\nGeografía y Hábitat Original:\nProvenientes de las profundidades rocosas del Lago Malawi en África, estos peces están adaptados a vivir entre grietas y cuevas. A diferencia de muchos otros Mbuna que son ferozmente territoriales y agresivos, el 'White Lab' es notablemente más pacífico (aunque sigue siendo un cíclido). Esto lo convierte en el pez 'embajador' ideal para quienes desean iniciarse en el fascinante mundo de los cíclidos africanos.\n\nEstructura del Acuario:\nUn acuario para Cíclidos Blancos debe imitar el arrecife rocoso del Malawi. Se necesita un volumen mínimo de 120-150 litros para un grupo. La decoración debe basarse en un apilamiento seguro de rocas (como roca volcánica o caliza) que cree numerosos túneles y cuevas. El sustrato debe ser obligatoriamente arena de coral o arena de sílice clara, ya que les encanta excavar y mover granos de un lado a otro. Además, la arena de coral ayuda a mantener los parámetros de dureza y pH elevados que estos peces requieren.\n\nQuímica del Agua:\nSon peces de aguas duras y muy alcalinas. El pH debe oscilar entre 7.8 y 8.6, y el gH entre 12 y 20. La temperatura óptima es de 24°C a 27°C. Una filtración sobredimensionada es esencial, ya que los acuarios de Mbuna suelen tener una carga biológica alta debido a la técnica de 'overstocking' (superpoblación controlada) que se usa para dissipar la agresividad territorial.\n\nDieta y Nutrición:\nAunque son omnívoros, en la naturaleza se alimentan de pequeños insectos y crustáceos que encuentran en las algas de las rocas. En el acuario aceptan pellets específicos para cíclidos, pero se debe tener precaución con el exceso de grasa o proteínas animales terrestres. Son propensos al 'Malawi Bloat' (hinchazón abdominal) si su dieta no incluye suficiente aporte vegetal de calidad, como espirulina. Complementar con calabacín o lechuga escaldada es un excelente hábito para mantener su sistema digestivo saludable.",
-    "habitat": "Zonas rocosas del Malawi.",
-    "feeding": "Omnívoro.",
-    "difficulty": "Intermedio",
-    "category": "Cíclidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414546/pez_C%C3%ADclido_Blanco_White_Lab_mizxom.jpg"
   },
   {
     "id": "ciclido-limon",
@@ -424,7 +217,7 @@
     "params": {
       "gh": "Blanda",
       "ph": "6.0 - 7.5",
-      "temp": "24-30°C"
+      "temp": "24-28°C"
     },
     "aquarium": "Mínimo 80 Litros.",
     "behavior": "Sociable y gregario de fondo. Requiere cardumen de al menos 6 ejemplares sobre arena fina.",
@@ -439,29 +232,6 @@
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414545/pez_Corydoras_Sterbai_haq10b.jpg"
   },
   {
-    "id": "escalar-azul",
-    "title": "Escalar Azul (Philippine Blue)",
-    "scientific": "Pterophyllum scalare var. Blue",
-    "origin": "Selección filipina",
-    "popularity": "Iridiscencia azul cobalto única en cíclidos.",
-    "params": {
-      "gh": "3 - 10 dGH",
-      "ph": "6.0 - 7.0",
-      "temp": "24-28°C"
-    },
-    "aquarium": "Mínimo 150 Litros. Alto.",
-    "behavior": "Territorial.",
-    "compatibility": "Cíclidos enanos, Tetras grandes.",
-    "engineerTip": "Madurez: El color azul se intensifica drásticamente cuando el pez alcanza la madurez sexual y comienza el periodo de cría.",
-    "citation": null,
-    "longDescription": "El Escalar Azul o 'Philippine Blue' (Pterophyllum scalare var. 'Blue') es una de las mutaciones de color más recientes y revolucionarias en el mundo de los cíclidos ángel. Desarrollada originalmente por el criador filipino Ken Kennedy, esta variedad presenta un brillo plateado iridiscente que, bajo la iluminación adecuada, emite profundos reflejos azul cobalto o turquesa. No es una coloración sólida, sino un efecto estructural que se intensifica a medida que el pez madura, convirtiéndose en una verdadera joya para el acuario comunitario.\n\nMorfología y Genética Especial:\nGenéticamente, el rasgo azul es recesivo y suele combinarse con otras variedades para crear el 'Blue Zebra', 'Blue Marble' o 'Blue Ghost'. A diferencia del escalar común, el Philippine Blue tiende a mostrar una coloración más intensa en la parte superior del cuerpo y en los filamentos de las aletas pectorales y dorsales. Su cuerpo es el clásico disco comprimido con aletas largas que pueden alcanzar una envergadura impresionante si se les proporciona el espacio adecuado.\n\nCuidados y Dinámica de Grupo:\nComo todo cíclido, el Escalar Azul posee un temperamento complejo. Son pacíficos durante su etapa juvenil, pero al alcanzar la madurez sexual (alrededor de los 8-10 meses), se vuelven territoriales y forman parejas estables. Para un grupo de 4 o 5 ejemplares, se necesita un acuario de al menos 200 litros, con una altura mínima de 50 cm. El diseño del tanque debe incluir 'líneas de visión cortadas' mediante el uso de troncos largos o plantas de tallo alto para que los individuos acosados puedan esconderse.\n\nCalidad del Agua Amazónica:\nProsperan en aguas que emulen el biotopo amazónico: suaves, ácidas y ricas en taninos. El pH ideal está entre 6.0 y 7.0, con un gH de 4-10. La temperatura es fundamental: nunca debe bajar de 26°C, situándose idealmente en 27°C o 28°C para potenciar su sistema inmune. Son sensibles a los nitratos altos, por lo que una filtración biológica potente y cambios de agua semanales del 25% son la norma de oro.\n\nNutrición para el Color:\nPara resaltar los pigmentos azules y la iridiscencia, su dieta debe ser rica en vitaminas y carotenoides. Aceptan gránulos y escamas de alta gama, pero el aporte de alimento congelado (artemia enriquecida, mysis o larva blanca) es lo que garantiza un crecimiento óptimo y colores vibrantes. Son peces inteligentes que aprenden a reconocer rutinas de alimentación y pueden vivir entre 10 y 12 años con los cuidados adecuados.",
-    "habitat": "Doméstico.",
-    "feeding": "Omnívoro.",
-    "difficulty": "Intermedio",
-    "category": "Cíclidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414558/pez_Escalar_Azul_Philippine_Blue_puyc4q.jpg"
-  },
-  {
     "id": "falso-zorro-volador",
     "title": "Falso Zorro Volador",
     "scientific": "Epalzeorhynchos kalopterus",
@@ -470,9 +240,9 @@
     "params": {
       "gh": "5 - 20 dGH",
       "ph": "6.0 - 7.5",
-      "temp": "24-28°C"
+      "temp": "22-26°C"
     },
-    "aquarium": "Mínimo 120 Litros.",
+    "aquarium": "Mínimo 240 Litros, con 1,2 m de largo.",
     "behavior": "Territorial y agresivo con otros peces de fondo.",
     "compatibility": "Peces grandes de nado rápido.",
     "engineerTip": "Identificación: La línea negra es lisa (no zigzag) y tiene una línea dorada justo encima. Deja de comer algas al llegar a adulto.",
@@ -483,29 +253,6 @@
     "difficulty": "Intermedio",
     "category": "Ciprínidos",
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414559/pez_Falso_Zorro_Volador_Epalzeorhynchos_kalopterus_qkozqx.jpg"
-  },
-  {
-    "id": "gamba-blue-velvet",
-    "title": "Gamba Blue Velvet",
-    "scientific": "Neocaridina davidi var. Blue",
-    "origin": "Selección asiática",
-    "popularity": "Azul profundo y traslúcido como el terciopelo.",
-    "params": {
-      "gh": "6 - 14 dGH",
-      "ph": "6.5 - 7.5",
-      "temp": "18-28°C"
-    },
-    "aquarium": "Mínimo 10 Litros.",
-    "behavior": "Pacífica.",
-    "compatibility": "Nano-peces.",
-    "engineerTip": "Sustrato: Usa sustratos claros o blancos para que su color azul oscuro resalte más, de lo contrario se 'pierden' visualmente en el fondo.",
-    "citation": null,
-    "longDescription": "La Gamba Blue Velvet (Neocaridina davidi var. 'Blue Velvet') es una de las variaciones cromáticas más impactantes en el mundo del aquascaping y los nano-acuarios. Su color azul eléctrico profundo y translúcido crea un contraste místico y calmado, especialmente cuando se desplazan sobre sustratos oscuros o entre helechos de color verde intenso. Al ser una variante de la resistente Neocaridina davidi, ofrece la belleza de las gambas exóticas con la facilidad de cuidado de las especies más básicas.\n\nPapel en el Ecosistema:\nAl igual que sus parientes rojas, las Blue Velvet son detritívoras incansables. Su labor consiste en procesar constantemente la materia orgánica en descomposición del acuario: desde restos de hojas de plantas hasta exceso de alimento de los peces. Su pequeño tamaño les permite llegar a rincones donde ningún filtro ni sifón puede acceder, manteniendo el acuario libre de picos de amoníaco por materia orgánica estancada. Además, son un indicador biológico excelente; si las gambas están activas y nadando, el agua está sana.\n\nCuidados y Dinámica de la Muda:\nEl éxito con la Blue Velvet reside en la estabilidad mineral. Para que puedan mudar su piel sin problemas, necesitan una concentración adecuada de carbonatos y sales. Se recomienda un kH de 3-6 y un gH de 6-10. Si el agua es demasiado blanda, no podrán endurecer su nuevo caparazón; si es muy dura, el caparazón será tan rígido que no podrán salir de él. Un pH estable entre 6.8 y 7.6 es ideal. El uso de sales específicas para gambas en los cambios de agua es la mejor forma de asegurar estos parámetros.\n\nConfiguración del Nano-Acuario:\nUn acuario de solo 10 o 15 litros puede albergar una colonia próspera de Blue Velvet. Se benefician enormemente de la presencia de musgos (como Musgo de Java o Christmas Moss), donde los ejemplares jóvenes pueden esconderse de posibles depredadores y encontrar alimento microscópico. Son muy sensibles al cobre (presente en algunos fertilizantes para plantas o medicamentos para peces), por lo que siempre se deben usar productos 'Shrimp Safe'.\n\nReproducción y Genética:\nSon criadoras prolíficas. Una vez establecidas, verás hembras con 'huevos' azules o amarillentos en su abdomen. En 30 días, nacerán réplicas exactas de los adultos. Para mantener la calidad del color 'Blue Velvet', es recomendable no mezclarlas con otras variedades de Neocaridina (como Red Cherry), ya que la descendencia tenderá a recuperar el color marrón/transparente de la forma salvaje en pocas generaciones.",
-    "habitat": "Doméstico.",
-    "feeding": "Detritívora.",
-    "difficulty": "Fácil",
-    "category": "Invertebrados",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414558/pez_Gamba_Blue_Velvet_cfb64i.jpg"
   },
   {
     "id": "cherry",
@@ -536,29 +283,6 @@
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766705987/gamba_red_cherry_d124pp.png"
   },
   {
-    "id": "gamba-red-fire",
-    "title": "Gamba Red Fire / Painted Fire Red",
-    "scientific": "Neocaridina davidi var. Fire Red",
-    "origin": "Selección intensiva",
-    "popularity": "Rojo opaco total, como pintura de uñas.",
-    "params": {
-      "gh": "6 - 14 dGH",
-      "ph": "6.5 - 7.5",
-      "temp": "18-28°C"
-    },
-    "aquarium": "Mínimo 10 Litros.",
-    "behavior": "Pacífica.",
-    "compatibility": "Invertebrados.",
-    "engineerTip": "Pureza: Para mantener este color tan opaco, debes retirar (culling) a los ejemplares con manchas claras para que no diluyan la genética del grupo.",
-    "citation": null,
-    "longDescription": "La Gamba Red Fire (Neocaridina davidi var. 'Red Fire' o 'Painted Fire Red') es el estándar de oro en los acuarios de invertebrados. Se trata de una selección genética intensiva de la gamba cereza (Red Cherry), donde se busca un color rojo sólido, opaco y profundo que cubra no solo el cuerpo, sino también las patas, sin dejar transparencia alguna. Son organismos fascinantes que aportan vida, color y una función ecológica vital de limpieza en cualquier acuario plantado o nano-acuario.\n\nEcología y Limpieza:\nLas Red Fire son auténticas máquinas de limpieza. Pasan todo el día pastando sobre el sustrato, las rocas y las hojas de las plantas, consumiendo biofilm, restos de comida y algas microscópicas. No dañan las plantas sanas; al contrario, al limpiar la superficie de las hojas, facilitan la fotosíntesis. Son extremadamente pacíficas y sociales, y su comportamiento se vuelve más natural y visible cuando se mantienen en colonias de al menos 10 o 15 individuos.\n\nRequerimientos de Agua y Muda:\nEl aspecto más crítico de su cuidado es la osmorregulación. Al ser crustáceos, deben mudar su exoesqueleto para crecer. Para ello, necesitan un agua con una dureza específica (gH 6-10 y kH 3-6) que les proporcione los minerales necesarios para formar su nueva 'coraza'. Un pH de 6.8 a 7.5 es ideal. Son muy sensibles al cobre y a los nitratos altos; el uso de acondicionadores que eliminen metales pesados es obligatorio. La temperatura óptima está entre 22°C y 26°C; a temperaturas más altas su metabolismo se acelera (viven menos pero crían más), mientras que a menos de 20°C su actividad disminuye.\n\nAlimentación y Reproducción:\nAunque se alimentan de lo que encuentran en el acuario, una dieta suplementada con pellets específicos para gambas ricos en calcio y espirulina mejorará su coloración y salud. Las hojas secas de terminalia catappa (Almendro Indio) son un excelente complemento al liberar taninos protectores y generar biofilm comestible. La reproducción es sencilla: si los parámetros son estables y no hay depredadores, las hembras portarán los huevos bajo sus pleópodos (patas nadadoras) durante unos 25-30 días hasta que nazcan 'mini-gambas' completamente formadas.\n\nCompatibilidad:\nEn un acuario comunitario, corren el riesgo de ser devoradas por casi cualquier pez que sea más grande que ellas. Los mejores compañeros son peces tipo microrasbora, caracoles y otros tipos de gambas que no se hibriden (como las Caridinas, siempre que los parámetros sean compatibles).",
-    "habitat": "Doméstico.",
-    "feeding": "Algas y biofilm.",
-    "difficulty": "Fácil",
-    "category": "Invertebrados",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414562/pez_Gamba_Red_Fire_-_Painted_Fire_Red_Neocaridina_davidi_var._Fire_Red_qylxoa.jpg"
-  },
-  {
     "id": "goldfish",
     "title": "Goldfish",
     "scientific": "Carassius auratus",
@@ -569,7 +293,7 @@
       "ph": "7.0 - 8.0",
       "temp": "10-24°C"
     },
-    "aquarium": "Mínimo 40L por pez (Variedades Fancy) o 100L por pez (Cometa). NUNCA en bolas de cristal.",
+    "aquarium": "Mínimo 100 Litros para el primero y 50 más por cada compañero.",
     "behavior": "Pacíficos, torpes al nadar y comen todo lo que les quepa en la boca. Escarban constantemente el sustrato.",
     "compatibility": "Otros Goldfish, Locha de Dojo. Incompatibles con peces tropicales por temperatura.",
     "engineerTip": "Carga Biológica Masiva: Son \"máquinas de amoniaco\". Los Goldfish generan mucha carga biológica; sobredimensionar el filtro un 20% es el mínimo obligatorio.",
@@ -585,75 +309,6 @@
     "difficulty": "Fácil",
     "category": "Agua Fría",
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699063/pezgoldfish_lem4yf.png"
-  },
-  {
-    "id": "goldfish-fantail",
-    "title": "Goldfish Fantail",
-    "scientific": "Carassius auratus var. Fantail",
-    "origin": "Asia",
-    "popularity": "El 'Fancy' básico con cola doble en forma de abanico.",
-    "params": {
-      "gh": "10 - 20 dGH",
-      "ph": "7.0 - 8.0",
-      "temp": "10-24°C"
-    },
-    "aquarium": "Mínimo 40L por pez.",
-    "behavior": "Pacífico.",
-    "compatibility": "Otros goldfish de nado lento.",
-    "engineerTip": "Competencia: Al ser un nado más lento, no los pongas con Goldfish Cometa, ya que estos últimos se comerán toda la comida antes.",
-    "citation": null,
-    "longDescription": "El Goldfish Cola de Abanico o Fantail (Carassius auratus var. 'Fantail') es la forma más equilibrada y clásica de los Goldfish de lujo (Fancy Goldfish). Se caracteriza por un cuerpo corto y redondeado, y una aleta caudal doble que se despliega como un abanico cuando el pez nada. Es la especie ideal para quienes desean pasar del Goldfish común a las variedades más exóticas, ya que combina la elegancia de las colas dobles con una resistencia física muy superior a la del Telescopio o el Ranchu.\n\nCaracterísticas y Natación:\nA diferencia de los Goldfish de nado rápido (como el Cometa que tiene cuerpo alargado), el Fantail es un pez de movimientos pausados y graciosos. Su cola doble no solo es un adorno; le proporciona una estabilidad única en el agua. Podemos encontrarlos en colores naranja sólido, rojo y blanco, o calicó (una mezcla moteada de rojo, negro y blanco). Su esperanza de vida es notable, superando fácilmente los 10 o 15 años si se les proporciona espacio y calidad de agua.\n\nRequerimientos de Espacio y Filtración:\nEl error más común es mantenerlos en peceras de bola, lo cual es equivalente a una sentencia de muerte lenta debido a la falta de oxígeno y el espacio minúsculo. Un solo Fantail adulto puede alcanzar los 15-20 cm, por lo que necesita al menos 40-50 litros. Son peces que ensucian mucho el agua al buscar comida constantemente. Una filtración mecánica y biológica potente es innegociable. Se recomienda una superficie de agua amplia para facilitar el intercambio gaseoso, ya que son peces con alta demanda de oxígeno.\n\nParámetros del Agua:\nSon peces de agua fría muy tolerantes. El rango óptimo es de 18°C a 24°C, aunque pueden soportar variaciones estacionales. Prefieren aguas duras y alcalinas (pH 7.0 - 8.0, gH 10-20). Debido a su forma de cuerpo compacta, sus órganos internos están comprimidos, lo que los hace propensos a la constipación y problemas de flotabilidad. Por ello, es vital evitar alimentos que se hinchen mucho en el estómago; remojar las escamas antes de darlas o usar pellets de hundimiento lento es una excelente práctica.\n\nDieta Sugerida:\nSu dieta debe estar compuesta en un 70% por vegetales. Guisantes cocidos sin piel, espinacas escaldadas o espirulina de alta calidad ayudarán a mantener su tránsito intestinal perfecto. Esto previene la temida enfermedad de la vejiga natatoria. Su naturaleza social los hace felices en grupos, por lo que, si el espacio lo permite, mantener 2 o 3 Fantails juntos creará un acuario lleno de vida y color.",
-    "habitat": "Doméstico.",
-    "feeding": "Omnívoro fibra.",
-    "difficulty": "Fácil",
-    "category": "Agua Fría",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414558/pez_Goldfish_Fantail_Carassius_auratus_var._Fantail_mprj8v.jpg"
-  },
-  {
-    "id": "goldfish-ranchu",
-    "title": "Goldfish Ranchu",
-    "scientific": "Carassius auratus var. Ranchu",
-    "origin": "Japón",
-    "popularity": "El 'Rey de los Goldfish'. Sin aleta dorsal y espalda curva.",
-    "params": {
-      "gh": "10 - 20 dGH",
-      "ph": "7.0 - 8.0",
-      "temp": "10-24°C"
-    },
-    "aquarium": "Mínimo 40L por pez. Aguas poco profundas.",
-    "behavior": "Nado muy lento y torpe.",
-    "compatibility": "Otros Ranchu o Lionheads.",
-    "engineerTip": "Profundidad: Al ser nadadores torpes, la presión del agua en tanques muy profundos puede estresarlos. Mejor tanques anchos y bajos.",
-    "citation": null,
-    "longDescription": "El Goldfish Ranchu, conocido como el 'Rey de los Goldfish' en Japón, es una de las variedades más altamente especializadas y técnicamente exigentes. Se caracteriza por la ausencia total de aleta dorsal y un cuerpo redondeado y compacto con una curvatura de la espalda pronunciada que termina en una aleta caudal pequeña y doble. Biológicamente, el Ranchu ha sido seleccionado no solo por su forma, sino por su nado característico, que es pausado y bamboleante, lo que los hace extremadamente carismáticos y apreciados en el coleccionismo avanzado.\n\nTécnicamente, el Ranchu requiere una calidad de agua superior incluso a la de otros Goldfish 'Fancy'. Al no tener aleta dorsal, su equilibrio es más precario, lo que los hace muy sensibles a la profundidad del acuario; prefieren tanques más anchos que profundos para facilitar su ascenso a la superficie. Su alimentación debe estar basada en gránulos de alta calidad específicos para Ranchu que ayuden al desarrollo de su 'wen' (excrecencia en la cabeza) y aseguren una digestión perfecta, evitando a toda costa la acumulación de gases que afecten su delicada flotabilidad.\n\nUn detalle avanzado es la observación de la curvatura de su lomo; en los concursos internacionales, el ángulo de inserción de la cola y la suavidad de la curva dorsal son evaluados con criterios de ingeniería estética. Son peces sociables que deben convivir únicamente con otros Goldfish lentos. Un Ranchu bien cuidado desarrollará una personalidad curiosa y mansa, viviendo muchos años y convirtiéndose en el centro de atención de cualquier acuario de agua fría que busque un toque de elegancia y tradición oriental de alto nivel.",
-    "habitat": "Doméstico.",
-    "feeding": "Alimentación de hundimiento obligatoria.",
-    "difficulty": "Intermedio",
-    "category": "Agua Fría",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414558/pez_Goldfish_Ranchu_hgdxnq.jpg"
-  },
-  {
-    "id": "goldfish-telescopio",
-    "title": "Goldfish Telescopio (Black Moor)",
-    "scientific": "Carassius auratus var. Telescopio",
-    "origin": "China",
-    "popularity": "Ojos saltones laterales y color negro terciopelo.",
-    "params": {
-      "gh": "10 - 20 dGH",
-      "ph": "7.0 - 8.0",
-      "temp": "10-24°C"
-    },
-    "aquarium": "Mínimo 40L por pez.",
-    "behavior": "Pacífico.",
-    "compatibility": "Otros Goldfish lentos.",
-    "engineerTip": "Visión: Tienen mala vista y ojos delicados. Evita decoraciones con aristas o puntas que puedan causar daños mecánicos.",
-    "citation": null,
-    "longDescription": "El Goldfish Telescopio (Carassius auratus var. 'Telescope Eye'), también conocido popularmente como 'Moro Negro' en su variedad negra (Black Moor), es una de las mutaciones más singulares y queridas de la carpa dorada. Su característica más distintiva son sus ojos protuberantes, que sobresalen de la cabeza en forma de cilindros o conos. Irónicamente, a pesar del nombre 'Telescopio', estos peces tienen una visión muy limitada y son un tanto torpes, lo que dicta gran parte de sus cuidados especiales.\n\nHistoria y Evolución:\nEsta variedad se originó en China a principios del siglo XVIII. Los ojos suelen comenzar a sobresalir a partir de los 6 meses de edad y pueden seguir desarrollándose hasta los dos años. A diferencia del Goldfish común, el Telescopio tiene un cuerpo corto, redondo y en forma de huevo, con aletas dobles elegantes. Se encuentran en una amplia gama de colores, incluyendo naranja, rojo, blanco, calicó y el icónico negro aterciopelado.\n\nConfiguración Especial del Acuario:\nEl bienestar de un Telescopio depende de un entorno seguro. Debido a sus ojos vulnerables, es imperativo evitar cualquier decoración con bordes afilados, rocas volcánicas o plantas de plástico rígidas que puedan causarles lesiones o úlceras oculares. El sustrato debe ser de arena suave o grava fina redondeada. Dado que son comedores lentos y con visión pobre, no deben competir por la comida con variedades de nado rápido como los Cometas o Goldfish comunes. Sus mejores compañeros son otros Goldfish de cuerpo corto como el Oranda o el Ranchu.\n\nFiltraje y Mantenimiento:\nComo todos los Goldfish, producen una gran cantidad de residuos orgánicos y amoníaco. Se requiere un filtro potente (preferiblemente de mochila o canister) pero con una salida de agua suave para no agotar al pez en su nado. Se recomienda un mínimo de 40-50 litros por cada ejemplar adulto. Los cambios de agua semanales del 30% al 50% son obligatorios para mantener los nitratos bajo control y prevenir enfermedades oculares y de la piel.\n\nParámetros del Agua:\nSon peces de agua fría, pero muy adaptables. El rango ideal de temperatura es de 18°C a 23°C. Prefieren aguas con un pH alcalino (7.2 - 8.0) y una dureza de moderada a alta (10-20 gH). Una dieta rica en fibra vegetal es esencial; además de escamas de alta calidad, se deben ofrecer guisantes cocidos (sin piel) regularmente para prevenir problemas de vejiga natatoria, una afección muy común en variedades de cuerpo comprimido.",
-    "habitat": "Doméstico.",
-    "feeding": "Omnívoro.",
-    "difficulty": "Intermedio",
-    "category": "Agua Fría",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414570/pez_Goldfish_Telescopio_Black_Moor_Carassius_auratus_var._Telescopio_fxr7ji.jpg"
   },
   {
     "id": "gourami-perla",
@@ -714,7 +369,7 @@
   {
     "id": "guppy-endler",
     "title": "Guppy Endler (Poecilia wingei)",
-    "scientific": "Poecilia wingei / Híbridos",
+    "scientific": "Poecilia wingei",
     "origin": "Venezuela (Laguna de Patos)",
     "popularity": "Colores neón metálicos y tamaño compacto.",
     "params": {
@@ -722,7 +377,7 @@
       "ph": "7.0 - 8.5",
       "temp": "22-28°C"
     },
-    "aquarium": "Mínimo 20 Litros.",
+    "aquarium": "Mínimo 40 Litros.",
     "behavior": "Extremadamente activo.",
     "compatibility": "Otros vivíparos pequeños.",
     "engineerTip": "Resistencia: Es mucho más robusto que el guppy de selección intensiva. Ideal para acuarios con poca tecnología.",
@@ -735,29 +390,6 @@
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414572/pez_Guppy_Endler_Poecilia_wingei_Poecilia_wingei_H%C3%ADbridos_zhopas.jpg"
   },
   {
-    "id": "guppy-mosaico",
-    "title": "Guppy Mosaico",
-    "scientific": "Poecilia reticulata var. Mosaic",
-    "origin": "Cría selectiva",
-    "popularity": "Aleta caudal con patrón irregular de manchas y líneas.",
-    "params": {
-      "gh": "10 - 25 dGH",
-      "ph": "7.0 - 8.0",
-      "temp": "22-28°C"
-    },
-    "aquarium": "Mínimo 40 Litros.",
-    "behavior": "Activo.",
-    "compatibility": "Vivíparos.",
-    "engineerTip": "Selección: En los ejemplares Mosaic, el patrón debe ser lo más contrastado posible, evitando que se difumine en un color sólido.",
-    "citation": null,
-    "longDescription": "El Guppy Mosaico (Poecilia reticulata var. 'Mosaic') es una de las variedades de selección más fascinantes y coloridas en el mundo de los vivíparos. Su nombre proviene del patrón intrincado y fractal que adorna su aleta caudal, recordando a los mosaicos artísticos o a la piel de un leopardo altamente estilizada. Es un pez que combina una genética compleja con la legendaria resistencia de los guppys, lo que lo convierte en la elección perfecta para dar vida y dinamismo a acuarios comunitarios y plantados.\n\nGenética y Estética de Exhibición:\nEl rasgo 'Mosaic' se caracteriza por una base de color sólida en la cola sobre la que se superponen manchas o líneas de colores contrastantes (comúnmente negro sobre rojo, azul o amarillo). A diferencia de los guppys de cola sólida, la variedad mosaico es juzgada en concursos por la uniformidad y el contraste de su patrón. El cuerpo del macho suele ser algo más pequeño que el de la hembra, pero brilla con colores metálicos e iridiscentes que complementan su espectacular aleta. Las hembras, aunque menos coloridas, suelen mostrar rastros del patrón mosaico en sus aletas dorsal y caudal, algo muy apreciado por los criadores.\n\nDinámica Social y Cuidados:\nLos guppys son peces extremadamente activos y sociales. Se recomienda mantenerlos en grupos donde la proporción de hembras supere a la de machos (idealmente 3 hembras por cada macho) para evitar que el acoso constante de los machos estrese a las hembras. Son nadadores de nivel superior y medio, lo que los hace ideales para llenar de movimiento la parte alta del acuario. Un acuario de 40 a 60 litros es suficiente para una colonia próspera. Agradecen la presencia de plantas naturales, especialmente musgos y plantas flotantes, que sirven de refugio para los alevines.\n\nParámetros del Agua y Resistencia:\nSon conocidos por su gran adaptabilidad, pero prosperan en aguas moderadamente duras y alcalinas (pH 7.0 - 8.2, gH 12-20). Aunque pueden tolerar un rango de temperatura amplio, lo ideal es mantenerlos entre 24°C y 26°C. Son sensibles a los picos de amoníaco y nitritos, pero generalmente perdonan pequeños desajustes en el mantenimiento, lo que los hace ideales para acuaristas que están empezando.\n\nAlimentación y Reproducción:\nSu dieta debe ser variada para mantener los pigmentos de sus colores vivos. Aceptan escamas de alta calidad, pero el aporte de alimentos vegetales (espirulina) y proteínas vivas o congeladas (artemia, daphnia) potenciará el tamaño de sus aletas y su brillo. La reproducción es casi garantizada; son ovovivíparos y pueden tener partos cada 30 días. Con un poco de cuidado y una alimentación rica en micropartículas, verás crecer a las nuevas generaciones de mosaicos en tu propio acuario.",
-    "habitat": "Doméstico.",
-    "feeding": "Omnívoro.",
-    "difficulty": "Fácil",
-    "category": "Vivíparos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414570/pez_Guppy_Mosaico_Poecilia_reticulata_var._Mosaic_ujb6ta.jpg"
-  },
-  {
     "id": "killi-payaso",
     "title": "Killi Payaso",
     "scientific": "Epiplatys annulatus",
@@ -766,9 +398,9 @@
     "params": {
       "gh": "1 - 5 dGH",
       "ph": "4.0 - 7.0",
-      "temp": "23-27°C"
+      "temp": "22-26°C"
     },
-    "aquarium": "Mínimo 20 Litros. Imprescindible tapa (son excelentes saltadores).",
+    "aquarium": "Mínimo 40 Litros. Imprescindible tapa, porque salta.",
     "behavior": "Viven estrictamente en la superficie del agua.",
     "compatibility": "Gambas, Boraras, Corydoras pigmeas.",
     "engineerTip": "Estratificación: Ocupan los primeros 2 cm del acuario. Asegúrate de tener plantas flotantes para que se sientan seguros bajo la luz.",
@@ -794,7 +426,7 @@
     "params": {
       "gh": "Blanda",
       "ph": "5.5 - 7.0",
-      "temp": "24-30°C"
+      "temp": "22-26°C"
     },
     "aquarium": "Mínimo 60 Litros.",
     "behavior": "Inofensiva y nocturna.",
@@ -817,7 +449,7 @@
     "params": {
       "gh": "Suave",
       "ph": "5.5 - 7.0",
-      "temp": "24-30°C"
+      "temp": "22-26°C"
     },
     "aquarium": "Mínimo 60 Litros. SUSTRATO DE ARENA obligatoria para que puedan enterrarse.",
     "behavior": "Nocturnos y tímidos. Deben vivir en grupos de 3 a 5 para sentirse seguros.",
@@ -926,7 +558,7 @@
       "ph": "6.0 - 7.5",
       "temp": "24-30°C"
     },
-    "aquarium": "Mínimo 150 Litros. Muy importante la altura del acuario (>50cm).",
+    "aquarium": "Mínimo 200 Litros, con 50 cm de alto o más.",
     "behavior": "Cíclido semi-agresivo. Depredador de peces muy pequeños.",
     "compatibility": "Corydoras, Tetras grandes (Borrachitos), Discos.",
     "engineerTip": "Formación de Parejas: Al llegar a la madurez eligen pareja para toda la vida. Se vuelven muy territoriales durante la puesta de huevos.",
@@ -954,7 +586,7 @@
       "ph": "6.5 - 7.5",
       "temp": "18-24°C"
     },
-    "aquarium": "Mínimo 60 Litros, pero debe ser LARGO (mínimo 60-80cm de frontal) para permitir sus sprints de nado.",
+    "aquarium": "Mínimo 80 Litros, con 80 cm de largo o más.",
     "behavior": "Cardumen estricto (mínimo 6-8 ejemplares). Hiperactivos de superficie. Si están solos se vuelven tímidos o agresivos.",
     "compatibility": "Cualquier pez pacífico que tolere temperaturas frescas (20-22°C).",
     "engineerTip": "Metabolismo Acelerado: Al ser tan activos, su consumo de oxígeno es alto. Asegura que la salida del filtro rompa la superficie del agua.",
@@ -970,29 +602,6 @@
     "difficulty": "Fácil",
     "category": "Ciprínidos",
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766631549/pezcebra_nqosmf.png"
-  },
-  {
-    "id": "cebra-glofish",
-    "title": "Pez Cebra GloFish®",
-    "scientific": "Danio rerio var. GloFish",
-    "origin": "Laboratorio / Transgénicos",
-    "popularity": "Colores fluorescentes bajo luz actínica.",
-    "params": {
-      "gh": "5 - 12 dGH",
-      "ph": "6.5 - 7.5",
-      "temp": "18-24°C"
-    },
-    "aquarium": "Mínimo 60 Litros.",
-    "behavior": "Hiperactivo y gregario. Requiere cardumen de al menos 6 a 8 ejemplares en acuario alargado.",
-    "compatibility": "Peces de nado rápido.",
-    "engineerTip": "Luz: Para ver su verdadero potencial, usa iluminación LED con espectro azul ('Blue Moon'). El pez parecerá brillar en la oscuridad.",
-    "citation": null,
-    "longDescription": "El Pez Cebra GloFish® es la unión perfecta entre la biotecnología moderna y la acuariofilia. A diferencia de lo que algunos creen, no están inyectados de color; su fluorescencia es el resultado de la integración de genes de proteínas fluorescentes procedentes de organismos marinos (como medusas y corales) en su propio ADN. Biológicamente, son Danio rerio normales pero con la capacidad de brillar intensamente en colores como el Naranja Eléctrico, Verde Neón y Rojo Galáctico. Esta fluorescencia es permanente y se transmite de forma hereditaria a su descendencia.\n\nTécnicamente, el GloFish Cebra mantiene la misma robustez y energía que el pez cebra común. Son peces ideales para principiantes debido a su resistencia a una amplia gama de parámetros. Sin embargo, para apreciar su verdadero valor técnico estético, se requiere una iluminación específica: los LED actínicos o de luz azul dispararán la fluorescencia de sus proteínas, haciendo que el pez parezca una luz de neón moviéndose por el acuario. Un acuario largo de al menos 60 cm es vital para permitir sus sprints de nado acrobático.\n\nSocialmente, son hiperactivos y deben mantenerse en cardúmenes de 6 o más individuos. Si están solos, su energía puede volverse nerviosa, estresando a otros habitantes. Nutricionalmente, son omnívoros voraces que aceptan cualquier alimento seco de calidad. Un detalle avanzado es su uso como 'indicadores de pureza': en laboratorios, estos peces se usan para detectar contaminantes en el agua mediante cambios en su brillo. Poseer un cardumen de GloFish Cebra es tener un pedazo de ingeniería genética vibrante y llena de vida, perfecto para dar un toque futurista y dinámico a cualquier configuración acuática.",
-    "habitat": "Laboratorio.",
-    "feeding": "Omnívoro.",
-    "difficulty": "Fácil",
-    "category": "Ciprínidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414599/pez_Pez_Cebra_GloFish_Danio_rerio_var._GloFish_yyytpe.jpg"
   },
   {
     "id": "swordtail",
@@ -1030,8 +639,8 @@
     "popularity": "El Rey del Acuario. Planos, redondos y de colores espectaculares. Solo para expertos.",
     "params": {
       "gh": "Muy blanda",
-      "ph": "5.5 - 6.5",
-      "temp": "28-31°C"
+      "ph": "5.5 - 7.0",
+      "temp": "26-30°C"
     },
     "aquarium": "Mínimo 250-300 Litros. Requieren acuarios altos y filtración sobredimensionada.",
     "behavior": "Gregarios (necesitan grupo de 5+). Muy tranquilos y majestuosos al nadar.",
@@ -1049,98 +658,6 @@
     "difficulty": "Experto",
     "category": "Cíclidos",
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699116/pezdisco_nlgttf.png"
-  },
-  {
-    "id": "disco-pigeon-blood",
-    "title": "Pez Disco Pigeon Blood",
-    "scientific": "Symphysodon aequifasciatus var. Pigeon Blood",
-    "origin": "Tailandia (1991)",
-    "popularity": "Base naranja brillante con patrones blancos/plateados.",
-    "params": {
-      "gh": "Muy blanda",
-      "ph": "5.5 - 6.5",
-      "temp": "28-31°C"
-    },
-    "aquarium": "Mínimo 300 Litros.",
-    "behavior": "Gregario.",
-    "compatibility": "Otros Discos.",
-    "engineerTip": "Melanina: Las cepas antiguas muestran 'pimienta' (puntos negros). Los ejemplares de alta calidad son 'limpios' (sin puntos).",
-    "citation": null,
-    "longDescription": "El Pez Disco Pigeon Blood es una revolucionaria mutación fijada en Tailandia en los años 80 que cambió la acuariofilia de Discos para siempre. A diferencia de las formas salvajes, el Pigeon Blood carece de las franjas verticales negras de camuflaje, presentando un cuerpo blanco nieve o naranja brillante cubierto por un intrincado patrón de estrías rojas o negras que parecen venas de mármol. Biológicamente, esta ausencia de franjas lo hace un pez mucho más brillante y visible, pero también lo hace carecer del mecanismo visual tradicional para indicar estrés, el cual es sustituido por la aparición de pequeñas motas negras llamadas 'pepper' (pimienta).\n\nTécnicamente, el Pigeon Blood es un reto de pureza. Los acuaristas buscan ejemplares con el mínimo 'pepper' posible, lo que se logra manteniendo una calidad de agua impecable y un entorno libre de estrés. Como todos los Discos, requieren una temperatura estable de 28-30°C y una filtración masiva. Son comedores lentos y exigentes; su dieta debe basarse en papillas proteicas y granulados de alta gama para asegurar que sus pigmentos rojos se mantengan eléctricos y su crecimiento circular no se detenga.\n\nSocialmente, son el centro de atención del acuario. Su nado es majestuoso y lento, transmitiendo una paz casi hipnótica. Un detalle técnico avanzado es que, al ser tan brillantes, no deben mantenerse con luces excesivamente blancas que puedan quemar visualmente su color; el uso de tubos suaves o LEDs regulables es ideal. Es el pez del 'experto' que busca la máxima sofisticación y una pieza de joyería biológica que vive y respira, representando el pináculo de la cría artesanal en la acuariofilia moderna.",
-    "habitat": "Doméstico.",
-    "feeding": "Papillas ricas en proteína.",
-    "difficulty": "Experto",
-    "category": "Cíclidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414596/pez_Pez_Disco_Pigeon_Blood_dko79r.jpg"
-  },
-  {
-    "id": "disco-turquesa",
-    "title": "Pez Disco Turquesa",
-    "scientific": "Symphysodon aequifasciatus var. Turquoise",
-    "origin": "Alemania/EE.UU.",
-    "popularity": "Base roja con estrías onduladas azul eléctrico.",
-    "params": {
-      "gh": "Muy blanda",
-      "ph": "5.5 - 6.5",
-      "temp": "28-31°C"
-    },
-    "aquarium": "Mínimo 300 Litros.",
-    "behavior": "Gregario majestuoso.",
-    "compatibility": "Tetras Cardenal.",
-    "engineerTip": "Contraste: Las estrías azules deben cubrir todo el cuerpo en un ejemplar de alta calidad, sin dejar grandes huecos de color base.",
-    "citation": null,
-    "longDescription": "El Pez Disco Turquesa (Symphysodon aequifasciatus var. 'Turquoise') es considerado históricamente como el 'Rey del Acuario'. Esta variedad en particular destaca por sus intrincados patrones de líneas onduladas de color turquesa neón sobre un fondo rojo o marrón. Es una de las cepas de disco más establecidas y robustas, ideal para aquellos acuaristas que desean iniciarse en el fascinante y exigente mundo de los Discos sin la extrema fragilidad de algunas variedades más modernas.\n\nNaturaleza Social y Jerarquía:\nLos discos no son peces solitarios; son animales de cardumen que necesitan vivir en grupos de al menos 6 individuos. Dentro del grupo, establecen una jerarquía social estricta. Ver a un grupo de discos nadar coordinadamente es una de las experiencias más gratificantes del hobby. Son peces de movimientos lentos y pausados que requieren un entorno tranquilo, libre de ruidos fuertes o movimientos bruscos cerca del acuario, ya que son asustadizos por naturaleza.\n\nEl Desafío de la Calidad del Agua:\nLa fama de 'difíciles' de los discos proviene de sus requerimientos químicos. Necesitan agua extremadamente pura, blanda (gH 2-6) y ácida (pH 6.0 - 6.5). Sin embargo, el factor más crítico es la temperatura, que debe mantenerse constante entre 28°C y 30°C. Esta temperatura acelera su metabolismo pero también inhibe el crecimiento de muchos patógenos. Requieren una filtración biológica masiva y se recomienda el uso de turba o ácidos húmicos para acondicionar el agua y darles esa tonalidad ámbar que tanto les gusta.\n\nDiseño del Acuario de Discos:\nUn acuario para discos debe ser grande, idealmente de 300 litros en adelante (calculando unos 50 litros por pez adulto). La decoración debe basarse en raíces grandes que bajen desde la superficie y plantas que soporten las altas temperaturas, como Anubias, Helechos de Java o Echinodorus. La iluminación no debe ser demasiado intensa, o al menos debe haber zonas de sombra densa donde los peces puedan retirarse.\n\nNutrición de Élite:\nLa dieta es fundamental para su crecimiento circular y colores brillantes. Los discos necesitan una dieta variada y de alta calidad: papillas caseras (a base de corazón de ternera o pescado y vegetales), artemia, larva roja y gránulos específicos para discos que se hundan lentamente. Dado que comen despacio, es importante no mantenerlos con compañeros muy voraces que les roben el alimento. Son peces longevos que pueden superar los 12 años si se mantiene la disciplina de los cambios de agua (mínimo 50% semanal).",
-    "habitat": "Doméstico.",
-    "feeding": "Papillas proteicas.",
-    "difficulty": "Experto",
-    "category": "Cíclidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414594/pez_Pez_Disco_Turquesa_oubffa.jpg"
-  },
-  {
-    "id": "escalar-marmol",
-    "title": "Pez Escalar Mármol",
-    "scientific": "Pterophyllum scalare var. Marble",
-    "origin": "Selección doméstica",
-    "popularity": "Patrón de manchas negras irregulares sobre blanco.",
-    "params": {
-      "gh": "3 - 10 dGH",
-      "ph": "6.0 - 7.5",
-      "temp": "24-30°C"
-    },
-    "aquarium": "Mínimo 150 Litros. Alto.",
-    "behavior": "Cíclido territorial.",
-    "compatibility": "Compañeros robustos.",
-    "engineerTip": "Patrón: El patrón de mármol es como una huella dactilar; no hay dos peces iguales. Esto permite identificar a tus ejemplares individualmente.",
-    "citation": null,
-    "longDescription": "El Escalar Mármol (Pterophyllum scalare var. 'Marble') es una de las variedades más icónicas y apreciadas en la acuariofilia mundial. Su patrón distintivo, caracterizado por una mezcla aleatoria de manchas negras, blancas y plateadas, lo diferencia del patrón de rayas verticales del escalar salvaje. Esta coloración es el resultado de décadas de selección genética cuidadosa, lo que ha dado lugar a un pez que no solo es visualmente impactante, sino también robusto y adaptable a la vida en cautiverio.\n\nBiología y Comportamiento:\nAl igual que sus parientes salvajes originarios de la cuenca del Amazonas, el Escalar Mármol posee un cuerpo comprimido lateralmente y aletas extremadamente largas y elegantes. Esta morfología les permite deslizarse sin esfuerzo entre la vegetación densa y las raíces sumergidas. Se trata de un pez social pero jerárquico; en grupos grandes, establecen una escala social compleja donde los individuos dominantes reclaman las mejores zonas de alimentación y refugio. Son conocidos por su inteligencia y su capacidad para reconocer a sus cuidadores, a menudo acercándose al cristal frontal durante la alimentación.\n\nRequerimientos del Acuario:\nUn acuario para Escalares Mármol debe priorizar la altura sobre la longitud, dada la envergadura vertical de sus aletas. Se recomienda un volumen mínimo de 150 litros para una pareja o un grupo pequeño. La decoración debe incluir plantas altas como Echinodorus (Amazonas) o Vallisnerias, que proporcionan refugios naturales y sitios potenciales de desove. El flujo de agua debe ser moderado; un filtro potente es esencial para procesar los desechos orgánicos, pero se debe evitar una corriente excesiva que dificulte el nado pausado de estos elegantes peces. El sustrato de arena o grava fina es ideal para permitirles buscar restos de comida sin lastimar sus delicados filamentos.\n\nParámetros del Agua:\nPrefieren aguas blandas y ligeramente ácidas, emulando su origen amazónico. Un pH entre 6.2 y 7.4 y un gH de 4 a 12 son rangos seguros. La temperatura es crítica: deben mantenerse entre 25°C y 28°C para asegurar un metabolismo estable y un sistema inmunológico fuerte.\n\nAlimentación y Salud:\nSon omnívoros oportunistas. En el acuario, aceptan fácilmente escamas y gránulos de alta calidad, pero su dieta debe complementarse regularmente con alimento vivo o congelado como artemia, larva roja o daphnia. Esto no solo intensifica su coloración mármol, sino que también estimula el comportamiento de reproducción. La salud del Escalar Mármol depende directamente de la calidad del agua; son sensibles a los nitratos altos, lo que puede manifestarse en la erosión de sus filamentos o la aparición de Hexamita (agujero en la cabeza). Los cambios de agua regulares del 25% son la mejor herramienta de prevención.",
-    "habitat": "Doméstico.",
-    "feeding": "Omnívoro.",
-    "difficulty": "Intermedio",
-    "category": "Cíclidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414593/pez_Pez_Escalar_M%C3%A1rmol_Pterophyllum_scalare_var._Marble_cwgiiu.jpg"
-  },
-  {
-    "id": "espada-kohaku",
-    "title": "Pez Espada Kohaku / Koi",
-    "scientific": "Xiphophorus hellerii var. Kohaku",
-    "origin": "Cría selectiva",
-    "popularity": "Cuerpo blanco traslúcido con manchas rojas intensas.",
-    "params": {
-      "gh": "10 - 25 dGH",
-      "ph": "7.0 - 8.0",
-      "temp": "22-28°C"
-    },
-    "aquarium": "Mínimo 100 Litros.",
-    "behavior": "Muy activo.",
-    "compatibility": "Comunitarios agua dura.",
-    "engineerTip": "Estética: Son espectaculares en acuarios con fondos oscuros, donde el color blanco brillante resalta como una luz.",
-    "citation": null,
-    "longDescription": "El Pez Espada Kohaku o 'Koi Swordtail' (Xiphophorus helleri var. 'Kohaku') es una variedad de selección que emula el patrón de coloración de las carpas Koi japonesas de alta gama. Su cuerpo presenta un blanco puro porcelana con manchas de un rojo intenso y definido, a menudo distribuidas de forma asimétrica. En los machos, la característica 'espada' de la aleta caudal suele ser también de color rojo o bicolor, creando un pez de comunidad que combina la robustez de los poecílidos con una estética digna de exposición.\n\nBiología y Dinámica Social:\nSon peces extremadamente activos y saltadores natos. El macho posee un gonopodio (aleta anal modificada para la reproducción) y una espada larga que utiliza para impresionar a las hembras. Son polígamos; para evitar que las hembras sufran acoso constante, la regla de oro es mantener al menos 3 hembras por cada macho. Son nadadores de nivel medio y superior, patrullando constantemente el acuario en busca de alimento o interactuando entre ellos.\n\nConfiguración del Acuario:\nRequieren acuarios espaciosos de al menos 100-120 litros, ya que los machos pueden alcanzar los 12 cm de largo (sin contar la espada) y necesitan espacio para sus rápidas maniobras de cortejo. El acuario debe estar densamente plantado en los laterales y el fondo para proporcionar refugio a las hembras y posibles alevines, pero debe mantener un área central amplia de nado libre. Es IMPRESCINDIBLE contar con una tapa segura, pues los saltos fuera del tanque son la causa número uno de bajas en esta especie.\n\nParámetros del Agua:\nA diferencia de los tetras, los Espada Kohaku prefieren aguas moderadamente duras y alcalinas. El pH ideal se sitúa entre 7.2 y 8.0, con un gH de 12 a 20. La temperatura óptima está entre 24°C y 27°C. Son peces muy resistentes que perdonan pequeños errores de principiante, pero agradecen mucho los cambios de agua regulares del 25% para mantener los nitratos bajos y fomentar el crecimiento de la 'espada' en los machos.\n\nAlimentación y Cría:\nSon omnívoros con una fuerte necesidad de aporte vegetal. Aceptan cualquier comida comercial, pero se recomienda darles comida rica en espirulina para mantener el blanco y rojo del patrón Kohaku siempre brillantes. Son ovovivíparos (paren crías vivas). Si el acuario tiene suficientes plantas flotantes (como Limnobium o Ceratophyllum), algunos alevines sobrevivirán naturalmente y llenarán el acuario de color en pocos meses.",
-    "habitat": "Doméstico.",
-    "feeding": "Omnívoro.",
-    "difficulty": "Fácil",
-    "category": "Vivíparos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414595/pez_Pez_Espada_Kohaku_Koi_Xiphophorus_hellerii_var._Kohaku_qz6nur.jpg"
   },
   {
     "id": "pez-hacha",
@@ -1181,7 +698,7 @@
       "ph": "6.5 - 7.5",
       "temp": "22-26°C"
     },
-    "aquarium": "Mínimo 300 Litros PARA UN SOLO EJEMPLAR. Crecen hasta 30-35 cm.",
+    "aquarium": "Mínimo 500 Litros para un solo adulto.",
     "behavior": "Depredador inteligente. Comerá cualquier pez que le quepa en la boca.",
     "compatibility": "Otros cíclidos grandes (Severum, Terror Verde) o Plecostomus grandes.",
     "engineerTip": "Fuerza Bruta: Son tan fuertes que pueden romper calentadores de vidrio o mover rocas pesadas. Usa protectores de plástico para el equipo técnico.",
@@ -1197,52 +714,6 @@
     "difficulty": "Intermedio",
     "category": "Cíclidos",
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699111/pezoscar_gic9ye.png"
-  },
-  {
-    "id": "oscar-albino",
-    "title": "Pez Óscar Albino / Lutino",
-    "scientific": "Astronotus ocellatus var. Albino",
-    "origin": "Mutación fijada",
-    "popularity": "Fondo blanco crema con patrones naranja fuego.",
-    "params": {
-      "gh": "10 - 20 dGH",
-      "ph": "6.5 - 7.5",
-      "temp": "22-26°C"
-    },
-    "aquarium": "Mínimo 300 Litros.",
-    "behavior": "Inteligente y voraz.",
-    "compatibility": "Peces grandes.",
-    "engineerTip": "Vista: Sus ojos rojos o claros pueden ser un poco más sensibles a la iluminación LED fuerte.",
-    "citation": null,
-    "longDescription": "El Pez Óscar Albino (Astronotus ocellatus var. 'Albino' o 'Lutino') es uno de los cíclidos más carismáticos y 'mascota' que un acuarista puede poseer. A diferencia de la forma salvaje oscura y camuflada, la variedad albina presenta un cuerpo blanco cremoso o rosado, típicamente adornado con manchas naranja fuego o rojo intenso. Es un pez de gran tamaño y personalidad desbordante, capaz de reconocer a sus dueños, pedir comida de forma histriónica e incluso interactuar con objetos dentro del acuario.\n\nInteligencia y Personalidad 'Perruna':\nLos Óscares son famosos por su nivel de consciencia. Son peces que 'observan atrás'; pasan gran parte del tiempo mirando fuera del cristal lo que ocurre en la habitación. Tienen la capacidad de aprender trucos básicos y suelen tener comportamientos individuales únicos. Sin embargo, esta inteligencia conlleva un lado travieso: son conocidos por redecorar el acuario a su gusto, moviendo piedras, arrancando plantas y enterrando equipamiento si no les gusta su ubicación. Por esto, se recomienda una decoración minimalista y muy pesada.\n\nEspacio y Requerimientos Técnicos:\nUn Óscar Albino no es un pez para acuarios pequeños. Dado que puede alcanzar fácilmente los 30-35 cm en un par de años, se requiere un acuario mínimo de 250-300 litros para un solo ejemplar. Si se desea mantener una pareja, se debe saltar a los 500 litros. La filtración debe ser extrema; son comedores voraces y descuidados que generan una gran carga biológica. Se recomiendan dos filtros canister potentes trabajando en paralelo para asegurar un agua cristalina y libre de amoníaco.\n\nCalidad del Agua y Salud:\nSon peces robustos, pero sensibles a la mala calidad del agua. El pH debe estar entre 6.5 y 7.5, con una dureza blanda a media. La temperatura óptima es de 24°C a 28°C. El mayor riesgo de salud para un Óscar es la 'Erosión de la Línea Lateral' (HITH), a menudo causada por una combinación de falta de vitaminas y agua rica en nitratos. El mantenimiento debe incluir cambios de agua semanales del 50% de forma estricta.\n\nAlimentación:\nSon carnívoros oportunistas. Su dieta debe basarse en pellets de gran tamaño de alta calidad específicos para cíclidos grandes. Es vital complementar con alimento fresco como trozos de pescado, mejillones o gambas. Se debe evitar alimentar exclusivamente con peces vivos de procedencia dudosa, ya que son la principal fuente de parásitos. Un Óscar bien alimentado y cuidado puede ser un compañero por más de 10 o 15 años.",
-    "habitat": "Doméstico.",
-    "feeding": "Carnívoro.",
-    "difficulty": "Intermedio",
-    "category": "Cíclidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414593/pez_Pez_%C3%93scar_Albino_Lutino_nphli7.jpg"
-  },
-  {
-    "id": "oscar-tigre",
-    "title": "Pez Óscar Tigre",
-    "scientific": "Astronotus ocellatus var. Tiger",
-    "origin": "Sudamérica (Amazonas)",
-    "popularity": "Patrón naranja fuego sobre fondo negro profundo.",
-    "params": {
-      "gh": "10 - 20 dGH",
-      "ph": "6.5 - 7.5",
-      "temp": "22-26°C"
-    },
-    "aquarium": "Mínimo 300 Litros por ejemplar.",
-    "behavior": "Depredador inteligente con gran personalidad.",
-    "compatibility": "Cíclidos grandes.",
-    "engineerTip": "Interacción: El Óscar Tigre es capaz de reconocer a su dueño y asociarlo con la comida. ¡Es lo más cercano a un perro acuático!",
-    "citation": null,
-    "longDescription": "El Pez Óscar Tigre (Astronotus ocellatus var. Tiger) es la personificación del carácter y la fuerza en los cíclidos sudamericanos. Su nombre técnico 'Tiger' hace referencia a los patrones de color naranja ardiente e irregular que contrastan sobre su cuerpo oscuro, creando un efecto visual que imita las llamas o la piel de un felino selvático. Biológicamente, es un depredador inteligente con una capacidad de aprendizaje asombrosa; son capaces de reconocer rostros, seguir objetos con la mirada y asociar sonidos específicos con la hora de la alimentación.\n\nTécnicamente, el Óscar Tigre es un 'gigante' que requiere un compromiso serio de volumen. Un solo ejemplar adulto necesita al menos 300 litros debido a su enorme producción de amoníaco y su necesidad de espacio vital para estirar su potente musculatura. La filtración debe ser masiva, sobredimensionada hasta dos veces el volumen del acuario, para gestionar sus desechos orgánicos. Además, al tener una fuerza física considerable, son capaces de mover rocas pesadas y golpear equipos de vidrio, por lo que el uso de calentadores protegidos y decoración pesada es obligatorio.\n\nEn cuanto a su comportamento social, el Óscar Tigre es territorial pero curiosamente manso con sus cuidadores habituales, llegando a comer de la mano. Sin embargo, cualquier ser vivo que quepa en su boca será considerado alimento. Un detalle avanzado de su salud es su sensibilidad a la 'enfermedad del agujero en la cabeza' (Hexamita), la cual suele dispararse por falta de vitaminas y mala calidad del agua. Con una dieta variada de pellets de alta calidad, insectos y pescado blanco, el Óscar Tigre puede vivir más de 12 años, convirtiéndose en una mascota acuática con la que se establece un vínculo social único y gratificante.",
-    "habitat": "Amazonas.",
-    "feeding": "Omnívoro carnívoro.",
-    "difficulty": "Intermedio",
-    "category": "Cíclidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414571/pez_oscar_tigre_xc9sgw.jpg"
   },
   {
     "id": "platy",
@@ -1273,52 +744,6 @@
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766631467/pezplaty_sohkt7.png"
   },
   {
-    "id": "platy-mickey-mouse",
-    "title": "Platy Mickey Mouse",
-    "scientific": "Xiphophorus maculatus var. Mickey Mouse",
-    "origin": "Cría selectiva",
-    "popularity": "Mancha icónica en la cola que imita la silueta de Disney.",
-    "params": {
-      "gh": "10 - 20 dGH",
-      "ph": "7.0 - 8.0",
-      "temp": "20-26°C"
-    },
-    "aquarium": "Mínimo 60 Litros.",
-    "behavior": "Extremadamente pacífico.",
-    "compatibility": "Comunitarios estándar.",
-    "engineerTip": "Variante: Puedes encontrar el patrón Mickey Mouse en platys de base roja, azul o amarilla. ¡Busca el que mejor contraste con tu sustrato!",
-    "citation": null,
-    "longDescription": "El Platy Mickey Mouse es una de las variedades de vivíparos más famosas y divertidas de la acuariofilia. Su nombre se debe a una formación de tres manchas negras circulares en el pedúnculo caudal que imitan perfectamente la silueta del icónico personaje de Disney. Biológicamente, este patrón es altamente estable y heredable, lo que ha permitido que se extienda a platys de diversos colores base como rojo, azul, naranja y amarillo. Es un pez de cuerpo compacto y nado activo que aporta una nota de color y curiosidad a la zona media del tanque.\n\nTécnicamente, el Platy Mickey Mouse es el pez ideal para principiantes y para acuarios comunitarios pacíficos. Son extremadamente resistentes y se adaptan a una amplia gama de parámetros de agua, aunque prefieren aguas moderadamente duras y alcalinas. Dado que son saltadores expertos ante el mínimo susto, el acuario debe estar perfectamente tapado. Fisiológicamente, tienen un apetito voraz y pasan el día buscando algas y restos orgánicos entre las plantas, ayudando indirectamente al mantenimiento de la limpieza biológica del sistema.\n\nSocialmente, son peces sociables que no forman cardúmenes estrictos pero disfrutan de la compañía de su especie. Un ratio de un macho por cada tres hembras es esencial para evitar el acoso constante de los machos, lo que reduce el estrés metabólico del grupo. Son muy prolíficos; en un acuario con musgos o vegetación densa, los alevines Mickey Mouse sobrevivirán fácilmente, permitiendo observar el ciclo de la vida de forma continua. Es, sin duda, una opción llena de color, historia genética y facilidad de cuidado para cualquier entusiasta del mundo acuático.",
-    "habitat": "Doméstico.",
-    "feeding": "Omnívoro con aporte vegetal.",
-    "difficulty": "Fácil",
-    "category": "Vivíparos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414608/pez_Platy_Mickey_Mouse_ggafkq.jpg"
-  },
-  {
-    "id": "platy-sunset",
-    "title": "Platy Sunset / Marigold",
-    "scientific": "Xiphophorus maculatus var. Sunset",
-    "origin": "Cría selectiva",
-    "popularity": "Degradado de amarillo a naranja/rojo en la cola.",
-    "params": {
-      "gh": "10 - 20 dGH",
-      "ph": "7.0 - 8.0",
-      "temp": "20-26°C"
-    },
-    "aquarium": "Mínimo 60 Litros.",
-    "behavior": "Pacífico.",
-    "compatibility": "Comunitarios.",
-    "engineerTip": "Color: El degradado es más intenso en acuarios con una dieta variada y rica en vegetales.",
-    "citation": null,
-    "longDescription": "El Platy Sunset (Xiphophorus maculatus var. 'Sunset'), también conocido como Platy Marigold, es una de las variedades de color más vibrantes y alegres para el acuario comunitario. Su nombre hace honor a su degradado de color: comienza con un amarillo brillante en la parte frontal del cuerpo que se transforma suavemente en un naranja fuego o rojizo hacia la cola. Es el pez ideal para principiantes que buscan un estallido de color cálido y un animal extremadamente fácil de cuidar y reproducir.\n\nNaturaleza Social y Facilidad de Cuidado:\nLos Platys son peces sumamente pacíficos y sociales. Se sienten más cómodos cuando viven en grupos de al menos 5 o 6 individuos. Son exploradores incansables que ocupan todos los niveles del acuario, aunque prefieren patrullar el nivel medio y superior. A diferencia de otros peces más asustadizos, los Platys Sunset suelen ser muy visibles y activos, interactuando constantemente entre ellos y con la decoración del tanque.\n\nConfiguración del Acuario y Paisajismo:\nUn acuario de 40 a 60 litros es suficiente para una pequeña colonia de Platys. Les encantan los acuarios bien plantados; disfrutan picoteando el biofilm y las algas tiernas de las hojas (como las de Hygrophila o Ambulia). Un entorno con muchas plantas también es vital si se desea que las crías sobrevivan, ya que los adultos no tienen instinto paternal y podrían comerse a los alevines si no encuentran refugio rápido entre el musgo o la vegetación densa.\n\nParámetros del Agua:\nSon peces de aguas duras y pH alcalino. El rango ideal es un pH entre 7.2 y 8.0, con un gH de 12 a 20. Aunque son muy adaptables, no prosperan en aguas demasiado blandas y ácidas, donde pueden volverse propensos a enfermedades de la piel. La temperatura debe mantenerse entre 22°C y 26°C. Son muy resistentes a las fluctuaciones de parámetros, lo que los hace perfectos para quienes están aprendiendo los fundamentos de la química del agua.\n\nNutrición y Reproducción:\nLos Platys son omnívoros con una fuerte preferencia por el aporte vegetal. Su dieta debe incluir escamas de buena calidad y, ocasionalmente, comida rica en espirulina para mantener sus colores 'sunset' intensos. La reproducción es pan comido: son ovovivíparos. Si tienes machos y hembras, tendrás alevines casi todos los meses. Para evitar el agotamiento de las hembras, siempre mantén una proporción de dos o tres hembras por cada macho en el acuario.",
-    "habitat": "Doméstico.",
-    "feeding": "Omnívoro.",
-    "difficulty": "Fácil",
-    "category": "Vivíparos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414608/pez_Platy_Sunset_Marigold_b1clbk.jpg"
-  },
-  {
     "id": "ramirezi",
     "title": "Ramirezi (Cíclido Enano)",
     "scientific": "Mikrogeophagus ramirezi",
@@ -1345,98 +770,6 @@
     "difficulty": "Intermedio",
     "category": "Cíclidos Enanos",
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766699114/pezciclidoramierez_zurpto.png"
-  },
-  {
-    "id": "ramirezi-balon",
-    "title": "Ramirezi Balón",
-    "scientific": "Mikrogeophagus ramirezi var. Balloon",
-    "origin": "Selección de deformidad (Asia)",
-    "popularity": "Cuerpo corto y redondo.",
-    "params": {
-      "gh": "Blanda",
-      "ph": "6.0 - 7.0",
-      "temp": "26-30°C"
-    },
-    "aquarium": "Mínimo 60 Litros.",
-    "behavior": "Territorial pero torpe.",
-    "compatibility": "Peces muy tranquilos.",
-    "engineerTip": "Etica: Esta variedad tiene una esperanza de vida reducida debido a la compresión de sus órganos internos; cuida mucho su alimentación.",
-    "citation": null,
-    "longDescription": "El Ramirezi Balón (Mikrogeophagus ramirezi var. 'Balloon') es una variante morfológica del cíclido enano ramirezi, seleccionada por su cuerpo corto, redondeado y compacto que le da una apariencia casi esférica. Esta variedad 'fancy' ha ganado una enorme popularidad gracias a su aspecto tierno y a su nado gracioso y algo torpe en comparación con la forma aerodinámica original. A pesar de su cambio físico, conserva toda la personalidad y los colores radiantes que han hecho del Ramirezi uno de los peces más deseados del mundo.\n\nComportamiento y Personalidad:\nBajo su fisonomía compacta, el Ramirezi Balón sigue siendo un cíclido con todas sus letras. Son inteligentes, territoriales durante la cría y muy curiosos. A menudo forman parejas monógamas muy unidas que patrullan juntas el fondo del acuario. Debido a su cuerpo comprimido, su nado es más lento, lo que los hace menos competitivos frente a peces muy rápidos durante la alimentación. Son animales pacíficos que disfrutan de la compañía de otros cíclidos enanos, tetras y corydoras, siempre que se respete su territorio.\n\nEl Desafío de la Salud Fisiológica:\nEl Ramirezi Balón, por su forma de cuerpo, tiene sus órganos internos más comprimidos que la variedad estándar. Esto los hace algo más sensibles a problemas digestivos y de vejiga natatoria. Por ello, la calidad del agua y la dieta deben ser impecables. Al igual que todos los Ramirezis, son 'peces de agua caliente'; deben mantenerse entre 27°C y 30°C. Mantenerlos en agua a menos de 26°C apaga sus colores y debilita su sistema inmunológico de forma irreversible.\n\nConfiguración del Acuario:\nRequieren acuarios de al menos 40-60 litros para una pareja. El sustrato debe ser obligatoriamente arena fina, ya que les encanta tamizarla para buscar comida. El acuario debe estar densamente plantado y contar con escondites en forma de cuevas o raíces. Al ser nadadores más lentos, se debe evitar que existan corrientes de agua excesivamente fuertes producidas por el filtro, buscando un flujo que permita un nado pausado sin esfuerzo.\n\nQuímica del Agua y Dieta:\nProsperan en aguas blandas (gH 2-8) y ligeramente ácidas (pH 6.0 - 7.0). Son intolerantes a los nitratos altos, por lo que los cambios de agua parciales frecuentes son obligatorios. Su dieta debe ser de alta calidad: micro-gránulos específicos para cíclidos, complementados con artemia y daphnia congelada. Una dieta rica en fibra vegetal ocasional ayudará a prevenir la constipación, que es el mayor riesgo para las variedades tipo 'balón'. Un Ramirezi Balón sano mostrará colores neón azules y rojos intensos, convirtiéndose en el corazón vibrante de tu acuario.",
-    "habitat": "Doméstico.",
-    "feeding": "Micro-depredador.",
-    "difficulty": "Experto",
-    "category": "Cíclidos Enanos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414607/pez_Ramirezi_Bal%C3%B3n_Mikrogeophagus_ramirezi_var._Balloon_hhsjfa.jpg"
-  },
-  {
-    "id": "ramirezi-electric-blue",
-    "title": "Ramirezi Electric Blue",
-    "scientific": "Mikrogeophagus ramirezi var. Electric Blue",
-    "origin": "Mutación reciente (Asia)",
-    "popularity": "Azul neón metálico sólido en todo el cuerpo.",
-    "params": {
-      "gh": "Blanda (< 10 dGH)",
-      "ph": "6.0 - 7.0",
-      "temp": "26-30°C"
-    },
-    "aquarium": "Mínimo 60 Litros. Muy limpio.",
-    "behavior": "Territorial pacífico.",
-    "compatibility": "Tetras Cardenal, Discos.",
-    "engineerTip": "Visibilidad: Bajo luz azul o actínica, este pez parece brillar con luz propia. Es la variante más llamativa del Ramirezi.",
-    "citation": null,
-    "longDescription": "El Ramirezi Electric Blue es una asombrosa mutación cromática del Mikrogeophagus ramirezi original, donde los pigmentos amarillos y negros han sido casi eliminados en favor de un azul cian metálico e iridiscente que cubre la totalidad del cuerpo. Bajo una iluminación LED moderna, este pez parece emitir su propia luz, lo que lo convierte en uno de los habitantes más espectaculares para acuarios plantados maduros. Biológicamente, conserva la inteligencia social y el temperamento territorial moderado de su especie, pero su visibilidad es infinitamente superior.\n\nTécnicamente, el Electric Blue es conocido por ser ligeramente más delicado que el ramirezi común. La cría intensiva para fijar este color azul neón los hace muy sensibles a las variaciones bruscas de temperatura y pH. Requieren aguas blandas, ácidas (pH 6.0-6.5) y calientes, manteniéndose idealmente entre 27°C y 29°C. La pureza biológica del agua es crítica; el más mínimo rastro de nitratos causará palidez en su azul eléctrico y un decaimiento rápido de su sistema inmunológico, por lo que cambios de agua semanales rigurosos son el pilar de su mantenimiento.\n\nSocialmente, forman parejas monógamas estables que muestran comportamientos de cortejo y cuidados parentales fascinantes. Durante la puesta, limpian rocas planas con dedicación extrema. Su dieta debe ser de calibre pequeño y alta densidad nutritiva, incluyendo Artemia y micro-gránulos que resalten sus pigmentos metálicos. Ver a una pareja de Electric Blue patrullando un acuario plantado es una experiencia visual de ciencia ficción en el mundo acuático, aportando una estética moderna y vibrante a cualquier ecosistema basado en el Amazonas.",
-    "habitat": "Doméstico.",
-    "feeding": "Micro-depredador.",
-    "difficulty": "Intermedio",
-    "category": "Cíclidos Enanos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414607/pez_Ramirezi_Electric_Blue_jnsgdv.jpg"
-  },
-  {
-    "id": "ramirezi-golden",
-    "title": "Ramirezi Golden",
-    "scientific": "Mikrogeophagus ramirezi var. Golden",
-    "origin": "Selección xanthorica",
-    "popularity": "Cuerpo amarillo dorado sin marcas negras.",
-    "params": {
-      "gh": "Blanda",
-      "ph": "6.0 - 7.0",
-      "temp": "26-30°C"
-    },
-    "aquarium": "Mínimo 60 Litros.",
-    "behavior": "Territorial pacífico.",
-    "compatibility": "Tetras.",
-    "engineerTip": "Coloración: Los machos desarrollan una frente más naranja e intensa durante el cortejo. Son menos tímidos que el azul común.",
-    "citation": null,
-    "longDescription": "El Ramirezi Golden (Mikrogeophagus ramirezi var. 'Gold') es una variante de coloración leucística del Cíclido Ramirezi clásico. Este pez destaca por su cuerpo de un amarillo canario vibrante, a menudo adornado con tonos rosados en el vientre y puntas azules brillantes en las aletas. A diferencia del ejemplar salvaje, esta variedad carece de la característica mancha negra en el costado y las rayas verticales, lo que le da una apariencia limpia y luminosa, muy buscada para crear contrastes en acuarios densamente plantados.\n\nNaturaleza y Comportamiento:\nA pesar de su pequeño tamaño (5-6 cm), el Ramirezi Golden es un cíclido de pleno derecho con una personalidad fascinante. Es un pez monógamo que forma parejas estables y territoriales, especialmente durante la época de cría. Son conocidos por sus cuidados biparentales: ambos padres defenderán el sitio de puesta (normalmente una piedra plana o una depresión en la arena) y cuidarán de la prole. Son pacíficos con otros peces, lo que los hace excelentes para acuarios comunitarios amazónicos con tetras y corydoras.\n\nEl Desafío del Agua:\nEl Ramirezi Golden es considerado un pez para acuaristas de nivel intermedio debido a sus exigencias químicas. Son extremadamente sensibles a los compuestos nitrogenados (amoníaco y nitritos deben ser cero) y a las fluctuaciones de parámetros. Requieren agua ácida (pH 5.5 - 6.5) y muy blanda (gH 1-5). El mayor error con esta especie es mantenerlos en agua fría; el Ramirezi Golden necesita una temperatura alta, entre 27°C y 30°C. En aguas más frías, su metabolismo se colapsa y son propensos a infecciones fúngicas y bacterianas.\n\nAcondicionamiento del Tanque:\nEl acuario debe tener al menos 60 litros para una pareja. El diseño debe incluir numerosas cuevas, raíces y zonas de vegetación densa para que puedan establecer su territorio y encontrar refugio si se sienten estresados. El sustrato de arena fina es crucial, ya que les gusta tamizar el fondo en busca de micropartículas de comida (de ahí su nombre Mikrogeophagus o 'pequeño comedor de tierra').\n\nDieta y Salud:\nDada su alta tasa metabólica por la temperatura, necesitan comer varias veces al día de forma moderada. Una dieta variada es clave: gránulos de alta calidad específicos para cíclidos enanos, reforzados con artemia, daphnia y larva blanca. La 'enfermedad del agujero en la cabeza' (Hexamita) es común si la dieta es pobre en minerales o si la higiene del agua se descuida. Los cambios de agua regulares del 20% cada pocos días suelen ser mejores que un cambio grande semanal.",
-    "habitat": "Doméstico.",
-    "feeding": "Micro-depredador.",
-    "difficulty": "Intermedio",
-    "category": "Cíclidos Enanos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414607/pez_Ramirezi_Golden_wlnssi.jpg"
-  },
-  {
-    "id": "ramirezi-black",
-    "title": "Ramirezi Negro (Dark Knight)",
-    "scientific": "Mikrogeophagus ramirezi var. Black",
-    "origin": "Mejora genética (Europa)",
-    "popularity": "Color negro violáceo profundo e imponente.",
-    "params": {
-      "gh": "Muy blanda",
-      "ph": "5.5 - 6.5",
-      "temp": "27-30°C"
-    },
-    "aquarium": "Mínimo 60 Litros.",
-    "behavior": "Territorial pacífico.",
-    "compatibility": "Peces de aguas ácidas.",
-    "engineerTip": "Genética: Al ser una línea muy cerrada, pueden ser inmunológicamente más débiles. Evita cualquier oscilación de parámetros.",
-    "citation": null,
-    "longDescription": "El Ramirezi Negro o 'Dark Knight' (Mikrogeophagus ramirezi var. 'Black') es el resultado de un largo proceso de cría selectiva para potenciar el gen de melanismo en este cíclido enano. El resultado es un pez de una apariencia gótica y sofisticada, con un cuerpo de un negro carbón profundo matizado con destellos de color azul eléctrico en las escamas y aletas. Es, sin duda, una de las variedades de Ramirezi más exclusivas y visualmente impactantes que existen actualmente en el mercado.\n\nPersonalidad en Frasco Pequeño:\nBajo su apariencia oscura, el 'Dark Knight' conserva la personalidad vivaz y curiosa del ramirezi estándar. Son peces territoriales pero pacíficos con otras especies. Se recomienda mantenerlos en parejas establecidas, ya que son monógamos. Ver la interacción entre un macho y una hembra (la hembra suele tener el vientre con tonos rosados incluso en la variedad negra) es una de las experiencias más interesantes de la acuariofilia. Son 'comodores de tierra', pasando gran parte del día tamizando la arena fina en busca de micropartículas de alimento.\n\nRequerimientos Críticos de Agua:\nEl Ramirezi Negro es conocido por ser más delicado que la variedad salvaje. No tolera en absoluto el amoníaco, los nitritos ni niveles de nitratos superiores a 10-15 ppm. El agua debe ser blanda (gH 2-6) y ácida (pH 5.0 - 6.5). El factor más descuidado es la temperatura: el Ramirezi Negro necesita calor constante, idealmente entre 28°C y 30°C. Si la temperatura baja de 26°C gradualmente, el pez dejará de comer y su sistema inmunológico fallará, volviéndose propenso al punto blanco o infecciones bacterianas.\n\nAcondicionamiento del Acuario:\nUn volumen mínimo de 60 litros para una pareja es esencial. El sustrato debe ser obligatoriamente arena de sílice fina para no dañar sus branquias al tamizar. El entorno debe estar densamente plantado y contar con cuevas hechas de cocos o raíces de madera que aporten ácidos húmicos al agua. La iluminación debe ser tenue o estar tamizada por plantas flotantes para que el color negro del pez resalte y este se sienta seguro.\n\nDieta y Salud:\nDebido a su alta tasa metabólica por el calor, deben ser alimentados con frecuencia (pequeñas cantidades 2 o 3 veces al día). Su dieta debe ser variada: micro-gránulos, artemia recién eclosionada y larva roja. Son propensos a la enfermedad de la 'línea lateral' y Hexamita si el agua no está pura, por lo que los cambios de agua frecuentes (15% cada 3 días) suelen funcionar mejor que un cambio grande semanal.",
-    "habitat": "Doméstico.",
-    "feeding": "Micro-depredador.",
-    "difficulty": "Experto",
-    "category": "Cíclidos Enanos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414622/pez_Ramirezi_Negro_qenj0m.jpg"
   },
   {
     "id": "arlequin",
@@ -1467,32 +800,9 @@
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706439/pezRasbora_Arlequ%C3%ADn_oor85i.png"
   },
   {
-    "id": "arlequin-negro",
-    "title": "Rasbora Arlequín Negra / Púrpura",
-    "scientific": "Trigonostigma heteromorpha var. Black",
-    "origin": "Mutación selectiva",
-    "popularity": "El triángulo negro se expande dando un tono ahumado.",
-    "params": {
-      "gh": "5 - 12 dGH",
-      "ph": "5.0 - 7.0",
-      "temp": "22-27°C"
-    },
-    "aquarium": "Mínimo 60 Litros.",
-    "behavior": "Pacífico.",
-    "compatibility": "Compañeros tranquilos.",
-    "engineerTip": "Elegancia: Son perfectos para acuarios de estilo 'Iwagumi' donde el minimalismo visual resalta su tono oscuro.",
-    "citation": null,
-    "longDescription": "La Rasbora Arlequín Negra o Púrpura (Trigonostigma heteromorpha var. 'Black' o 'Purple') es una variante de coloración intensificada de la clásica rasbora arlequín. Mientras que el ejemplar estándar tiene un tono cobrizo, esta variedad ha sido seleccionada para que el icónico triángulo negro de la parte posterior se expanda y los tonos del resto del cuerpo se oscurezcan hacia un violeta o negro profundo. Es uno de los mejores peces para crear contrastes visuales elegantes en acuarios plantados de estilo Aquascaping.\n\nVibración de Cardumen:\nLa Rasbora Arlequín Negra no es un pez para vivir solo. Su belleza y comportamiento natural solo se aprecian cuando se mantienen en cardúmenes de 10 o más individuos. En grupo, estos peces nadan de forma sincronizada, creando un efecto de 'nube' oscura y brillante que se desplaza elegantemente por la parte media del acuario. Son peces sumamente pacíficos y tímidos, lo que los hace compañeros ideales para gambas (Neocaridinas) y otros peces pequeños como neones o corydoras.\n\nHábitat y Decoración:\nOriginarias de las aguas negras del Sudeste Asiático, prefieren acuarios con iluminación no demasiado intensa. El uso de sustratos oscuros resalta enormemente sus tonos púrpuras. El acuario ideal debe tener muchas plantas de hoja fina (como Rotalas) y algunas zonas de sombra creadas por plantas flotantes o raíces. Un volumen de 60 litros es el punto de partida ideal para un cardumen generoso. Es vital mantener una tapa en el acuario, ya que durante el juego o si se asustan, pueden saltar.\n\nAgua y Parámetros:\nPrefieren agua blanda y ligeramente ácida, aunque la variedad comercial es bastante adaptable. El pH ideal es de 6.0 a 7.0, con un gH de 3 a 12. La temperatura óptima oscila entre 23°C y 26°C. Son peces muy sensibles a los metales pesados y al exceso de nitratos, por lo que el uso de acondicionadores de calidad y cambios de agua semanales del 20% son esenciales para evitar enfermedades bacterianas.\n\nAlimentación Sugerida:\nAl tener una boca pequeña, necesitan alimentos de tamaño micro. Los micro-gránulos o las escamas trituradas son la base perfecta. Sin embargo, para que desarrollen ese brillo púrpura metálico, se debe aportar alimento vivo o congelado regularmente, como daphnia o artemia recién eclosionada. Son ávidos comedores en la superficie y nivel medio, y rara vez buscarán comida en el fondo.",
-    "habitat": "Doméstico.",
-    "feeding": "Omnívoro.",
-    "difficulty": "Fácil",
-    "category": "Ciprínidos",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414619/pez_Rasbora_Arlequ%C3%ADn_Negra_P%C3%BArpura_uq67xb.jpg"
-  },
-  {
     "id": "borrachito",
     "title": "Tetra Borrachito",
-    "scientific": "Hemigrammus rhodostomus",
+    "scientific": "Petitella rhodostoma",
     "origin": "Cuenca del Orinoco y Amazonas",
     "popularity": "Famoso por ser el mejor pez de cardumen para \"aquascaping\".",
     "params": {
@@ -1520,7 +830,7 @@
   {
     "id": "borrachito-verdadero",
     "title": "Tetra Borrachito Verdadero",
-    "scientific": "Hemigrammus bleheri",
+    "scientific": "Petitella bleheri",
     "origin": "Río Negro (Amazonia)",
     "popularity": "El mejor pez de cardumen compacto.",
     "params": {
@@ -1569,29 +879,6 @@
     "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1766706000/peztetraneon_jzxfv0.png"
   },
   {
-    "id": "tetra-neon-diamante",
-    "title": "Tetra Neón Diamante",
-    "scientific": "Paracheirodon innesi var. Diamond",
-    "origin": "Mutación comercial",
-    "popularity": "Cuerpo plateado brillante con cabeza azul.",
-    "params": {
-      "gh": "1 - 10 dGH",
-      "ph": "5.0 - 7.0",
-      "temp": "20-25°C"
-    },
-    "aquarium": "Mínimo 60 Litros.",
-    "behavior": "Gregario y pacífico. Requiere cardumen de al menos 8 a 10 ejemplares.",
-    "compatibility": "Compañeros pacíficos.",
-    "engineerTip": "Reflejo: Bajo luces blancas intensas, la cabeza del Neón Diamante refleja la luz como una gema, de ahí su nombre.",
-    "citation": null,
-    "longDescription": "El Tetra Neón Diamante es una mutación cromática de elegancia sutil del Paracheirodon innesi original. Su rasgo técnico definitorio es la pérdida de la franja azul horizontal en favor de una zona plateada e iridiscente en la frente y el lomo que brilla como si estuviera cubierta de polvo de diamante bajo la luz directa. Biológicamente, conserva la franja roja intensa en la parte inferior, lo que unido a sus destellos plateados superiores crea un contraste visual mucho más refinado y menos 'saturado' que el neón tradicional.\n\nTécnicamente, el Neón Diamante es un pez de cardumen que requiere aguas maduras y estables. Son algo más sensibles que el neón común, por lo que la aclimatación por goteo es obligatoria para evitar el shock osmótico. Prefieren aguas blandas y ácidas (pH 6.0-6.8) y una iluminación tamizada por plantas flotantes, lo que permite que su brillo diamantino resalte sin estresar al pez. Su comportamiento es puramente gregario; un grupo de 10-15 ejemplares se moverá de forma sincronizada, creando destellos de luz gélida en la zona media del acuario.\n\nNutricionalmente, son micro-depredadores que requieren alimentos de calibre minúsculo. El uso de Artemia recién eclosionada y micro-pellets ricos en proteínas mantendrá su vitalidad y el brillo de sus escamas 'diamantadas'. Es el pez perfecto para acuaristas que buscan la forma y el movimiento del neón tradicional pero con una estética más exclusiva y brillante, ideal para acuarios de estilo aquascaping minimalista donde la luz y los reflejos son los protagonistas del diseño.",
-    "habitat": "Doméstico.",
-    "feeding": "Omnívoro.",
-    "difficulty": "Intermedio",
-    "category": "Tetras",
-    "image": "https://res.cloudinary.com/duzblxx5e/image/upload/v1768414618/pez_Tetra_Ne%C3%B3n_Diamante_gwxxhb.jpg"
-  },
-  {
     "id": "neon-verde",
     "title": "Tetra Neón Verde",
     "scientific": "Paracheirodon simulans",
@@ -1625,7 +912,7 @@
       "ph": "6.0 - 7.5",
       "temp": "24-26°C"
     },
-    "aquarium": "Mínimo 100 Litros. Muy activos nadando.",
+    "aquarium": "Mínimo 300 Litros para un grupo, con 1,5 m de largo.",
     "behavior": "Pacifico, pero puede ser territorial con su propia especie si no hay espacio.",
     "compatibility": "Comunitario en general. Excelente para acuarios plantados.",
     "engineerTip": "Identificación: El verdadero SAE tiene la línea negra cruzando hasta el final de la aleta caudal. Los \"Falsos SAE\" son agresivos.",

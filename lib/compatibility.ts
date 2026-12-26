@@ -4,7 +4,7 @@ import type { PezCatalogEntry } from '@/lib/pecesFilters';
  * Reglas del comparador de compatibilidad entre dos especies.
  *
  * Los grupos se declaran por ID y proceden de lo que advierten las propias fichas de Peces
- * (campos `behavior` y `compatibility`, y `fishUniqueContent.ts`), no de palabras sueltas del texto.
+ * (campos `behavior` y `compatibility`), no de palabras sueltas del texto.
  */
 
 export type CompatibilityStatus = 'success' | 'warning' | 'error';
