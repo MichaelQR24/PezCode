@@ -249,4 +249,9 @@
 
 ## 36. Sobre nosotros con la historia de Michael (2026-12-26)
 - Michael contó su experiencia: cría peces desde los 12 años, más de una década; empezó con guppys y siguió con goldfish, corydoras, cebras y ancistrus. La página empieza por esa historia y enlaza esas cinco fichas.
-- Se quitaron «estudiante de ingeniería», `alumniOf` y «perdió a sus primeros peces»: no los ha confirmado. No añadir datos de su vida que él no haya dicho.
+- Confirmó que estudia ingeniería de sistemas. Se quitó «perdió a sus primeros peces» porque no lo ha confirmado. No añadir datos de su vida que él no haya dicho.
+
+## 37. AdSense: «Contenido de bajo valor» (2026-12-26)
+- El motivo que muestra AdSense en «Sitios» es «Contenido de bajo valor». No se sabe la fecha del rechazo.
+- Se borró `app/loading.tsx`. En las 102 páginas el `<main>` del HTML solo tenía «Preparando tu ecosistema...» y el contenido quedaba oculto hasta ejecutar JavaScript. `scripts/audit-seo.js` falla si vuelve a pasar.
+- Medición de las 66 fichas: cerca del 28 % de sus palabras son la sección de ficción «Detrás del Cristal» y 60 fichas repiten las mismas frases generales.

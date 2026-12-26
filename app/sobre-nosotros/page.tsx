@@ -112,6 +112,7 @@ export default function SobreNosotrosPage() {
           <div className="mt-4 max-w-3xl space-y-4 text-lg text-slate-700 leading-relaxed">
             <p>Empecé a criar peces a los 12 años. Los primeros fueron guppys.</p>
             <p>Poco a poco pasé a los goldfish, las corydoras, los peces cebra y los ancistrus. Con esos peces empecé, y ya llevo más de una década teniendo y criando peces.</p>
+            <p>También estudio ingeniería de sistemas. Por eso Pezcode, además de guías, tiene calculadoras y herramientas interactivas.</p>
             <p>En Pezcode comparto esa afición en español, con palabras sencillas y herramientas gratis.</p>
           </div>
           <p className="mt-4 font-bold text-slate-900">Michael Q., fundador y desarrollador de Pezcode</p>
