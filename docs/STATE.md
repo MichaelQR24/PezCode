@@ -246,3 +246,7 @@
 - `/buscador` se unió a `/peces` con un 301: repetía su función y casi no tenía texto propio. Quedan 102 páginas indexables.
 - Seguridad, Preguntas frecuentes, Glosario, Inicio y Sobre nosotros ya no prometen revisiones de expertos; explican el uso de IA y los límites. Los relatos de «Detrás del Cristal» llevan el aviso de ficción también en la cabecera.
 - Pendiente de Michael: activar en AdSense el mensaje para Europa y pedir la revisión del sitio.
+
+## 36. Sobre nosotros con la historia de Michael (2026-12-26)
+- Michael contó su experiencia: cría peces desde los 12 años, más de una década; empezó con guppys y siguió con goldfish, corydoras, cebras y ancistrus. La página empieza por esa historia y enlaza esas cinco fichas.
+- Se quitaron «estudiante de ingeniería», `alumniOf` y «perdió a sus primeros peces»: no los ha confirmado. No añadir datos de su vida que él no haya dicho.
