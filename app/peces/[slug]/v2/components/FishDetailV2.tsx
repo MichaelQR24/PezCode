@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { VarietyNav } from '@/components/VarietyNav';
+import OwnerExperience from '@/components/OwnerExperience';
 import AiImageNote from '@/components/AiImageNote';
 import { getSpeciesImageAlt, getSpeciesImageSrc, getSpeciesShareImageUrl } from '@/lib/imageUtils';
 import Link from 'next/link';
@@ -203,6 +204,7 @@ export function FishDetailV2({ fish, v2, allFish }: FishDetailV2Props) {
         </div>
 
         <VarietyNav species={fish} allFish={allFish} />
+        <OwnerExperience speciesId={fish.id} />
 
         {/* Resumen Inicial / Lead */}
         <section className="mb-10 p-6 md:p-8 rounded-3xl bg-linear-to-r from-blue-900 to-indigo-900 text-white shadow-xl">

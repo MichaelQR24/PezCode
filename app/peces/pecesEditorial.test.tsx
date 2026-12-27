@@ -2,6 +2,7 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, fireEvent } from '@testing-library/react';
 import fishBackupData from '../../scripts/fish-data-backup.json';
+import { OWNER_EXPERIENCE } from '@/lib/ownerExperience';
 import { SPECIES_GUIDES } from '@/lib/speciesGuides';
 import { getShortVarieties, SHORT_VARIETIES } from '@/lib/shortVarieties';
 import { articlesDatabase } from '../aprende/articlesData';
@@ -121,6 +122,18 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
       unmount();
     }
     expect(SHORT_VARIETIES).toHaveLength(48);
+  });
+
+  it('la experiencia de Michael aparece solo en las fichas de los peces que contó, separada de la nota', async () => {
+    for (const fish of allFish) {
+      const { container, unmount } = await renderFishPage(fish.id);
+      const section = container.querySelector('#experiencia');
+      const experience = OWNER_EXPERIENCE[fish.id];
+      expect(Boolean(section), fish.id).toBe(Boolean(experience));
+      for (const paragraph of experience?.story ?? []) expect(section?.textContent).toContain(paragraph);
+      if (experience) expect(section?.textContent).toContain(`Nota de la ficha: ${experience.note}`);
+      unmount();
+    }
   });
 
   it('la ficha de la gamba cherry no recomienda tratamientos de peces y avisa del cobre', async () => {
@@ -448,7 +461,7 @@ describe('Peces Editorial & Biological Integrity Suite (V1 + V2)', () => {
       '/faq',
       '/contacto',
       '/trucos-y-ahorro',
-      '/acerca',
+      '/sobre-nosotros',
       '/privacidad',
       '/terminos',
       '/cookies',
