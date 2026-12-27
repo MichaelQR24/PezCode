@@ -4,6 +4,7 @@ import type { Fish } from '@/app/peces/fishData';
 import AiImageNote from '@/components/AiImageNote';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import MoreArticles from '@/components/MoreArticles';
+import OwnerExperience from '@/components/OwnerExperience';
 import SpeciesPicture from '@/components/SpeciesPicture';
 import { VarietyNav } from '@/components/VarietyNav';
 import { getSpeciesShareImageUrl } from '@/lib/imageUtils';
@@ -115,6 +116,7 @@ export default function SpeciesFicha({ fish, guide, allFish }: { fish: Fish; gui
         </section>
 
         <VarietyNav species={fish} allFish={allFish} />
+        <OwnerExperience speciesId={fish.id} />
 
         <article className={`${CARD} space-y-9`} aria-label={`Cuidados de ${name}`}>
           {guide.sections.map((section) => (

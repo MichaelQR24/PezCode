@@ -261,4 +261,8 @@
 - Se borraron los relatos «Detrás del Cristal», `fishUniqueContent.ts` y la plantilla que repetía párrafos. 29 especies usan `components/SpeciesFicha.tsx` con el texto de `lib/speciesGuides`; las otras 6 conservan su guía especializada (`FishDetailV2`), ya sin ficción.
 - Se corrigieron con las fuentes citadas los litros, tamaños o temperaturas de 15 especies en `scripts/fish-data-backup.json`. Los filtros y Compatibilidad usan esos valores.
 - Los textos los redactó una IA a partir de las fuentes enlazadas en cada ficha. No los ha revisado un veterinario ni un biólogo.
-- Pendiente: añadir la experiencia de Michael a guppy, goldfish, corydoras, cebra y ancistrus cuando la cuente. No inventarla.
+- Publicado el 2026-12-26 (PR 15).
+
+## 39. Experiencia de Michael en las fichas (2026-12-27)
+- `lib/ownerExperience.ts` guarda lo que él cuenta, con la ortografía corregida y sin hechos añadidos. Las aclaraciones van aparte, en «Nota de la ficha».
+- Guppy: contada por él el 2026-12-27; confirma que sus primeros guppys murieron por usar agua del caño. Faltan goldfish, corydoras, cebra y ancistrus.
